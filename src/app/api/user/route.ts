@@ -3,7 +3,6 @@ import * as bcrypt from "bcrypt";
 
 interface RequestBody {
     email: string;
-    username: string;
     password: string;
 }
 
@@ -13,8 +12,8 @@ export async function POST(request: Request) {
     const user = await prisma.user.create({
         data: {
             email: body.email,
-            username: body.username,
             password: await bcrypt.hash(body.password, 10),
+            authProvider: "CREDENTIALS",
         }
     });
 
