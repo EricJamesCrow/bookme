@@ -45,7 +45,10 @@ export const authOptions: AuthOptions = {
         clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
         authorization: {
           params: {
-            scope: "https://www.googleapis.com/auth/calendar"
+            scope: "openid email https://www.googleapis.com/auth/calendar",
+            prompt: "consent",
+            access_type: "offline",
+            response_type: "code"
           }
         }
       })
@@ -61,7 +64,7 @@ export const authOptions: AuthOptions = {
       }
     },
     pages: {
-        signIn: '/login',
+        signIn: '/',
     },
 };
 
