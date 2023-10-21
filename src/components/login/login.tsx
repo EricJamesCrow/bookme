@@ -2,7 +2,6 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { signIn } from 'next-auth/react';
 
 // components
 import { InputWithLabel } from '@/components/ui/input-with-label';
@@ -10,9 +9,6 @@ import { Button } from "@/components/ui/button"
 
 
 const LoginPage: React.FC = () => {
-  const handleClick = () => {
-    signIn('google', { callbackUrl: 'http://localhost:3000/' })
-  }
   return (
     <div className="w-full flex flex-col items-center px-6">
       <div className="mt-20 w-full max-w-[466px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md">
