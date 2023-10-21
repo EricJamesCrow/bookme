@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 
 const SignupPage: React.FC = () => {
   const handleClick = () => {
-    signIn('google', { callbackUrl: 'http://localhost:3000/' })
+    signIn('google', { callbackUrl: process.env.NEXTAUTH_URL })
   }
   return (
     <div className="w-full flex flex-col items-center px-6">
