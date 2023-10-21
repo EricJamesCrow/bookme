@@ -3,7 +3,7 @@ import prisma from "@/lib/prisma";
 import * as bcrypt from "bcrypt";
 
 interface RequestBody {
-    username: string;
+    email: string;
     password: string;
 }
 
@@ -12,11 +12,11 @@ export async function POST(request: Request) {
 
     const user = await prisma.user.findFirst({
         where: {
-            username: body.username,
+            email: body.email,
         }
     })
 
-    if(user && ( await bcrypt.compare(body.password, user.password))) {
+    if(user && ( await bcrypt.compare(body.password, user.password as string))) {
         const {password, ...userWithoutPass} = user;
         const accessToken = signJwtAccessToken(userWithoutPass);
         const result = {
