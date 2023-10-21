@@ -7,7 +7,7 @@ declare module "next-auth" {
             id: number;
             authProvider: AuthProvider;
             providerId?: string;
-            name: string;
+            name?: string;
             email: string;
             accessToken: string;
         }

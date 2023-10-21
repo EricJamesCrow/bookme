@@ -15,7 +15,7 @@ model User {
   id             Int          @id @default(autoincrement())
   authProvider   AuthProvider
   providerId     String?      @unique  // This can be Google ID or Microsoft ID
-  name       String       @unique
+  name       String?       @unique
   email          String       @unique
   password       String?      // Make this nullable since OAuth users might not have a password stored
   createdAt      DateTime     @default(now())

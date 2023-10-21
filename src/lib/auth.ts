@@ -45,39 +45,53 @@ export const authConfig: AuthOptions = {
     ],
     callbacks: {
       async jwt({token, user, account, profile}) {
-        const existingUser = await prisma.user.findUnique({
-          where: {
-            email: user.email as string,
-          }
-        });
+        if(user) {
+          const existingUser = await prisma.user.findUnique({
+            where: {
+              email: user.email as string,
+            }
+          });
 
-        if(!existingUser) {
-          switch(account?.provider) {
-            case "google":
-              await prisma.user.create({
-                data: {
-                  email: user.email as string,
-                  name: user.name as string,
-                  authProvider: "GOOGLE",
-                  providerId: profile?.sub,
-                }
-              });
-              break;
-            case "microsoft":
-              await prisma.user.create({
-                data: {
-                  email: user.email as string,
-                  name: user.name as string,
-                  authProvider: "MICROSOFT",
-                  providerId: profile?.sub,
-                }
-              });
-              break;
-            default:
-              throw new Error("Invalid provider");
-        }
+          if(!existingUser) {
+            let newUser;
+            switch(account?.provider) {
+              case "google":
+                newUser = await prisma.user.create({
+                  data: {
+                    email: user.email as string,
+                    authProvider: "GOOGLE",
+                    providerId: profile?.sub,
+                  }
+                });
+                break;
+              case "microsoft":
+                // TODO: ensure providerId is correct for Microsoft
+                newUser = await prisma.user.create({
+                  data: {
+                    email: user.email as string,
+                    authProvider: "MICROSOFT",
+                    providerId: profile?.sub,
+                  }
+                });
+                break;
+              default:
+                throw new Error("Invalid provider");
+            }
+            token.id = newUser.id;
+            token.email = newUser.email;
+            token.providerId = newUser.providerId;
+            token.authProvider = newUser.authProvider;
+            console.log("Created new user" + token)
+          } else {
+            token.id = existingUser.id;
+            token.email = existingUser.email;
+            token.providerId = existingUser.providerId;
+            token.authProvider = existingUser.authProvider;
+            console.log("Found existing user" + token)
+          }
       }
-        return {...token, ...user} ;
+
+        return {...token, ...user};
       },
 
       async session({session, token}) {
