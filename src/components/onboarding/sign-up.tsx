@@ -37,7 +37,6 @@ const Signup: React.FC = () => {
                 alt="Google Icon"
                 width={24}
                 height={24}
-                priority={true}
               />
               <div>Sign up with Google</div>
             </div>
@@ -50,7 +49,6 @@ const Signup: React.FC = () => {
                 alt="Microsoft Icon"
                 width={24}
                 height={24}
-                priority={true}
               />
               <div>Sign up with Microsoft</div>
             </div>
@@ -71,7 +69,6 @@ const Signup: React.FC = () => {
           alt="United States Flag"
           width={8}
           height={8}
-          priority={true}
           />
       </div>
 
