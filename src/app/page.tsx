@@ -20,10 +20,10 @@ const Home: NextPage = () =>  {
   return (
     <div className="mt-20 flex justify-center items-center gap-3">
       <Link href="/login">
-        <Button variant="ghost" className="text-[#2C67F6] hover:bg-transparent hover:text-[#2C67F6]">Log In</Button>
+        <Button variant="ghost" className="text-primary hover:bg-transparent hover:text-primary">Log In</Button>
       </Link>
       <Link href="/signup">
-        <Button className="w-full h-[48px] rounded-3xl my-5 bg-[#2C67F6] hover:bg-blue-500 transition duration-300">Get Started</Button>
+        <Button className="w-full h-[48px] rounded-3xl my-5">Get Started</Button>
       </Link>
     </div>
   );

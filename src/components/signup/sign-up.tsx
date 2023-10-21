@@ -18,7 +18,7 @@ const SignupPage: React.FC = () => {
       <div className="mt-20 w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md">
         <div className="w-full max-w-[90%] my-8">
           <InputWithLabel />
-          <Button className="w-full h-[48px] rounded-3xl my-5 bg-[#2C67F6] hover:bg-blue-500 transition duration-300">Get Started</Button>
+          <Button className="w-full h-[48px] rounded-3xl my-5">Get Started</Button>
           
           {/* "OR" effect */}
           <div className="flex items-center my-3">
@@ -53,14 +53,14 @@ const SignupPage: React.FC = () => {
 
         <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
           <div className="text-gray-600">Already have an account ?</div>
-          <Link href="/login" className="text-[#2C67F6] hover:text-blue-400">Log in</Link>
+          <Link href="/login" className="text-primary hover:text-blue-400">Log in</Link>
         </div>
 
         </div>
       </div>
 
       <div className="flex justify-center gap-2 cursor-pointer my-8 hover:text-blue-400">
-        <div className="text-[#2C67F6] text-xs font-medium">English</div>
+        <div className="text-primary text-xs font-medium">English</div>
         <Image
           src="/arrow-down.svg"
           alt="United States Flag"
