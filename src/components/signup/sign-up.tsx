@@ -3,6 +3,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { signIn } from 'next-auth/react';
+import { usePathname } from 'next/navigation'
 
 // components
 import { InputWithLabel } from '@/components/ui/input-with-label';
@@ -10,6 +11,10 @@ import { Button } from "@/components/ui/button"
 
 
 const SignupPage: React.FC = () => {
+  const pathname = usePathname();
+  const basePath = pathname.substring(0, pathname.lastIndexOf('/') + 1);
+  const newPath = basePath + "login";
+
   const handleClick = () => {
     signIn('google', { callbackUrl: process.env.NEXTAUTH_URL })
   }
@@ -52,8 +57,8 @@ const SignupPage: React.FC = () => {
           </Button>
 
         <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
-          <p className="text-gray-600">Already have an account ?</p>
-          <Link href="/login" className="text-primary hover:text-blue-400">Log in</Link>
+          <p className="text-gray-600">Already have an account?</p>
+          <Link href={newPath} className="text-primary hover:text-blue-400">Log in</Link>
         </div>
 
         </div>
