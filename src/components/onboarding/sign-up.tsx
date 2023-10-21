@@ -1,6 +1,8 @@
+"use client";
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { signIn } from 'next-auth/react';
 
 // components
 import { InputWithLabel } from '@/components/ui/input-with-label';
@@ -8,6 +10,9 @@ import { Button } from "@/components/ui/button"
 
 
 const Signup: React.FC = () => {
+  const handleClick = () => {
+    signIn('google')
+  }
   return (
     <div className="w-full">
         <Image 
@@ -30,7 +35,7 @@ const Signup: React.FC = () => {
             <div className="flex-grow border-b border-gray-200"></div>
           </div>
 
-          <Button className="w-full h-[52px] rounded-3xl mt-5 bg-white hover:bg-gray-100 transition duration-300 text-black font-medium border border-gray-900">
+          <Button onClick={() => handleClick()} className="w-full h-[52px] rounded-3xl mt-5 bg-white hover:bg-gray-100 transition duration-300 text-black font-medium border border-gray-900">
             <div className="flex items-center gap-3">
               <Image
                 src="/google-icon.svg"
