@@ -17,7 +17,7 @@ const LoginPage: React.FC = () => {
           <Button className="w-full h-[48px] rounded-3xl my-5 bg-[#2C67F6] hover:bg-blue-500 transition duration-300">Log In</Button>
 
         <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
-          <div className="text-gray-600">Don't have an account ?</div>
+          <div className="text-gray-600">Don&apos;t have an account ?</div>
           <Link href="/signup" className="text-[#2C67F6] hover:text-blue-400">Sign Up</Link>
         </div>
 
