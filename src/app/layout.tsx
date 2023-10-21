@@ -26,16 +26,18 @@ export default function RootLayout({
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <body className={`${inter.className} text-sm`}>
         <Providers>
-          <Link href="/">
-            <Image 
-              src="/calendly-clone-logo.svg"
-              alt="Calendly Clone Logo"
-              width={150}
-              height={150}
-              priority={true}
-              className='mx-auto mt-8'
-            />
-          </Link>
+          <h1>
+            <Link href="/">
+              <Image 
+                src="/calendly-clone-logo.svg"
+                alt="Calendly Clone Logo"
+                width={150}
+                height={150}
+                priority={true}
+                className='mx-auto mt-8'
+              />
+            </Link>
+          </h1>
           {children}
         </Providers>
       </body>
