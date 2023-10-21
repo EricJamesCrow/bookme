@@ -22,9 +22,9 @@ const SignupPage: React.FC = () => {
           
           {/* "OR" effect */}
           <div className="flex items-center my-3">
-            <div className="flex-grow border-b border-gray-200"></div>
+            <hr className="flex-grow border-b border-gray-200"></hr>
             <span className="mx-3 text-sm text-gray-900">OR</span>
-            <div className="flex-grow border-b border-gray-200"></div>
+            <hr className="flex-grow border-b border-gray-200"></hr>
           </div>
 
           <Button onClick={() => handleClick()} className="w-full h-[52px] rounded-3xl mt-5 bg-white hover:bg-gray-100 transition duration-300 text-black font-medium border border-gray-900">
@@ -52,14 +52,14 @@ const SignupPage: React.FC = () => {
           </Button>
 
         <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
-          <div className="text-gray-600">Already have an account ?</div>
+          <p className="text-gray-600">Already have an account ?</p>
           <Link href="/login" className="text-primary hover:text-blue-400">Log in</Link>
         </div>
 
         </div>
       </div>
 
-      <div className="flex justify-center gap-2 cursor-pointer my-8 hover:text-blue-400">
+      <button className="flex justify-center items-center gap-2 cursor-pointer my-8 hover:text-blue-400">
         <div className="text-primary text-xs font-medium">English</div>
         <Image
           src="/arrow-down.svg"
@@ -67,7 +67,7 @@ const SignupPage: React.FC = () => {
           width={8}
           height={8}
           />
-      </div>
+      </button>
 
     </div>
   );

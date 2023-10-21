@@ -17,14 +17,14 @@ const LoginPage: React.FC = () => {
           <Button className="w-full h-[48px] rounded-3xl my-5 ">Log In</Button>
 
         <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
-          <div className="text-gray-600">Don&apos;t have an account ?</div>
+          <p className="text-gray-600">Don&apos;t have an account ?</p>
           <Link href="/signup" className="text-primary hover:text-blue-400">Sign Up</Link>
         </div>
 
         </div>
       </div>
 
-      <div className="flex justify-center gap-2 cursor-pointer my-8 hover:text-blue-400">
+      <button className="flex justify-center items-center gap-2 cursor-pointer my-8 hover:text-blue-400">
         <div className="text-primary text-xs font-medium">English</div>
         <Image
           src="/arrow-down.svg"
@@ -32,7 +32,7 @@ const LoginPage: React.FC = () => {
           width={8}
           height={8}
           />
-      </div>
+      </button>
 
     </div>
   );
