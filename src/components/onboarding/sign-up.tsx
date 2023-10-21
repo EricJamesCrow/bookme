@@ -53,8 +53,8 @@ const Signup: React.FC = () => {
             </div>
           </Button>
 
-        <div className="flex mt-10 mb-2 gap-1.5 font-normal text-xs">
-          <div className="text-gray-600">Already have an account?</div>
+        <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
+          <div className="text-gray-600">Already have an account ?</div>
           <Link href="/login" className="text-[#2C67F6] hover:text-blue-400">Log in</Link>
         </div>
 
