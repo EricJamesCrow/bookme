@@ -10,13 +10,14 @@ import { Button } from "@/components/ui/button"
 const Signup: React.FC = () => {
   return (
     <div className="w-full">
-      <Image 
-        src="/calendly-clone-logo.svg"
-        alt="Calendly Clone Logo"
-        width={150}
-        height={150}
-        className='mx-auto mt-12'
-      />
+        <Image 
+          src="/calendly-clone-logo.svg"
+          alt="Calendly Clone Logo"
+          width={150}
+          height={150}
+          priority={true}
+          className='mx-auto mt-12'
+        />
       <div className="mt-20 mx-auto max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md">
         <div className="w-full max-w-[90%] my-8">
           <InputWithLabel />
