@@ -7,7 +7,7 @@ import { Inter } from 'next/font/google'
 import Header from '@/components/layout/header'
 
 const inter = Inter({
-  weight: ['300', '400', '500', '700'],
+  weight: ['300', '400', '500', '600', '700'],
   style: ['normal'],
   subsets: ['latin'],
 })
