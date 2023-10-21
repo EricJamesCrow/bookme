@@ -1,5 +1,6 @@
 import './globals.css'
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Providers from '@/components/Providers'
 import { Inter } from 'next/font/google'
 
@@ -24,7 +25,15 @@ export default function RootLayout({
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <body className={`${inter.className} text-sm`}>
         <Providers>
-        {children}
+          <Image 
+            src="/calendly-clone-logo.svg"
+            alt="Calendly Clone Logo"
+            width={150}
+            height={150}
+            priority={true}
+            className='mx-auto mt-8'
+          />
+          {children}
         </Providers>
       </body>
     </html>
