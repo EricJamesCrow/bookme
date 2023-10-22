@@ -55,7 +55,7 @@ const OnboardingSettings: NextPage = () => {
                 </div>
                 <div className="flex items-center justify-end mt-4">
                     <Link href="/" className="text-gray-600 mr-4">Set up later</Link>
-                    <Button>Continue</Button>
+                    <Button className="rounded-3xl">Continue</Button>
             </div>
             </div>
         </div>
