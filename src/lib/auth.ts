@@ -8,21 +8,20 @@ export const authConfig: AuthOptions = {
       CredentialsProvider({
         name: "Credentials",
         credentials: {
-          username: { label: "Username", type: "text", placeholder: "jsmith" },
+          email: { label: "email", type: "text", placeholder: "test@gmail.com" },
           password: { label: "Password", type: "password" }
         },
         async authorize(credentials, req) {
           const res = await fetch(`${process.env.NEXTAUTH_URL}/api/login`, {
             method: "POST",
             body: JSON.stringify({
-              username: credentials?.username,
+              email: credentials?.email,
               password: credentials?.password
             }),
             headers: { "Content-Type": "application/json" }
           })
 
           const user = await res.json()
-    
           if (res.ok) {
             return user
           } else {

@@ -4,6 +4,7 @@ import * as bcrypt from "bcrypt";
 interface RequestBody {
     email: string;
     password: string;
+    name: string;
 }
 
 export async function POST(request: Request) {
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
         data: {
             email: body.email,
             password: await bcrypt.hash(body.password, 10),
+            name: body.name,
             authProvider: "CREDENTIALS",
         }
     });
