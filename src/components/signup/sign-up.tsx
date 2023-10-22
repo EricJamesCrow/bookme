@@ -32,6 +32,11 @@ const SignupPage: React.FC = () => {
   
     return strength;
   };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log("submitted");
+  }
   
 
   return (
@@ -57,7 +62,7 @@ const SignupPage: React.FC = () => {
         </div>
 
         </div> : 
-        <form className="w-full max-w-[90%] my-8 flex flex-col gap-5">
+        <form onSubmit={handleSubmit} className="w-full max-w-[90%] my-8 flex flex-col gap-5">
           <div className="grid w-full items-center gap-1.5">
             <Label htmlFor="email" className="font-semibold text-sm">Enter your email to get started.</Label>
             <Input 
@@ -93,7 +98,7 @@ const SignupPage: React.FC = () => {
         }
       </div>
 
-      {!email ? <LanguageSelect /> : <p className="mt-6 text-gray-500 text-xs font-medium">By creating a Calendly account, you agree to <Link className="text-primary" href="/terms">Calendly Clone's Terms</Link> and <Link className="text-primary" href="/privacy">Privacy Policy</Link></p>}
+      {!email ? <LanguageSelect /> : <p className="mt-6 text-gray-500 text-xs font-medium">By creating a Calendly account, you agree to <Link className="text-primary" href="/terms">Calendly Clone&apos;s Terms</Link> and <Link className="text-primary" href="/privacy">Privacy Policy</Link></p>}
 
     </div>
   );
