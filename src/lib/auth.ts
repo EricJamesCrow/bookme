@@ -100,6 +100,6 @@ export const authConfig: AuthOptions = {
       }
     },
     pages: {
-        signIn: '/',
+        signIn: '/app/login',
     },
 };
