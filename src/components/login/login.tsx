@@ -1,29 +1,22 @@
 "use client";
 import React, { useState } from 'react';;
-import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation'
 
 // components
 import { InputWithLabel } from '@/components/ui/input-with-label';
 import { Button } from "@/components/ui/button"
+import LanguageSelect from '@/components/language-select';
 
-const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
+// hooks
+import { useCheckUser } from '@/hooks/useCheckUser';
 
 const LoginPage: React.FC = () => {
-  const router = useRouter();
   const [email, setEmail] = useState<string>('');
+  const { checkUser } = useCheckUser();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const res = await fetch(USER_URL+`/exists?email=${email}`);
-    const { authProvider, email: userEmail } = await res.json();
-    if (authProvider) {
-      if (authProvider === 'GOOGLE') router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${userEmail}&provider=${authProvider}`)
-      else router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${email}`);
-    } else {
-      router.push(`${process.env.NEXTAUTH_URL}/app/signup?email=${email}`);
-    }
+    await checkUser(email);
   };
 
   return (
@@ -44,15 +37,7 @@ const LoginPage: React.FC = () => {
         </form>
       </div>
 
-      <button className="flex justify-center items-center gap-2 cursor-pointer my-8 hover:text-blue-400">
-        <div className="text-primary text-xs font-medium">English</div>
-        <Image
-          src="/arrow-down.svg"
-          alt="United States Flag"
-          width={8}
-          height={8}
-          />
-      </button>
+      <LanguageSelect />
 
     </div>
   );
