@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { signIn } from "next-auth/react";
 
 // components
@@ -16,6 +16,7 @@ import { GoogleOAuthButton, MicrosoftOAuthButton } from '@/components/oauth-butt
 const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 
 const SignupPage: React.FC = () => {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const paramsEmail = searchParams.get('email');
   const [email, setEmail] = useState<string>(paramsEmail as string);
@@ -35,6 +36,10 @@ const SignupPage: React.FC = () => {
   
     return strength;
   };
+
+  const handleClick = () => {
+    router.push(`${process.env.NEXTAUTH_URL}/app/signup?email=${email}`)
+  }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -57,11 +62,14 @@ const SignupPage: React.FC = () => {
 
   return (
     <div className="w-full flex flex-col items-center px-6">
-      {email && <h2 className="text-gray-900 text-lg font-medium mt-6">Sign up with Calendly Clone for free</h2>}
-      <div className={`${email ? `mt-7` : `mt-20`} w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}>
-        {!email ? <div className="w-full max-w-[90%] my-8">
-          <InputWithLabel/>
-          <Button className="w-full h-[48px] rounded-3xl my-5">Get Started</Button>
+      {paramsEmail && <h2 className="text-gray-900 text-lg font-medium mt-6">Sign up with Calendly Clone for free</h2>}
+      <div className={`${paramsEmail ? `mt-7` : `mt-20`} w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}>
+        {!paramsEmail ? <div className="w-full max-w-[90%] my-8">
+          <InputWithLabel
+          email={email}
+          setEmail={setEmail}
+          />
+          <Button onClick={() => handleClick()} className="w-full h-[48px] rounded-3xl my-5">Get Started</Button>
           
           <div className="flex items-center my-3">
             <hr className="flex-grow border-b border-gray-200"></hr>
@@ -114,7 +122,7 @@ const SignupPage: React.FC = () => {
         }
       </div>
 
-      {!email ? <LanguageSelect /> : <p className="mt-6 text-gray-500 text-xs font-medium">By creating a Calendly account, you agree to <Link className="text-primary" href="/terms">Calendly Clone&apos;s Terms</Link> and <Link className="text-primary" href="/privacy">Privacy Policy</Link></p>}
+      {!paramsEmail ? <LanguageSelect /> : <p className="mt-6 text-gray-500 text-xs font-medium">By creating a Calendly account, you agree to <Link className="text-primary" href="/terms">Calendly Clone&apos;s Terms</Link> and <Link className="text-primary" href="/privacy">Privacy Policy</Link></p>}
 
     </div>
   );
