@@ -8,19 +8,19 @@ import { signIn } from 'next-auth/react';
 import { InputWithLabel } from '@/components/ui/input-with-label';
 import { Button } from "@/components/ui/button"
 
+const isGoogleUser = true;
 
-const SignupPage: React.FC = () => {
+const LoginPage: React.FC = () => {
   const handleClick = () => {
     signIn('google', { callbackUrl: process.env.NEXTAUTH_URL })
   }
   return (
     <div className="w-full flex flex-col items-center px-6">
       <div className="mt-20 w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md">
-        <div className="w-full max-w-[90%] my-8">
+        {!isGoogleUser ? <div className="w-full max-w-[90%] my-8">
           <InputWithLabel />
           <Button className="w-full h-[48px] rounded-3xl my-5">Get Started</Button>
           
-          {/* "OR" effect */}
           <div className="flex items-center my-3">
             <hr className="flex-grow border-b border-gray-200"></hr>
             <span className="mx-3 text-sm text-gray-900">OR</span>
@@ -56,7 +56,25 @@ const SignupPage: React.FC = () => {
           <Link href="/app/signup" className="text-primary hover:text-blue-400">Sign Up</Link>
         </div>
 
+        </div> :
+        <div className="flex flex-col my-8">
+          <Button onClick={() => handleClick()} className="h-[48px] rounded-3xl mt-5">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/white-google.svg"
+                alt="Google Icon"
+                width={20}
+                height={20}
+              />
+              <div className="font-semibold text-xs">Log in with Google</div>
+            </div>
+          </Button>
+          <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
+            <p className="text-gray-600">Don&apos;t have an account?</p>
+            <Link href="/app/signup" className="text-primary hover:text-blue-400">Sign Up</Link>
+          </div>
         </div>
+      }
       </div>
 
       <button className="flex justify-center items-center gap-2 cursor-pointer my-8 hover:text-blue-400">
@@ -73,4 +91,4 @@ const SignupPage: React.FC = () => {
   );
 };
 
-export default SignupPage;
+export default LoginPage;
