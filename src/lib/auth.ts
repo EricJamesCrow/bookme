@@ -22,7 +22,6 @@ export const authConfig: AuthOptions = {
           })
 
           const user = await res.json()
-    
           if (res.ok) {
             return user
           } else {
