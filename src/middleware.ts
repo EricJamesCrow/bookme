@@ -3,9 +3,9 @@ import { NextResponse } from "next/server";
 
 export default withAuth(
     function middleware(req){
-        
-        if(req.nextUrl.pathname.startsWith('/event_types') && req.nextauth.token?.role!=="ADMIN")
-        return NextResponse.rewrite(new URL("/app/login", req.url))
+        if(req.nextUrl.pathname.startsWith('/app/intro') && !req.nextauth.token) {
+            return NextResponse.rewrite(new URL("/app/login?message=You are not authorized to access this page", req.url))
+        }
         
     },
     {
@@ -17,5 +17,5 @@ export default withAuth(
 
 
 export const config = { 
-    matcher: ["/admin/:path*"]
+    matcher: ["/app/intro/:path*"]
  }

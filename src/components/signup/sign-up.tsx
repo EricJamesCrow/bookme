@@ -16,7 +16,7 @@ const SignupPage: React.FC = () => {
   const newPath = basePath + "login";
 
   const handleClick = () => {
-    signIn('google', { callbackUrl: process.env.NEXTAUTH_URL })
+    signIn('google', { callbackUrl: `${process.env.NEXTAUTH_URL}/app/intro/settings` })
   }
   return (
     <div className="w-full flex flex-col items-center px-6">
