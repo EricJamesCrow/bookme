@@ -11,7 +11,6 @@ export function InputWithLabel({ email, setEmail }: Props) {
     <div className="grid w-full items-center gap-1.5">
       <Label htmlFor="email" className="font-semibold text-sm">Email</Label>
       <Input 
-      type="email" 
       id="email" 
       value={email} 
       onChange={(e) => setEmail && setEmail(e.target.value)}
