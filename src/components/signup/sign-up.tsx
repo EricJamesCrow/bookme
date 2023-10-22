@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation'
+import { signIn } from "next-auth/react";
 
 // components
 import { InputWithLabel } from '@/components/ui/input-with-label';
@@ -12,6 +13,7 @@ import { Progress } from "@/components/ui/progress"
 import LanguageSelect from '@/components/language-select';
 import { GoogleOAuthButton, MicrosoftOAuthButton } from '@/components/oauth-buttons';
 
+const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 
 const SignupPage: React.FC = () => {
   const searchParams = useSearchParams();
@@ -19,6 +21,7 @@ const SignupPage: React.FC = () => {
   const [email, setEmail] = useState<string>(paramsEmail as string);
   const [password, setPassword] = useState<string>("");
   const [name, setName] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
   const pathname = usePathname();
   const basePath = pathname.substring(0, pathname.lastIndexOf('/') + 1);
   const newPath = basePath + "login";
@@ -35,7 +38,20 @@ const SignupPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("submitted");
+    setLoading(true);
+    const res = await fetch(USER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, name })
+    });
+    if(res.ok) {
+      await signIn("credentials", {
+        email: email,
+        password: password,
+        callbackUrl: process.env.NEXTAUTH_URL
+      });
+    }
+    setLoading(false);
   }
   
 
@@ -92,7 +108,7 @@ const SignupPage: React.FC = () => {
           </div>
           <Progress value={passwordStrength(password)} className={`h-1.5`}/>
           <div className="flex justify-end">
-            <Button className="rounded-3xl">Continue</Button>
+            <Button type="submit" className="rounded-3xl" disabled={loading}>Continue</Button>
           </div>
         </form>
         }
