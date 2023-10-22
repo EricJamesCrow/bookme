@@ -2,21 +2,31 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation'
 import { signIn } from 'next-auth/react';
 
 // components
 import { InputWithLabel } from '@/components/ui/input-with-label';
 import { Button } from "@/components/ui/button"
 
-const isGoogleUser = true;
-
 const LoginPage: React.FC = () => {
+  let isGoogleUser = false;
+  const searchParams = useSearchParams();
+
+  const email = searchParams.get('email');
+  const provider = searchParams.get('provider');
+
+  if(provider === 'GOOGLE' && email) {
+    isGoogleUser = true;
+  }
+
   const handleClick = () => {
     signIn('google', { callbackUrl: process.env.NEXTAUTH_URL })
   }
   return (
     <div className="w-full flex flex-col items-center px-6">
-      <div className="mt-20 w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md">
+      {isGoogleUser && <h2 className="text-gray-900 text-lg font-medium mt-6">Welcome back, {email}!</h2>}
+      <div className={`${isGoogleUser ? `mt-7` : `mt-20`} w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}>
         {!isGoogleUser ? <div className="w-full max-w-[90%] my-8">
           <InputWithLabel />
           <Button className="w-full h-[48px] rounded-3xl my-5">Get Started</Button>
@@ -57,7 +67,7 @@ const LoginPage: React.FC = () => {
         </div>
 
         </div> :
-        <div className="flex flex-col my-8">
+        <div className="flex flex-col my-8 items-center">
           <Button onClick={() => handleClick()} className="h-[48px] rounded-3xl mt-5">
             <div className="flex items-center gap-3">
               <Image

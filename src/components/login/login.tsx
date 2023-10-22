@@ -13,16 +13,16 @@ const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 const LoginPage: React.FC = () => {
   const router = useRouter();
   const [email, setEmail] = useState<string>('');
-  const [loading, setLoading] = useState<boolean>(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const res = await fetch(USER_URL+`/exists?email=${email}`);
     const { authProvider, email: userEmail } = await res.json();
-    if (authProvider === 'google') {
-      router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${userEmail}&provider=${authProvider}`);
+    if (authProvider) {
+      if (authProvider === 'GOOGLE') router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${userEmail}&provider=${authProvider}`)
+      else router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${email}`);
     } else {
-      router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${email}`);
+      router.push(`${process.env.NEXTAUTH_URL}/app/signup?email=${email}`);
     }
   };
 
