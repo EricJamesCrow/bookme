@@ -23,9 +23,16 @@ const SignupPage: React.FC = () => {
   const [password, setPassword] = useState<string>("");
   const [name, setName] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string>("");
   const pathname = usePathname();
   const basePath = pathname.substring(0, pathname.lastIndexOf('/') + 1);
   const newPath = basePath + "login";
+
+  const isValidEmail = (email: string) => {
+    // Regex pattern for email validation
+    const pattern = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i;
+    return pattern.test(email);
+  };
 
   const passwordStrength = (password: string) => {
     let strength = 0;
@@ -38,6 +45,10 @@ const SignupPage: React.FC = () => {
   };
 
   const handleClick = () => {
+    if(!isValidEmail(email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
     router.push(`${process.env.NEXTAUTH_URL}/app/signup?email=${email}`)
   }
 
@@ -69,6 +80,9 @@ const SignupPage: React.FC = () => {
           email={email}
           setEmail={setEmail}
           />
+          {error && <div className="w-full flex flex-start">
+            <p className="mt-2 text-red-500 text-xs">{error}</p>
+          </div>}
           <Button onClick={() => handleClick()} className="w-full h-[48px] rounded-3xl my-5">Get Started</Button>
           
           <div className="flex items-center my-3">
