@@ -21,15 +21,29 @@ const getPasswordStrengthText = (value: number): string => {
 
 const getColorClass = (value: number): string => {
   if (value === 100) {
-    return 'green-500' // excellent
+    return 'bg-green-500' // excellent
   } else if (value >= 75) {
-    return 'blue-500'; // very strong
+    return 'bg-blue-500'; // very strong
   } else if (value >= 50) {
-    return 'orange-500'; // strong
+    return 'bg-orange-500'; // strong
   } else if (value >= 25) {
-    return 'red-500'; // medium
+    return 'bg-red-500'; // medium
   } else {
-    return 'red-500'; // very weak
+    return 'bg-red-500'; // very weak
+  }
+}
+
+const getColorClassError = (value: number): string => {
+  if (value === 100) {
+    return 'text-green-500' // excellent
+  } else if (value >= 75) {
+    return 'text-blue-500'; // very strong
+  } else if (value >= 50) {
+    return 'text-orange-500'; // strong
+  } else if (value >= 25) {
+    return 'text-red-500'; // medium
+  } else {
+    return 'text-red-500'; // very weak
   }
 }
 
@@ -38,7 +52,7 @@ const Progress = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>
 >(({ className, value, ...props }, ref) => (
   <>
-  {value != null && value >= 25 && <p className={`text-${getColorClass(value || 0)}`}>Password strength: {getPasswordStrengthText(value || 0)}</p>}
+  {value != null && value >= 25 && <p className={`${getColorClassError(value)} transition duration-250`}>Password strength: {getPasswordStrengthText(value || 0)}</p>}
   <ProgressPrimitive.Root
     ref={ref}
     className={cn(
@@ -48,7 +62,7 @@ const Progress = React.forwardRef<
     {...props}
   >
     <ProgressPrimitive.Indicator
-      className={`h-full w-full flex-1 transition-all bg-${getColorClass(value || 0)}`}
+      className={`h-full w-full flex-1 transition-all duration-250 ${getColorClass(value || 0)}`}
       style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
     />
   </ProgressPrimitive.Root>
