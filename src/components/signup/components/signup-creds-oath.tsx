@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 // components
 import { GoogleOAuthButton, MicrosoftOAuthButton } from '@/components/oauth-buttons';
 
+const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 interface Props {
     email: string;
     setEmail: (email: string) => void;
@@ -28,9 +29,15 @@ const SignupCredsOAuth: React.FC<Props> = ({ email, setEmail }) => {
         return pattern.test(email);
       };
     
-    const handleClick = () => {
+    const handleClick = async () => {
         if(!isValidEmail(email)) {
             setError("Please enter a valid email address.");
+            return;
+        }
+        const exists = await fetch(USER_URL+`/exists?email=${email}`);
+        const { authProvider } = await exists.json();
+        if(authProvider === "MICROSOFT" || authProvider === "GOOGLE" || authProvider === "CREDENTIALS") {
+            setError("An account with this email already exists.");
             return;
         }
         router.push(`${process.env.NEXTAUTH_URL}/app/signup?email=${email}`)

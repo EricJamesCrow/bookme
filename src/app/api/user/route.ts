@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     try {
         const user = await prisma.user.create({
             data: {
-                email: body.email,
+                email: body.email.toLowerCase(),
                 password: await bcrypt.hash(body.password, 10),
                 name: body.name,
                 authProvider: "CREDENTIALS",

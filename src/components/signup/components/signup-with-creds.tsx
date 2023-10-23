@@ -66,12 +66,7 @@ const SignupWithCreds: React.FC<Props> = ( { email, setEmail } ) => {
         setLoading(true);
         const exists = await fetch(USER_URL+`/exists?email=${email}`);
         const { authProvider } = await exists.json();
-        if(authProvider) {
-            setEmailError("An account with this email already exists.");
-            setLoading(false);
-            return;
-        }
-        if(exists) {
+        if(authProvider === "MICROSOFT" || authProvider === "GOOGLE" || authProvider === "CREDENTIALS") {
             setEmailError("An account with this email already exists.");
             setLoading(false);
             return;
