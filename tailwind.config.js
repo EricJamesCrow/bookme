@@ -24,6 +24,7 @@ module.exports = {
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "#2C67F6",
+          '50': "#F1F5FE",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
