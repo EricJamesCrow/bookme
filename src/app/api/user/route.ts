@@ -10,16 +10,20 @@ interface RequestBody {
 export async function POST(request: Request) {
     const body:RequestBody = await request.json();
 
-    const user = await prisma.user.create({
-        data: {
-            email: body.email,
-            password: await bcrypt.hash(body.password, 10),
-            name: body.name,
-            authProvider: "CREDENTIALS",
-        }
-    });
+    try {
+        const user = await prisma.user.create({
+            data: {
+                email: body.email,
+                password: await bcrypt.hash(body.password, 10),
+                name: body.name,
+                authProvider: "CREDENTIALS",
+            }
+        });
 
-    const {password, ...userWithoutPass} = user;
-    return new Response(JSON.stringify(userWithoutPass));
+        const {password, ...userWithoutPass} = user;
+        return new Response(JSON.stringify(userWithoutPass));
+    } catch (error) {
+        return new Response(JSON.stringify(error));
+    }
 }
 

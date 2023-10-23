@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { signIn } from 'next-auth/react';
+import { useRouter } from "next/navigation"
 
 // shadcn
 import { Label } from "@/components/ui/label"
@@ -7,23 +8,26 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 
 interface Props {
-    userEmail: string;
+    email: string;
 }
 
-const LoginWithPassword: React.FC<Props> = ({ userEmail }) => {
+const LoginWithPassword: React.FC<Props> = ({ email }) => {
+    const router = useRouter();
     const [password, setPassword] = useState<string>("");
+    const [error, setError] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        if(!userEmail || !password) return console.log("Missing email or password.");
         setLoading(true);
         const result = await signIn("credentials", {
-            email: userEmail,
+            email: email,
             password: password,
-            callbackUrl: process.env.NEXTAUTH_URL
+            redirect: false
           });
         if(result?.error) {
-            console.log(result.error);
+           setError(result.error);
+        } else {
+            router.push("/")
         }
         setLoading(false);
     }
@@ -38,6 +42,9 @@ const LoginWithPassword: React.FC<Props> = ({ userEmail }) => {
                 onChange={(e) => setPassword(e.target.value)}
                 className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-blue-600 border-gray-300 focus-visible:ring-transparent"/>
           </div>
+          {error && <div className="w-full flex flex-start">
+            <p className="mt-2 text-red-500 text-xs">{error}</p>
+          </div>}
           <div className="w-full mt-4 flex justify-end">
             <Button type="submit" className="rounded-3xl" disabled={loading}>Continue</Button>
           </div>

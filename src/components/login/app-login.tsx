@@ -26,7 +26,7 @@ const LoginPage: React.FC = () => {
         {isGoogleUser ? 
           <LoginWithGoogle /> : 
           email ? 
-          <LoginWithPassword userEmail={email}/> :
+          <LoginWithPassword email={email}/> :
           <LoginCredsOrOAuth />
       }
       </div>
