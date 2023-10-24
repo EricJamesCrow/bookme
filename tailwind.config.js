@@ -18,7 +18,9 @@ module.exports = {
     extend: {
       colors: {
         gray: {
+          'calendar-300': '#D0D5DD',
           'calendar-400': '#98A2B3',
+          'calendar-500': '#667085',
           'calendar-600': '#475467',
           'calendar-700': '#344054',
           'calendar-800': '#1D2939',
