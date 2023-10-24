@@ -17,6 +17,13 @@ module.exports = {
     },
     extend: {
       colors: {
+        gray: {
+          'calendar-400': '#98A2B3',
+          'calendar-600': '#475467',
+          'calendar-700': '#344054',
+          'calendar-800': '#1D2939',
+          'calendar-900': '#101828',
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

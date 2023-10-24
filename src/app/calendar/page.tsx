@@ -1,11 +1,14 @@
 "use client";
 import { useState } from "react";
 import { type NextPage } from "next";
+
+// components
 import { Calendar } from "@/components/ui/calendar"
+import TimezoneSelect from "@/components/timezone-select";
 
 
 const CalendarPage: NextPage = () =>  {
-    const [date, setDate] = useState<Date | undefined>(new Date())
+    const [date, setDate] = useState<Date | undefined>(undefined)
     return (
         <div className="mt-4 w-full flex flex-col items-center px-6">
             <div className={`w-full max-w-[876px] h-[693px] flex rounded-xl border border-gray-200 bg-white shadow-md`}>
@@ -21,6 +24,7 @@ const CalendarPage: NextPage = () =>  {
                         onSelect={setDate}
                         />
                     </section>
+                    <TimezoneSelect />
                 </div>
             </div>
         </div>

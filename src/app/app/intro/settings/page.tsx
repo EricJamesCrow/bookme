@@ -8,6 +8,7 @@ import ChaarcoGoodJob from "/public/charco-good-job.png"
 // components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import TimezoneSelect from "@/components/timezone-select";
 
 const OnboardingSettings: NextPage = () => {
     return (
@@ -34,24 +35,7 @@ const OnboardingSettings: NextPage = () => {
                         </div>
                     </div>
                     <hr className="border-t border-[#E4E7EC] h-0"/>
-                    <div className="p-8">
-                        <label className="block text-gray-800 mb-2 text-md font-bold">Time zone</label>
-                        <div className="flex gap-2">
-                            <Image
-                            src="/global.svg"
-                            alt="Global Icon"
-                            width={16}
-                            height={16}
-                            />
-                            <label className="text-sm text-gray-900 font-normal">West Africa Time (22:06)</label>
-                            <Image
-                            src="/gray-arrow-down.svg"
-                            alt="Arrow Down Icon"
-                            width={9}
-                            height={9}
-                            />
-                        </div>
-                    </div>
+                    <TimezoneSelect />
                 </div>
                 <div className="flex items-center justify-end mt-4">
                     <Link href="/" className="text-gray-600 mr-4">Set up later</Link>
