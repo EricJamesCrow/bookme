@@ -17,6 +17,15 @@ module.exports = {
     },
     extend: {
       colors: {
+        gray: {
+          'calendar-300': '#D0D5DD',
+          'calendar-400': '#98A2B3',
+          'calendar-500': '#667085',
+          'calendar-600': '#475467',
+          'calendar-700': '#344054',
+          'calendar-800': '#1D2939',
+          'calendar-900': '#101828',
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -24,6 +33,8 @@ module.exports = {
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "#2C67F6",
+          '100': '#D5E1FD',
+          '50': "#F1F5FE",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
