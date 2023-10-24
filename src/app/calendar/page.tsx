@@ -12,8 +12,8 @@ const CalendarPage: NextPage = () =>  {
                 <div className="w-45/100 min-w-[390px]">
                     <div>content</div>
                 </div>
-                <div className="w-55/100 border-l border-gray-200 p-8">
-                    <h2 className="font-bold text-gray-800 text-xl">Select a Date & Time</h2>
+                <div className="w-55/100 border-l border-gray-200 p-4">
+                    <h2 className="font-bold text-gray-800 text-xl ml-5 mt-4">Select a Date & Time</h2>
                     <section className="mt-4">
                         <Calendar 
                         mode="single"
