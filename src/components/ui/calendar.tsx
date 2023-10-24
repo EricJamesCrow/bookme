@@ -19,6 +19,7 @@ function Calendar({
     <DayPicker
       ISOWeek
       fromDate={currentDate}
+      toDate={new Date(2023, 11, 31)}
       showOutsideDays={showOutsideDays}
       className={cn("p-3", className)}
       formatters={{
