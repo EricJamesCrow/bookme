@@ -36,8 +36,8 @@ function Calendar({
           buttonVariants({ variant: "ghost" }),
           "h-8 w-8 p-0 bg-primary-50 hover:bg-primary-100 rounded-full disabled:bg-transparent"
         ),
-        nav_button_previous: "absolute left-12",
-        nav_button_next: "absolute right-12",
+        nav_button_previous: "absolute left-24",
+        nav_button_next: "absolute right-24",
         table: "w-full border-collapse",
         head_row: "flex space-x-4",
         head_cell:
@@ -46,13 +46,13 @@ function Calendar({
         cell: "h-12 w-12 text-center text-sm p-0 relative first:[&:has([aria-selected])]:rounded-full last:[&:has([aria-selected])]:rounded-full focus-within:relative focus-within:z-20",
         day: cn(
           buttonVariants({ variant: "ghost" }),
-          "bg-primary-50 h-12 w-12 p-0 font-bold rounded-full aria-selected:opacity-100 text-primary hover:text-primary hover:bg-primary-100"
+          "mt-2 bg-primary-50 h-12 w-12 p-0 font-bold rounded-full aria-selected:bg-primary aria-selected:text-white text-primary hover:text-primary hover:bg-primary-100"
         ),
         day_selected:
-          "bg-primary text-primary-foreground hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
+          "bg-primary text-white focus:bg-primary focus:text-white",
         day_today: "text-primary",
         day_outside: "text-gray-calendar-400",
-        day_disabled: "text-gray-calendar-400 bg-transparent", // hex code for gray-400, gray-400 isn't working...?
+        day_disabled: "text-gray-calendar-400 bg-transparent",
         day_range_middle:
           "aria-selected:bg-accent aria-selected:text-accent-foreground",
         day_hidden: "invisible",
