@@ -55,7 +55,7 @@ const CalendarPage: NextPage = () =>  {
                     </section>
                 </div>
                 <div className="lg:w-55/100 border-t lg:border-t-none lg:border-l border-gray-200 p-4 flex flex-col items-center lg:items-start">
-                    <div className="flex flex-col items-start lg:items-center w-full">
+                    <div className="flex flex-col items-start">
                         <h2 className="font-bold text-gray-800 text-xl ml-5 mt-3">Select a Date & Time</h2>
                         <section className="mt-4 flex justify-center w-full">
                             <Calendar 
