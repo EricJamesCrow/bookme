@@ -1,4 +1,6 @@
+"use client";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 // shadcn
 import {
@@ -18,13 +20,17 @@ interface TimeZone {
     label: string;
     timeZone: string;
     time?: string;
+    twentyFourHourTime?: string;
   }
   
-const getTimeForTimeZone = (timeZone: string): string => {
-      const now = new Date();
-      const zonedTime = utcToZonedTime(now, timeZone);
-      return format(zonedTime, 'h:mm a');  // Returns time in '3:27 pm' format
-  };
+const getTimeForTimeZone = (timeZone: string): { time: string, twentyFourHour: string } => {
+    const now = new Date();
+    const zonedTime = utcToZonedTime(now, timeZone);
+    return {
+        time: format(zonedTime, 'h:mm a'),          // Returns time in '3:27 pm' format
+        twentyFourHour: format(zonedTime, 'HH:mm')    // Returns time in '15:27' format
+    };
+};
 
 const areas: { [area: string]: TimeZone[] } = {
     'US/CANADA': [
@@ -37,10 +43,14 @@ const areas: { [area: string]: TimeZone[] } = {
         { label: "Yukon Time", timeZone: "America/Whitehorse" }, // Using Whitehorse for Yukon Time
         { label: "Newfoundland Time", timeZone: "America/St_Johns" }, // Using St. Johns for Newfoundland Time
         { label: "Hawaii Time", timeZone: "Pacific/Honolulu" },
-    ].map(zone => ({
-        ...zone,
-        time: getTimeForTimeZone(zone.timeZone)})
-        ),
+    ].map(zone => {
+        const times = getTimeForTimeZone(zone.timeZone);
+        return {
+            ...zone,
+            time: times.time,
+            twentyFourHourTime: times.twentyFourHour
+        };
+    }),
     'AMERICA': [
         { label: "Adak Time", timeZone: "America/Adak" },
         { label: "Buenos Aires Time", timeZone: "America/Argentina/Buenos_Aires" },
@@ -61,19 +71,27 @@ const areas: { [area: string]: TimeZone[] } = {
         { label: "Santa Isabel Time", timeZone: "America/Santa_Isabel" },
         { label: "Atlantic Standard Time", timeZone: "America/Puerto_Rico" }, // Using Puerto Rico as a representative for AST
         { label: "Brasilia Time", timeZone: "America/Sao_Paulo" }, // Using Sao Paulo for Brasilia Time
-    ].map(zone => ({
-        ...zone,
-        time: getTimeForTimeZone(zone.timeZone)})
-        ),
+    ].map(zone => {
+        const times = getTimeForTimeZone(zone.timeZone);
+        return {
+            ...zone,
+            time: times.time,
+            twentyFourHourTime: times.twentyFourHour
+        };
+    }),
     'AFRICA': [
             { label: "Cairo Time", timeZone: "Africa/Cairo" },
             { label: "Central Africa Time", timeZone: "Africa/Harare" }, // Using Harare as a representative city for Central Africa Time
             { label: "West Africa Time", timeZone: "Africa/Lagos" }, // Using Lagos as a representative city for West Africa Time
             { label: "Windhoek Time", timeZone: "Africa/Windhoek" },
-        ].map(zone => ({
-            ...zone,
-            time: getTimeForTimeZone(zone.timeZone)
-        })),
+        ].map(zone => {
+            const times = getTimeForTimeZone(zone.timeZone);
+            return {
+                ...zone,
+                time: times.time,
+                twentyFourHourTime: times.twentyFourHour
+            };
+        }),
     'ASIA': [
             { label: "Jordan Time", timeZone: "Asia/Amman" },
             { label: "Baghdad, East Africa Time", timeZone: "Asia/Baghdad" },
@@ -101,10 +119,14 @@ const areas: { [area: string]: TimeZone[] } = {
             { label: "Yakutsk Time", timeZone: "Asia/Yakutsk" },
             { label: "Yekaterinburg Time", timeZone: "Asia/Yekaterinburg" },
             { label: "Yerevan Time", timeZone: "Asia/Yerevan" },
-        ].map(zone => ({
-            ...zone,
-            time: getTimeForTimeZone(zone.timeZone)
-        })),
+        ].map(zone => {
+            const times = getTimeForTimeZone(zone.timeZone);
+            return {
+                ...zone,
+                time: times.time,
+                twentyFourHourTime: times.twentyFourHour
+            };
+        }),
     'ATLANTIC': [
 
     ],
@@ -115,7 +137,7 @@ const areas: { [area: string]: TimeZone[] } = {
 
     ],
     'EUROPE': [
-        { label: 'Central European Time', timeZone: "America/Denver" },
+
     ],
     'PACIFIC': [
 
@@ -123,6 +145,8 @@ const areas: { [area: string]: TimeZone[] } = {
 };
 
 const TimezoneSelect: React.FC = () => {
+    const [is24HourFormat, setIs24HourFormat] = useState(false);
+
     return (
         <Popover>
         <div>
@@ -151,7 +175,9 @@ const TimezoneSelect: React.FC = () => {
                     <label className="block text-gray-800 text-md font-bold">Time zone</label>
                     <div className="text-xs text-gray-calendar-500 flex gap-2 items-center cursor-pointer rounded-3xl">
                         <label>am/pm</label>
-                        <Switch/>
+                        <Switch
+                        onCheckedChange={() => setIs24HourFormat(!is24HourFormat)}
+                        />
                         <label>24h</label>
                     </div>
                 </div>
@@ -165,7 +191,8 @@ const TimezoneSelect: React.FC = () => {
                         className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary"
                     >
                         <p>{zone.label}</p>
-                        <p>{zone.time}</p>
+                        {!is24HourFormat && <p>{zone.time}</p>}
+                        {is24HourFormat && <p>{zone.twentyFourHourTime}</p>}
                     </button>
                     ))}
                 </div>
