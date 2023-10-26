@@ -27,7 +27,7 @@ const CalendarPage: NextPage = () =>  {
                             <h2 className="text-gray-calendar-500 font-semibold">John Doe</h2>
                             <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">30 Minute Meeting</h3>
                         </div>
-                        <div className="w-[70%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
+                        <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
                             <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-4 lg:gap-2 mt-4 lg:mt-8">
                                 <div className="flex gap-2">
                                     <Image
