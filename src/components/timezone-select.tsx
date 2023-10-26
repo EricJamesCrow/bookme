@@ -32,7 +32,7 @@ const TimezoneSelect: React.FC = () => {
             </PopoverTrigger>
             <PopoverContent className="w-[340px]">
                 <Input
-                className="h-10 text-xs text-gray-calendar-400"
+                className="h-10 text-xs text-black"
                 placeholder="Search..."
                 />
                 <div className="mt-4 mb-2 flex justify-between">
