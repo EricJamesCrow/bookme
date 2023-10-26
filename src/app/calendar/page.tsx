@@ -38,7 +38,7 @@ const CalendarPage: NextPage = () =>  {
                                     />
                                     <span className="text-gray-calendar-500 font-semibold">30 min</span>
                                 </div>
-                                <div className="flex items-center lg:items-start gap-2">
+                                <div className="flex items-start sm:items-center lg:items-start gap-2">
                                     <Image
                                         src="/video.svg"
                                         alt="Video image"
@@ -59,7 +59,7 @@ const CalendarPage: NextPage = () =>  {
                 <div className="lg:w-55/100 border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center lg:items-start">
                     <div className="flex flex-col items-start">
                         <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
-                        <h2 className="sm:hidden w-full text-center font-bold text-gray-800 text-xl">Select a Day</h2>
+                        <h2 className="sm:hidden w-full text-center font-bold text-gray-800 my-2 text-xl">Select a Day</h2>
                         <section className="sm:mt-4 flex justify-center w-full">
                             <Calendar 
                             mode="single"
