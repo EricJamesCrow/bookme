@@ -13,7 +13,7 @@ const CalendarPage: NextPage = () =>  {
     return (
         <div className="my-4 w-full flex flex-col items-center sm:px-6">
             <div className="w-full sm:max-w-[680px] lg:max-w-[876px] min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md">
-                <div className="relative lg:w-45/100 min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
+                <div className="relative lg:w-45/100 sm:min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
                     <button className="absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
                         <Image
                         src="/arrow-back.svg"
@@ -60,7 +60,7 @@ const CalendarPage: NextPage = () =>  {
                     <div className="flex flex-col items-start">
                         <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
                         <h2 className="sm:hidden w-full text-center font-bold text-gray-800 text-xl">Select a Day</h2>
-                        <section className="mt-4 flex justify-center w-full">
+                        <section className="sm:mt-4 flex justify-center w-full">
                             <Calendar 
                             mode="single"
                             selected={date}
