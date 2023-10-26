@@ -146,6 +146,41 @@ const areas: { [area: string]: TimeZone[] } = {
 
 const TimezoneSelect: React.FC = () => {
     const [is24HourFormat, setIs24HourFormat] = useState(false);
+    const [zonesData, setZonesData] = useState(areas);  // Manage areas as state
+
+    useEffect(() => {
+        // ChatGPT
+        const updateTimes = () => {
+            // Get updated times for all zones and update state
+            const updatedZones = {...zonesData};
+            Object.keys(updatedZones).forEach(key => {
+                updatedZones[key] = updatedZones[key].map(zone => {
+                    const times = getTimeForTimeZone(zone.timeZone);
+                    return {
+                        ...zone,
+                        time: times.time,
+                        twentyFourHourTime: times.twentyFourHour
+                    };
+                });
+            });
+            setZonesData(updatedZones);
+        };
+        
+        // Calculate milliseconds until the next minute
+        const currentSeconds = new Date().getSeconds();
+        const delayUntilNextMinute = (60 - currentSeconds) * 1000;
+
+        // Update times at the start of the next minute
+        const timeoutId = setTimeout(() => {
+            updateTimes();
+
+            // Set up an interval to update times every 60 seconds thereafter
+            setInterval(updateTimes, 60000);
+        }, delayUntilNextMinute);
+
+        // Clean up on unmount
+        return () => clearTimeout(timeoutId);
+    }, []);  // Empty dependency array ensures effect runs once on mount/unmount
 
     return (
         <Popover>
@@ -182,7 +217,7 @@ const TimezoneSelect: React.FC = () => {
                     </div>
                 </div>
                 <ScrollArea className="h-56 -mx-4">
-                {Object.entries(areas).map(([area, zones]) => (
+                {Object.entries(zonesData).map(([area, zones]) => (
                 <div key={area}>
                     <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                     {zones.map(zone => (
