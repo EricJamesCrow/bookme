@@ -10,6 +10,118 @@ import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch" 
 import { ScrollArea } from "@/components/ui/scroll-area"
 
+
+import { format } from 'date-fns';
+import { utcToZonedTime } from 'date-fns-tz';
+
+interface TimeZone {
+    label: string;
+    timeZone: string;
+    time?: string;
+  }
+  
+const getTimeForTimeZone = (timeZone: string): string => {
+      const now = new Date();
+      const zonedTime = utcToZonedTime(now, timeZone);
+      return format(zonedTime, 'h:mm a');  // Returns time in '3:27 pm' format
+  };
+
+const areas: { [area: string]: TimeZone[] } = {
+    'US/CANADA': [
+        { label: 'Pacific Time - US & Canada', timeZone: "America/Los_Angeles" },
+        { label: "Mountain Time - US & Canada", timeZone: "America/Denver" },
+        { label: "Central Time - US & Canada", timeZone: "America/Chicago" },
+        { label: "Eastern Time - US & Canada", timeZone: "America/New_York" },
+        { label: "Alaska Time", timeZone: "America/Anchorage" },
+        { label: "Arizona Time", timeZone: "America/Phoenix" }, // Using Phoenix for Arizona Time
+        { label: "Yukon Time", timeZone: "America/Whitehorse" }, // Using Whitehorse for Yukon Time
+        { label: "Newfoundland Time", timeZone: "America/St_Johns" }, // Using St. Johns for Newfoundland Time
+        { label: "Hawaii Time", timeZone: "Pacific/Honolulu" },
+    ].map(zone => ({
+        ...zone,
+        time: getTimeForTimeZone(zone.timeZone)})
+        ),
+    'AMERICA': [
+        { label: "Adak Time", timeZone: "America/Adak" },
+        { label: "Buenos Aires Time", timeZone: "America/Argentina/Buenos_Aires" },
+        { label: "Asuncion Time", timeZone: "America/Asuncion" },
+        { label: "Bogota, Jamaica, Lima Time", timeZone: "America/Bogota" }, // Note: This is a combined label for multiple cities sharing the same time zone.
+        { label: "Campo Grande Time", timeZone: "America/Campo_Grande" },
+        { label: "Caracas Time", timeZone: "America/Caracas" },
+        { label: "Godthab Time", timeZone: "America/Godthab" },
+        { label: "Atlantic Time", timeZone: "America/Halifax" }, // Assuming Halifax for Atlantic Time
+        { label: "Saskatchewan, Guatemala, Costa Rica Time", timeZone: "America/Regina" }, // Using Regina for Saskatchewan. This label combines multiple areas. 
+        { label: "Havana Time", timeZone: "America/Havana" },
+        { label: "Mazatlan Time", timeZone: "America/Mazatlan" },
+        { label: "Mexico City Time", timeZone: "America/Mexico_City" },
+        { label: "Montevideo Time", timeZone: "America/Montevideo" },
+        { label: "Miquelon Time", timeZone: "America/Miquelon" },
+        { label: "Noronha Time", timeZone: "America/Noronha" },
+        { label: "Santiago Time", timeZone: "America/Santiago" },
+        { label: "Santa Isabel Time", timeZone: "America/Santa_Isabel" },
+        { label: "Atlantic Standard Time", timeZone: "America/Puerto_Rico" }, // Using Puerto Rico as a representative for AST
+        { label: "Brasilia Time", timeZone: "America/Sao_Paulo" }, // Using Sao Paulo for Brasilia Time
+    ].map(zone => ({
+        ...zone,
+        time: getTimeForTimeZone(zone.timeZone)})
+        ),
+    'AFRICA': [
+            { label: "Cairo Time", timeZone: "Africa/Cairo" },
+            { label: "Central Africa Time", timeZone: "Africa/Harare" }, // Using Harare as a representative city for Central Africa Time
+            { label: "West Africa Time", timeZone: "Africa/Lagos" }, // Using Lagos as a representative city for West Africa Time
+            { label: "Windhoek Time", timeZone: "Africa/Windhoek" },
+        ].map(zone => ({
+            ...zone,
+            time: getTimeForTimeZone(zone.timeZone)
+        })),
+    'ASIA': [
+            { label: "Jordan Time", timeZone: "Asia/Amman" },
+            { label: "Baghdad, East Africa Time", timeZone: "Asia/Baghdad" },
+            { label: "Baku Time", timeZone: "Asia/Baku" },
+            { label: "Lebanon Time", timeZone: "Asia/Beirut" },
+            { label: "Syria Time", timeZone: "Asia/Damascus" },
+            { label: "Dhaka Time", timeZone: "Asia/Dhaka" },
+            { label: "Dubai Time", timeZone: "Asia/Dubai" },
+            { label: "Gaza Time", timeZone: "Asia/Gaza" },
+            { label: "Irkutsk Time", timeZone: "Asia/Irkutsk" },
+            { label: "Indochina Time", timeZone: "Asia/Bangkok" }, // Using Bangkok as a representative city for Indochina Time
+            { label: "Israel Time", timeZone: "Asia/Jerusalem" },
+            { label: "Kabul Time", timeZone: "Asia/Kabul" },
+            { label: "Majuro Time", timeZone: "Pacific/Majuro" },
+            { label: "Pakistan, Maldives Time", timeZone: "Asia/Karachi" }, // Using Karachi for Pakistan
+            { label: "Kathmandu Time", timeZone: "Asia/Kathmandu" },
+            { label: "India, Sri Lanka Time", timeZone: "Asia/Kolkata" }, // Using Kolkata for India Time
+            { label: "Krasnoyarsk Time", timeZone: "Asia/Krasnoyarsk" },
+            { label: "Omsk Time", timeZone: "Asia/Omsk" },
+            { label: "Rangoon Time", timeZone: "Asia/Yangon" },
+            { label: "China, Singapore, Perth Time", timeZone: "Asia/Shanghai" }, // Using Shanghai for China Time
+            { label: "Tehran Time", timeZone: "Asia/Tehran" },
+            { label: "Japan, Korea Time", timeZone: "Asia/Tokyo" }, // Using Tokyo for Japan Time
+            { label: "Vladivostok Time", timeZone: "Asia/Vladivostok" },
+            { label: "Yakutsk Time", timeZone: "Asia/Yakutsk" },
+            { label: "Yekaterinburg Time", timeZone: "Asia/Yekaterinburg" },
+            { label: "Yerevan Time", timeZone: "Asia/Yerevan" },
+        ].map(zone => ({
+            ...zone,
+            time: getTimeForTimeZone(zone.timeZone)
+        })),
+    'ATLANTIC': [
+
+    ],
+    'AUSTRALIA': [
+
+    ],
+    'UTC': [
+
+    ],
+    'EUROPE': [
+        { label: 'Central European Time', timeZone: "America/Denver" },
+    ],
+    'PACIFIC': [
+
+        ],
+};
+
 const TimezoneSelect: React.FC = () => {
     return (
         <Popover>
@@ -44,44 +156,20 @@ const TimezoneSelect: React.FC = () => {
                     </div>
                 </div>
                 <ScrollArea className="h-56 -mx-4">
-                    <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">US/CANADA</h4>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>Pacific Time - US & Canada</p>
-                        <p>14:06</p>
+                {Object.entries(areas).map(([area, zones]) => (
+                <div key={area}>
+                    <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
+                    {zones.map(zone => (
+                    <button
+                        key={zone.label}
+                        className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary"
+                    >
+                        <p>{zone.label}</p>
+                        <p>{zone.time}</p>
                     </button>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>Mountain Time - US & Canada</p>
-                        <p>14:06</p>
-                    </button>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>Central Time - US & Canada</p>
-                        <p>14:06</p>
-                    </button>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>Eastern Time - US & Canada</p>
-                        <p>14:06</p>
-                    </button>
-                    <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">AMERICA</h4>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>America/Adak</p>
-                        <p>14:06</p>
-                    </button>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>Mountain Time - US & Canada</p>
-                        <p>14:06</p>
-                    </button>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>Mountain Time - US & Canada</p>
-                        <p>14:06</p>
-                    </button>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>Mountain Time - US & Canada</p>
-                        <p>14:06</p>
-                    </button>
-                    <button className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary">
-                        <p>Mountain Time - US & Canada</p>
-                        <p>14:06</p>
-                    </button>
+                    ))}
+                </div>
+                ))}
                 </ScrollArea>
             </PopoverContent>
         </div>
