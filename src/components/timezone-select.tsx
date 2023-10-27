@@ -16,6 +16,12 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { format } from 'date-fns';
 import { utcToZonedTime } from 'date-fns-tz';
 
+// TODO: Make scroll area stay wherever selected item is
+// TODO: Figure out if local time zone is fetched ahead of time or if PST is default
+// TODO: error handling
+// TODO: accessibility
+// TODO: refactor
+
 interface TimeZone {
     label: string;
     timeZone: string;
