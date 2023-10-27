@@ -259,6 +259,11 @@ const TimezoneSelect: React.FC = () => {
     const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
 
     const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);
+    
+
+    useEffect(() => {
+        setSearchTerm('');
+    }, [open]);
 
     useEffect(() => {
         // ChatGPT
