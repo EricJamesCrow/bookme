@@ -252,7 +252,7 @@ const TimezoneSelect: React.FC = () => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
-    const [zonesData, setZonesData] = useState(areas);  // Manage areas as state
+    const [zonesData, setZonesData] = useState<ZonesData>(areas);
     const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const matchingZone = findTimeZone(userTimeZone);
 
@@ -347,7 +347,7 @@ const TimezoneSelect: React.FC = () => {
                         setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
                         setOpen(false)}}
                         key={zone.label}
-                        className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary"
+                        className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
                     >
                         <p>{zone.label}</p>
                         {!is24HourFormat && <p>{zone.time}</p>}
