@@ -67,7 +67,7 @@ function findTimeZone(timeZoneToFind: string) {
     }
 
     return {
-        timeZone: timeZoneToFind,
+        timeZone: '',
         label: ''
     };
 }
