@@ -170,20 +170,81 @@ const areas: { [area: string]: TimeZone[] } = {
             };
         }),
     'ATLANTIC': [
-
-    ],
+            { label: "Azores Time", timeZone: "Atlantic/Azores" },
+            { label: "Cape Verde Time", timeZone: "Atlantic/Cape_Verde" }
+        ].map(zone => {
+            const times = getTimeForTimeZone(zone.timeZone);
+            return {
+                ...zone,
+                time: times.time,
+                twentyFourHourTime: times.twentyFourHour
+            };
+        }),
     'AUSTRALIA': [
-
-    ],
+            { label: "Adelaide Time", timeZone: "Australia/Adelaide" },
+            { label: "Brisbane Time", timeZone: "Australia/Brisbane" },
+            { label: "Darwin Time", timeZone: "Australia/Darwin" },
+            { label: "Eucla Time", timeZone: "Australia/Eucla" },
+            { label: "Lord Howe Time", timeZone: "Australia/Lord_Howe" },
+            { label: "Perth Time", timeZone: "Australia/Perth" },
+            { label: "Sydney, Melbourne Time", timeZone: "Australia/Sydney" }
+        ].map(zone => {
+            const times = getTimeForTimeZone(zone.timeZone);
+            return {
+                ...zone,
+                time: times.time,
+                twentyFourHourTime: times.twentyFourHour
+            };
+        }),
     'UTC': [
-
-    ],
+            { label: "UTC Time", timeZone: "Etc/UTC" }
+        ].map(zone => {
+            const times = getTimeForTimeZone(zone.timeZone);
+            return {
+                ...zone,
+                time: times.time,
+                twentyFourHourTime: times.twentyFourHour
+            };
+        }),
     'EUROPE': [
-
-    ],
+            { label: "Central European Time", timeZone: "Europe/Berlin" }, 
+            { label: "Eastern European Time", timeZone: "Europe/Athens" }, 
+            { label: "UK, Ireland, Lisbon Time", timeZone: "Europe/London" },
+            { label: "Minsk Time", timeZone: "Europe/Minsk" },
+            { label: "Moscow Time", timeZone: "Europe/Moscow" },
+            { label: "Turkey Time", timeZone: "Europe/Istanbul" },
+        ].map(zone => {
+            const times = getTimeForTimeZone(zone.timeZone);
+            return {
+                ...zone,
+                time: times.time,
+                twentyFourHourTime: times.twentyFourHour
+            };
+        }),
     'PACIFIC': [
-
-        ],
+            { label: "Pacific/Apia", timeZone: "Pacific/Apia" },
+            { label: "Auckland Time", timeZone: "Pacific/Auckland" },
+            { label: "Pacific/Chatham", timeZone: "Pacific/Chatham" },
+            { label: "Pacific/Easter", timeZone: "Pacific/Easter" },
+            { label: "Pacific/Fiji", timeZone: "Pacific/Fiji" },
+            { label: "Pacific/Gambier", timeZone: "Pacific/Gambier" },
+            { label: "Pacific/Kiritimati", timeZone: "Pacific/Kiritimati" },
+            { label: "Pacific/Majuro", timeZone: "Pacific/Majuro" },
+            { label: "Pacific/Marquesas", timeZone: "Pacific/Marquesas" },
+            { label: "Pacific/Norfolk", timeZone: "Pacific/Norfolk" },
+            { label: "Pacific/Noumea", timeZone: "Pacific/Noumea" },
+            { label: "Pacific/Pago Pago", timeZone: "Pacific/Pago_Pago" },
+            { label: "Pacific/Pitcairn", timeZone: "Pacific/Pitcairn" },
+            { label: "Pacific/Tarawa", timeZone: "Pacific/Tarawa" },
+            { label: "Pacific/Tongatapu", timeZone: "Pacific/Tongatapu" }
+        ].map(zone => {
+            const times = getTimeForTimeZone(zone.timeZone);
+            return {
+                ...zone,
+                time: times.time,
+                twentyFourHourTime: times.twentyFourHour
+            };
+        }),
 };
 
 
