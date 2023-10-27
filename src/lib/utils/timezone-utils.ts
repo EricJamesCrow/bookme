@@ -1,0 +1,38 @@
+// date-fns
+import { format } from 'date-fns';
+import { utcToZonedTime } from 'date-fns-tz';
+
+// types
+import { ZonesData } from "@/lib/types/timezone-types";
+
+const getTimeForTimeZone = (timeZone: string): { time: string, twentyFourHour: string } => {
+    const now = new Date();
+    const zonedTime = utcToZonedTime(now, timeZone);
+    return {
+        time: format(zonedTime, 'h:mm a'),          // Returns time in '3:27 pm' format
+        twentyFourHour: format(zonedTime, 'HH:mm')    // Returns time in '15:27' format
+    };
+};
+
+const searchTimeZones = (zones: ZonesData, searchTerm: string): ZonesData => {
+    if (!searchTerm) {
+      return zones;
+    }
+  
+    const lowercasedSearchTerm = searchTerm.toLowerCase();
+  
+    // Filter zones based on the search term
+    return Object.entries(zones).reduce((acc: ZonesData, [area, timeZones]) => {
+      const matchedTimeZones = timeZones.filter((zone) =>
+        zone.label.toLowerCase().includes(lowercasedSearchTerm)
+      );
+  
+      if (matchedTimeZones.length > 0) {
+        acc[area] = matchedTimeZones;
+      }
+  
+      return acc;
+    }, {});
+  };
+
+export { getTimeForTimeZone, searchTimeZones };
