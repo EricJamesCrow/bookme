@@ -65,10 +65,10 @@ function findTimeZone(timeZoneToFind: string) {
             }
         }
     }
-    // Return default if not found
+
     return {
         timeZone: timeZoneToFind,
-        label: 'Your Local Time'
+        label: ''
     };
 }
 
