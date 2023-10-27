@@ -67,8 +67,8 @@ function findTimeZone(timeZoneToFind: string) {
     }
 
     return {
-        timeZone: '',
-        label: ''
+        timeZone: "America/Los_Angeles",
+        label: 'Pacific Time - US & Canada'
     };
 }
 
