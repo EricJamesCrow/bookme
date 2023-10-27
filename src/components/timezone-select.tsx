@@ -32,6 +32,21 @@ const getTimeForTimeZone = (timeZone: string): { time: string, twentyFourHour: s
     };
 };
 
+function findTimeZone(timeZoneToFind: string) {
+    for (let area in areas) {
+        for (let zone of areas[area]) {
+            if (zone.timeZone === timeZoneToFind) {
+                return zone;
+            }
+        }
+    }
+    // Return default if not found
+    return {
+        timeZone: timeZoneToFind,
+        label: 'Your Local Time'
+    };
+}
+
 const areas: { [area: string]: TimeZone[] } = {
     'US/CANADA': [
         { label: 'Pacific Time - US & Canada', timeZone: "America/Los_Angeles" },
@@ -147,12 +162,13 @@ const areas: { [area: string]: TimeZone[] } = {
 };
 
 const TimezoneSelect: React.FC = () => {
+    const [open, setOpen] = useState(false);
     const [is24HourFormat, setIs24HourFormat] = useState(false);
     const [zonesData, setZonesData] = useState(areas);  // Manage areas as state
-    const [selectedTimeZone, setSelectedTimeZone] = useState({
-        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        label: 'Your Local Time' // Default label for user's local time zone
-    });
+    const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const matchingZone = findTimeZone(userTimeZone);
+
+    const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
 
     useEffect(() => {
         // ChatGPT
@@ -189,7 +205,7 @@ const TimezoneSelect: React.FC = () => {
     }, []);  // Empty dependency array ensures effect runs once on mount/unmount
 
     return (
-        <Popover>
+        <Popover open={open} onOpenChange={setOpen}>
         <div>
             <label className="block text-gray-800 text-md font-bold">Time zone</label>
             <PopoverTrigger className="min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl hover:bg-gray-200">
@@ -219,6 +235,7 @@ const TimezoneSelect: React.FC = () => {
                     <div className="text-xs text-gray-calendar-500 flex gap-2 items-center cursor-pointer rounded-3xl">
                         <label>am/pm</label>
                         <Switch
+                        checked={is24HourFormat}
                         onCheckedChange={() => setIs24HourFormat(!is24HourFormat)}
                         />
                         <label>24h</label>
@@ -230,7 +247,9 @@ const TimezoneSelect: React.FC = () => {
                     <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                     {zones.map(zone => (
                     <button
-                    onClick={() => setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })}
+                    onClick={() => {
+                        setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
+                        setOpen(false)}}
                         key={zone.label}
                         className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary"
                     >
