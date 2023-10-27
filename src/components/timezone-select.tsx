@@ -22,6 +22,31 @@ interface TimeZone {
     time?: string;
     twentyFourHourTime?: string;
   }
+
+interface ZonesData {
+    [area: string]: TimeZone[];
+}
+
+const searchTimeZones = (zones: ZonesData, searchTerm: string): ZonesData => {
+    if (!searchTerm) {
+      return zones;
+    }
+  
+    const lowercasedSearchTerm = searchTerm.toLowerCase();
+  
+    // Filter zones based on the search term
+    return Object.entries(zones).reduce((acc: ZonesData, [area, timeZones]) => {
+      const matchedTimeZones = timeZones.filter((zone) =>
+        zone.label.toLowerCase().includes(lowercasedSearchTerm)
+      );
+  
+      if (matchedTimeZones.length > 0) {
+        acc[area] = matchedTimeZones;
+      }
+  
+      return acc;
+    }, {});
+  };
   
 const getTimeForTimeZone = (timeZone: string): { time: string, twentyFourHour: string } => {
     const now = new Date();
@@ -161,14 +186,18 @@ const areas: { [area: string]: TimeZone[] } = {
         ],
 };
 
+
 const TimezoneSelect: React.FC = () => {
-    const [open, setOpen] = useState(false);
-    const [is24HourFormat, setIs24HourFormat] = useState(false);
+    const [searchTerm, setSearchTerm] = useState<string>('');
+    const [open, setOpen] = useState<boolean>(false);
+    const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
     const [zonesData, setZonesData] = useState(areas);  // Manage areas as state
     const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const matchingZone = findTimeZone(userTimeZone);
 
     const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
+
+    const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);
 
     useEffect(() => {
         // ChatGPT
@@ -229,6 +258,7 @@ const TimezoneSelect: React.FC = () => {
                 <Input
                 className="h-10 text-xs text-black"
                 placeholder="Search..."
+                onChange={(e) => setSearchTerm(e.target.value)}
                 />
                 <div className="mt-4 mb-2 flex justify-between">
                     <label className="block text-gray-800 text-md font-bold">Time zone</label>
@@ -242,7 +272,7 @@ const TimezoneSelect: React.FC = () => {
                     </div>
                 </div>
                 <ScrollArea className="h-56 -mx-4">
-                {Object.entries(zonesData).map(([area, zones]) => (
+                {Object.entries(zonesToDisplay).map(([area, zones]) => (
                 <div key={area}>
                     <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                     {zones.map(zone => (
