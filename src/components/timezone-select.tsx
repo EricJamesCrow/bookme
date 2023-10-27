@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch" 
 import { ScrollArea } from "@/components/ui/scroll-area"
 
-
+// date-fns
 import { format } from 'date-fns';
 import { utcToZonedTime } from 'date-fns-tz';
 
@@ -60,7 +60,9 @@ const areas: { [area: string]: TimeZone[] } = {
         { label: "Caracas Time", timeZone: "America/Caracas" },
         { label: "Godthab Time", timeZone: "America/Godthab" },
         { label: "Atlantic Time", timeZone: "America/Halifax" }, // Assuming Halifax for Atlantic Time
-        { label: "Saskatchewan, Guatemala, Costa Rica Time", timeZone: "America/Regina" }, // Using Regina for Saskatchewan. This label combines multiple areas. 
+        { label: "Saskatchewan", timeZone: "America/Regina" }, // Using Regina for Saskatchewan. This label combines multiple areas. 
+        { label: "Guatemala", timeZone: "America/Regina" },
+        { label: "Costa Rica Time", timeZone: "America/Regina" },
         { label: "Havana Time", timeZone: "America/Havana" },
         { label: "Mazatlan Time", timeZone: "America/Mazatlan" },
         { label: "Mexico City Time", timeZone: "America/Mexico_City" },
@@ -147,6 +149,10 @@ const areas: { [area: string]: TimeZone[] } = {
 const TimezoneSelect: React.FC = () => {
     const [is24HourFormat, setIs24HourFormat] = useState(false);
     const [zonesData, setZonesData] = useState(areas);  // Manage areas as state
+    const [selectedTimeZone, setSelectedTimeZone] = useState({
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        label: 'Your Local Time' // Default label for user's local time zone
+    });
 
     useEffect(() => {
         // ChatGPT
@@ -186,14 +192,16 @@ const TimezoneSelect: React.FC = () => {
         <Popover>
         <div>
             <label className="block text-gray-800 text-md font-bold">Time zone</label>
-            <PopoverTrigger className="p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl hover:bg-gray-200">
+            <PopoverTrigger className="min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl hover:bg-gray-200">
                 <Image
                 src="/global.svg"
                 alt="Global Icon"
                 width={16}
                 height={16}
                 />
-                <p className="text-sm text-gray-900 font-normal">West Africa Time (22:06)</p>
+                <p className="text-sm text-gray-900 font-normal">
+                {selectedTimeZone.label} ({is24HourFormat ? getTimeForTimeZone(selectedTimeZone.timeZone).twentyFourHour : getTimeForTimeZone(selectedTimeZone.timeZone).time})
+                </p>
                 <Image
                 src="/gray-arrow-down.svg"
                 alt="Arrow Down Icon"
@@ -222,6 +230,7 @@ const TimezoneSelect: React.FC = () => {
                     <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                     {zones.map(zone => (
                     <button
+                    onClick={() => setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })}
                         key={zone.label}
                         className="p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 hover:text-white hover:bg-primary"
                     >
