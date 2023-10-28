@@ -6,6 +6,7 @@ import Image from "next/image";
 // components
 import { Calendar } from "@/components/ui/calendar"
 import TimezoneSelect from "@/components/timezone-select";
+import { ScrollArea } from "@/components/ui/scroll-area"
 
 const formatDate = (date: Date | undefined) => {
     if (!date) return "";
@@ -13,6 +14,39 @@ const formatDate = (date: Date | undefined) => {
     const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     return `${days[date.getDay()]}, ${months[date.getMonth()]} ${date.getDate()}`;
 };
+
+interface TimeButtonProps {
+    time: string;
+  }
+  
+  const TimeButton: React.FC<TimeButtonProps> = ({ time }) => (
+    <button className="mb-2 w-full h-12 rounded-md text-primary font-bold border border-primary-200 hover:border-primary">
+      {time}
+    </button>
+  );
+  
+  interface TimeButtonsProps {
+    startHour?: number;
+    endHour?: number;
+  }
+  
+  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17 }) => {
+    const times: string[] = [];
+    for (let hour = startHour; hour < endHour; hour++) {
+      for (let minute = 0; minute < 60; minute += 30) {
+        const formattedTime = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+        times.push(formattedTime);
+      }
+    }
+  
+    return (
+      <div>
+        {times.map(time => (
+          <TimeButton key={time} time={time} />
+        ))}
+      </div>
+    );
+  };
 
 
 const CalendarPage: NextPage = () =>  {
@@ -63,7 +97,7 @@ const CalendarPage: NextPage = () =>  {
                         </footer>
                     </section>
                 </aside>
-                <div className="lg:w-55/100 border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center lg:items-start">
+                <div className={`lg:w-55/100 border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'lg:pr-0' : ''} lg:items-start`}>
                     <section className="flex flex-col md:items-start">
                         <header>
                             <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
@@ -85,9 +119,14 @@ const CalendarPage: NextPage = () =>  {
                                     </footer>
                                 </div>
                             </div>
-                            <div className={`${date ? 'block' : 'hidden'}`}>
-                                <h3>{`${formatDate(date)}`}</h3>
-                            </div>
+                            <section className={`${date ? 'block' : 'hidden'} w-full`}>
+                                <header className="mt-8">
+                                    <h3 className="ml-4 text-xs text-gray-calendar-900">{`${formatDate(date)}`}</h3>
+                                </header>
+                                <ScrollArea className="mt-4 p-4 w-full lg:h-[555px]">
+                                    <TimeButtons startHour={9} endHour={24} />
+                                </ScrollArea>
+                            </section>
                         </div>
                     </section>
                 </div>

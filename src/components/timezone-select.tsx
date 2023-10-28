@@ -131,25 +131,25 @@ const TimezoneSelect: React.FC = () => {
                     </div>
                 </div>
                 <ScrollArea className="h-5/6 sm:h-56 -mx-4">
-                {Object.entries(zonesToDisplay).map(([area, zones]) => (
-                <div key={area}>
-                    <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
-                    {zones.map(zone => (
-                    <button
-                    aria-label={`Set time zone to ${zone.label}`}
-                    onClick={() => {
-                        setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
-                        setOpen(false)}}
-                        key={zone.label}
-                        className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
-                    >
-                        <p>{zone.label}</p>
-                        {!is24HourFormat && <p>{zone.time}</p>}
-                        {is24HourFormat && <p>{zone.twentyFourHourTime}</p>}
-                    </button>
+                    {Object.entries(zonesToDisplay).map(([area, zones]) => (
+                    <div key={area}>
+                        <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
+                        {zones.map(zone => (
+                        <button
+                        aria-label={`Set time zone to ${zone.label}`}
+                        onClick={() => {
+                            setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
+                            setOpen(false)}}
+                            key={zone.label}
+                            className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
+                        >
+                            <p>{zone.label}</p>
+                            {!is24HourFormat && <p>{zone.time}</p>}
+                            {is24HourFormat && <p>{zone.twentyFourHourTime}</p>}
+                        </button>
+                        ))}
+                    </div>
                     ))}
-                </div>
-                ))}
                 </ScrollArea>
             </PopoverContent>
         </div>
