@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 // shadcn
 import {
@@ -25,7 +25,6 @@ import { TimeZoneData as areas } from "@/lib/data/timezone-data";
 // TODO: Figure out if local time zone is fetched ahead of time or if PST is default
 // TODO: error handling
 // TODO: accessibility
-// TODO: refactor
 
 function findTimeZone(timeZoneToFind: string) {
     for (let area in areas) {
@@ -43,7 +42,6 @@ function findTimeZone(timeZoneToFind: string) {
 }
 
 const TimezoneSelect: React.FC = () => {
-    const targetRef = useRef<HTMLButtonElement>(null);
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
@@ -54,24 +52,10 @@ const TimezoneSelect: React.FC = () => {
     const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
 
     const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);
-    
-    useEffect(() => {
-        if (open) {
-          setTimeout(() => {
-            document.body.focus();
-          }, 0);
-        }
-      }, [open]);
 
     useEffect(() => {
         setSearchTerm('');
     }, [open]);
-
-    useEffect(() => {
-        if (open && targetRef.current) {
-            targetRef.current.scrollIntoView({ });
-        }
-    }, [open])
 
     useEffect(() => {
         // ChatGPT
@@ -111,7 +95,7 @@ const TimezoneSelect: React.FC = () => {
         <Popover open={open} onOpenChange={setOpen} > 
         <div>
             <label className="block text-gray-800 text-md font-bold">Time zone</label>
-            <PopoverTrigger className="min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl hover:bg-gray-200">
+            <PopoverTrigger className="min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 hover:bg-gray-200">
                 <Image
                 src="/global.svg"
                 alt="Global Icon"
@@ -139,6 +123,7 @@ const TimezoneSelect: React.FC = () => {
                     <div className="text-xs text-gray-calendar-500 flex gap-2 items-center cursor-pointer rounded-3xl">
                         <label>am/pm</label>
                         <Switch
+                        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                         checked={is24HourFormat}
                         onCheckedChange={() => setIs24HourFormat(!is24HourFormat)}
                         />
@@ -151,12 +136,12 @@ const TimezoneSelect: React.FC = () => {
                     <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                     {zones.map(zone => (
                     <button
-                    ref={zone.label === selectedTimeZone.label ? targetRef : undefined}
+                    aria-label={`Set time zone to ${zone.label}`}
                     onClick={() => {
                         setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
                         setOpen(false)}}
                         key={zone.label}
-                        className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
+                        className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
                     >
                         <p>{zone.label}</p>
                         {!is24HourFormat && <p>{zone.time}</p>}
