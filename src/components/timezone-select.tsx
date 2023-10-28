@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // shadcn
 import {
@@ -43,6 +43,7 @@ function findTimeZone(timeZoneToFind: string) {
 }
 
 const TimezoneSelect: React.FC = () => {
+    const targetRef = useRef<HTMLButtonElement>(null);
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
@@ -54,10 +55,23 @@ const TimezoneSelect: React.FC = () => {
 
     const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);
     
+    useEffect(() => {
+        if (open) {
+          setTimeout(() => {
+            document.body.focus();
+          }, 0);
+        }
+      }, [open]);
 
     useEffect(() => {
         setSearchTerm('');
     }, [open]);
+
+    useEffect(() => {
+        if (open && targetRef.current) {
+            targetRef.current.scrollIntoView({ });
+        }
+    }, [open])
 
     useEffect(() => {
         // ChatGPT
@@ -94,7 +108,7 @@ const TimezoneSelect: React.FC = () => {
     }, []);  // Empty dependency array ensures effect runs once on mount/unmount
 
     return (
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover open={open} onOpenChange={setOpen} > 
         <div>
             <label className="block text-gray-800 text-md font-bold">Time zone</label>
             <PopoverTrigger className="min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl hover:bg-gray-200">
@@ -114,7 +128,7 @@ const TimezoneSelect: React.FC = () => {
                 height={9}
                 />
             </PopoverTrigger>
-            <PopoverContent className="w-[340px]">
+            <PopoverContent className="w-[100vw] h-[66vh] sm:w-[340px] sm:h-auto" onOpenAutoFocus={(e) => e.preventDefault()}>
                 <Input
                 className="h-10 text-xs text-black"
                 placeholder="Search..."
@@ -131,12 +145,13 @@ const TimezoneSelect: React.FC = () => {
                         <label>24h</label>
                     </div>
                 </div>
-                <ScrollArea className="h-56 -mx-4">
+                <ScrollArea className="h-5/6 sm:h-56 -mx-4">
                 {Object.entries(zonesToDisplay).map(([area, zones]) => (
                 <div key={area}>
                     <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                     {zones.map(zone => (
                     <button
+                    ref={zone.label === selectedTimeZone.label ? targetRef : undefined}
                     onClick={() => {
                         setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
                         setOpen(false)}}
