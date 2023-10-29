@@ -41,7 +41,7 @@ function findTimeZone(timeZoneToFind: string) {
     };
 }
 
-const TimezoneSelect: React.FC<{ topView?: boolean }> = ({ topView }) => {
+const TimezoneSelect: React.FC<{ topView?: boolean }> = ({ topView = false }) => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
@@ -156,9 +156,5 @@ const TimezoneSelect: React.FC<{ topView?: boolean }> = ({ topView }) => {
         </Popover>
     )
 }
-
-TimezoneSelect.defaultProps = {
-    topView: false
-};
 
 export default TimezoneSelect;
