@@ -5,8 +5,8 @@ import { useSearchParams } from 'next/navigation'
 
 // components
 import LanguageSelect from '@/components/language-select';
-import SignupWithCreds from './components/signup-with-creds';
-import SignupCredsOAuth from './components/signup-creds-oath';
+import SignupWithCreds from './signup-with-creds';
+import SignupCredsOAuth from './signup-creds-oath';
 
 const SignupPage: React.FC = () => {
   const searchParams = useSearchParams();

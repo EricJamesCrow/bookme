@@ -8,9 +8,6 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 
-// hooks
-import { useCheckUser } from "@/hooks/useCheckUser"
-
 const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 
 interface Props {
@@ -19,7 +16,6 @@ interface Props {
 }
 
 const SignupWithCreds: React.FC<Props> = ( { email, setEmail } ) => {
-    const { checkUser } = useCheckUser();
     const [loading, setLoading] = useState<boolean>(false);
     const [emailError, setEmailError] = useState<string>("");
     const [nameError, setNameError] = useState<string>("");
