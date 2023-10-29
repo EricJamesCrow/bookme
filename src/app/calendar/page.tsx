@@ -59,8 +59,8 @@ const CalendarPage: NextPage = () =>  {
                         </footer>
                     </section>
                 </aside>
-                <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'lg:pr-0' : ''} lg:items-start`}>
-                    <section className={`flex flex-col md:items-start ${date ? "w-full" : ""}`}>
+                <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
+                    <section className={`flex flex-col md:items-start ${date ? "sm:w-full" : ""}`}>
                         <header>
                             <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
                             <h2 className="sm:hidden w-full text-center font-bold text-gray-800 my-2 text-xl">Select a Day</h2>
@@ -81,11 +81,11 @@ const CalendarPage: NextPage = () =>  {
                                     </footer>
                                 </div>
                             </div>
-                            <section className={`${date ? 'block' : 'hidden'} w-full`}>
+                            <section className={`${date ? 'hidden sm:block' : 'hidden'} w-full`}>
                                 <header className="mt-8">
                                     <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatDate(date)}`}</h3>
                                 </header>
-                                <ScrollArea className="mt-4 p-4 w-full lg:h-[555px]">
+                                <ScrollArea className="mt-4 p-4 w-full sm:h-[500px] lg:h-[555px]">
                                     <TimeButtons startHour={9} endHour={24} />
                                 </ScrollArea>
                             </section>
