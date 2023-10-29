@@ -8,7 +8,7 @@ import ChaarcoGoodJob from "/public/charco-good-job.png"
 // components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import TimezoneSelect from "@/components/timezone-select";
+import TimezoneSelect from "@/components/calendar/timezone-select";
 
 const OnboardingSettings: NextPage = () => {
     return (

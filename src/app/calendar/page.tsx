@@ -4,61 +4,16 @@ import { type NextPage } from "next";
 import Image from "next/image";
 
 // components
-import { Calendar } from "@/components/ui/calendar"
-import TimezoneSelect from "@/components/timezone-select";
+import { Calendar } from "@/components/calendar/calendar"
+import TimezoneSelect from "@/components/calendar/timezone-select";
 import { ScrollArea } from "@/components/ui/scroll-area"
+import TimeButtons from "@/components/calendar/time-buttons";
 
-const formatDate = (date: Date | undefined) => {
-    if (!date) return "";
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    return `${days[date.getDay()]}, ${months[date.getMonth()]} ${date.getDate()}`;
-};
-
-interface TimeButtonProps {
-    time: string;
-  }
-  
-const TimeButton: React.FC<TimeButtonProps> = ({ time }) => {
-    return (
-        <div className="w-full flex gap-2">
-            <button className="mb-2 w-1/2 h-12 rounded-md text-primary font-bold border border-primary-200 hover:border-primary hover:border-2">
-                {time}
-            </button>
-            <button className="w-1/2 h-12 rounded-md bg-primary text-white font-bold">
-                Next
-            </button>
-        </div>
-    )
-};
-  
-interface TimeButtonsProps {
-    startHour?: number;
-    endHour?: number;
-}
-  
-const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17 }) => {
-    const times: string[] = [];
-    for (let hour = startHour; hour < endHour; hour++) {
-      for (let minute = 0; minute < 60; minute += 30) {
-        const formattedTime = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-        times.push(formattedTime);
-      }
-    }
-  
-    return (
-      <div>
-        {times.map(time => (
-          <TimeButton key={time} time={time} />
-        ))}
-      </div>
-    );
-};
-
+// utils
+import { formatDate } from "@/lib/utils/calendar-utils";
 
 const CalendarPage: NextPage = () =>  {
     const [date, setDate] = useState<Date | undefined>(undefined)
-
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
             <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date ? 'md:max-w-[830px] lg:max-w-[1121px]' : 'lg:max-w-[876px]'} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
@@ -128,7 +83,7 @@ const CalendarPage: NextPage = () =>  {
                             </div>
                             <section className={`${date ? 'block' : 'hidden'} w-full`}>
                                 <header className="mt-8">
-                                    <h3 className="ml-4 text-xs text-gray-calendar-900">{`${formatDate(date)}`}</h3>
+                                    <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatDate(date)}`}</h3>
                                 </header>
                                 <ScrollArea className="mt-4 p-4 w-full lg:h-[555px]">
                                     <TimeButtons startHour={9} endHour={24} />
