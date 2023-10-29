@@ -93,6 +93,7 @@ const CalendarPage: NextPage = () =>  {
                     </section>
                 </div>
             </div>
+            
             {/* Mobile view for time picker */}
             <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
                 <aside className="relative w-full pb-4 px-4">
@@ -109,7 +110,7 @@ const CalendarPage: NextPage = () =>  {
                             <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(date)}</h3>
                             <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(date)}</h2>
                         </header>
-                        <TimezoneSelect />
+                        <TimezoneSelect topView={true}/>
                     </section>
                 </aside>
                 <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''}`}>

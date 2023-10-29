@@ -41,7 +41,7 @@ function findTimeZone(timeZoneToFind: string) {
     };
 }
 
-const TimezoneSelect: React.FC = () => {
+const TimezoneSelect: React.FC<{ topView?: boolean }> = ({ topView }) => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
@@ -112,7 +112,7 @@ const TimezoneSelect: React.FC = () => {
                 height={9}
                 />
             </PopoverTrigger>
-            <PopoverContent className="w-[100vw] h-[66vh] sm:w-[340px] sm:h-auto" onOpenAutoFocus={(e) => e.preventDefault()}>
+            <PopoverContent className={`w-[100vw] ${topView ? 'h-[60.5vh]' : 'h-[66vh]'} sm:w-[340px] sm:h-auto`} onOpenAutoFocus={(e) => e.preventDefault()}>
                 <Input
                 className="h-10 text-base sm:text-xs text-black"
                 placeholder="Search..."
@@ -156,5 +156,9 @@ const TimezoneSelect: React.FC = () => {
         </Popover>
     )
 }
+
+TimezoneSelect.defaultProps = {
+    topView: false
+};
 
 export default TimezoneSelect;
