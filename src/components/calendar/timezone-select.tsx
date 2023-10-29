@@ -41,7 +41,7 @@ function findTimeZone(timeZoneToFind: string) {
     };
 }
 
-const TimezoneSelect: React.FC = () => {
+const TimezoneSelect: React.FC<{ topView?: boolean }> = ({ topView }) => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
@@ -95,7 +95,7 @@ const TimezoneSelect: React.FC = () => {
         <Popover open={open} onOpenChange={setOpen} > 
         <div>
             <label className="block text-gray-800 text-md font-bold">Time zone</label>
-            <PopoverTrigger className="min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 hover:bg-gray-200">
+            <PopoverTrigger className="sm:min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 hover:bg-gray-200">
                 <Image
                 src="/global.svg"
                 alt="Global Icon"
@@ -112,7 +112,7 @@ const TimezoneSelect: React.FC = () => {
                 height={9}
                 />
             </PopoverTrigger>
-            <PopoverContent className="w-[100vw] h-[66vh] sm:w-[340px] sm:h-auto" onOpenAutoFocus={(e) => e.preventDefault()}>
+            <PopoverContent className={`w-[100vw] ${topView ? 'h-[60.5vh]' : 'h-[66vh]'} sm:w-[340px] sm:h-auto`} onOpenAutoFocus={(e) => e.preventDefault()}>
                 <Input
                 className="h-10 text-base sm:text-xs text-black"
                 placeholder="Search..."
@@ -156,5 +156,9 @@ const TimezoneSelect: React.FC = () => {
         </Popover>
     )
 }
+
+TimezoneSelect.defaultProps = {
+    topView: false
+};
 
 export default TimezoneSelect;
