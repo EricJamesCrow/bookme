@@ -94,8 +94,8 @@ const CalendarPage: NextPage = () =>  {
                 </div>
             </div>
             {/* Mobile view for time picker */}
-            <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} min-h-[693px] flex flex-col border-gray-200 bg-white`}>
-                <aside className="relative lg:w-45/100 sm:min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
+            <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
+                <aside className="relative w-full pb-4 px-4">
                     <button aria-label="Go back" onClick={() => setDate(undefined)} className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
                         <Image
                         src="/arrow-back.svg"
@@ -104,14 +104,12 @@ const CalendarPage: NextPage = () =>  {
                         height={24}
                         />
                     </button>
-                    <section>
-                        <header className="flex flex-col items-center mt-2">
+                    <section className="w-full flex flex-col items-center mt-2 gap-2">
+                        <header className="text-center">
                             <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(date)}</h3>
                             <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(date)}</h2>
                         </header>
-                        <div className="my-4 w-[80%] mx-auto flex flex-col items-start">
-                            <TimezoneSelect />
-                        </div>
+                        <TimezoneSelect />
                     </section>
                 </aside>
                 <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''}`}>

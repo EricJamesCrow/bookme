@@ -95,7 +95,7 @@ const TimezoneSelect: React.FC = () => {
         <Popover open={open} onOpenChange={setOpen} > 
         <div>
             <label className="block text-gray-800 text-md font-bold">Time zone</label>
-            <PopoverTrigger className="min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 hover:bg-gray-200">
+            <PopoverTrigger className="sm:min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 hover:bg-gray-200">
                 <Image
                 src="/global.svg"
                 alt="Global Icon"
