@@ -19,18 +19,25 @@ interface TimeButtonProps {
     time: string;
   }
   
-  const TimeButton: React.FC<TimeButtonProps> = ({ time }) => (
-    <button className="mb-2 w-full h-12 rounded-md text-primary font-bold border border-primary-200 hover:border-primary">
-      {time}
-    </button>
-  );
+const TimeButton: React.FC<TimeButtonProps> = ({ time }) => {
+    return (
+        <div className="w-full flex gap-2">
+            <button className="mb-2 w-1/2 h-12 rounded-md text-primary font-bold border border-primary-200 hover:border-primary hover:border-2">
+                {time}
+            </button>
+            <button className="w-1/2 h-12 rounded-md bg-primary text-white font-bold">
+                Next
+            </button>
+        </div>
+    )
+};
   
-  interface TimeButtonsProps {
+interface TimeButtonsProps {
     startHour?: number;
     endHour?: number;
-  }
+}
   
-  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17 }) => {
+const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17 }) => {
     const times: string[] = [];
     for (let hour = startHour; hour < endHour; hour++) {
       for (let minute = 0; minute < 60; minute += 30) {
@@ -46,7 +53,7 @@ interface TimeButtonProps {
         ))}
       </div>
     );
-  };
+};
 
 
 const CalendarPage: NextPage = () =>  {
@@ -54,7 +61,7 @@ const CalendarPage: NextPage = () =>  {
 
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
-            <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date ? 'lg:max-w-[1121px]' : 'lg:max-w-[876px]'} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
+            <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date ? 'md:max-w-[830px] lg:max-w-[1121px]' : 'lg:max-w-[876px]'} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
                 <aside className="relative lg:w-45/100 sm:min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
                     <button aria-label="Go back" className="absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
                         <Image
@@ -97,13 +104,13 @@ const CalendarPage: NextPage = () =>  {
                         </footer>
                     </section>
                 </aside>
-                <div className={`lg:w-55/100 border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'lg:pr-0' : ''} lg:items-start`}>
-                    <section className="flex flex-col md:items-start">
+                <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'lg:pr-0' : ''} lg:items-start`}>
+                    <section className={`flex flex-col md:items-start ${date ? "w-full" : ""}`}>
                         <header>
                             <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
                             <h2 className="sm:hidden w-full text-center font-bold text-gray-800 my-2 text-xl">Select a Day</h2>
                         </header>
-                        <div className="flex flex-row">
+                        <div className="flex flex-row w-full">
                             <div>
                                 <div className="sm:mt-4 flex justify-center w-full">
                                     <Calendar 
