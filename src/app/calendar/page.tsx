@@ -115,18 +115,20 @@ const CalendarPage: NextPage = () =>  {
                 </aside>
                 <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''}`}>
                     <section className={`flex flex-col ${date ? "w-full" : ""}`}>
-                        <header className="text-center">
-                            <h2 className="font-bold text-gray-800 text-xl mt-3">Select a Time</h2>
-                            <h2 className="w-full text-center text-gray-800 my-2 text-sm">Duration: 30 min</h2>
-                        </header>
-                        <div className="mt-4">
-                            <TimeButtons startHour={9} endHour={24} />
-                        </div>
-                        <div className="ml-3 mt-8">
-                            <footer className="my-4">
-                                <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
-                            </footer>
-                        </div>
+                        <ScrollArea className="h-[50vh]">
+                            <header className="text-center">
+                                <h2 className="font-bold text-gray-800 text-xl mt-3">Select a Time</h2>
+                                <h2 className="w-full text-center text-gray-800 my-2 text-sm">Duration: 30 min</h2>
+                            </header>
+                            <div className="p-4">
+                                <TimeButtons startHour={9} endHour={24} />
+                            </div>
+                        </ScrollArea>
+                        <div className="ml-3">
+                                <footer className="mt-6">
+                                    <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
+                                </footer>
+                            </div>
                     </section>
                 </div>
             </div>
