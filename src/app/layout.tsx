@@ -1,12 +1,12 @@
 import './globals.css'
 import { Metadata } from 'next'
 import Providers from '@/components/Providers'
-import { Inter } from 'next/font/google'
+import { Manrope } from 'next/font/google'
 
 // layout
 import Header from '@/components/layout/header'
 
-const inter = Inter({
+const manrope = Manrope({
   weight: ['300', '400', '500', '600', '700'],
   style: ['normal'],
   subsets: ['latin'],
@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <body className={`${inter.className} text-sm`}>
+      <body className={`${manrope.className} text-sm`}>
         <Providers>
           <Header />
           {children}

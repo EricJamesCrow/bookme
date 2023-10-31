@@ -42,10 +42,10 @@ function Calendar({
         nav_button_previous: `absolute left-12 ${isSelected ? 'sm:left-16' : 'sm:left-24'}`,
         nav_button_next: `absolute right-12 ${isSelected ? 'sm:right-16' : 'sm:right-24'}`,
         table: "w-full border-collapse",
-        head_row: `flex space-x-1 transition-all ${isSelected ? 'sm:space-x-1' : 'sm:space-x-4'}`,
+        head_row: `flex space-x-0.5 xs:space-x-1 transition-all ${isSelected ? 'sm:space-x-1' : 'sm:space-x-4'}`,
         head_cell:
           "text-muted-foreground rounded-md w-11 sm:w-12 font-normal text-xs text-gray-calendar-900",
-        row: `flex w-full mt-2 space-x-1 transitiona-all ${isSelected ? 'sm:space-x-1' : 'sm:space-x-4'}`, 
+        row: `flex w-full mt-2 space-x-0.5 xs:space-x-1 transitiona-all ${isSelected ? 'sm:space-x-1' : 'sm:space-x-4'}`, 
         cell: "w-11 h-11 sm:h-12 sm:w-12 text-center text-sm p-0 relative first:[&:has([aria-selected])]:rounded-full last:[&:has([aria-selected])]:rounded-full focus-within:relative focus-within:z-20",
         day: cn(
           buttonVariants({ variant: "ghost" }),
