@@ -1,9 +1,19 @@
 import Image from 'next/image';
 
-const AppointmentInfo: React.FC = () => {
+interface Props {
+    eventDetails: boolean;
+    setEventDetails: (value: boolean) => void;
+}
+
+const AppointmentInfo: React.FC<Props> = ({ eventDetails, setEventDetails }) => {
+    const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
+        e.preventDefault();
+        eventDetails && setEventDetails(!eventDetails);
+    }
+
     return (
         <aside className="relative lg:w-45/100 sm:min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
-        <button aria-label="Go back" className="absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
+        <button aria-label="Go back" onClick={handleClick} className="absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
             <Image
             src="/arrow-back.svg"
             alt="Go back"

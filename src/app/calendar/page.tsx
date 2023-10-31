@@ -11,11 +11,7 @@ import TimeButtons from "@/components/calendar/time-buttons";
 import TimezoneSelect from "@/components/calendar/timezone-select";
 
 // shadcn
-import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { InputWithLabel } from "@/components/ui/input-with-label";
 
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
@@ -23,15 +19,13 @@ import { formatFullDate } from "@/lib/utils/calendar-utils";
 const CalendarPage: NextPage = () =>  {
     const [date, setDate] = useState<Date | undefined>(undefined)
     const [showEventDetails, setShowEventDetails] = useState(false)
-    const [name, setName] = useState<string>("")
-    const [email, setEmail] = useState<string>("")
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
-            <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${date ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
-                <AppointmentInfo />
+            <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${date && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
+                <AppointmentInfo eventDetails={showEventDetails} setEventDetails={setShowEventDetails}/>
 
                 {/* SelectDateTime */}
-                <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
+                {!showEventDetails && <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
                     <section className={`flex flex-col md:items-start ${date ? "sm:w-full" : ""}`}>
                         <header>
                             <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
@@ -58,18 +52,18 @@ const CalendarPage: NextPage = () =>  {
                                     <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(date)}`}</h3>
                                 </header>
                                 <ScrollArea className="mt-4 p-4 w-full sm:h-[500px] lg:h-[555px]">
-                                    <TimeButtons startHour={9} endHour={24} />
+                                    <TimeButtons startHour={9} endHour={24} setEventTime={setShowEventDetails}/>
                                 </ScrollArea>
                             </section>
                         </div>
                     </section>
-                </div>
+                </div>}
 
                 {showEventDetails && <EventDetails />}
 
             </div>
             
-            <MobilePickTime date={date} setDate={setDate} />
+            {!showEventDetails && <MobilePickTime date={date} setDate={setDate} setEventTime={setShowEventDetails}/>}
         </main>
     )
 }
