@@ -13,7 +13,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata  = {
-  title: 'Calendly Clone',
+  title: 'Book Me',
   description: '',
 }
 
