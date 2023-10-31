@@ -11,9 +11,10 @@ import { formatSimpleDate, getDay } from '@/lib/utils/calendar-utils';
 interface Props {
     date: Date | undefined;
     setDate: (date: Date | undefined) => void;
+    setEventTime: (event: boolean) => void;
 }
 
-const MobilePickTime: React.FC<Props> = ({date, setDate }) => {
+const MobilePickTime: React.FC<Props> = ({date, setDate, setEventTime }) => {
     return (
     <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
         <aside className="relative w-full pb-4 px-4">
@@ -41,7 +42,7 @@ const MobilePickTime: React.FC<Props> = ({date, setDate }) => {
                         <h2 className="w-full text-center text-gray-800 my-2 text-sm">Duration: 30 min</h2>
                     </header>
                     <div className="p-4">
-                        <TimeButtons startHour={9} endHour={24} />
+                        <TimeButtons startHour={9} endHour={24} setEventTime={setEventTime}/>
                     </div>
                 </ScrollArea>
                 <div className="ml-3">
