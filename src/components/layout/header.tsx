@@ -6,10 +6,10 @@ const Header: React.FC = () => {
         <h1>
             <Link href="/">
                 <Image 
-                    src="/calendly-clone-logo.svg"
-                    alt="Calendly Clone Logo"
-                    width={150}
-                    height={150}
+                    src="/book-me-logo.svg"
+                    alt="Book Me Logo"
+                    width={82}
+                    height={30}
                     priority={true}
                     className='mx-auto mt-8'
                 />

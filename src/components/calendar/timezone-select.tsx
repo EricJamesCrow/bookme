@@ -95,7 +95,7 @@ const TimezoneSelect: React.FC<{ topView?: boolean }> = ({ topView = false }) =>
         <Popover open={open} onOpenChange={setOpen} > 
         <div>
             <label className="block text-gray-800 text-md font-bold">Time zone</label>
-            <PopoverTrigger className="sm:min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 hover:bg-gray-200">
+            <PopoverTrigger className="sm:min-w-[340px] p-1 px-2 flex items-center gap-2 cursor-pointer rounded-3xl focus:outline-none hover:bg-gray-200">
                 <Image
                 src="/global.svg"
                 alt="Global Icon"
@@ -123,7 +123,7 @@ const TimezoneSelect: React.FC<{ topView?: boolean }> = ({ topView = false }) =>
                     <div className="text-xs text-gray-calendar-500 flex gap-2 items-center cursor-pointer rounded-3xl">
                         <label>am/pm</label>
                         <Switch
-                        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         checked={is24HourFormat}
                         onCheckedChange={() => setIs24HourFormat(!is24HourFormat)}
                         />
@@ -141,7 +141,7 @@ const TimezoneSelect: React.FC<{ topView?: boolean }> = ({ topView = false }) =>
                             setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
                             setOpen(false)}}
                             key={zone.label}
-                            className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
+                            className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
                         >
                             <p>{zone.label}</p>
                             {!is24HourFormat && <p>{zone.time}</p>}

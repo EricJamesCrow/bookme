@@ -37,7 +37,7 @@ function Calendar({
         nav: "space-x-1 flex items-center",
         nav_button: cn(
           buttonVariants({ variant: "ghost" }),
-          "h-8 w-8 p-0 bg-primary-50 hover:bg-primary-100 rounded-full disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          "h-8 w-8 p-0 bg-primary-50 hover:bg-primary-100 rounded-full disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         ),
         nav_button_previous: `absolute left-12 ${isSelected ? 'sm:left-16' : 'sm:left-24'}`,
         nav_button_next: `absolute right-12 ${isSelected ? 'sm:right-16' : 'sm:right-24'}`,
@@ -49,7 +49,7 @@ function Calendar({
         cell: "w-11 h-11 sm:h-12 sm:w-12 text-center text-sm p-0 relative first:[&:has([aria-selected])]:rounded-full last:[&:has([aria-selected])]:rounded-full focus-within:relative focus-within:z-20",
         day: cn(
           buttonVariants({ variant: "ghost" }),
-          "mt-2 bg-primary-50 h-11 w-11 sm:h-12 sm:w-12 p-0 font-bold rounded-full aria-selected:bg-primary aria-selected:text-white text-primary hover:text-primary hover:bg-primary-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          "mt-2 bg-primary-50 h-11 w-11 sm:h-12 sm:w-12 p-0 font-bold rounded-full aria-selected:bg-primary aria-selected:text-white text-primary hover:text-primary hover:bg-primary-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         ),
         day_selected:
           "bg-primary text-white focus:bg-primary focus:text-white",

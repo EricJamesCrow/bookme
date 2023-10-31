@@ -14,7 +14,7 @@ export function InputWithLabel({ email, setEmail }: Props) {
       id="email" 
       value={email} 
       onChange={(e) => setEmail && setEmail(e.target.value)}
-      className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-blue-600 border-gray-300 focus-visible:ring-transparent"/>
+      className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-gray-300 focus-visible:ring-transparent"/>
     </div>
   )
 }

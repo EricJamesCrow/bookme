@@ -40,7 +40,7 @@ const LoginWithPassword: React.FC<Props> = ({ email }) => {
                 id="password" 
                 value={password} 
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-blue-600 border-gray-300 focus-visible:ring-transparent"/>
+                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
           </div>
           {error && <div className="w-full flex flex-start">
             <p className="mt-2 text-red-500 text-xs">{error}</p>

@@ -65,7 +65,7 @@ const SignupCredsOAuth: React.FC<Props> = ({ email, setEmail }) => {
 
         <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
             <p className="text-gray-600">Already have an account?</p>
-            <Link href={newPath} className="text-primary hover:text-blue-400">Log in</Link>
+            <Link href={newPath} className="text-primary hover:text-primary-200">Log in</Link>
         </div>
 
         </div>

@@ -92,7 +92,7 @@ const SignupWithCreds: React.FC<Props> = ( { email, setEmail } ) => {
                 id="email" 
                 value={email} 
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-blue-600 border-gray-300 focus-visible:ring-transparent"/>
+                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
                 {emailError && <div className="w-full flex flex-start">
                     <p className=" text-red-500 text-xs">{emailError}</p>
                 </div>}
@@ -104,7 +104,7 @@ const SignupWithCreds: React.FC<Props> = ( { email, setEmail } ) => {
                 id="name" 
                 value={name} 
                 onChange={(e) => setName(e.target.value)}
-                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-blue-600 border-gray-300 focus-visible:ring-transparent"/>
+                className="h-[44px] rounded-md border border-solid transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
                 {nameError && <div className="w-full flex flex-start">
                     <p className=" text-red-500 text-xs">{nameError}</p>
                 </div>}
@@ -116,7 +116,7 @@ const SignupWithCreds: React.FC<Props> = ( { email, setEmail } ) => {
                 id="password" 
                 value={password} 
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-blue-600 border-gray-300 focus-visible:ring-transparent"/>
+                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
                 {passwordError && <div className="w-full flex flex-start">
                     <p className=" text-red-500 text-xs">{passwordError}</p>
                 </div>}

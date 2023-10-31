@@ -12,7 +12,7 @@ const TimeButton: React.FC<TimeButtonProps> = ({ time, isSelected, handleButtonC
 
     return (
         <div className="w-full flex gap-1.5">
-            <button onClick={handleClick} className={`transition-[width] duration-200 mb-2 ${isSelected ? "w-1/2 text-white bg-gray-calendar-700" : "w-full text-primary border border-primary-200 hover:border-primary hover:border-2"} h-12 rounded-md font-bold`}>
+            <button onClick={handleClick} className={`transition-[width] duration-200 mb-2 ${isSelected ? "cursor-default w-1/2 text-white bg-gray-calendar-700" : "w-full text-primary border border-primary-100 hover:border-primary hover:border-2"} h-12 rounded-md font-bold`}>
                 {time}
             </button>
             <button className={`transition-width duration-200 ${isSelected ? 'w-1/2' : 'hidden'} h-12 rounded-md bg-primary text-white font-bold`}>

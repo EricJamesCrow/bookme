@@ -71,7 +71,7 @@
     @apply border-border;
     @apply focus:outline-none;
     @apply focus-visible:ring-2;
-    @apply focus-visible:ring-blue-500;
+    @apply focus-visible:ring-primary;
   }
   body {
     @apply bg-background text-foreground;
