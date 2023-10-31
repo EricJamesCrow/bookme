@@ -23,11 +23,11 @@ const SelectDateTime: React.FC<Props> = ({ date, setDate }) => {
             <div className="flex flex-row w-full">
                 <div>
                     <div className="sm:mt-4 flex justify-center w-full">
-                        <Calendar 
+                        {/* <Calendar 
                         mode="single"
                         selected={date}
                         onSelect={setDate}
-                        />
+                        /> */}
                     </div>
                     <div className="ml-3 mt-8">
                         <TimezoneSelect />
