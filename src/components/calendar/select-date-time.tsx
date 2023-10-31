@@ -8,13 +8,14 @@ import TimeButtons from "./time-buttons";
 import { formatFullDate } from "@/lib/utils/calendar-utils";
 
 interface Props {
-    date: Date;
-    setDate: (date: Date) => void;
+    date: Date | undefined;
+    setDate: (date: Date | undefined) => void;
+    setEventTime: (event: boolean) => void;
 }
 
-const SelectDateTime: React.FC<Props> = ({ date, setDate }) => {
+const SelectDateTime: React.FC<Props> = ({ date, setDate, setEventTime }) => {
     return (
-        <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
+    <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
         <section className={`flex flex-col md:items-start ${date ? "sm:w-full" : ""}`}>
             <header>
                 <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
@@ -23,11 +24,11 @@ const SelectDateTime: React.FC<Props> = ({ date, setDate }) => {
             <div className="flex flex-row w-full">
                 <div>
                     <div className="sm:mt-4 flex justify-center w-full">
-                        {/* <Calendar 
+                        <Calendar 
                         mode="single"
                         selected={date}
                         onSelect={setDate}
-                        /> */}
+                        />
                     </div>
                     <div className="ml-3 mt-8">
                         <TimezoneSelect />
@@ -41,7 +42,7 @@ const SelectDateTime: React.FC<Props> = ({ date, setDate }) => {
                         <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(date)}`}</h3>
                     </header>
                     <ScrollArea className="mt-4 p-4 w-full sm:h-[500px] lg:h-[555px]">
-                        <TimeButtons startHour={9} endHour={24} />
+                        <TimeButtons startHour={9} endHour={24} setEventTime={setEventTime}/>
                     </ScrollArea>
                 </section>
             </div>
