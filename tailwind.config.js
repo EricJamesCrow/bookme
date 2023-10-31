@@ -16,6 +16,9 @@ module.exports = {
       },
     },
     extend: {
+      screens: {
+        "xs": "375px",
+      },
       colors: {
         gray: {
           'calendar-100': '#F2F4F7',
