@@ -7,8 +7,15 @@ import { Textarea } from "@/components/ui/textarea"
 import { InputWithLabel } from "@/components/ui/input-with-label";
 
 const EventDetails: React.FC = () => {
+    const [guestEmails, setGuestEmails] = useState<boolean>(false);
     const [name, setName] = useState<string>("")
     const [email, setEmail] = useState<string>("")
+
+    const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
+        e.preventDefault();
+        setGuestEmails(!guestEmails);
+    }
+
     return (
         <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center lg:items-start`}>
         <section className="max-w-[413px] w-full px-4 sm:px-0 sm:ml-4 flex flex-col md:items-start">
@@ -27,7 +34,14 @@ const EventDetails: React.FC = () => {
                 setEmail={setEmail}
                 required={true}
                 />
-                <Button className="sm:w-28 h-9 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Add Guests</Button>
+                {!guestEmails && <Button onClick={handleClick} className="sm:w-28 h-9 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Add Guests</Button>}
+                {guestEmails && <div className="grid w-full gap-1.5">
+                    <Label htmlFor="guest-emails" className="font-medium">Guest Emails</Label>
+                    <Textarea id="guest-emails" />
+                    <p className="text-xs text-gray-calendar-700">
+                        Notify up to 10 additional guests of the scheduled event.
+                    </p>
+                </div>}
                 <div className="grid w-full gap-3 font-sm font-medium">
                     <Label htmlFor="message">Please share anything that will help prepare for our meeting.</Label>
                     <Textarea id="message" className="h-28 focus-visible:ring-transparent transition duration-200 ease-in-out focus:border focus:border-primary"/>
