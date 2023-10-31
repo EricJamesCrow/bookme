@@ -1,0 +1,47 @@
+import { useState } from "react";
+
+// shadcn
+import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { InputWithLabel } from "@/components/ui/input-with-label";
+
+const EventDetails: React.FC = () => {
+    const [name, setName] = useState<string>("")
+    const [email, setEmail] = useState<string>("")
+    return (
+        <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center lg:items-start`}>
+        <section className="max-w-[413px] w-full px-4 sm:px-0 sm:ml-4 flex flex-col md:items-start">
+            <header>
+                <h2 className="font-bold text-gray-800 text-lg mt-3">Enter Details</h2>
+            </header>
+            <form className="flex flex-col w-full mt-4 lg:mt-8 gap-6">
+                <InputWithLabel 
+                label={"Name"}
+                email={name}
+                setEmail={setName}
+                required={true}
+                />
+                <InputWithLabel 
+                email={email}
+                setEmail={setEmail}
+                required={true}
+                />
+                <Button className="sm:w-28 h-9 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Add Guests</Button>
+                <div className="grid w-full gap-3 font-sm font-medium">
+                    <Label htmlFor="message">Please share anything that will help prepare for our meeting.</Label>
+                    <Textarea id="message" className="h-28 focus-visible:ring-transparent transition duration-200 ease-in-out focus:border focus:border-primary"/>
+                </div>
+                <Button type="submit" className="sm:max-w-[136px] h-[48px] rounded-3xl">Schedule Event</Button>
+            </form>
+            <div className="mt-8 my-4">
+                <footer className="block lg:hidden">
+                    <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
+                </footer>
+            </div>
+        </section>
+    </div>
+    );
+};
+
+export default EventDetails;
