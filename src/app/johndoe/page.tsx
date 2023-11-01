@@ -1,10 +1,26 @@
 import { type NextPage } from "next";
 
+// components
+import MeetingCard from "@/components/scheduling-page/meeting-card";
+
 const SchedulingPage: NextPage = () => {
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
-            <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] lg:max-w-[876px] min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
-            </div>
+            <section className="flex flex-col justify-between w-full sm:max-w-[680px] lg:max-w-[1040px] min-h-[693px] sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md transition-all duration-200 ease-in-out">
+                <header className="mt-12 mx-auto text-center flex flex-col gap-6">
+                    <h2 className="text-gray-calendar-500 font-bold">John Doe</h2>
+                    <h3 className="text-gray-calendar-400 max-w-[273px]">Welcome to my scheduling page. Please follow the instructions to add an event to my calendar.</h3>
+                </header>
+                <div className="min-h-[432px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <MeetingCard />
+                    <MeetingCard />
+                    <MeetingCard />
+                    <MeetingCard />
+                </div>
+                <footer className="mb-8 ml-10">
+                    <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
+                </footer>
+            </section>
         </main>
     )
 }
