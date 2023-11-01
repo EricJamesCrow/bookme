@@ -8,6 +8,28 @@ import { buttonVariants } from "@/components/ui/button"
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
+function generateDisabledWeekdays(
+  fromDate: Date,
+  toDate: Date,
+  weekdays: number[]
+): Date[] {
+  const disabledDates: Date[] = [];
+  let currentDate = new Date(fromDate);
+  
+  while (currentDate <= toDate) {
+    if (weekdays.includes(currentDate.getDay())) {
+      disabledDates.push(new Date(currentDate));
+    }
+    currentDate.setDate(currentDate.getDate() + 1);
+  }
+
+  if (weekdays.includes(toDate.getDay())) {
+    disabledDates.push(new Date(toDate));
+  }
+  
+  return disabledDates;
+}
+
 function Calendar({
   className,
   classNames,
@@ -17,9 +39,12 @@ function Calendar({
   const currentDate = new Date();
   const isSelected = props.selected !== null && props.selected !== undefined;
 
+  const disabledDays = generateDisabledWeekdays(currentDate, new Date(2023, 11, 31), [0, 6]);
+
   return (
     <DayPicker
       ISOWeek
+      disabled={disabledDays}
       fromDate={currentDate}
       toDate={new Date(2023, 11, 31)}
       showOutsideDays={showOutsideDays}
