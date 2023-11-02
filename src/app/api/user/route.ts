@@ -16,6 +16,7 @@ export async function POST(request: Request) {
                 email: body.email.toLowerCase(),
                 password: await bcrypt.hash(body.password, 10),
                 name: body.name,
+                username: body.email.split('@')[0].toLowerCase(),
                 authProvider: "CREDENTIALS",
             }
         });
