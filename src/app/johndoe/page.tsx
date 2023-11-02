@@ -11,7 +11,7 @@ const SchedulingPage: NextPage = () => {
                     <h2 className="text-gray-calendar-500 font-bold">John Doe</h2>
                     <h3 className="text-gray-calendar-400 max-w-[273px]">Welcome to my scheduling page. Please follow the instructions to add an event to my calendar.</h3>
                 </header>
-                <div className="min-h-[432px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="w-full sm:w-auto min-h-[432px] mt-4 sm:mt-0 px-4 mx-auto grid grid-cols-1 sm:grid-cols-2 sm:gap-8">
                     <MeetingCard />
                     <MeetingCard />
                     <MeetingCard />

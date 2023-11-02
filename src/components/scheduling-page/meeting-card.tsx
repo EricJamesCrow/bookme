@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 const MeetingCard: React.FC = () => {
     return (
-        <div className="w-full md:w-[270px] lg:w-[357px] h-[200px] border-t border-gray-calendar-300 transition cursor-pointer hover:bg-primary-50">
+        <div className="w-full sm:w-[270px] lg:w-[357px] sm:h-[200px] border-t border-gray-calendar-300 transition cursor-pointer hover:bg-primary-50">
             <div className="m-6 mx-4 flex justify-between items-start">
                 <div className="flex flex-col gap-4">
                     <div className="flex gap-2">
