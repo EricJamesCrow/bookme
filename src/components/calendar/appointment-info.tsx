@@ -49,6 +49,7 @@ const AppointmentInfo: React.FC<Props> = ({ eventDetails, setEventDetails }) => 
                     </div>
                     <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">Book Twice for 1 hour</p>
                 </div>
+                {/* TODO: Make footer use same technique for placement as SchedulingPage */}
                 <footer className="mt-[265px] hidden lg:flex">
                     <button className="text-primary font-medium text-xs mt-20 hover:underline">Cookie Settings</button>
                 </footer>
