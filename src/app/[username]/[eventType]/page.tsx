@@ -7,8 +7,6 @@ import EventType from "./event-type";
 // types
 import { Event } from "@/lib/types/event-types";
 
-// export const dynamicParams = false;
-
 export async function generateStaticParams() {
     const users = await prisma.user.findMany({
       include: {
