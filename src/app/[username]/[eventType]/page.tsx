@@ -37,6 +37,7 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
       const selectedEventType = user.eventTypes.find(e => e.title.toLowerCase() === eventType);
     
       if (!selectedEventType) return notFound();
+      
     return (
         <EventType />
     )
