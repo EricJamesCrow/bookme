@@ -1,14 +1,14 @@
 import Image from 'next/image';
-
+import Link from 'next/link';
 interface Props {
+    username: string;
     title: string;
     description?: string | null;
 }
 
-const MeetingCard: React.FC<Props> = ({ title, description }) => {
-    title = title.replace(/-/g, ' ');
+const MeetingCard: React.FC<Props> = ({ username, title, description }) => {
     return (
-        <div className="w-full sm:w-[270px] lg:w-[357px] sm:h-[200px] border-t border-gray-calendar-300 transition cursor-pointer hover:bg-primary-50">
+        <Link href={`/${username}/${title.toLowerCase()}`} className="w-full sm:w-[270px] lg:w-[357px] sm:h-[200px] border-t border-gray-calendar-300 transition cursor-pointer hover:bg-primary-50">
             <div className="m-6 mx-4 flex justify-between items-start">
                 <div className="flex flex-col gap-4">
                     <div className="flex gap-2">
@@ -18,7 +18,7 @@ const MeetingCard: React.FC<Props> = ({ title, description }) => {
                         height={24}
                         alt={`${title} Icon`}
                         />
-                        <h2 className="text-base font-semibold">{title}</h2>
+                        <h2 className="text-base font-semibold">{title.replace(/-/g, ' ')}</h2>
                     </div>
                     <p className="text-gray-calendar-600">{description}</p>
                 </div>
@@ -29,7 +29,7 @@ const MeetingCard: React.FC<Props> = ({ title, description }) => {
                 alt="Click to continue to John Doe's 30 Minute Meeting"
                 />
             </div>
-    </div>
+    </Link>
     )
 };
 
