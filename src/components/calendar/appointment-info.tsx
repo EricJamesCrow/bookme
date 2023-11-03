@@ -1,14 +1,25 @@
 import Image from 'next/image';
+import { useRouter } from 'next/navigation'
+
+// types
+import { Event } from "@/lib/types/event-types";
 
 interface Props {
+    name: string | null;
+    event: Event;
     eventDetails: boolean;
     setEventDetails: (value: boolean) => void;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ eventDetails, setEventDetails }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventDetails }) => {
+    const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
-        eventDetails && setEventDetails(!eventDetails);
+        return eventDetails && setEventDetails(!eventDetails);
+    }
+    const handleGoBack: React.MouseEventHandler<HTMLImageElement> = (e) => {
+        e.preventDefault();
+        if(!eventDetails) return router.back();
     }
 
     return (
@@ -19,12 +30,13 @@ const AppointmentInfo: React.FC<Props> = ({ eventDetails, setEventDetails }) => 
                 alt="Go back"
                 width={24}
                 height={24}
+                onClick={handleGoBack}
                 />
             </button>
             <section className="lg:ml-1">
                 <header className="flex flex-col items-center lg:items-start mt-2 lg:mt-6">
-                    <h2 className="text-gray-calendar-500 font-semibold">John Doe</h2>
-                    <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">30 Minute Meeting</h3>
+                    <h2 className="text-gray-calendar-500 font-semibold">{name}</h2>
+                    <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">{event.title.replace(/-/g, ' ')}</h3>
                 </header>
                 <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
                     <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-4 lg:gap-2 mt-4 lg:mt-8">
@@ -44,10 +56,10 @@ const AppointmentInfo: React.FC<Props> = ({ eventDetails, setEventDetails }) => 
                                 width={20}
                                 height={20}
                             />
-                            <span className="text-gray-calendar-500 font-semibold leading-tight">Web Conferencing details provided upon Confirmation</span>
+                            <span className="text-gray-calendar-500 font-semibold leading-tight">{event.location}</span>
                         </div>
                     </div>
-                    <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">Book Twice for 1 hour</p>
+                    <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">{event.description}</p>
                 </div>
                 {/* TODO: Make footer use same technique for placement as SchedulingPage */}
                 <footer className="mt-[265px] hidden lg:flex">

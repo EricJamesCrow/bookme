@@ -58,6 +58,7 @@ export const authConfig: AuthOptions = {
                 newUser = await prisma.user.create({
                   data: {
                     email: user.email as string,
+                    username: user.email?.split('@')[0].toLowerCase() as string,
                     authProvider: "GOOGLE",
                     providerId: profile?.sub,
                   }
@@ -68,6 +69,7 @@ export const authConfig: AuthOptions = {
                 newUser = await prisma.user.create({
                   data: {
                     email: user.email as string,
+                    username: user.email?.split('@')[0].toLowerCase() as string,
                     authProvider: "MICROSOFT",
                     providerId: profile?.sub,
                   }

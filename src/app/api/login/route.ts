@@ -24,5 +24,6 @@ export async function POST(request: Request) {
             accessToken,
         }
         return new Response(JSON.stringify(result));
-    } else return new Response(JSON.stringify({error: "Invalid password."}), {status: 401});
+    }
+    return new Response(JSON.stringify({error: "Invalid password."}), {status: 401});
 }
