@@ -1,6 +1,11 @@
 import Image from 'next/image';
 
-const MeetingCard: React.FC = () => {
+interface Props {
+    title: string;
+    description?: string | null;
+}
+
+const MeetingCard: React.FC<Props> = ({ title, description }) => {
     return (
         <div className="w-full sm:w-[270px] lg:w-[357px] sm:h-[200px] border-t border-gray-calendar-300 transition cursor-pointer hover:bg-primary-50">
             <div className="m-6 mx-4 flex justify-between items-start">
@@ -10,11 +15,11 @@ const MeetingCard: React.FC = () => {
                         src='./ellipse.svg'
                         width={24}
                         height={24}
-                        alt="30 Minute Meeting Icon"
+                        alt={`${title} Icon`}
                         />
-                        <h2 className="text-base font-semibold">30 Minute Meeting</h2>
+                        <h2 className="text-base font-semibold">{title}</h2>
                     </div>
-                    <p className="text-gray-calendar-600">Book Twice for 1 hour</p>
+                    <p className="text-gray-calendar-600">{description}</p>
                 </div>
                 <Image
                 src='./bold-arrow-right.svg'
