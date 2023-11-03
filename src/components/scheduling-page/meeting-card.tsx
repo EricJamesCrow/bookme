@@ -6,6 +6,7 @@ interface Props {
 }
 
 const MeetingCard: React.FC<Props> = ({ title, description }) => {
+    title = title.replace(/-/g, ' ');
     return (
         <div className="w-full sm:w-[270px] lg:w-[357px] sm:h-[200px] border-t border-gray-calendar-300 transition cursor-pointer hover:bg-primary-50">
             <div className="m-6 mx-4 flex justify-between items-start">
