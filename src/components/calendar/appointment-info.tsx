@@ -35,7 +35,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
             </button>
             <section className="lg:ml-1">
                 <header className="flex flex-col items-center lg:items-start mt-2 lg:mt-6">
-                    <h2 className="text-gray-calendar-500 font-semibold"></h2>
+                    <h2 className="text-gray-calendar-500 font-semibold">{name}</h2>
                     <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">{event.title.replace(/-/g, ' ')}</h3>
                 </header>
                 <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
