@@ -4,8 +4,6 @@ import prisma from "@/lib/prisma";
 // components
 import MeetingCard from "@/components/scheduling-page/meeting-card";
 
-// const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
-
 export async function generateStaticParams() {
     const users = await prisma.user.findMany({
         select: {

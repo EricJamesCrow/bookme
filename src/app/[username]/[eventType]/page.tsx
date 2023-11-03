@@ -4,6 +4,9 @@ import prisma from "@/lib/prisma";
 // components
 import EventType from "./event-type";
 
+// types
+import { Event } from "@/lib/types/event-types";
+
 // export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -20,7 +23,6 @@ export async function generateStaticParams() {
       }))
     );
   }
-  
 
 const EventTypePage = async({ params: { username, eventType } }: { params: { username: string, eventType: string } }) => {
     const user = await prisma.user.findFirst({
@@ -34,12 +36,12 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
     
       if (!user) return notFound();
 
-      const selectedEventType = user.eventTypes.find(e => e.title.toLowerCase() === eventType);
+      const selectedEventType: Event | undefined = user.eventTypes.find(e => e.title.toLowerCase() === eventType);
     
       if (!selectedEventType) return notFound();
-      
+
     return (
-        <EventType />
+        <EventType name={user.name} event={selectedEventType}/>
     )
 }
 
