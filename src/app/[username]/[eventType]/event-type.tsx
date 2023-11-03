@@ -1,0 +1,39 @@
+"use client";
+import { useState } from "react";
+
+// components
+import AppointmentInfo from "@/components/calendar/appointment-info";
+import SelectDateTime from "@/components/calendar/select-date-time";
+import MobilePickTime from "@/components/calendar/mobile-pick-time";
+import EventDetails from "@/components/calendar/event-details";
+
+const EventType: React.FC = () =>  {
+    const [date, setDate] = useState<Date | undefined>(undefined)
+    const [showEventDetails, setShowEventDetails] = useState(false)
+    return (
+        <main className="my-4 w-full flex flex-col items-center sm:px-6">
+            <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${date && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
+                <AppointmentInfo eventDetails={showEventDetails} setEventDetails={setShowEventDetails}/>
+
+                {!showEventDetails && 
+                <SelectDateTime 
+                    date={date} 
+                    setDate={setDate} 
+                    setEventTime={setShowEventDetails}
+                    />}
+
+                {showEventDetails && 
+                <EventDetails />}
+            </div>
+            
+            {!showEventDetails && 
+            <MobilePickTime 
+                date={date} 
+                setDate={setDate} 
+                setEventTime={setShowEventDetails}
+                />}
+        </main>
+    )
+}
+
+export default EventType;
