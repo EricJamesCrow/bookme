@@ -15,11 +15,11 @@ model EventType {
   id                              Int          @id @default(autoincrement())
   title                           String
   location                        String
-  duration                        String       
+  duration                        String?       
   description                     String?
   timeZone                        String?
-  availabilityId                  Int        
-  availability                    Availability @relation(fields: [availabilityId], references: [id])
+  availabilityId                  Int?        
+  availability                    Availability? @relation(fields: [availabilityId], references: [id])
   periodStartDate                 DateTime?
   periodEndDate                   DateTime?
   userId                          Int      

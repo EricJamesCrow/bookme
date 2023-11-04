@@ -34,6 +34,8 @@ function Calendar({
   className,
   classNames,
   showOutsideDays = false,
+  fromDate,
+  toDate,
   ...props
 }: CalendarProps) {
   const currentDate = new Date();
@@ -45,8 +47,8 @@ function Calendar({
     <DayPicker
       ISOWeek
       disabled={disabledDays}
-      fromDate={currentDate}
-      toDate={new Date(2023, 11, 31)}
+      fromDate={fromDate}
+      toDate={toDate}
       showOutsideDays={showOutsideDays}
       className={cn("p-3", className)}
       formatters={{

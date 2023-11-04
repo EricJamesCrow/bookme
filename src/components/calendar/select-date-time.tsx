@@ -4,16 +4,20 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import TimezoneSelect from "./timezone-select";
 import TimeButtons from "./time-buttons";
 
+// types
+import { EventType } from "@/lib/types/event-type";
+
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
 
 interface Props {
     date: Date | undefined;
+    event: EventType;
     setDate: (date: Date | undefined) => void;
     setEventTime: (event: boolean) => void;
 }
 
-const SelectDateTime: React.FC<Props> = ({ date, setDate, setEventTime }) => {
+const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime }) => {
     return (
     <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
         <section className={`flex flex-col md:items-start ${date ? "sm:w-full" : ""}`}>
@@ -25,6 +29,8 @@ const SelectDateTime: React.FC<Props> = ({ date, setDate, setEventTime }) => {
                 <div>
                     <div className="sm:mt-4 flex justify-center w-full">
                         <Calendar 
+                        fromDate={event.periodStartDate as Date}
+                        toDate={event.periodEndDate as Date}
                         mode="single"
                         selected={date}
                         onSelect={setDate}

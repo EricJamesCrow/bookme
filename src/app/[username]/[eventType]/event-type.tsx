@@ -8,10 +8,10 @@ import MobilePickTime from "@/components/calendar/mobile-pick-time";
 import EventDetails from "@/components/calendar/event-details";
 
 // types
-import { Event } from "@/lib/types/event-types";
+import { EventType } from "@/lib/types/event-type";
 interface Props {
     name: string | null;
-    event: Event;
+    event: EventType;
 }
 
 const EventType: React.FC<Props> = ({ name, event }) =>  {
@@ -25,6 +25,7 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
                 {!showEventDetails && 
                 <SelectDateTime 
                     date={date} 
+                    event={event}
                     setDate={setDate} 
                     setEventTime={setShowEventDetails}
                     />}

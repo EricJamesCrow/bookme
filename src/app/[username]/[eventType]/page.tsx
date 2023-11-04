@@ -5,7 +5,7 @@ import prisma from "@/lib/prisma";
 import EventType from "./event-type";
 
 // types
-import { Event } from "@/lib/types/event-types";
+import { EventType as Event } from "@/lib/types/event-type";
 
 export async function generateStaticParams() {
     const users = await prisma.user.findMany({
@@ -28,7 +28,25 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
           username: username,
         },
         include: {
-          eventTypes: true,
+          eventTypes: {
+            select: {
+              id: true,
+              title: true,
+              description: true,
+              duration: true,
+              location: true,
+              periodStartDate: true,
+              periodEndDate: true,
+              availability: {
+                select: {
+                  id: true,
+                  days: true,
+                  startTime: true,
+                  endTime: true,
+                }
+              }
+            },
+          }
         },
       });
     
