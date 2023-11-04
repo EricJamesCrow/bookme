@@ -36,16 +36,15 @@ function Calendar({
   showOutsideDays = false,
   fromDate,
   toDate,
+  disabled,
   ...props
 }: CalendarProps) {
   const isSelected = props.selected !== null && props.selected !== undefined;
 
-  const disabledDays = generateDisabledWeekdays(fromDate as Date, toDate as Date, [0, 6]);
-
   return (
     <DayPicker
       ISOWeek
-      disabled={disabledDays}
+      disabled={disabled}
       fromDate={fromDate}
       toDate={toDate}
       showOutsideDays={showOutsideDays}
