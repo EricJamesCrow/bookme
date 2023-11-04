@@ -17,7 +17,34 @@ interface Props {
     setEventTime: (event: boolean) => void;
 }
 
+function generateDisabledWeekdays(
+    fromDate: Date,
+    toDate: Date,
+    weekdays: number[]
+  ): Date[] {
+    const disabledDates: Date[] = [];
+    let currentDate = new Date(fromDate);
+    
+    while (currentDate <= toDate) {
+      if (weekdays.includes(currentDate.getDay())) {
+        disabledDates.push(new Date(currentDate));
+      }
+      currentDate.setDate(currentDate.getDate() + 1);
+    }
+  
+    if (weekdays.includes(toDate.getDay())) {
+      disabledDates.push(new Date(toDate));
+    }
+    
+    return disabledDates;
+  }
+
 const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime }) => {
+    const fromDate = event.periodStartDate as Date;
+    const toDate = event.periodEndDate as Date;
+    const days = event.availability?.days as number[];
+    const disabledDays = generateDisabledWeekdays(fromDate, toDate, days);
+    
     return (
     <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
         <section className={`flex flex-col md:items-start ${date ? "sm:w-full" : ""}`}>
@@ -28,9 +55,10 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime })
             <div className="flex flex-row w-full">
                 <div>
                     <div className="sm:mt-4 flex justify-center w-full">
-                        <Calendar 
-                        fromDate={event.periodStartDate as Date}
-                        toDate={event.periodEndDate as Date}
+                        <Calendar
+                        disabled={disabledDays} 
+                        fromDate={fromDate}
+                        toDate={toDate}
                         mode="single"
                         selected={date}
                         onSelect={setDate}

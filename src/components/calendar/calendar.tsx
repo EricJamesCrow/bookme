@@ -38,10 +38,9 @@ function Calendar({
   toDate,
   ...props
 }: CalendarProps) {
-  const currentDate = new Date();
   const isSelected = props.selected !== null && props.selected !== undefined;
 
-  const disabledDays = generateDisabledWeekdays(currentDate, new Date(2023, 11, 31), [0, 6]);
+  const disabledDays = generateDisabledWeekdays(fromDate as Date, toDate as Date, [0, 6]);
 
   return (
     <DayPicker
