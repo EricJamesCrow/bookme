@@ -22,7 +22,6 @@ import { getTimeForTimeZone, searchTimeZones } from "@/lib/utils/timezone-utils"
 import { TimeZoneData as areas } from "@/lib/data/timezone-data";
 
 // TODO: Make scroll area stay wherever selected item is
-// TODO: Figure out if local time zone is fetched ahead of time or if PST is default
 // TODO: error handling
 // TODO: accessibility
 

@@ -25,6 +25,7 @@ const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime, se
     const startTime = convertDateToIntegerHours(event.availability?.startTime as Date);
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date);
     const duration = event.duration as number;
+    const timeZone = event.timeZone as string;
 
     return (
     <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
@@ -42,7 +43,7 @@ const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime, se
                     <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(date)}</h3>
                     <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(date)}</h2>
                 </header>
-                <TimezoneSelect topView={true}/>
+                <TimezoneSelect topView={true} timeZone={timeZone}/>
             </section>
         </aside>
         <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''}`}>
