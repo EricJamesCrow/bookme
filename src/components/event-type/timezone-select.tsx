@@ -122,7 +122,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
                     height={9}
                     />
                 </PopoverTrigger>
-                <PopoverContent className={`w-[100vw] ${topView ? 'h-[60.5vh]' : 'h-[66vh]'} sm:w-[340px] sm:h-auto`} onOpenAutoFocus={(e) => e.preventDefault()}>
+                <PopoverContent className={`w-[100vw] ${topView ? 'h-[60.5vh] sm:hidden' : 'h-[66vh]'} sm:w-[340px] sm:h-auto`} onOpenAutoFocus={(e) => e.preventDefault()}>
                     <Input
                     className="h-10 text-base sm:text-xs text-black"
                     placeholder="Search..."
