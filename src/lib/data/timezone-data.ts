@@ -55,8 +55,8 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
     }),
     'AFRICA': [
             { label: "Cairo Time", timeZone: "Africa/Cairo" },
-            { label: "Central Africa Time", timeZone: "Africa/Harare" }, // Using Harare as a representative city for Central Africa Time
-            { label: "West Africa Time", timeZone: "Africa/Lagos" }, // Using Lagos as a representative city for West Africa Time
+            { label: "Central Africa Time", timeZone: "Africa/Harare" },
+            { label: "West Africa Time", timeZone: "Africa/Lagos" }, 
             { label: "Windhoek Time", timeZone: "Africa/Windhoek" },
         ].map(zone => {
             const times = getTimeForTimeZone(zone.timeZone);

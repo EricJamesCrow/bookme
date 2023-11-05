@@ -9,7 +9,7 @@ import { PickTimeProps } from "@/lib/types/event-type";
 
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
-import { convertDateToIntegerHours } from "@/lib/utils/timezone-utils";
+import { convertDateToIntegerHours, convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
 
 function generateDisabledWeekdays(
     fromDate: Date,
@@ -33,6 +33,13 @@ function generateDisabledWeekdays(
     return disabledDates;
   }
 
+const adjustEndTimeIfNeeded = (startTimeDecimal: number, endTimeDecimal: number): number => {
+if (endTimeDecimal < startTimeDecimal) {
+    endTimeDecimal += 24; // This assumes end time is no more than 24 hours after start time.
+}
+return endTimeDecimal;
+};
+
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
     date, 
     event, 
@@ -53,9 +60,11 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
 
     const duration = event.duration as number;
 
-    const startTime = convertDateToIntegerHours(event.availability?.startTime as Date, timeZone);
-    const endTime = convertDateToIntegerHours(event.availability?.endTime as Date, timeZone);
-    
+    const startTime = convertDateToDecimalHours(event.availability?.startTime as Date, timeZone);
+    const endTime = convertDateToDecimalHours(event.availability?.endTime as Date, timeZone);
+
+    console.log(`${timeZone} start time: ${startTime}`)
+    console.log(`end time: ${endTime}\n`)
     return (
         <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
             <section className={`flex flex-col md:items-start ${date ? "sm:w-full" : ""}`}>
