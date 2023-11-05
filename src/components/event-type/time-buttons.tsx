@@ -37,23 +37,25 @@ function decimalToHoursAndMinutes(decimalHours: number) {
 interface TimeButtonsProps {
     startHour?: number;
     endHour?: number;
+    duration?: number | undefined;
     setEventTime?: (event: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
 }
   
-  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17, setEventTime, selectedTime, setSelectedTime }) => {
+  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17, duration = 30, setEventTime, selectedTime, setSelectedTime }) => {
     const times = [];
     
     let currentTime = startHour;
+
+    const increment = duration / 60;
   
     while (currentTime < endHour) {
       const { hours, minutes } = decimalToHoursAndMinutes(currentTime);
       const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
       times.push(formattedTime);
   
-      // Increment by 30 minutes
-      currentTime += 0.5;
+      currentTime += increment;
       if (currentTime > endHour) break; // Ensure we don't go past the endHour
       currentTime = parseFloat(currentTime.toFixed(2)); // Correct rounding errors
     }

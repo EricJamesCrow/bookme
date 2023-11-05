@@ -4,7 +4,7 @@ export interface EventType {
     id: number;
     title: string;
     location: string;
-    duration?: string | null;
+    duration?: number | null;
     description?: string | null;
     periodStartDate: Date | null;
     periodEndDate: Date | null;

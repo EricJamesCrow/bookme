@@ -24,6 +24,7 @@ interface Props {
 const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime, selectedTime, setSelectedTime }) => {
     const startTime = convertDateToIntegerHours(event.availability?.startTime as Date);
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date);
+    const duration = event.duration as number;
 
     return (
     <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
@@ -49,12 +50,13 @@ const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime, se
                 <ScrollArea className="h-[50vh]">
                     <header className="text-center">
                         <h2 className="font-bold text-gray-800 text-xl mt-3">Select a Time</h2>
-                        <h2 className="w-full text-center text-gray-800 my-2 text-sm">{event.duration}</h2>
+                        <h2 className="w-full text-center text-gray-800 my-2 text-sm">{`${event.duration} min`}</h2>
                     </header>
                     <div className="p-4">
                         <TimeButtons 
                         startHour={startTime} 
                         endHour={endTime} 
+                        duration={duration}
                         setEventTime={setEventTime}
                         selectedTime={selectedTime}
                         setSelectedTime={setSelectedTime}

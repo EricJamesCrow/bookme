@@ -15,7 +15,7 @@ model EventType {
   id                              Int          @id @default(autoincrement())
   title                           String
   location                        String
-  duration                        String?       
+  duration                        Int?       
   description                     String?
   timeZone                        String?
   availabilityId                  Int?        

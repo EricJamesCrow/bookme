@@ -50,6 +50,8 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, s
 
     const startTime = convertDateToIntegerHours(event.availability?.startTime as Date);
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date);
+
+    const duration = event.duration as number;
     
     return (
     <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
@@ -85,6 +87,7 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, s
                         <TimeButtons 
                         startHour={startTime} 
                         endHour={endTime} 
+                        duration={duration}
                         setEventTime={setEventTime}
                         selectedTime={selectedTime}
                         setSelectedTime={setSelectedTime}

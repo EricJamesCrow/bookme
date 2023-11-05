@@ -47,7 +47,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
                                 width={20}
                                 height={20}
                             />
-                            <span className="text-gray-calendar-500 font-semibold">{event.duration}</span>
+                            <span className="text-gray-calendar-500 font-semibold">{`${event.duration} min`}</span>
                         </div>
                         <div className="flex items-start sm:items-center lg:items-start gap-2">
                             <Image
