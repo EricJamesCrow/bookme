@@ -18,6 +18,8 @@ interface Props {
     setEventTime: (event: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
+    is24HourFormat: boolean;
+    setIs24HourFormat: (format: boolean) => void;
 }
 
 function generateDisabledWeekdays(
@@ -42,7 +44,7 @@ function generateDisabledWeekdays(
     return disabledDates;
   }
 
-const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, selectedTime, setSelectedTime }) => {
+const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, selectedTime, setSelectedTime, is24HourFormat, setIs24HourFormat }) => {
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
@@ -74,7 +76,11 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, s
                         />
                     </div>
                     <div className="ml-3 mt-8">
-                        <TimezoneSelect timeZone={timeZone}/>
+                        <TimezoneSelect 
+                        timeZone={timeZone}
+                        is24HourFormat={is24HourFormat}
+                        setIs24HourFormat={setIs24HourFormat}
+                        />
                         <footer className="my-4 block lg:hidden">
                             <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
                         </footer>

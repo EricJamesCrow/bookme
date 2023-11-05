@@ -43,12 +43,13 @@ function findTimeZone(timeZoneToFind: string) {
 interface Props {
     topView?: boolean;
     timeZone: string;
+    is24HourFormat: boolean;
+    setIs24HourFormat: (format: boolean) => void;
 }
 
-const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone }) => {
+const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, is24HourFormat, setIs24HourFormat }) => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
-    const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
     const [zonesData, setZonesData] = useState<ZonesData>(areas);
     const userTimeZone = timeZone;
     const matchingZone = findTimeZone(userTimeZone);

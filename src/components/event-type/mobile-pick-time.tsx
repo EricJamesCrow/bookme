@@ -19,9 +19,11 @@ interface Props {
     setEventTime: (event: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
+    is24HourFormat: boolean;
+    setIs24HourFormat: (format: boolean) => void;
 }
 
-const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime, selectedTime, setSelectedTime }) => {
+const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime, selectedTime, setSelectedTime, is24HourFormat, setIs24HourFormat }) => {
     const startTime = convertDateToIntegerHours(event.availability?.startTime as Date);
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date);
     const duration = event.duration as number;
@@ -43,7 +45,12 @@ const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime, se
                     <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(date)}</h3>
                     <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(date)}</h2>
                 </header>
-                <TimezoneSelect topView={true} timeZone={timeZone}/>
+                <TimezoneSelect 
+                topView={true} 
+                timeZone={timeZone}
+                is24HourFormat={is24HourFormat}
+                setIs24HourFormat={setIs24HourFormat}
+                />
             </section>
         </aside>
         <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''}`}>
