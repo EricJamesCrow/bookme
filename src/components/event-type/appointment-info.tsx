@@ -33,39 +33,40 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
                 onClick={handleGoBack}
                 />
             </button>
-            <section className="lg:ml-1">
-                <header className="flex flex-col items-center lg:items-start mt-2 lg:mt-6">
-                    <h2 className="text-gray-calendar-500 font-semibold">{name}</h2>
-                    <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">{event.title.replace(/-/g, ' ')}</h3>
-                </header>
-                <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
-                    <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-4 lg:gap-2 mt-4 lg:mt-8">
-                        <div className="flex gap-2">
-                            <Image
-                                src="/clock.svg"
-                                alt="Clock image"
-                                width={20}
-                                height={20}
-                            />
-                            <span className="text-gray-calendar-500 font-semibold">{`${event.duration} min`}</span>
+            <div className="flex flex-col h-full justify-between lg:ml-1">
+                <section>
+                    <header className="flex flex-col items-center lg:items-start mt-2 lg:mt-6">
+                        <h2 className="text-gray-calendar-500 font-semibold">{name}</h2>
+                        <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">{event.title.replace(/-/g, ' ')}</h3>
+                    </header>
+                    <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
+                        <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-4 lg:gap-2 mt-4 lg:mt-8">
+                            <div className="flex gap-2">
+                                <Image
+                                    src="/clock.svg"
+                                    alt="Clock image"
+                                    width={20}
+                                    height={20}
+                                />
+                                <span className="text-gray-calendar-500 font-semibold">{`${event.duration} min`}</span>
+                            </div>
+                            <div className="flex items-start sm:items-center lg:items-start gap-2">
+                                <Image
+                                    src="/video.svg"
+                                    alt="Video image"
+                                    width={20}
+                                    height={20}
+                                />
+                                <span className="text-gray-calendar-500 font-semibold leading-tight">{event.location}</span>
+                            </div>
                         </div>
-                        <div className="flex items-start sm:items-center lg:items-start gap-2">
-                            <Image
-                                src="/video.svg"
-                                alt="Video image"
-                                width={20}
-                                height={20}
-                            />
-                            <span className="text-gray-calendar-500 font-semibold leading-tight">{event.location}</span>
-                        </div>
+                        <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">{event.description}</p>
                     </div>
-                    <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">{event.description}</p>
-                </div>
-                {/* TODO: Make footer use same technique for placement as SchedulingPage */}
-                <footer className="mt-[265px] hidden lg:flex">
+                </section>
+                <footer className="mb-8 -ml-1 hidden lg:block">
                     <button className="text-primary font-medium text-xs mt-20 hover:underline">Cookie Settings</button>
                 </footer>
-            </section>
+            </div>
         </aside>
     )
 }
