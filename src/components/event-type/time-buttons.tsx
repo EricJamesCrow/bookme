@@ -28,10 +28,16 @@ const TimeButton: React.FC<TimeButtonProps> = ({ time, isSelected, handleButtonC
     );
 };
 
-function decimalToHoursAndMinutes(decimalHours: number) {
+function decimalToHoursAndMinutes(decimalHours: number, is24HourFormat: boolean) {
     const hours = Math.floor(decimalHours);
     const minutes = Math.round((decimalHours - hours) * 60);
-    return { hours, minutes };
+    if (is24HourFormat) {
+      return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+    } else {
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      const twelveHour = hours % 12 || 12; // Convert 0 hours to 12 for 12AM
+      return `${twelveHour.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+    }
   }
 
 interface TimeButtonsProps {
@@ -41,9 +47,10 @@ interface TimeButtonsProps {
     setEventTime?: (event: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
+    is24HourFormat: boolean;
 }
   
-  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour, endHour, duration, setEventTime, selectedTime, setSelectedTime }) => {
+  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour, endHour, duration, setEventTime, selectedTime, setSelectedTime, is24HourFormat }) => {
     const times = [];
     
     let currentTime = startHour;
@@ -51,8 +58,7 @@ interface TimeButtonsProps {
     const increment = duration / 60;
   
     while (currentTime < endHour) {
-      const { hours, minutes } = decimalToHoursAndMinutes(currentTime);
-      const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+      const formattedTime = decimalToHoursAndMinutes(currentTime, is24HourFormat);
       times.push(formattedTime);
   
       currentTime += increment;

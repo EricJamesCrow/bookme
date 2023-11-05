@@ -98,6 +98,7 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, s
                         setEventTime={setEventTime}
                         selectedTime={selectedTime}
                         setSelectedTime={setSelectedTime}
+                        is24HourFormat={is24HourFormat}
                         />
                     </ScrollArea>
                 </section>

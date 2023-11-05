@@ -68,6 +68,7 @@ const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime, se
                         setEventTime={setEventTime}
                         selectedTime={selectedTime}
                         setSelectedTime={setSelectedTime}
+                        is24HourFormat={is24HourFormat}
                         />
                     </div>
                 </ScrollArea>
