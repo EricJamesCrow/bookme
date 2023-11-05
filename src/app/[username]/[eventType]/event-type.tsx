@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // components
 import AppointmentInfo from "@/components/event-type/appointment-info";
@@ -19,6 +19,11 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
     const [date, setDate] = useState<Date | undefined>(undefined)
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [showEventDetails, setShowEventDetails] = useState(false)
+
+    useEffect(() => {
+        setSelectedTime(null);
+    }, [date])
+
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
             <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${date && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
