@@ -5,6 +5,7 @@ export interface EventType {
     title: string;
     location: string;
     duration?: number | null;
+    timeZone?: string | null;
     description?: string | null;
     periodStartDate: Date | null;
     periodEndDate: Date | null;

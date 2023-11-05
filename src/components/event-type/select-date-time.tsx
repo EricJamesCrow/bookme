@@ -52,6 +52,7 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, s
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date);
 
     const duration = event.duration as number;
+    const timeZone = event.timeZone as string;
     
     return (
     <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
@@ -73,7 +74,7 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, s
                         />
                     </div>
                     <div className="ml-3 mt-8">
-                        <TimezoneSelect />
+                        <TimezoneSelect timeZone={timeZone}/>
                         <footer className="my-4 block lg:hidden">
                             <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
                         </footer>

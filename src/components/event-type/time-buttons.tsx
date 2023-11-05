@@ -35,15 +35,15 @@ function decimalToHoursAndMinutes(decimalHours: number) {
   }
 
 interface TimeButtonsProps {
-    startHour?: number;
-    endHour?: number;
-    duration?: number | undefined;
+    startHour: number;
+    endHour: number;
+    duration: number;
     setEventTime?: (event: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
 }
   
-  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17, duration = 30, setEventTime, selectedTime, setSelectedTime }) => {
+  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour, endHour, duration, setEventTime, selectedTime, setSelectedTime }) => {
     const times = [];
     
     let currentTime = startHour;
