@@ -43,11 +43,12 @@ function findTimeZone(timeZoneToFind: string) {
 interface Props {
     topView?: boolean;
     timeZone: string;
+    setTimeZone: (timeZone: string) => void;
     is24HourFormat: boolean;
     setIs24HourFormat: (format: boolean) => void;
 }
 
-const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, is24HourFormat, setIs24HourFormat }) => {
+const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZone, is24HourFormat, setIs24HourFormat }) => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [zonesData, setZonesData] = useState<ZonesData>(areas);
@@ -144,6 +145,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, is24HourFo
                             aria-label={`Set time zone to ${zone.label}`}
                             onClick={() => {
                                 setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
+                                setTimeZone(zone.timeZone)
                                 setOpen(false)}}
                                 key={zone.label}
                                 className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}

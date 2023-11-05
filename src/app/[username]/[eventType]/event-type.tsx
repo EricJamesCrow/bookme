@@ -18,6 +18,7 @@ interface Props {
 const EventType: React.FC<Props> = ({ name, event }) =>  {
     const [date, setDate] = useState<Date | undefined>(undefined)
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
+    const [timeZone, setTimeZone] = useState<string>(event.timeZone as string);
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
     const [showEventDetails, setShowEventDetails] = useState(false)
 
@@ -36,10 +37,12 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
                     event={event}
                     setDate={setDate} 
                     setEventTime={setShowEventDetails}
-                    selectedTime={selectedTime}
-                    setSelectedTime={setSelectedTime}
                     is24HourFormat={is24HourFormat}
                     setIs24HourFormat={setIs24HourFormat}
+                    selectedTime={selectedTime}
+                    setSelectedTime={setSelectedTime}
+                    timeZone={timeZone}
+                    setTimeZone={setTimeZone}
                     />}
 
                 {showEventDetails && 
@@ -52,10 +55,12 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
                 event={event}
                 setDate={setDate} 
                 setEventTime={setShowEventDetails}
-                selectedTime={selectedTime}
-                setSelectedTime={setSelectedTime}
                 is24HourFormat={is24HourFormat}
                 setIs24HourFormat={setIs24HourFormat}
+                selectedTime={selectedTime}
+                setSelectedTime={setSelectedTime}
+                timeZone={timeZone}
+                setTimeZone={setTimeZone}
                 />}
         </main>
     )
