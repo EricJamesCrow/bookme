@@ -26,27 +26,40 @@ const TimeButton: React.FC<TimeButtonProps> = ({ time, isSelected, handleButtonC
         </div>
     );
 };
+
+function decimalToHoursAndMinutes(decimalHours: number) {
+    const hours = Math.floor(decimalHours);
+    const minutes = Math.round((decimalHours - hours) * 60);
+    return { hours, minutes };
+  }
   
-const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17, setEventTime}) => {
-    const times: string[] = [];
+  
+  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17, setEventTime }) => {
+    const times = [];
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     
-    for (let hour = startHour; hour < endHour; hour++) {
-        for (let minute = 0; minute < 60; minute += 30) {
-            const formattedTime = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-            times.push(formattedTime);
-        }
+    let currentTime = startHour;
+  
+    while (currentTime < endHour) {
+      const { hours, minutes } = decimalToHoursAndMinutes(currentTime);
+      const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+      times.push(formattedTime);
+  
+      // Increment by 30 minutes
+      currentTime += 0.5;
+      if (currentTime > endHour) break; // Ensure we don't go past the endHour
+      currentTime = parseFloat(currentTime.toFixed(2)); // Correct rounding errors
     }
-
+  
     const handleButtonClick = (time: string) => {
-        setSelectedTime(time);
+      setSelectedTime(time);
     };
   
     return (
       <div>
-        {times.map(time => (
+        {times.map((time, index) => (
           <TimeButton 
-            key={time} 
+            key={index} // Using index as key because time strings might not be unique
             time={time} 
             isSelected={time === selectedTime}
             handleButtonClick={handleButtonClick} 
@@ -55,6 +68,7 @@ const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17, 
         ))}
       </div>
     );
-};
-
-export default TimeButtons;
+  };
+  
+  export default TimeButtons;
+  

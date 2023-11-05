@@ -2,13 +2,14 @@
 import { useState } from "react";
 
 // components
-import AppointmentInfo from "@/components/calendar/appointment-info";
-import SelectDateTime from "@/components/calendar/select-date-time";
-import MobilePickTime from "@/components/calendar/mobile-pick-time";
-import EventDetails from "@/components/calendar/event-details";
+import AppointmentInfo from "@/components/event-type/appointment-info";
+import SelectDateTime from "@/components/event-type/select-date-time";
+import MobilePickTime from "@/components/event-type/mobile-pick-time";
+import EventDetails from "@/components/event-type/event-details";
 
 // types
 import { EventType } from "@/lib/types/event-type";
+
 interface Props {
     name: string | null;
     event: EventType;
@@ -37,6 +38,7 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
             {!showEventDetails && 
             <MobilePickTime 
                 date={date} 
+                event={event}
                 setDate={setDate} 
                 setEventTime={setShowEventDetails}
                 />}

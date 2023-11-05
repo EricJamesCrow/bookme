@@ -1,5 +1,5 @@
 // components
-import { Calendar } from "@/components/calendar/calendar"
+import { Calendar } from "@/components/event-type/calendar"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import TimezoneSelect from "./timezone-select";
 import TimeButtons from "./time-buttons";
@@ -9,6 +9,7 @@ import { EventType } from "@/lib/types/event-type";
 
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
+import { convertDateToIntegerHours } from "@/lib/utils/timezone-utils";
 
 interface Props {
     date: Date | undefined;
@@ -44,6 +45,9 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime })
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
     const disabledDays = generateDisabledWeekdays(fromDate, toDate, days);
+
+    const startTime = convertDateToIntegerHours(event.availability?.startTime as Date);
+    const endTime = convertDateToIntegerHours(event.availability?.endTime as Date);
     
     return (
     <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
@@ -75,8 +79,8 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime })
                     <header className="mt-8">
                         <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(date)}`}</h3>
                     </header>
-                    <ScrollArea className="mt-4 p-4 w-full sm:h-[500px] lg:h-[555px]">
-                        <TimeButtons startHour={9} endHour={24} setEventTime={setEventTime}/>
+                    <ScrollArea className="mt-4 p-4 w-full sm:h-[500px] lg:h-[550px]">
+                        <TimeButtons startHour={startTime} endHour={endTime} setEventTime={setEventTime}/>
                     </ScrollArea>
                 </section>
             </div>

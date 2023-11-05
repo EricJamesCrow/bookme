@@ -3,10 +3,10 @@ import { useState } from "react";
 import { type NextPage } from "next";
 
 // components
-import AppointmentInfo from "@/components/calendar/appointment-info";
-import SelectDateTime from "@/components/calendar/select-date-time";
-import MobilePickTime from "@/components/calendar/mobile-pick-time";
-import EventDetails from "@/components/calendar/event-details";
+import AppointmentInfo from "@/components/event-type/appointment-info";
+import SelectDateTime from "@/components/event-type/select-date-time";
+import MobilePickTime from "@/components/event-type/mobile-pick-time";
+import EventDetails from "@/components/event-type/event-details";
 
 const CalendarPage: NextPage = () =>  {
     return null;

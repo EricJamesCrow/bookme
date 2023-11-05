@@ -5,6 +5,13 @@ import { utcToZonedTime } from 'date-fns-tz';
 // types
 import { ZonesData } from "@/lib/types/timezone-types";
 
+const convertDateToIntegerHours = (date: Date) => {
+  const hours = date.getHours();
+  const minutes = date.getMinutes();
+  const decimalHours = hours + minutes / 60;
+  return Math.floor(decimalHours);
+}
+
 const getTimeForTimeZone = (timeZone: string): { time: string, twentyFourHour: string } => {
     const now = new Date();
     const zonedTime = utcToZonedTime(now, timeZone);
@@ -35,4 +42,4 @@ const searchTimeZones = (zones: ZonesData, searchTerm: string): ZonesData => {
     }, {});
   };
 
-export { getTimeForTimeZone, searchTimeZones };
+export { convertDateToIntegerHours, getTimeForTimeZone, searchTimeZones };

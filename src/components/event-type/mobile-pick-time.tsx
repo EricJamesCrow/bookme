@@ -1,20 +1,28 @@
 import Image from 'next/image';
 
 // components
-import TimezoneSelect from '@/components/calendar/timezone-select';
+import TimezoneSelect from '@/components/event-type/timezone-select';
 import { ScrollArea } from '@/components/ui/scroll-area'
-import TimeButtons from '@/components/calendar/time-buttons';
+import TimeButtons from '@/components/event-type/time-buttons';
+
+// types
+import { EventType } from '@/lib/types/event-type';
 
 // utils
 import { formatSimpleDate, getDay } from '@/lib/utils/calendar-utils';
+import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
 
 interface Props {
     date: Date | undefined;
+    event: EventType;
     setDate: (date: Date | undefined) => void;
     setEventTime: (event: boolean) => void;
 }
 
-const MobilePickTime: React.FC<Props> = ({date, setDate, setEventTime }) => {
+const MobilePickTime: React.FC<Props> = ({date, event, setDate, setEventTime }) => {
+    const startTime = convertDateToIntegerHours(event.availability?.startTime as Date);
+    const endTime = convertDateToIntegerHours(event.availability?.endTime as Date);
+
     return (
     <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
         <aside className="relative w-full pb-4 px-4">
@@ -39,10 +47,10 @@ const MobilePickTime: React.FC<Props> = ({date, setDate, setEventTime }) => {
                 <ScrollArea className="h-[50vh]">
                     <header className="text-center">
                         <h2 className="font-bold text-gray-800 text-xl mt-3">Select a Time</h2>
-                        <h2 className="w-full text-center text-gray-800 my-2 text-sm">Duration: 30 min</h2>
+                        <h2 className="w-full text-center text-gray-800 my-2 text-sm">{event.duration}</h2>
                     </header>
                     <div className="p-4">
-                        <TimeButtons startHour={9} endHour={24} setEventTime={setEventTime}/>
+                        <TimeButtons startHour={startTime} endHour={endTime} setEventTime={setEventTime}/>
                     </div>
                 </ScrollArea>
                 <div className="ml-3">
