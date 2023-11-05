@@ -40,12 +40,19 @@ function Calendar({
   ...props
 }: CalendarProps) {
   const isSelected = props.selected !== null && props.selected !== undefined;
+  const currentDate = new Date();
+  let date: Date;
+  if (currentDate > (fromDate as Date)) {
+    date = currentDate;
+  } else {
+    date = fromDate as Date;
+  }
 
   return (
     <DayPicker
       ISOWeek
       disabled={disabled}
-      fromDate={fromDate}
+      fromDate={date}
       toDate={toDate}
       showOutsideDays={showOutsideDays}
       className={cn("p-3", className)}
