@@ -36,7 +36,7 @@ const OnboardingSettings: NextPage = () => {
                         </div>
                     </div>
                     <hr className="border-t border-[#E4E7EC] h-0"/>
-                    <TimezoneSelect timeZone={timeZone}/>
+                    {/* <TimezoneSelect timeZone={timeZone}/> */}
                 </div>
                 <div className="flex items-center justify-end mt-4">
                     <Link href="/" className="text-gray-600 mr-4">Set up later</Link>
