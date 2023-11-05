@@ -16,6 +16,8 @@ interface Props {
     event: EventType;
     setDate: (date: Date | undefined) => void;
     setEventTime: (event: boolean) => void;
+    selectedTime: string | null;
+    setSelectedTime: (time: string | null) => void;
 }
 
 function generateDisabledWeekdays(
@@ -40,7 +42,7 @@ function generateDisabledWeekdays(
     return disabledDates;
   }
 
-const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime }) => {
+const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime, selectedTime, setSelectedTime }) => {
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
@@ -80,7 +82,13 @@ const SelectDateTime: React.FC<Props> = ({ date, event, setDate, setEventTime })
                         <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(date)}`}</h3>
                     </header>
                     <ScrollArea className="mt-4 p-4 w-full sm:h-[500px] lg:h-[550px]">
-                        <TimeButtons startHour={startTime} endHour={endTime} setEventTime={setEventTime}/>
+                        <TimeButtons 
+                        startHour={startTime} 
+                        endHour={endTime} 
+                        setEventTime={setEventTime}
+                        selectedTime={selectedTime}
+                        setSelectedTime={setSelectedTime}
+                        />
                     </ScrollArea>
                 </section>
             </div>

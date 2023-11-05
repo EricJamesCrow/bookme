@@ -17,6 +17,7 @@ interface Props {
 
 const EventType: React.FC<Props> = ({ name, event }) =>  {
     const [date, setDate] = useState<Date | undefined>(undefined)
+    const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [showEventDetails, setShowEventDetails] = useState(false)
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
@@ -29,6 +30,8 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
                     event={event}
                     setDate={setDate} 
                     setEventTime={setShowEventDetails}
+                    selectedTime={selectedTime}
+                    setSelectedTime={setSelectedTime}
                     />}
 
                 {showEventDetails && 
@@ -41,6 +44,8 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
                 event={event}
                 setDate={setDate} 
                 setEventTime={setShowEventDetails}
+                selectedTime={selectedTime}
+                setSelectedTime={setSelectedTime}
                 />}
         </main>
     )

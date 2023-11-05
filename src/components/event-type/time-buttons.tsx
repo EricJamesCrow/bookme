@@ -1,8 +1,12 @@
 "use client";
 import { useState } from "react";
 
-// types
-import { TimeButtonProps, TimeButtonsProps } from "@/lib/types/time-buttons-types";
+interface TimeButtonProps {
+  time: string;
+  isSelected: boolean;
+  handleButtonClick: (time: string) => void;
+  setEventTime?: (event: boolean) => void;
+}
   
 const TimeButton: React.FC<TimeButtonProps> = ({ time, isSelected, handleButtonClick, setEventTime }) => {
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
@@ -32,11 +36,17 @@ function decimalToHoursAndMinutes(decimalHours: number) {
     const minutes = Math.round((decimalHours - hours) * 60);
     return { hours, minutes };
   }
+
+interface TimeButtonsProps {
+    startHour?: number;
+    endHour?: number;
+    setEventTime?: (event: boolean) => void;
+    selectedTime: string | null;
+    setSelectedTime: (time: string | null) => void;
+}
   
-  
-  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17, setEventTime }) => {
+  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour = 8, endHour = 17, setEventTime, selectedTime, setSelectedTime }) => {
     const times = [];
-    const [selectedTime, setSelectedTime] = useState<string | null>(null);
     
     let currentTime = startHour;
   
