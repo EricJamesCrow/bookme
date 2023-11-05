@@ -1,22 +1,31 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // components
-import AppointmentInfo from "@/components/calendar/appointment-info";
-import SelectDateTime from "@/components/calendar/select-date-time";
-import MobilePickTime from "@/components/calendar/mobile-pick-time";
-import EventDetails from "@/components/calendar/event-details";
+import AppointmentInfo from "@/components/event-type/appointment-info";
+import SelectDateTime from "@/components/event-type/select-date-time";
+import MobilePickTime from "@/components/event-type/mobile-pick-time";
+import EventDetails from "@/components/event-type/event-details";
 
 // types
-import { Event } from "@/lib/types/event-types";
+import { EventType } from "@/lib/types/event-type";
+
 interface Props {
     name: string | null;
-    event: Event;
+    event: EventType;
 }
 
 const EventType: React.FC<Props> = ({ name, event }) =>  {
     const [date, setDate] = useState<Date | undefined>(undefined)
+    const [selectedTime, setSelectedTime] = useState<string | null>(null);
+    const [timeZone, setTimeZone] = useState<string>(event.timeZone as string);
+    const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
     const [showEventDetails, setShowEventDetails] = useState(false)
+
+    useEffect(() => {
+        setSelectedTime(null);
+    }, [date])
+
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
             <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${date && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
@@ -25,8 +34,15 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
                 {!showEventDetails && 
                 <SelectDateTime 
                     date={date} 
+                    event={event}
                     setDate={setDate} 
                     setEventTime={setShowEventDetails}
+                    is24HourFormat={is24HourFormat}
+                    setIs24HourFormat={setIs24HourFormat}
+                    selectedTime={selectedTime}
+                    setSelectedTime={setSelectedTime}
+                    timeZone={timeZone}
+                    setTimeZone={setTimeZone}
                     />}
 
                 {showEventDetails && 
@@ -36,8 +52,15 @@ const EventType: React.FC<Props> = ({ name, event }) =>  {
             {!showEventDetails && 
             <MobilePickTime 
                 date={date} 
+                event={event}
                 setDate={setDate} 
                 setEventTime={setShowEventDetails}
+                is24HourFormat={is24HourFormat}
+                setIs24HourFormat={setIs24HourFormat}
+                selectedTime={selectedTime}
+                setSelectedTime={setSelectedTime}
+                timeZone={timeZone}
+                setTimeZone={setTimeZone}
                 />}
         </main>
     )

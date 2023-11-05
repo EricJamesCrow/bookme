@@ -8,9 +8,10 @@ import ChaarcoGoodJob from "/public/charco-good-job.png"
 // components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import TimezoneSelect from "@/components/calendar/timezone-select";
+import TimezoneSelect from "@/components/event-type/timezone-select";
 
 const OnboardingSettings: NextPage = () => {
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     return (
         <div className="w-full flex flex-col items-center px-6 py-20">
             <div>
@@ -35,7 +36,7 @@ const OnboardingSettings: NextPage = () => {
                         </div>
                     </div>
                     <hr className="border-t border-[#E4E7EC] h-0"/>
-                    <TimezoneSelect />
+                    {/* <TimezoneSelect timeZone={timeZone}/> */}
                 </div>
                 <div className="flex items-center justify-end mt-4">
                     <Link href="/" className="text-gray-600 mr-4">Set up later</Link>

@@ -12,12 +12,29 @@ generator client {
 }
 
 model EventType {
+  id                              Int          @id @default(autoincrement())
+  title                           String
+  location                        String
+  duration                        Int?       
+  description                     String?
+  timeZone                        String?
+  availabilityId                  Int?        
+  availability                    Availability? @relation(fields: [availabilityId], references: [id])
+  periodStartDate                 DateTime?
+  periodEndDate                   DateTime?
+  userId                          Int      
+  user                            User         @relation(fields: [userId], references: [id])
+}
+
+
+model Availability {
   id             Int          @id @default(autoincrement())
-  title          String
-  location       String
-  description    String?
-  userId         Int      
+  userId         Int          @unique
   user           User         @relation(fields: [userId], references: [id])
+  days           Int[]
+  startTime      DateTime     @db.Time
+  endTime        DateTime     @db.Time
+  eventTypes     EventType[]
 }
 
 model User {
@@ -29,6 +46,7 @@ model User {
   password       String?      // Make this nullable since OAuth users might not have a password stored
   username       String       
   eventTypes     EventType[]  @relation()
+  availability   Availability?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 }

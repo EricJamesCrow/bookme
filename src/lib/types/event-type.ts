@@ -1,0 +1,26 @@
+import { Availability } from './availability';
+
+export interface EventType {
+    id: number;
+    title: string;
+    location: string;
+    duration?: number | null;
+    timeZone?: string | null;
+    description?: string | null;
+    periodStartDate: Date | null;
+    periodEndDate: Date | null;
+    availability: Availability | null;
+}
+
+export interface PickTimeProps {
+    date: Date | undefined;
+    event: EventType;
+    setDate: (date: Date | undefined) => void;
+    setEventTime: (event: boolean) => void;
+    is24HourFormat: boolean;
+    setIs24HourFormat: (format: boolean) => void;
+    selectedTime: string | null;
+    setSelectedTime: (time: string | null) => void;
+    timeZone: string;
+    setTimeZone: (timeZone: string) => void;
+}

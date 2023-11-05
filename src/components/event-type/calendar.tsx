@@ -34,19 +34,26 @@ function Calendar({
   className,
   classNames,
   showOutsideDays = false,
+  fromDate,
+  toDate,
+  disabled,
   ...props
 }: CalendarProps) {
-  const currentDate = new Date();
   const isSelected = props.selected !== null && props.selected !== undefined;
-
-  const disabledDays = generateDisabledWeekdays(currentDate, new Date(2023, 11, 31), [0, 6]);
+  const currentDate = new Date();
+  let date: Date;
+  if (currentDate > (fromDate as Date)) {
+    date = currentDate;
+  } else {
+    date = fromDate as Date;
+  }
 
   return (
     <DayPicker
       ISOWeek
-      disabled={disabledDays}
-      fromDate={currentDate}
-      toDate={new Date(2023, 11, 31)}
+      disabled={disabled}
+      fromDate={date}
+      toDate={toDate}
       showOutsideDays={showOutsideDays}
       className={cn("p-3", className)}
       formatters={{

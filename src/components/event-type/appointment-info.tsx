@@ -2,11 +2,11 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation'
 
 // types
-import { Event } from "@/lib/types/event-types";
+import { EventType } from "@/lib/types/event-type";
 
 interface Props {
     name: string | null;
-    event: Event;
+    event: EventType;
     eventDetails: boolean;
     setEventDetails: (value: boolean) => void;
 }
@@ -47,7 +47,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
                                 width={20}
                                 height={20}
                             />
-                            <span className="text-gray-calendar-500 font-semibold">30 min</span>
+                            <span className="text-gray-calendar-500 font-semibold">{`${event.duration} min`}</span>
                         </div>
                         <div className="flex items-start sm:items-center lg:items-start gap-2">
                             <Image
