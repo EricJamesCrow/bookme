@@ -10,11 +10,11 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
         { label: "Mountain Time - US & Canada", timeZone: "America/Denver" },
         { label: "Central Time - US & Canada", timeZone: "America/Chicago" },
         { label: "Eastern Time - US & Canada", timeZone: "America/New_York" },
-        { label: "Alaska Time", timeZone: "America/Anchorage" },
-        { label: "Arizona Time", timeZone: "America/Phoenix" }, // Using Phoenix for Arizona Time
-        { label: "Yukon Time", timeZone: "America/Whitehorse" }, // Using Whitehorse for Yukon Time
-        { label: "Newfoundland Time", timeZone: "America/St_Johns" }, // Using St. Johns for Newfoundland Time
-        { label: "Hawaii Time", timeZone: "Pacific/Honolulu" },
+        { label: "Alaska Time", timeZone: "America/Anchorage" }, // Doesn't work
+        { label: "Arizona Time", timeZone: "America/Phoenix" }, 
+        { label: "Yukon Time", timeZone: "America/Whitehorse" }, 
+        { label: "Newfoundland Time", timeZone: "America/St_Johns" }, 
+        { label: "Hawaii Time", timeZone: "Pacific/Honolulu" }, // Doesn't work
     ].map(zone => {
         const times = getTimeForTimeZone(zone.timeZone);
         return {
@@ -24,15 +24,15 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
         };
     }),
     'AMERICA': [
-        { label: "Adak Time", timeZone: "America/Adak" },
+        { label: "Adak Time", timeZone: "America/Adak" }, // Doesn't work
         { label: "Buenos Aires Time", timeZone: "America/Argentina/Buenos_Aires" },
         { label: "Asuncion Time", timeZone: "America/Asuncion" },
-        { label: "Bogota, Jamaica, Lima Time", timeZone: "America/Bogota" }, // Note: This is a combined label for multiple cities sharing the same time zone.
+        { label: "Bogota, Jamaica, Lima Time", timeZone: "America/Bogota" }, 
         { label: "Campo Grande Time", timeZone: "America/Campo_Grande" },
         { label: "Caracas Time", timeZone: "America/Caracas" },
         { label: "Godthab Time", timeZone: "America/Godthab" },
-        { label: "Atlantic Time", timeZone: "America/Halifax" }, // Assuming Halifax for Atlantic Time
-        { label: "Saskatchewan", timeZone: "America/Regina" }, // Using Regina for Saskatchewan. This label combines multiple areas. 
+        { label: "Atlantic Time", timeZone: "America/Halifax" }, 
+        { label: "Saskatchewan", timeZone: "America/Regina" }, 
         { label: "Guatemala", timeZone: "America/Regina" },
         { label: "Costa Rica Time", timeZone: "America/Regina" },
         { label: "Havana Time", timeZone: "America/Havana" },
@@ -43,8 +43,8 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
         { label: "Noronha Time", timeZone: "America/Noronha" },
         { label: "Santiago Time", timeZone: "America/Santiago" },
         { label: "Santa Isabel Time", timeZone: "America/Santa_Isabel" },
-        { label: "Atlantic Standard Time", timeZone: "America/Puerto_Rico" }, // Using Puerto Rico as a representative for AST
-        { label: "Brasilia Time", timeZone: "America/Sao_Paulo" }, // Using Sao Paulo for Brasilia Time
+        { label: "Atlantic Standard Time", timeZone: "America/Puerto_Rico" }, 
+        { label: "Brasilia Time", timeZone: "America/Sao_Paulo" }, 
     ].map(zone => {
         const times = getTimeForTimeZone(zone.timeZone);
         return {
@@ -76,21 +76,21 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
             { label: "Dubai Time", timeZone: "Asia/Dubai" },
             { label: "Gaza Time", timeZone: "Asia/Gaza" },
             { label: "Irkutsk Time", timeZone: "Asia/Irkutsk" },
-            { label: "Indochina Time", timeZone: "Asia/Bangkok" }, // Using Bangkok as a representative city for Indochina Time
+            { label: "Indochina Time", timeZone: "Asia/Bangkok" }, 
             { label: "Israel Time", timeZone: "Asia/Jerusalem" },
             { label: "Kabul Time", timeZone: "Asia/Kabul" },
-            { label: "Majuro Time", timeZone: "Pacific/Majuro" },
-            { label: "Pakistan, Maldives Time", timeZone: "Asia/Karachi" }, // Using Karachi for Pakistan
+            { label: "Majuro Time", timeZone: "Pacific/Majuro" }, // Doesn't work
+            { label: "Pakistan, Maldives Time", timeZone: "Asia/Karachi" }, 
             { label: "Kathmandu Time", timeZone: "Asia/Kathmandu" },
-            { label: "India, Sri Lanka Time", timeZone: "Asia/Kolkata" }, // Using Kolkata for India Time
+            { label: "India, Sri Lanka Time", timeZone: "Asia/Kolkata" }, 
             { label: "Krasnoyarsk Time", timeZone: "Asia/Krasnoyarsk" },
             { label: "Omsk Time", timeZone: "Asia/Omsk" },
             { label: "Rangoon Time", timeZone: "Asia/Yangon" },
-            { label: "China, Singapore, Perth Time", timeZone: "Asia/Shanghai" }, // Using Shanghai for China Time
+            { label: "China, Singapore, Perth Time", timeZone: "Asia/Shanghai" }, 
             { label: "Tehran Time", timeZone: "Asia/Tehran" },
-            { label: "Japan, Korea Time", timeZone: "Asia/Tokyo" }, // Using Tokyo for Japan Time
-            { label: "Vladivostok Time", timeZone: "Asia/Vladivostok" },
-            { label: "Yakutsk Time", timeZone: "Asia/Yakutsk" },
+            { label: "Japan, Korea Time", timeZone: "Asia/Tokyo" }, // Doesn't work
+            { label: "Vladivostok Time", timeZone: "Asia/Vladivostok" }, // Doesn't work
+            { label: "Yakutsk Time", timeZone: "Asia/Yakutsk" }, // Doesn't work
             { label: "Yekaterinburg Time", timeZone: "Asia/Yekaterinburg" },
             { label: "Yerevan Time", timeZone: "Asia/Yerevan" },
         ].map(zone => {
@@ -113,13 +113,13 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
             };
         }),
     'AUSTRALIA': [
-            { label: "Adelaide Time", timeZone: "Australia/Adelaide" },
-            { label: "Brisbane Time", timeZone: "Australia/Brisbane" },
-            { label: "Darwin Time", timeZone: "Australia/Darwin" },
+            { label: "Adelaide Time", timeZone: "Australia/Adelaide" }, // doesn't work
+            { label: "Brisbane Time", timeZone: "Australia/Brisbane" }, // doesn't work
+            { label: "Darwin Time", timeZone: "Australia/Darwin" }, // doesn't work
             { label: "Eucla Time", timeZone: "Australia/Eucla" },
-            { label: "Lord Howe Time", timeZone: "Australia/Lord_Howe" },
+            { label: "Lord Howe Time", timeZone: "Australia/Lord_Howe" }, // doesn't work
             { label: "Perth Time", timeZone: "Australia/Perth" },
-            { label: "Sydney, Melbourne Time", timeZone: "Australia/Sydney" }
+            { label: "Sydney, Melbourne Time", timeZone: "Australia/Sydney" } // doesn't work
         ].map(zone => {
             const times = getTimeForTimeZone(zone.timeZone);
             return {
@@ -154,21 +154,21 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
             };
         }),
     'PACIFIC': [
-            { label: "Pacific/Apia", timeZone: "Pacific/Apia" },
-            { label: "Auckland Time", timeZone: "Pacific/Auckland" },
-            { label: "Pacific/Chatham", timeZone: "Pacific/Chatham" },
+            { label: "Pacific/Apia", timeZone: "Pacific/Apia" }, // doesn't work
+            { label: "Auckland Time", timeZone: "Pacific/Auckland" }, // doesn't work
+            { label: "Pacific/Chatham", timeZone: "Pacific/Chatham" }, // doesn't work
             { label: "Pacific/Easter", timeZone: "Pacific/Easter" },
-            { label: "Pacific/Fiji", timeZone: "Pacific/Fiji" },
+            { label: "Pacific/Fiji", timeZone: "Pacific/Fiji" }, // doesn't work
             { label: "Pacific/Gambier", timeZone: "Pacific/Gambier" },
-            { label: "Pacific/Kiritimati", timeZone: "Pacific/Kiritimati" },
-            { label: "Pacific/Majuro", timeZone: "Pacific/Majuro" },
+            { label: "Pacific/Kiritimati", timeZone: "Pacific/Kiritimati" }, // doesn't work
+            { label: "Pacific/Majuro", timeZone: "Pacific/Majuro" }, // doesn't work
             { label: "Pacific/Marquesas", timeZone: "Pacific/Marquesas" },
-            { label: "Pacific/Norfolk", timeZone: "Pacific/Norfolk" },
-            { label: "Pacific/Noumea", timeZone: "Pacific/Noumea" },
-            { label: "Pacific/Pago Pago", timeZone: "Pacific/Pago_Pago" },
+            { label: "Pacific/Norfolk", timeZone: "Pacific/Norfolk" }, // doesn't work
+            { label: "Pacific/Noumea", timeZone: "Pacific/Noumea" }, // doesn't work
+            { label: "Pacific/Pago Pago", timeZone: "Pacific/Pago_Pago" }, // doesn't work
             { label: "Pacific/Pitcairn", timeZone: "Pacific/Pitcairn" },
-            { label: "Pacific/Tarawa", timeZone: "Pacific/Tarawa" },
-            { label: "Pacific/Tongatapu", timeZone: "Pacific/Tongatapu" }
+            { label: "Pacific/Tarawa", timeZone: "Pacific/Tarawa" }, // doesn't work
+            { label: "Pacific/Tongatapu", timeZone: "Pacific/Tongatapu" } // doesn't work
         ].map(zone => {
             const times = getTimeForTimeZone(zone.timeZone);
             return {
