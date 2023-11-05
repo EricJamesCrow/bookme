@@ -64,6 +64,10 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
     }, [open]);
 
     useEffect(() => {
+        setSelectedTimeZone(findTimeZone(timeZone));
+    }, [timeZone]);
+
+    useEffect(() => {
         // ChatGPT
         const updateTimes = () => {
             // Get updated times for all zones and update state
