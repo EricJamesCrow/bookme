@@ -54,7 +54,11 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     const duration = event.duration as number;
 
     const startTime = convertDateToDecimalHours(event.availability?.startTime as Date, timeZone);
-    const endTime = convertDateToDecimalHours(event.availability?.endTime as Date, timeZone);
+    let endTime = convertDateToDecimalHours(event.availability?.endTime as Date, timeZone);
+
+    if (endTime < startTime) {
+        endTime += 24;
+    }
 
     return (
         <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>

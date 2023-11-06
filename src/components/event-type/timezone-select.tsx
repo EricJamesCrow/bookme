@@ -61,31 +61,27 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
 
     const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
 
-    const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);
-
-    useEffect(() => {
-        if (open) {
-          // workaround for getting the scroll area's ref
-          const timer = setTimeout(() => {
-            if(ref.current) {
-                const selectedElement = ref.current.querySelector(`#${CSS.escape(selectedTimeZone.timeZone.replace(/\//g, "-"))}`);
-                
-                if (selectedElement) {
-                    selectedElement.scrollIntoView({
-                        behavior: 'auto', 
-                        block: 'center',  
-                    });
-                }
-            }
-          }, 0);
-          
-          return () => clearTimeout(timer);
-        }
-      }, [open]);
-      
+    const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);  
 
     useEffect(() => {
         setSearchTerm('');
+        if (open) {
+            // workaround for getting the scroll area's ref
+            const timer = setTimeout(() => {
+              if(ref.current) {
+                  const selectedElement = ref.current.querySelector(`#${CSS.escape(selectedTimeZone.timeZone.replace(/\//g, "-"))}`);
+                  
+                  if (selectedElement) {
+                      selectedElement.scrollIntoView({
+                          behavior: 'auto', 
+                          block: 'center',  
+                      });
+                  }
+              }
+            }, 0);
+            
+            return () => clearTimeout(timer);
+          }
     }, [open]);
 
     useEffect(() => {
