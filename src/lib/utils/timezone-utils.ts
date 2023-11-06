@@ -12,6 +12,12 @@ const convertDateToIntegerHours = (date: Date, timeZone: string) => {
   return Math.floor(decimalHours);
 };
 
+const convertDateToDecimalHours = (date: Date, timeZone: string): number => {
+  const timeString = date.toLocaleTimeString('en-US', { timeZone, hour12: false, hour: '2-digit', minute: '2-digit' });
+  const [hours, minutes] = timeString.split(':').map(Number);
+  return hours + minutes / 60;
+};
+
 const getTimeForTimeZone = (timeZone: string): { time: string, twentyFourHour: string } => {
     const now = new Date();
     const zonedTime = utcToZonedTime(now, timeZone);
@@ -42,4 +48,4 @@ const searchTimeZones = (zones: ZonesData, searchTerm: string): ZonesData => {
     }, {});
   };
 
-export { convertDateToIntegerHours, getTimeForTimeZone, searchTimeZones };
+export { convertDateToIntegerHours, convertDateToDecimalHours, getTimeForTimeZone, searchTimeZones };

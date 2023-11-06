@@ -10,11 +10,11 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
         { label: "Mountain Time - US & Canada", timeZone: "America/Denver" },
         { label: "Central Time - US & Canada", timeZone: "America/Chicago" },
         { label: "Eastern Time - US & Canada", timeZone: "America/New_York" },
-        { label: "Alaska Time", timeZone: "America/Anchorage" }, // Doesn't work
+        { label: "Alaska Time", timeZone: "America/Anchorage" },
         { label: "Arizona Time", timeZone: "America/Phoenix" }, 
         { label: "Yukon Time", timeZone: "America/Whitehorse" }, 
         { label: "Newfoundland Time", timeZone: "America/St_Johns" }, 
-        { label: "Hawaii Time", timeZone: "Pacific/Honolulu" }, // Doesn't work
+        { label: "Hawaii Time", timeZone: "Pacific/Honolulu" },
     ].map(zone => {
         const times = getTimeForTimeZone(zone.timeZone);
         return {
@@ -24,7 +24,7 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
         };
     }),
     'AMERICA': [
-        { label: "Adak Time", timeZone: "America/Adak" }, // Doesn't work
+        { label: "Adak Time", timeZone: "America/Adak" }, 
         { label: "Buenos Aires Time", timeZone: "America/Argentina/Buenos_Aires" },
         { label: "Asuncion Time", timeZone: "America/Asuncion" },
         { label: "Bogota, Jamaica, Lima Time", timeZone: "America/Bogota" }, 
@@ -54,10 +54,10 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
         };
     }),
     'AFRICA': [
-            { label: "Cairo Time", timeZone: "Africa/Cairo" },
-            { label: "Central Africa Time", timeZone: "Africa/Harare" }, // Using Harare as a representative city for Central Africa Time
-            { label: "West Africa Time", timeZone: "Africa/Lagos" }, // Using Lagos as a representative city for West Africa Time
-            { label: "Windhoek Time", timeZone: "Africa/Windhoek" },
+            { label: "Cairo Time", timeZone: "Africa/Cairo" }, // Doesn't work
+            { label: "Central Africa Time", timeZone: "Africa/Harare" }, // Doesn't work
+            { label: "West Africa Time", timeZone: "Africa/Lagos" }, // Doesn't work
+            { label: "Windhoek Time", timeZone: "Africa/Windhoek" }, // Doesn't work
         ].map(zone => {
             const times = getTimeForTimeZone(zone.timeZone);
             return {

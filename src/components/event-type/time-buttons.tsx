@@ -29,16 +29,24 @@ const TimeButton: React.FC<TimeButtonProps> = ({ time, isSelected, handleButtonC
 };
 
 function decimalToHoursAndMinutes(decimalHours: number, is24HourFormat: boolean) {
-    const hours = Math.floor(decimalHours);
-    const minutes = Math.round((decimalHours - hours) * 60);
-    if (is24HourFormat) {
-      return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
-    } else {
-      const ampm = hours >= 12 ? 'PM' : 'AM';
-      const twelveHour = hours % 12 || 12; // Convert 0 hours to 12 for 12AM
-      return `${twelveHour.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')} ${ampm}`;
-    }
+  let hours = Math.floor(decimalHours);
+  const minutes = Math.round((decimalHours - hours) * 60);
+
+  // Check if the hours overflow into the next day
+  if (hours >= 24) {
+    hours -= 24; // Adjust hours to be in 0-23 range
   }
+
+  if (is24HourFormat) {
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+  } else {
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    const twelveHour = hours % 12 || 12;
+
+    return `${twelveHour.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+  }
+}
+
 
 interface TimeButtonsProps {
     startHour: number;
@@ -50,40 +58,58 @@ interface TimeButtonsProps {
     is24HourFormat: boolean;
 }
   
-  const TimeButtons: React.FC<TimeButtonsProps> = ({ startHour, endHour, duration, setEventTime, selectedTime, setSelectedTime, is24HourFormat }) => {
-    const times = [];
-    
-    let currentTime = startHour;
+const TimeButtons: React.FC<TimeButtonsProps> = ({
+  startHour, 
+  endHour, 
+  duration, 
+  setEventTime, 
+  selectedTime, 
+  setSelectedTime, 
+  is24HourFormat 
+}) => {
+  const beforeMidnight = [];
+  const afterMidnight = [];
+  
+  let currentTime = startHour;
+  const increment = duration / 60;
 
-    const increment = duration / 60;
-  
-    while (currentTime < endHour) {
-      const formattedTime = decimalToHoursAndMinutes(currentTime, is24HourFormat);
-      times.push(formattedTime);
-  
-      currentTime += increment;
-      if (currentTime > endHour) break; // Ensure we don't go past the endHour
-      currentTime = parseFloat(currentTime.toFixed(2)); // Correct rounding errors
+  while (currentTime <= endHour) {
+    const formattedTime = decimalToHoursAndMinutes(currentTime, is24HourFormat);
+    
+    // If the time is for the next day, add to the afterMidnight array
+    if (currentTime >= 24) {
+      afterMidnight.push(formattedTime);
+    } else {
+      beforeMidnight.push(formattedTime);
     }
-  
-    const handleButtonClick = (time: string) => {
-      setSelectedTime(time);
-    };
-  
-    return (
-      <div>
-        {times.map((time, index) => (
-          <TimeButton 
-            key={index} // Using index as key because time strings might not be unique
-            time={time} 
-            isSelected={time === selectedTime}
-            handleButtonClick={handleButtonClick} 
-            setEventTime={setEventTime}
-          />
-        ))}
-      </div>
-    );
+
+    currentTime += increment;
+    if (currentTime > endHour) break; // Ensure we don't go past the endHour
+    currentTime = parseFloat(currentTime.toFixed(2)); // Correct rounding errors
+  }
+
+  // Combine the times with afterMidnight times first
+  const times = [...afterMidnight, ...beforeMidnight];
+
+  const handleButtonClick = (time: string) => {
+    setSelectedTime(time);
   };
+
+  return (
+    <div>
+      {times.map((time, index) => (
+        <TimeButton 
+          key={index} // Using index as key because time strings might not be unique
+          time={time} 
+          isSelected={time === selectedTime}
+          handleButtonClick={handleButtonClick} 
+          setEventTime={setEventTime}
+        />
+      ))}
+    </div>
+  );
+};
+
   
   export default TimeButtons;
   

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // shadcn
 import {
@@ -11,6 +11,9 @@ import {
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch" 
 import { ScrollArea } from "@/components/ui/scroll-area"
+
+// radix ui
+import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area"
 
 // types
 import { ZonesData } from "@/lib/types/timezone-types";
@@ -49,6 +52,7 @@ interface Props {
 }
 
 const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZone, is24HourFormat, setIs24HourFormat }) => {
+    const ref = useRef<React.ElementRef<typeof ScrollAreaPrimitive.Root> | null>(null);
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [zonesData, setZonesData] = useState<ZonesData>(areas);
@@ -57,10 +61,27 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
 
     const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
 
-    const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);
+    const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);  
 
     useEffect(() => {
         setSearchTerm('');
+        if (open) {
+            // workaround for getting the scroll area's ref
+            const timer = setTimeout(() => {
+              if(ref.current) {
+                  const selectedElement = ref.current.querySelector(`#${CSS.escape(selectedTimeZone.timeZone.replace(/\//g, "-"))}`);
+                  
+                  if (selectedElement) {
+                      selectedElement.scrollIntoView({
+                          behavior: 'auto', 
+                          block: 'center',  
+                      });
+                  }
+              }
+            }, 0);
+            
+            return () => clearTimeout(timer);
+          }
     }, [open]);
 
     useEffect(() => {
@@ -140,12 +161,13 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
                             <label>24h</label>
                         </div>
                     </div>
-                    <ScrollArea className="h-5/6 sm:h-56 -mx-4">
+                    <ScrollArea className="h-5/6 sm:h-56 -mx-4" ref={ref}>
                         {Object.entries(zonesToDisplay).map(([area, zones]) => (
                         <div key={area}>
                             <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                             {zones.map(zone => (
                             <button
+                            id={zone.timeZone.replace(/\//g, "-")}
                             aria-label={`Set time zone to ${zone.label}`}
                             onClick={() => {
                                 setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
