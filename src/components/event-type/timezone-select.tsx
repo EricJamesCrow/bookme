@@ -67,7 +67,16 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
         if (open) {
           // workaround for getting the scroll area's ref
           const timer = setTimeout(() => {
-            console.log(ref.current);
+            if(ref.current) {
+                const selectedElement = ref.current.querySelector(`#${CSS.escape(selectedTimeZone.timeZone.replace(/\//g, "-"))}`);
+                
+                if (selectedElement) {
+                    selectedElement.scrollIntoView({
+                        behavior: 'auto', 
+                        block: 'center',  
+                    });
+                }
+            }
           }, 0);
           
           return () => clearTimeout(timer);
@@ -162,6 +171,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
                             <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                             {zones.map(zone => (
                             <button
+                            id={zone.timeZone.replace(/\//g, "-")}
                             aria-label={`Set time zone to ${zone.label}`}
                             onClick={() => {
                                 setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
