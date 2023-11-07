@@ -1,30 +1,49 @@
 import prisma from "@/lib/prisma";
 import * as bcrypt from "bcrypt";
+import { NextResponse } from "next/server";
 
-interface RequestBody {
-    email: string;
-    password: string;
-    name: string;
-}
+// validators
+import { SignupSchema } from "@/lib/validators";
 
 export async function POST(request: Request) {
-    const body:RequestBody = await request.json();
+    const body: unknown = await request.json();
+
+    const validatedBody = SignupSchema.safeParse(body);
+
+    if(!validatedBody.success) {
+        let errors = {};
+        validatedBody.error.issues.forEach((issue) => {
+            errors = {...errors, [issue.path[0]]: issue.message};
+        });
+        return NextResponse.json({errors: errors}, { status: 400 });
+    }
+
+    const { email, password, name } = validatedBody.data;
 
     try {
+        const existingUser = await prisma.user.findUnique({
+            where: { email: email.toLowerCase() },
+        });
+        
+        if (existingUser) {
+            return NextResponse.json({ errors: { email: "An account with this email already exists." } }, { status: 409 });
+        }
+
+        // TODO: this generates a username from the email, need to insure that the username is unique!
         const user = await prisma.user.create({
             data: {
-                email: body.email.toLowerCase(),
-                password: await bcrypt.hash(body.password, 10),
-                name: body.name,
-                username: body.email.split('@')[0].toLowerCase(),
+                email: email.toLowerCase(),
+                password: await bcrypt.hash(password, 10),
+                name: name,
+                username: email.split('@')[0].toLowerCase(),
                 authProvider: "CREDENTIALS",
             }
         });
 
-        const {password, ...userWithoutPass} = user;
-        return new Response(JSON.stringify(userWithoutPass));
+        const {password: _, ...userWithoutPass} = user;
+        return NextResponse.json(userWithoutPass, { status: 201 });
     } catch (error) {
-        return new Response(JSON.stringify(error));
+        return NextResponse.json({ message: 'An unexpected error occurred.' }, { status: 500 });
     }
 }
 

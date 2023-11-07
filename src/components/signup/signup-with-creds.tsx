@@ -17,7 +17,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 
 // validators
-import { signupSchema, TSignupSchema } from "@/lib/validators"
+import { SignupSchema, TSignupSchema } from "@/lib/validators"
 
 // utils
 import { passwordStrength } from "@/lib/utils/signup-utils";
@@ -30,7 +30,7 @@ interface Props {
 
 const SignupWithCreds: React.FC<Props> = ( { email } ) => {
     const form = useForm<TSignupSchema>({
-        resolver: zodResolver(signupSchema),
+        resolver: zodResolver(SignupSchema),
         defaultValues: {
             email: email,
             name: "",
@@ -44,17 +44,46 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
         const res = await fetch(USER_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(values)
+            // body: JSON.stringify(values)
+            body: JSON.stringify({
+                email: values.email,
+                name: values.name,
+                password: values.password
+            })
           });
-          if(res.ok) {
+        const data = await res.json();
+
+        if(!res.ok && data.errors) {
+            const errors = data.errors;
+            if (errors.email) {
+                form.setError("email", { 
+                    type: 'server',
+                    message: errors.email
+                 })
+            } else if (errors.name) {
+                form.setError("name", { 
+                    type: 'server',
+                    message: errors.name
+                 })
+            } else if (errors.password) {
+                form.setError("password", { 
+                    type: 'server',
+                    message: errors.password
+                 })
+            } else {
+                console.log("Internal Server Error")
+            }
+            return
+        }
+        
+        if(res.ok) {
+            const { email } = data;
             await signIn("credentials", {
-              email: email,
-              password: password,
-              callbackUrl: process.env.NEXTAUTH_URL
+                email: email,
+                password: password,
+                callbackUrl: process.env.NEXTAUTH_URL
             });
-          } else {
-              console.log(res)
-          }
+        }
     }
 
     return (

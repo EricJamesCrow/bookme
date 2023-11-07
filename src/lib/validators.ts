@@ -5,14 +5,9 @@ import { passwordStrength } from "./utils/signup-utils";
 
 const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 
-export const signupSchema = z.object({
+export const SignupSchema = z.object({
     email: z.string()
-    .email("Please enter a valid email address.")
-    .refine(async (email) => {
-        const exists = await fetch(USER_URL+`/exists?email=${email}`);
-        const { authProvider } = await exists.json();
-        return authProvider === null;
-            }, "An account with this email already exists."),
+    .email("Please enter a valid email address."),
     name: z.string().min(1, "Please enter your name."),
     password: z.string()
     .min(8, "Please enter a password with at least 8 characters.")
@@ -23,4 +18,4 @@ export const signupSchema = z.object({
     }, "Please enter a stronger password.")
 })
 
-export type TSignupSchema = z.infer<typeof signupSchema>
+export type TSignupSchema = z.infer<typeof SignupSchema>
