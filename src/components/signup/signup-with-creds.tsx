@@ -1,131 +1,114 @@
-"use client";
-import { useState } from "react";
 import { signIn } from "next-auth/react";
 
 // shadcn
-import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
+import {
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+  } from "@/components/ui/form"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+
+// validators
+import { signupSchema, TSignupSchema } from "@/lib/validators"
+
+// utils
+import { passwordStrength } from "@/lib/utils/signup-utils";
 
 const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 
 interface Props {
     email: string;
-    setEmail: (email: string) => void;
 }
 
-const SignupWithCreds: React.FC<Props> = ( { email, setEmail } ) => {
-    const [loading, setLoading] = useState<boolean>(false);
-    const [emailError, setEmailError] = useState<string>("");
-    const [nameError, setNameError] = useState<string>("");
-    const [passwordError, setPasswordError] = useState<string>("");
-    const [password, setPassword] = useState<string>("");
-    const [name, setName] = useState<string>("");
-
-    const isValidEmail = (email: string) => {
-        // Regex pattern for email validation
-        const pattern = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i;
-        return pattern.test(email);
-      };
-
-    const passwordStrength = (password: string) => {
-        let strength = 0;
-        if (password.length >= 8) strength += 25;
-        if (/[A-Z]/.test(password)) strength += 25;  // checks for uppercase letters
-        if (/[a-z]/.test(password)) strength += 25;  // checks for lowercase letters
-        if (/[0-9]/.test(password)) strength += 25;  // checks for numbers
-      
-        return strength;
-      };
-
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        if(!isValidEmail(email)) {
-          setEmailError("Please enter a valid email address.");
-          return;
-        }
-        if(name.length < 1) {
-            setNameError("Please enter your name.");
-            return;
-        }
-        if (password.length < 1) {
-            setPasswordError("Please enter a password.");
-            return;
-        } else if(password.length < 8) {
-            setPasswordError("Please enter a password with at least 8 characters.");
-            return;
-        } else if(passwordStrength(password) < 75) {
-            setPasswordError("Please enter a stronger password.");
-            return;
-        }
-        setLoading(true);
-        const exists = await fetch(USER_URL+`/exists?email=${email}`);
-        const { authProvider } = await exists.json();
-        if(authProvider === "MICROSOFT" || authProvider === "GOOGLE" || authProvider === "CREDENTIALS") {
-            setEmailError("An account with this email already exists.");
-            setLoading(false);
-            return;
-        }
-        const res = await fetch(USER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password, name })
-        });
-        if(res.ok) {
-          await signIn("credentials", {
+const SignupWithCreds: React.FC<Props> = ( { email } ) => {
+    const form = useForm<TSignupSchema>({
+        resolver: zodResolver(signupSchema),
+        defaultValues: {
             email: email,
-            password: password,
-            callbackUrl: process.env.NEXTAUTH_URL
-          });
-        } else {
-            console.log(res)
+            name: "",
+            password: ""
         }
-        setLoading(false);
-      }
+    })
+
+    const password = form.watch("password")
+
+    const onSubmit = async (values: TSignupSchema) => {
+        const res = await fetch(USER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(values)
+          });
+          if(res.ok) {
+            await signIn("credentials", {
+              email: email,
+              password: password,
+              callbackUrl: process.env.NEXTAUTH_URL
+            });
+          } else {
+              console.log(res)
+          }
+    }
 
     return (
-        <form onSubmit={handleSubmit} className="w-full max-w-[90%] my-8 flex flex-col gap-5">
-            <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="email" className="font-semibold text-sm">Enter your email to get started.</Label>
-                <Input 
-                id="email" 
-                value={email} 
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
-                {emailError && <div className="w-full flex flex-start">
-                    <p className=" text-red-500 text-xs">{emailError}</p>
-                </div>}
-            </div>
-            <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="email" className="font-semibold text-sm">Enter your full name.</Label>
-                <Input 
-                type="name" 
-                id="name" 
-                value={name} 
-                onChange={(e) => setName(e.target.value)}
-                className="h-[44px] rounded-md border border-solid transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
-                {nameError && <div className="w-full flex flex-start">
-                    <p className=" text-red-500 text-xs">{nameError}</p>
-                </div>}
-            </div>
-            <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="email" className="font-semibold text-sm">Choose a password with at least 8 characters.</Label>
-                <Input 
-                type="password" 
-                id="password" 
-                value={password} 
-                onChange={(e) => setPassword(e.target.value)}
-                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
-                {passwordError && <div className="w-full flex flex-start">
-                    <p className=" text-red-500 text-xs">{passwordError}</p>
-                </div>}
-            </div>
-            <Progress value={passwordStrength(password)} className={`h-1.5`}/>
-            <div className="flex justify-end">
-                <Button type="submit" className="rounded-3xl" disabled={loading}>Continue</Button>
-            </div>
-      </form>
+        <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="w-full max-w-[90%] my-8 flex flex-col gap-5">
+                <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                        <FormItem className="grid w-full items-center gap-1.5">
+                            <FormLabel className="font-semibold text-sm">Enter your email to get started.</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                        </FormItem>)}
+                />
+                <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                        <FormItem className="grid w-full items-center gap-1.5">
+                            <FormLabel className="font-semibold text-sm">Enter your full name.</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                className="h-[44px] rounded-md border border-solid transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                        </FormItem>)}
+                />
+                <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                        <FormItem className="grid w-full items-center gap-1.5">
+                            <FormLabel className="font-semibold text-sm">Choose a password with at least 8 characters.</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                type="password"
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                        </FormItem>)}
+                />
+                <Progress value={passwordStrength(password)} className={`h-1.5`}/>
+                <div className="flex justify-end">
+                    <Button type="submit" className="rounded-3xl" disabled={form.formState.isSubmitting}>Continue</Button>
+                </div>
+            </form>
+        </Form>
     )
 }
 
