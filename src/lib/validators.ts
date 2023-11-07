@@ -3,8 +3,6 @@ import * as z from "zod"
 // utils
 import { passwordStrength } from "./utils/signup-utils";
 
-const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
-
 export const SignupSchema = z.object({
     email: z.string()
     .email("Please enter a valid email address."),

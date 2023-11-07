@@ -43,7 +43,7 @@ export async function POST(request: Request) {
         const {password: _, ...userWithoutPass} = user;
         return NextResponse.json(userWithoutPass, { status: 201 });
     } catch (error) {
-        return NextResponse.json({ message: 'An unexpected error occurred.' }, { status: 500 });
+        return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
     }
 }
 

@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import { signIn } from "next-auth/react";
 
 // shadcn
@@ -29,6 +31,8 @@ interface Props {
 }
 
 const SignupWithCreds: React.FC<Props> = ( { email } ) => {
+    const [generalError, setGeneralError] = useState<string | null>(null);
+
     const form = useForm<TSignupSchema>({
         resolver: zodResolver(SignupSchema),
         defaultValues: {
@@ -41,49 +45,53 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
     const password = form.watch("password")
 
     const onSubmit = async (values: TSignupSchema) => {
-        const res = await fetch(USER_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            // body: JSON.stringify(values)
-            body: JSON.stringify({
-                email: values.email,
-                name: values.name,
-                password: values.password
-            })
-          });
-        const data = await res.json();
-
-        if(!res.ok && data.errors) {
-            const errors = data.errors;
-            if (errors.email) {
-                form.setError("email", { 
-                    type: 'server',
-                    message: errors.email
-                 })
-            } else if (errors.name) {
-                form.setError("name", { 
-                    type: 'server',
-                    message: errors.name
-                 })
-            } else if (errors.password) {
-                form.setError("password", { 
-                    type: 'server',
-                    message: errors.password
-                 })
-            } else {
-                console.log("Internal Server Error")
+        try {
+            const res = await fetch(USER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(values)
+              });
+            const data = await res.json();
+    
+            if(!res.ok && data.errors) {
+                if(data.errors) {
+                    const errors = data.errors;
+                    if (errors.email) {
+                        form.setError("email", { 
+                            type: 'server',
+                            message: errors.email
+                         })
+                    } else if (errors.name) {
+                        form.setError("name", { 
+                            type: 'server',
+                            message: errors.name
+                         })
+                    } else if (errors.password) {
+                        form.setError("password", { 
+                            type: 'server',
+                            message: errors.password
+                         })
+                    } else if (errors.general) {
+                        setGeneralError(errors.general);
+                    }
+                    return
+                } else {
+                    setGeneralError("An unexpected error occurred.");
+                }
             }
-            return
+    
+            if(res.ok) {
+                const { email } = data;
+                await signIn("credentials", {
+                    email: email,
+                    password: values.password,
+                    callbackUrl: process.env.NEXTAUTH_URL
+                });
+            }
+        } catch (error) {
+            setGeneralError("Unable to connect. Please check your internet connection and try again.");
         }
         
-        if(res.ok) {
-            const { email } = data;
-            await signIn("credentials", {
-                email: email,
-                password: password,
-                callbackUrl: process.env.NEXTAUTH_URL
-            });
-        }
     }
 
     return (
@@ -98,6 +106,7 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
                             <FormControl>
                                 <Input 
                                 {...field}
+                                disabled={form.formState.isSubmitting}
                                 className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
                             </FormControl>
                             <FormMessage/>
@@ -112,6 +121,7 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
                             <FormControl>
                                 <Input 
                                 {...field}
+                                disabled={form.formState.isSubmitting}
                                 className="h-[44px] rounded-md border border-solid transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
                             </FormControl>
                             <FormMessage/>
@@ -127,12 +137,14 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
                                 <Input 
                                 {...field}
                                 type="password"
+                                disabled={form.formState.isSubmitting}
                                 className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
                             </FormControl>
                             <FormMessage/>
                         </FormItem>)}
                 />
                 <Progress value={passwordStrength(password)} className={`h-1.5`}/>
+                {generalError && <p className="text-center text-red-500 text-base">{generalError}</p>}
                 <div className="flex justify-end">
                     <Button type="submit" className="rounded-3xl" disabled={form.formState.isSubmitting}>Continue</Button>
                 </div>
