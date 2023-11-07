@@ -55,7 +55,7 @@ const EventDetails: React.FC = () => {
                     <Label htmlFor="message">Please share anything that will help prepare for our meeting.</Label>
                     <Textarea id="message" className="h-28 focus-visible:ring-transparent transition duration-200 ease-in-out focus:border focus:border-primary"/>
                 </div>
-                <Button type="submit" className="sm:max-w-[136px] h-[48px] rounded-3xl">Schedule Event</Button>
+                <Button type="submit" className="sm:max-w-[136px] h-[44px] rounded-3xl">Schedule Event</Button>
             </form>
             <div className="mt-8 my-4">
                 <footer className="block lg:hidden">
