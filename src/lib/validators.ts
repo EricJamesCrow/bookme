@@ -3,10 +3,23 @@ import * as z from "zod"
 // utils
 import { passwordStrength } from "./utils/signup-utils";
 
+const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
+
 export const LoginSchema = z.object({
     email: z.string().email("Please enter a valid email address."),
     password: z.string(),
 });
+
+export const InitialSignupSchema = z.object({
+    email: z.string().email("Please enter a valid email address.")
+    .refine(async (email) => {
+        const exists = await fetch(USER_URL+`/exists?email=${email}`);
+        const { authProvider } = await exists.json();
+        return authProvider === null;
+            }, "An account with this email already exists."),
+});
+
+export type TInitialSignupSchema = z.infer<typeof InitialSignupSchema>
 
 export const SignupSchema = z.object({
     email: z.string()

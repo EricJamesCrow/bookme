@@ -1,5 +1,4 @@
 "use client";
-import React, { useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation'
 
@@ -11,13 +10,12 @@ import SignupCredsOAuth from './signup-creds-oath';
 const SignupPage: React.FC = () => {
   const searchParams = useSearchParams();
   const paramsEmail = searchParams.get('email');
-  const [email, setEmail] = useState<string>(paramsEmail as string);
   
   return (
     <div className="w-full flex flex-col items-center px-6">
       {paramsEmail && <h2 className="text-gray-900 text-lg font-medium mt-6">Sign up with BookMe for free</h2>}
       <div className={`${paramsEmail ? `mt-7` : `mt-20`} w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}>
-        {!paramsEmail ? <SignupCredsOAuth email={email} setEmail={setEmail} /> : 
+        {!paramsEmail ? <SignupCredsOAuth/> : 
         <SignupWithCreds email={paramsEmail} />
         }
       </div>

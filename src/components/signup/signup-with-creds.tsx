@@ -89,13 +89,7 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
                         password: values.password,
                         callbackUrl: process.env.NEXTAUTH_URL
                     });
-                    if(!res?.ok) {
-                        if (res?.error) {
-                            setGeneralError(res.error);
-                        }
-                    }
                 } catch (error) {
-                    console.log(error)
                     setGeneralError("Unable to connect to sign-in.");
                 }
             }
