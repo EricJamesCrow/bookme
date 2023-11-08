@@ -15,10 +15,11 @@ import {
     FormMessage,
   } from "@/components/ui/form"
 
+// react-hook-form
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 
-// validators
+// validators and types
 import { SignupSchema, TSignupSchema } from "@/lib/validators"
 
 // utils
@@ -53,7 +54,7 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
               });
             const data = await res.json();
     
-            if(!res.ok && data.errors) {
+            if(!res.ok) {
                 if(data.errors) {
                     const errors = data.errors;
                     if (errors.email) {
@@ -74,19 +75,29 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
                     } else if (errors.general) {
                         setGeneralError(errors.general);
                     }
-                    return
                 } else {
                     setGeneralError("An unexpected error occurred.");
                 }
+                return;
             }
     
             if(res.ok) {
                 const { email } = data;
-                await signIn("credentials", {
-                    email: email,
-                    password: values.password,
-                    callbackUrl: process.env.NEXTAUTH_URL
-                });
+                try {
+                    const res = await signIn("credentials", {
+                        email: email,
+                        password: values.password,
+                        callbackUrl: process.env.NEXTAUTH_URL
+                    });
+                    if(!res?.ok) {
+                        if (res?.error) {
+                            setGeneralError(res.error);
+                        }
+                    }
+                } catch (error) {
+                    console.log(error)
+                    setGeneralError("Unable to connect to sign-in.");
+                }
             }
         } catch (error) {
             setGeneralError("Unable to connect. Please check your internet connection and try again.");

@@ -3,6 +3,11 @@ import * as z from "zod"
 // utils
 import { passwordStrength } from "./utils/signup-utils";
 
+export const LoginSchema = z.object({
+    email: z.string().email("Please enter a valid email address."),
+    password: z.string(),
+});
+
 export const SignupSchema = z.object({
     email: z.string()
     .email("Please enter a valid email address."),
