@@ -26,9 +26,9 @@ const LoginPage: NextPage = () => {
       <div className={`${isGoogleUser ? `mt-7` : `mt-20`} w-full ${!email ? 'max-w-[592px]' : 'max-w-[440px]'} flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}>
         {isGoogleUser ? 
           <LoginWithGoogle /> : 
-          email ? 
+          email && provider ? 
           <LoginWithPassword email={email}/> :
-          <LoginCredsOrOAuth />
+          <LoginCredsOrOAuth email={email || ""}/>
       }
       </div>
       <LanguageSelect />

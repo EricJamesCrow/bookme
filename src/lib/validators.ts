@@ -11,6 +11,18 @@ export const InitialLoginSchema = z.object({
 
 export type TInitialLoginSchema = z.infer<typeof InitialLoginSchema>
 
+export const AppLoginSchema = z.object({
+    email: z.string()
+    .email("Please enter a valid email address.")
+    .refine(async (email) => {
+        const exists = await fetch(USER_URL+`/exists?email=${email}`);
+        const { authProvider } = await exists.json();
+        return authProvider !== null;
+            }, 'No account exists for this email.'),
+});
+
+export type TAppLoginSchema = z.infer<typeof AppLoginSchema>
+
 export const LoginSchema = z.object({
     email: z.string().email("Please enter a valid email address."),
     password: z.string(),

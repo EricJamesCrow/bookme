@@ -1,15 +1,69 @@
 import Link from "next/link"
 
 // components
-import { InputWithLabel } from '@/components/ui/input-with-label';
+import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { GoogleOAuthButton, MicrosoftOAuthButton } from '@/components/oauth-buttons';
 
-const LoginCredsOrOAuth: React.FC = () => {
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
+
+// react-hook-form
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+
+// validators and types
+import { AppLoginSchema, TAppLoginSchema} from "@/lib/validators";
+
+// hooks
+import { useCheckUser } from '@/hooks/useCheckUser';
+
+interface Props {
+  email: string;
+}
+
+const LoginCredsOrOAuth: React.FC<Props> = ({ email }) => {
+    const { checkUser } = useCheckUser();
+
+    const form = useForm<TAppLoginSchema>({
+        resolver: zodResolver(AppLoginSchema),
+        defaultValues: {
+            email: email,
+        }
+    })
+
+    const onSubmit = async (values: TAppLoginSchema) => {
+      return await checkUser(values.email);
+    }
+
     return (
         <div className="w-full max-w-[90%] my-8">
-          <InputWithLabel />
-          <Button className="w-full h-[48px] rounded-3xl my-5">Continue</Button>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="font-semibold text-sm">Email</FormLabel>
+                    <FormControl>
+                      <Input 
+                      {...field}
+                      disabled={form.formState.isSubmitting}
+                      className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                    </FormControl>
+                    <FormMessage/>
+                  </FormItem>)}
+                />
+              <Button type="submit" disabled={form.formState.isSubmitting} className="w-full h-[48px] rounded-3xl my-5">Continue</Button>
+            </form>
+          </Form>
           
           <div className="flex items-center my-3">
             <hr className="flex-grow border-b border-gray-200"></hr>

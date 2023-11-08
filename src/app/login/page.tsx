@@ -37,7 +37,7 @@ const Login: NextPage = () => {
     })
 
     const onSubmit = async (values: TInitialLoginSchema) => {
-      await checkUser(values.email);
+      return await checkUser(values.email);
     }
   
     return (
