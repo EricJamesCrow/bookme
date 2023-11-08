@@ -5,6 +5,12 @@ import { passwordStrength } from "./utils/signup-utils";
 
 const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 
+export const InitialLoginSchema = z.object({
+    email: z.string().email("Please enter a valid email address.")
+});
+
+export type TInitialLoginSchema = z.infer<typeof InitialLoginSchema>
+
 export const LoginSchema = z.object({
     email: z.string().email("Please enter a valid email address."),
     password: z.string(),
