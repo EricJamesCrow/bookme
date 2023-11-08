@@ -3,6 +3,8 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import prisma from "@/lib/prisma";
 
+const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/login`
+
 export const authConfig: AuthOptions = {
     providers: [
       CredentialsProvider({
@@ -11,22 +13,27 @@ export const authConfig: AuthOptions = {
           email: { label: "email", type: "text", placeholder: "test@gmail.com" },
           password: { label: "Password", type: "password" }
         },
-        async authorize(credentials, req) {
-          const res = await fetch(`${process.env.NEXTAUTH_URL}/api/login`, {
-            method: "POST",
-            body: JSON.stringify({
-              email: credentials?.email,
-              password: credentials?.password
-            }),
-            headers: { "Content-Type": "application/json" }
-          })
+        async authorize(credentials) {
+            const res = await fetch(LOGIN_URL, {
+              method: "POST",
+              body: JSON.stringify({
+                email: credentials?.email,
+                password: credentials?.password
+              }),
+              headers: { "Content-Type": "application/json" }
+            })
 
-          const user = await res.json()
-          if (res.ok) {
-            return user
-          } else {
-            throw new Error(user.error || "Invalid username or password");
-          }
+            const user = await res.json()
+
+            if (res.ok) {
+              return user
+            } else {
+              if(user.errors) {
+                const errors = user.errors;
+                return new Error(errors.email || errors.password || errors.general);
+              }
+              return new Error("An unexpected error occurred during sign-in.");
+            }
         }
       }),
       GoogleProvider({

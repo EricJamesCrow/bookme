@@ -10,9 +10,9 @@ export const useCheckUser = () => {
         const { authProvider, email: userEmail } = await res.json();
         if (authProvider) {
           if (authProvider === 'GOOGLE') router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${userEmail}&provider=${authProvider}`)
-          else router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${email}`);
+          else router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${email}&provider=${authProvider}`);
         } else {
-          router.push(`${process.env.NEXTAUTH_URL}/app/signup?email=${email}`);
+          router.push(`${process.env.NEXTAUTH_URL}/app/login?email=${email}`);
         }
     }
 

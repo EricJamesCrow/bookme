@@ -6,13 +6,15 @@ import { TagInput } from 'evergreen-ui'
 interface Props {
     selected: string[];
     setSelected: (value: string[]) => void;
+    disabled: boolean;
 
 }
 
-const CustomTagInput: React.FC<Props> = ({ selected, setSelected }) => {
-    const [isFocused, setIsFocused] = useState<boolean>(false);
+const CustomTagInput: React.FC<Props> = ({ selected, setSelected, disabled }) => {
+    const [isFocused, setIsFocused] = useState(false);
     return (
         <TagInput
+        disabled={disabled}
         height={44}
         className="focus:border-bg-primary"
         onFocus={() => setIsFocused(true)}
