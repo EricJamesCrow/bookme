@@ -1,7 +1,7 @@
 import * as z from "zod"
 
 // utils
-import { passwordStrength } from "./utils/signup-utils";
+import { passwordStrength } from "../utils/signup-utils";
 
 const USER_URL = `${process.env.NEXTAUTH_URL}/api/user`;
 

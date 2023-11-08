@@ -19,7 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 
 // validators and types
-import { AppLoginSchema, TAppLoginSchema} from "@/lib/validators";
+import { AppLoginSchema, TAppLoginSchema} from "@/lib/validators/auth";
 
 // hooks
 import { useCheckUser } from '@/hooks/useCheckUser';

@@ -3,7 +3,7 @@ import * as bcrypt from "bcrypt";
 import { NextResponse } from "next/server";
 
 // validators
-import { SignupSchema } from "@/lib/validators";
+import { SignupSchema } from "@/lib/validators/auth";
 
 export async function POST(request: Request) {
     const body: unknown = await request.json();

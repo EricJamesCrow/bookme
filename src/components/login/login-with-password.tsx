@@ -19,7 +19,7 @@ import { useForm } from "react-hook-form"
 
 
 // validators and types
-import { LoginPasswordSchema, TLoginPasswordSchema } from "@/lib/validators";
+import { LoginPasswordSchema, TLoginPasswordSchema } from "@/lib/validators/auth";
 
 interface Props {
     email: string;

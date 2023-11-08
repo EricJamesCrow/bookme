@@ -24,7 +24,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 
 // validators and types
-import { InitialLoginSchema, TInitialLoginSchema } from "@/lib/validators";
+import { InitialLoginSchema, TInitialLoginSchema } from "@/lib/validators/auth";
 
 const Login: NextPage = () => {
     const { checkUser } = useCheckUser();

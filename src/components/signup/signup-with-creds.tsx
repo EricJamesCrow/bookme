@@ -20,7 +20,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 
 // validators and types
-import { SignupSchema, TSignupSchema } from "@/lib/validators"
+import { SignupSchema, TSignupSchema } from "@/lib/validators/auth"
 
 // utils
 import { passwordStrength } from "@/lib/utils/signup-utils";

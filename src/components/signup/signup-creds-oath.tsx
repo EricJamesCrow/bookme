@@ -22,7 +22,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 
 // validators and types
-import { InitialSignupSchema, TInitialSignupSchema } from "@/lib/validators";
+import { InitialSignupSchema, TInitialSignupSchema } from "@/lib/validators/auth";
 
 const SignupCredsOAuth: React.FC = () => {
     const router = useRouter();

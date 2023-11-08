@@ -4,7 +4,7 @@ import * as bcrypt from "bcrypt";
 import { NextResponse } from "next/server";
 
 // validators
-import { LoginSchema } from "@/lib/validators";
+import { LoginSchema } from "@/lib/validators/auth";
 
 export async function POST(request: Request) {
     const body: unknown = await request.json();
