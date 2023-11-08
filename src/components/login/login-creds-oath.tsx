@@ -20,10 +20,10 @@ const LoginCredsOrOAuth: React.FC = () => {
           <GoogleOAuthButton>Sign in with Google</GoogleOAuthButton>
           <MicrosoftOAuthButton>Sign in with Microsoft</MicrosoftOAuthButton>
 
-        <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
-          <p className="text-gray-600">Don&apos;t have an account?</p>
-          <Link href="/app/signup" className="text-primary hover:text-primary-200">Sign Up</Link>
-        </div>
+          <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
+            <p className="text-gray-600">Don&apos;t have an account?</p>
+            <Link href="/app/signup" className="text-primary hover:text-primary-200">Sign Up</Link>
+          </div>
 
         </div>
     )

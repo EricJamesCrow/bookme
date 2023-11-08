@@ -16,6 +16,12 @@ export const LoginSchema = z.object({
     password: z.string(),
 });
 
+export const LoginPasswordSchema = z.object({
+    password: z.string()
+});
+
+export type TLoginPasswordSchema = z.infer<typeof LoginPasswordSchema>
+
 export const InitialSignupSchema = z.object({
     email: z.string().email("Please enter a valid email address.")
     .refine(async (email) => {
