@@ -1,0 +1,52 @@
+import prisma from "@/lib/prisma";
+import { NextResponse } from "next/server";
+
+// validators 
+import { EventTypesSchema } from "@/lib/validators/event-types";
+
+export async function POST(request: Request) {
+    const body: unknown = await request.json();
+
+    const validatedBody = EventTypesSchema.safeParse(body);
+
+    if(!validatedBody.success) {
+        let errors = {};
+        validatedBody.error.issues.forEach((issue) => {
+            errors = {...errors, [issue.path[0]]: issue.message};
+        });
+        return NextResponse.json({errors: errors}, { status: 400 });
+    }
+
+    const { 
+        title, 
+        location, 
+        duration, 
+        description, 
+        timeZone, 
+        availabilityId, 
+        periodStartDate, 
+        periodEndDate, 
+        userId 
+    } = validatedBody.data;
+
+    try {
+        const eventType = await prisma.eventType.create({
+            data: {
+                title,
+                location,
+                duration,
+                description,
+                timeZone,
+                availabilityId,
+                periodStartDate,
+                periodEndDate,
+                userId,
+            }
+        })
+
+        return NextResponse.json(eventType, { status: 201 });
+    } catch (error) {
+        return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
+    }
+
+}

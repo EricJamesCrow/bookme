@@ -1,6 +1,6 @@
 import * as z from "zod"
 
-export const EventDetailsSchema = z.object({
+export const BookingSchema = z.object({
     name: z.string().min(1, "Please enter your name."),
     email: z.string()
     .email("Please enter a valid email address."),
@@ -16,4 +16,4 @@ export const EventDetailsSchema = z.object({
       }, "Each email address must be unique."),
 });
 
-export type TEventDetailsSchema = z.infer<typeof EventDetailsSchema>
+export type TBookingSchema = z.infer<typeof BookingSchema>
