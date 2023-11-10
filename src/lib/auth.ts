@@ -2,6 +2,7 @@ import { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import prisma from "@/lib/prisma";
+import { AuthProvider } from "@prisma/client";
 
 const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/login`
 
@@ -41,7 +42,7 @@ export const authConfig: AuthOptions = {
         clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
         authorization: {
           params: {
-            scope: "openid email https://www.googleapis.com/auth/calendar",
+            scope: "openid email profile https://www.googleapis.com/auth/calendar",
             prompt: "consent",
             access_type: "offline",
             response_type: "code"
@@ -50,56 +51,59 @@ export const authConfig: AuthOptions = {
       })
     ],
     callbacks: {
-      async jwt({token, user, account, profile}) {
-        if(user) {
-          const existingUser = await prisma.user.findUnique({
+      async jwt({token, account}) {
+        console.log(account)
+        if(account) {
+          let user;
+          user = await prisma.user.findUnique({
             where: {
-              email: user.email as string,
+              email: token.email as string,
             }
           });
 
-          if(!existingUser) {
-            let newUser;
-            switch(account?.provider) {
-              case "google":
-                newUser = await prisma.user.create({
-                  data: {
-                    email: user.email as string,
-                    username: user.email?.split('@')[0].toLowerCase() as string,
-                    authProvider: "GOOGLE",
-                    providerId: profile?.sub,
-                  }
-                });
-                break;
-              case "microsoft":
-                // TODO: ensure providerId is correct for Microsoft
-                newUser = await prisma.user.create({
-                  data: {
-                    email: user.email as string,
-                    username: user.email?.split('@')[0].toLowerCase() as string,
-                    authProvider: "MICROSOFT",
-                    providerId: profile?.sub,
-                  }
-                });
-                break;
-              default:
-                throw new Error("Invalid provider");
-            }
-            token.id = newUser.id;
-            token.email = newUser.email;
-            token.providerId = newUser.providerId;
-            token.authProvider = newUser.authProvider;
-            console.log("Created new user" + token)
-          } else {
-            token.id = existingUser.id;
-            token.email = existingUser.email;
-            token.providerId = existingUser.providerId;
-            token.authProvider = existingUser.authProvider;
-            console.log("Found existing user" + token)
+          if(!user) {
+            user = await prisma.user.create({
+              data: {
+                name: token.name as string,
+                email: token.email as string,
+                username: token.email?.split('@')[0].toLowerCase() as string,
+                authProvider: account.provider.toUpperCase() as AuthProvider,
+                providerId: token.email as string,
+              }
+            });
+            token.id = user.id;
+            token.email = user.email;
+            token.providerId = user.providerId;
+            token.authProvider = user.authProvider;
           }
+
+          await prisma.credential.upsert({
+            where: {
+              userId: user.id,
+            },
+            create: {
+              type: account.provider.toUpperCase(), 
+              key: {
+                accessToken: account.access_token,
+                refreshToken: account.refresh_token,
+                accessTokenExpires: account.expires_at, 
+                scope: account.scope,
+                tokenType: account.token_type,
+                idToken: account.id_token,
+              },
+              userId: user.id,
+            },
+            update: {
+              key: {
+                accessToken: account.access_token,
+                refreshToken: account.refresh_token,
+                accessTokenExpires: account.expires_at,
+              },
+            },
+          });
       }
 
-        return {...token, ...user};
+        return token;
       },
 
       async session({session, token}) {

@@ -11,12 +11,32 @@ generator client {
   provider = "prisma-client-js"
 }
 
+model Availability {
+  id             Int          @id @default(autoincrement())
+  userId         Int          @unique
+  user           User         @relation(fields: [userId], references: [id])
+  days           Int[]
+  startTime      DateTime     @db.Time
+  endTime        DateTime     @db.Time
+  eventTypes     EventType[]
+}
+
 model Booking {
   id             Int          @id @default(autoincrement())
   name           String
   email          String
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
+}
+
+model Credential {
+  id          Int      @id @default(autoincrement())
+  type        String
+  key         Json
+  userId      Int      @unique
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model EventType {
@@ -34,17 +54,6 @@ model EventType {
   user                            User         @relation(fields: [userId], references: [id])
 }
 
-
-model Availability {
-  id             Int          @id @default(autoincrement())
-  userId         Int          @unique
-  user           User         @relation(fields: [userId], references: [id])
-  days           Int[]
-  startTime      DateTime     @db.Time
-  endTime        DateTime     @db.Time
-  eventTypes     EventType[]
-}
-
 model User {
   id             Int          @id @default(autoincrement())
   authProvider   AuthProvider
@@ -54,6 +63,7 @@ model User {
   password       String?      // Make this nullable since OAuth users might not have a password stored
   username       String       
   eventTypes     EventType[]  @relation()
+  credentials    Credential[]
   availability   Availability?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
