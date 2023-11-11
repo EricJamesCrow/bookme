@@ -6,6 +6,7 @@ import EventType from "./event-type";
 
 // types
 import { EventType as Event } from "@/lib/types/event-type";
+import { Unavailability } from "@/lib/types/unavailability";
 
 // export const dynamic = "force-dynamic"
 
@@ -46,9 +47,18 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
                   startTime: true,
                   endTime: true,
                 }
-              }
+              },
             },
-          }
+          },
+          unavailability: {
+            select: {
+              id: true,
+              eventId: true,
+              startTime: true,
+              endTime: true,
+              timeZone: true
+            }
+          },
         },
       });
     
@@ -58,8 +68,10 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
     
       if (!selectedEventType) return notFound();
 
+      const unavailableTimes = user.unavailability as Unavailability[];
+
     return (
-        <EventType name={user.name} event={selectedEventType}/>
+        <EventType name={user.name} event={selectedEventType} unavailableTimes={unavailableTimes}/>
     )
 }
 

@@ -9,18 +9,22 @@ import EventDetails from "@/components/event-type/event-details";
 
 // types
 import { EventType } from "@/lib/types/event-type";
+import { Unavailability } from "@/lib/types/unavailability";
 
 interface Props {
     name: string | null;
     event: EventType;
+    unavailableTimes: Unavailability[];
 }
 
-const EventType: React.FC<Props> = ({ name, event }) =>  {
+const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const [date, setDate] = useState<Date | undefined>(undefined)
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [timeZone, setTimeZone] = useState<string>(event.timeZone as string);
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
     const [showEventDetails, setShowEventDetails] = useState(false)
+
+    console.log(unavailableTimes)
 
     useEffect(() => {
         setSelectedTime(null);

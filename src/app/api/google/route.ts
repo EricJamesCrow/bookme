@@ -15,6 +15,14 @@ interface KeyJson {
     idToken: string;
 }
 
+interface Unavailability {
+    eventId: string;
+    startTime: string;
+    endTime: string;
+    timeZone: string;
+    userId: number;
+}
+
 export async function POST(request: Request) {
     const body: RequestBody = await request.json();
     const { userId } = body;
@@ -40,7 +48,27 @@ export async function POST(request: Request) {
             singleEvents: true,
             orderBy: 'startTime',
           });
-        console.log(events)
+        
+        if(events.data.items && events.data.items.length > 0) {
+            const unavailabilities: Unavailability[] = [];
+            events.data.items.forEach((event) => {
+                if(event.status === 'confirmed') {
+                    unavailabilities.push({
+                        eventId: event.id as string,
+                        startTime: event.start?.dateTime as string,
+                        endTime: event.end?.dateTime as string,
+                        timeZone: event.start?.timeZone as string,
+                        userId: userId,
+                    });
+                }
+            });
+    
+            await prisma.unavailability.createMany({
+                data: unavailabilities,
+                skipDuplicates: true,
+            });
+        }
+
         return NextResponse.json(events.data.items, { status: 200 });
     } catch (error) {
         // console.error('Google Calendar API error:', error);

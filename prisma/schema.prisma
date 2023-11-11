@@ -54,6 +54,16 @@ model EventType {
   user                            User         @relation(fields: [userId], references: [id])
 }
 
+model Unavailability {
+  id          Int      @id @default(autoincrement())
+  eventId     String
+  startTime   DateTime
+  endTime     DateTime
+  timeZone    String
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+}
+
 model User {
   id             Int          @id @default(autoincrement())
   authProvider   AuthProvider
@@ -65,6 +75,7 @@ model User {
   eventTypes     EventType[]  @relation()
   credentials    Credential[]
   availability   Availability?
+  unavailability  Unavailability[]
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 }
