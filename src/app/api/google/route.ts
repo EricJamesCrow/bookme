@@ -36,9 +36,17 @@ export async function POST(request: Request) {
     const key = credentials?.key as unknown as KeyJson;
 
     try {
-        const auth = new google.auth.OAuth2();
-        auth.setCredentials({ access_token: key.accessToken });
-    
+        const auth = new google.auth.OAuth2(
+            process.env.GOOGLE_CLIENT_ID,
+            process.env.GOOGLE_CLIENT_SECRET,
+            process.env.NEXTAUTH_URL);
+        
+        auth.setCredentials({ 
+            access_token: key.accessToken, 
+            refresh_token: key.refreshToken, 
+            expiry_date: key.accessTokenExpires 
+        });
+
         const calendar = google.calendar({ version: 'v3', auth });
     
         const events = await calendar.events.list({
@@ -48,6 +56,21 @@ export async function POST(request: Request) {
             singleEvents: true,
             orderBy: 'startTime',
           });
+
+        const currentTokens = auth.credentials;
+        if (currentTokens.access_token !== key.accessToken) {
+            await prisma.credential.update({
+                where: { userId: userId },
+                data: { 
+                    key: {
+                        ...key,
+                        accessToken: currentTokens.access_token,
+                        accessTokenExpires: currentTokens.expiry_date,
+                        refreshToken: currentTokens.refresh_token || key.refreshToken,
+                    },
+                },
+            });
+        }
         
         if(events.data.items && events.data.items.length > 0) {
             const unavailabilities: Unavailability[] = [];
@@ -71,9 +94,8 @@ export async function POST(request: Request) {
 
         return NextResponse.json(events.data.items, { status: 200 });
     } catch (error) {
-        // console.error('Google Calendar API error:', error);
-        return NextResponse.json(error, { status: 500 });
-        // return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
+        console.error('Google Calendar API error:', error);
+        return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
     }
 
 }
