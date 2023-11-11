@@ -1,3 +1,6 @@
+// types
+import { Unavailability } from "@/lib/types/unavailability";
+
 interface TimeButtonProps {
   time: string;
   isSelected: boolean;
@@ -56,6 +59,9 @@ interface TimeButtonsProps {
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
     is24HourFormat: boolean;
+    date: Date | undefined;
+    timeZone: string;
+    unavailableTimes: Unavailability[];
 }
   
 const TimeButtons: React.FC<TimeButtonsProps> = ({
@@ -65,8 +71,20 @@ const TimeButtons: React.FC<TimeButtonsProps> = ({
   setEventTime, 
   selectedTime, 
   setSelectedTime, 
-  is24HourFormat 
+  is24HourFormat,
+  date,
+  unavailableTimes
 }) => {
+  
+  const doesOverlapWithUnavailability = (timeSlot: string) => {
+    const timeSlotDateTime = new Date(`${date?.toISOString().split('T')[0]}T${timeSlot}`);
+    return unavailableTimes.some(unavailable => {
+      const start = new Date(unavailable.startTime);
+      const end = new Date(unavailable.endTime);
+      return timeSlotDateTime >= start && timeSlotDateTime < end;
+    });
+  };
+
   const beforeMidnight = [];
   const afterMidnight = [];
   
@@ -75,12 +93,13 @@ const TimeButtons: React.FC<TimeButtonsProps> = ({
 
   while (currentTime <= endHour) {
     const formattedTime = decimalToHoursAndMinutes(currentTime, is24HourFormat);
-    
-    // If the time is for the next day, add to the afterMidnight array
-    if (currentTime >= 24) {
-      afterMidnight.push(formattedTime);
-    } else {
-      beforeMidnight.push(formattedTime);
+
+    if (!doesOverlapWithUnavailability(formattedTime)) {
+      if (currentTime >= 24) {
+        afterMidnight.push(formattedTime);
+      } else {
+        beforeMidnight.push(formattedTime);
+      }
     }
 
     currentTime += increment;

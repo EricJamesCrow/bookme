@@ -43,7 +43,8 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     selectedTime, 
     setSelectedTime, 
     timeZone, 
-    setTimeZone
+    setTimeZone,
+    unavailableTimes
     }) => {
     
     const fromDate = event.periodStartDate as Date;
@@ -104,6 +105,9 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
                             is24HourFormat={is24HourFormat}
+                            date={date}
+                            timeZone={timeZone}
+                            unavailableTimes={unavailableTimes}
                             />
                         </ScrollArea>
                     </section>

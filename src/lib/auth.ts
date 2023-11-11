@@ -52,7 +52,6 @@ export const authConfig: AuthOptions = {
     ],
     callbacks: {
       async jwt({token, account}) {
-        console.log(account)
         if(account) {
           let user;
           user = await prisma.user.findUnique({

@@ -24,8 +24,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const [is24HourFormat, setIs24HourFormat] = useState<boolean>(false);
     const [showEventDetails, setShowEventDetails] = useState(false)
 
-    console.log(unavailableTimes)
-
     useEffect(() => {
         setSelectedTime(null);
     }, [date])
@@ -47,6 +45,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     setSelectedTime={setSelectedTime}
                     timeZone={timeZone}
                     setTimeZone={setTimeZone}
+                    unavailableTimes={unavailableTimes}
                     />}
 
                 {showEventDetails && 
@@ -65,6 +64,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 setSelectedTime={setSelectedTime}
                 timeZone={timeZone}
                 setTimeZone={setTimeZone}
+                unavailableTimes={unavailableTimes}
                 />}
         </main>
     )
