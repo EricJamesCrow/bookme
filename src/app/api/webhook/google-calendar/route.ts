@@ -11,6 +11,14 @@ interface KeyJson {
     idToken: string;
 }
 
+interface Unavailability {
+    eventId: string;
+    startTime: string;
+    endTime: string;
+    timeZone: string;
+    userId: number;
+}
+
 export async function POST(request: Request) {
     try {
         const channelId = request.headers.get('x-goog-channel-id');
@@ -34,6 +42,8 @@ export async function POST(request: Request) {
                 userId: webhook?.userId,
             }
         });
+
+        const userId = webhook?.userId as number;
     
         const key = credentials?.key as unknown as KeyJson;
 
@@ -50,11 +60,52 @@ export async function POST(request: Request) {
 
         const calendar = google.calendar({ version: 'v3', auth });
 
-        const eventDetailsResponse = await calendar.events.get({
+        const events = await calendar.events.list({
             calendarId: 'primary',
-            eventId: resourceId as string,
-        });
-        console.log(eventDetailsResponse.data);
+            timeMin: new Date().toISOString(),
+            maxResults: 10,
+            singleEvents: true,
+            orderBy: 'startTime',
+          });
+
+        const currentTokens = auth.credentials;
+        if (currentTokens.access_token !== key.accessToken) {
+            await prisma.credential.update({
+                where: { userId: userId },
+                data: { 
+                    key: {
+                        ...key,
+                        accessToken: currentTokens.access_token,
+                        accessTokenExpires: currentTokens.expiry_date,
+                        refreshToken: currentTokens.refresh_token || key.refreshToken,
+                    },
+                },
+            });
+        }
+        
+        // need to add in logic for when events are deleted
+        if(events.data.items && events.data.items.length > 0) {
+            for (const event of events.data.items) {
+                if (event.status === 'confirmed') {
+                    await prisma.unavailability.upsert({
+                        where: { eventId: event.id as string},
+                        update: {
+                            startTime: event.start?.dateTime as string,
+                            endTime: event.end?.dateTime as string,
+                            timeZone: event.start?.timeZone as string,
+                            userId: userId,
+                        },
+                        create: {
+                            eventId: event.id as string,
+                            startTime: event.start?.dateTime as string,
+                            endTime: event.end?.dateTime as string,
+                            timeZone: event.start?.timeZone as string,
+                            userId: userId,
+                        },
+                    });
+                }
+            }
+        }
         
 
         return NextResponse.json({success: true});

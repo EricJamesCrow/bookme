@@ -56,7 +56,7 @@ model EventType {
 
 model Unavailability {
   id          Int      @id @default(autoincrement())
-  eventId     String
+  eventId     String   @unique
   startTime   DateTime
   endTime     DateTime
   timeZone    String
