@@ -57,7 +57,8 @@ export async function POST(request: Request) {
             requestBody: {
                 id: webhookId,
                 type: 'web_hook',
-                address: 'https://dd6e-67-170-200-235.ngrok-free.app/api/webhook/google-calendar',
+                address: 'https://68c2-67-170-200-235.ngrok-free.app/api/webhook/google-calendar',
+                token: process.env.GOOGLE_WEBHOOK_TOKEN,
             }
         });
 

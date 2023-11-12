@@ -21,12 +21,11 @@ interface Unavailability {
 
 export async function POST(request: Request) {
     try {
-        const channelId = request.headers.get('x-goog-channel-id');
-        const resourceId = request.headers.get('x-goog-resource-id');
-        const resourceState = request.headers.get('x-goog-resource-state');
-        const resourceUri = request.headers.get('x-goog-resource-uri');
         const token = request.headers.get('x-goog-channel-token');
-        const expiration = request.headers.get('x-goog-channel-expiration');
+        if(token !== process.env.GOOGLE_WEBHOOK_TOKEN) {
+            return NextResponse.json({success: false});
+        }
+        const channelId = request.headers.get('x-goog-channel-id');
 
         const webhook = await prisma.webhook.findUnique({
             where: {
@@ -106,6 +105,8 @@ export async function POST(request: Request) {
                 }
             }
         }
+
+        console.log('triggered')
         
 
         return NextResponse.json({success: true});
