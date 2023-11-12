@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { google } from 'googleapis';
+import { v4 as uuidv4 } from 'uuid';
 
 interface RequestBody {
     userId: number;
@@ -48,7 +49,27 @@ export async function POST(request: Request) {
         });
 
         const calendar = google.calendar({ version: 'v3', auth });
-    
+
+        const webhookId = uuidv4();
+
+        const channel = await calendar.events.watch({
+            calendarId: 'primary',
+            requestBody: {
+                id: webhookId,
+                type: 'web_hook',
+                address: 'https://dd6e-67-170-200-235.ngrok-free.app/api/webhook/google-calendar',
+            }
+        });
+
+        const webhook = await prisma.webhook.create({
+            data: {
+                id: webhookId,
+                userId: userId,
+                resourceId: channel.data.resourceId as string,
+                expiration: channel.data.expiration as string,
+            }
+        });
+        
         const events = await calendar.events.list({
             calendarId: 'primary',
             timeMin: new Date().toISOString(),

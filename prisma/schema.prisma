@@ -75,7 +75,18 @@ model User {
   eventTypes     EventType[]  @relation()
   credentials    Credential[]
   availability   Availability?
-  unavailability  Unavailability[]
+  unavailability Unavailability[]
+  webhooks       Webhook[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Webhook {
+  id             String          @id @unique
+  resourceId     String
+  expiration     String
+  userId         Int
+  user           User         @relation(fields: [userId], references: [id])
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 }
