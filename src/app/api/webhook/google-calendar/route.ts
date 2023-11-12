@@ -11,14 +11,6 @@ interface KeyJson {
     idToken: string;
 }
 
-interface Unavailability {
-    eventId: string;
-    startTime: string;
-    endTime: string;
-    timeZone: string;
-    userId: number;
-}
-
 export async function POST(request: Request) {
     try {
         const token = request.headers.get('x-goog-channel-token');
@@ -61,12 +53,10 @@ export async function POST(request: Request) {
 
         const events = await calendar.events.list({
             calendarId: 'primary',
-            timeMin: new Date().toISOString(),
-            maxResults: 10,
-            singleEvents: true,
-            orderBy: 'startTime',
+            syncToken: webhook?.syncToken as string,
           });
-
+        
+        // refresh access token if needed
         const currentTokens = auth.credentials;
         if (currentTokens.access_token !== key.accessToken) {
             await prisma.credential.update({
@@ -81,6 +71,14 @@ export async function POST(request: Request) {
                 },
             });
         }
+
+        const newSyncToken = events.data.nextSyncToken;
+        await prisma.webhook.update({
+            where: { id: channelId as string },
+            data: { 
+                syncToken: newSyncToken as string,
+            },
+        });
         
         // need to add in logic for when events are deleted
         if(events.data.items && events.data.items.length > 0) {
@@ -102,13 +100,13 @@ export async function POST(request: Request) {
                             userId: userId,
                         },
                     });
+                } else if (event.status === 'cancelled') {
+                    await prisma.unavailability.delete({
+                        where: { eventId: event.id as string},
+                    });
                 }
             }
-        }
-
-        console.log('triggered')
-        
-
+        }  
         return NextResponse.json({success: true});
     } catch (error) {
         return NextResponse.json({success: false});

@@ -24,6 +24,7 @@ interface Unavailability {
     userId: number;
 }
 
+// this is for the initial full sync
 export async function POST(request: Request) {
     const body: RequestBody = await request.json();
     const { userId } = body;
@@ -61,24 +62,23 @@ export async function POST(request: Request) {
                 token: process.env.GOOGLE_WEBHOOK_TOKEN,
             }
         });
+        
+        const events = await calendar.events.list({
+            calendarId: 'primary'
+          });
 
-        const webhook = await prisma.webhook.create({
+
+        await prisma.webhook.create({
             data: {
                 id: webhookId,
                 userId: userId,
                 resourceId: channel.data.resourceId as string,
                 expiration: channel.data.expiration as string,
+                syncToken: events.data.nextSyncToken as string,
             }
         });
-        
-        const events = await calendar.events.list({
-            calendarId: 'primary',
-            timeMin: new Date().toISOString(),
-            maxResults: 10,
-            singleEvents: true,
-            orderBy: 'startTime',
-          });
 
+        // refresh access token if needed
         const currentTokens = auth.credentials;
         if (currentTokens.access_token !== key.accessToken) {
             await prisma.credential.update({
