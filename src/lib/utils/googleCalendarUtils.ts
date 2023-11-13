@@ -64,3 +64,11 @@ export async function fetchUserGoogleCredentials(userId: number) {
 
     return { credentials, key, userWithGoogleCredential };
 }
+
+export async function initializeCalendarForUser(userId: number) {
+    const { credentials, key, userWithGoogleCredential } = await fetchUserGoogleCredentials(userId);
+    if (!credentials || !key || !userWithGoogleCredential) {
+        throw new Error('Google credentials not found for user.');
+    }
+    return createGoogleCalendar(credentials, key);
+}

@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 // utils
 import { createOrUpdateEvents } from "@/lib/utils/googleCalendarUtils";
-import { createGoogleCalendar, fetchUserGoogleCredentials } from "@/lib/utils/googleCalendarUtils";
+import { initializeCalendarForUser } from "@/lib/utils/googleCalendarUtils";
 
 interface RequestBody {
     userId: number;
@@ -15,21 +15,14 @@ export async function POST(request: Request) {
     const body: RequestBody = await request.json();
     const { userId } = body;
 
-    const { 
-        credentials, 
-        key, 
-        userWithGoogleCredential
-    } = await fetchUserGoogleCredentials(userId);
-
-    if(!credentials || !key || !userWithGoogleCredential) {
-        return NextResponse.json({success: false});
-    }
-
     try {
-        const calendar = await createGoogleCalendar(credentials, key);
+        // initialize calendar
+        const calendar = await initializeCalendarForUser(userId);
 
+        // create unique webhook id
         const webhookId = uuidv4();
 
+        // create webhook
         const channel = await calendar.events.watch({
             calendarId: 'primary',
             requestBody: {
@@ -40,29 +33,37 @@ export async function POST(request: Request) {
             }
         });
         
+        // fetch events, also grabs the sync token
         const events = await calendar.events.list({
             calendarId: 'primary'
           });
 
-
+        // store webhook
         await prisma.webhook.create({
             data: {
                 id: webhookId,
                 userId: userId,
                 resourceId: channel.data.resourceId as string,
                 expiration: channel.data.expiration as string,
-                syncToken: events.data.nextSyncToken as string,
+                syncToken: events.data.nextSyncToken as string, // future webhooks will use this
             }
         });
         
+        // create events
         if(events.data.items && events.data.items.length > 0) {
             await createOrUpdateEvents(events, userId);
         }
 
         return NextResponse.json(events.data.items, { status: 200 });
     } catch (error) {
-        console.error(error);
-        return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
+        if(error instanceof Error) {
+            console.error(error);
+            if (error.message === 'Google credentials not found for user.') {
+                return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 404 });
+            }
+            return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
+        }
+        return NextResponse.json({ errors: { general: 'Unknown Error.' }}, { status: 500 });
     }
 
 }

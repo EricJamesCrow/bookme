@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 
 // utils
 import { createOrUpdateEvents } from "@/lib/utils/googleCalendarUtils";
-import { createGoogleCalendar, fetchUserGoogleCredentials } from "@/lib/utils/googleCalendarUtils";
+import { initializeCalendarForUser } from "@/lib/utils/googleCalendarUtils";
 
 export async function POST(request: Request) {
     // check if the request is from google
@@ -22,24 +22,15 @@ export async function POST(request: Request) {
                 user: true,
             }
         });
+
         // if webhook doesn't exist, return 404
         if(!webhook) {
             return NextResponse.json({success: false}, { status: 404 });
         }
-        // 
+        
+        // initialize calendar, fetch events, and update sync token
         const userId = webhook.userId;
-        const { 
-            credentials, 
-            key, 
-            userWithGoogleCredential
-        } = await fetchUserGoogleCredentials(userId);
-
-        if(!credentials || !key || !userWithGoogleCredential) {
-            return NextResponse.json({success: false}, { status: 404 });
-        }
-
-        // initialize calendar, get events, update sync token
-        const calendar = await createGoogleCalendar(credentials, key);
+        const calendar = await initializeCalendarForUser(userId);
         const events = await calendar.events.list({
             calendarId: 'primary',
             syncToken: webhook.syncToken as string,
@@ -52,14 +43,21 @@ export async function POST(request: Request) {
             },
         });
         
+        // create or update events
         if(events.data.items && events.data.items.length > 0) {
             await createOrUpdateEvents(events, userId);
         }  
 
         return NextResponse.json({success: true}, { status: 200 });
     } catch (error) {
-        console.error(error);
-        return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
+        if(error instanceof Error) {
+            console.error(error);
+            if (error.message === 'Google credentials not found for user.') {
+                return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 404 });
+            }
+            return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
+        }
+        return NextResponse.json({ errors: { general: 'Unknown Error.' }}, { status: 500 });
     }
 
 }
