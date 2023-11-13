@@ -57,7 +57,15 @@ export const authConfig: AuthOptions = {
           user = await prisma.user.findUnique({
             where: {
               email: token.email as string,
-            }
+            },
+            include: {
+              credentials: {
+                  where: { 
+                      type: "GOOGLE" 
+                  },
+                  take: 1, 
+              },
+          },
           });
 
           if(!user) {
@@ -74,11 +82,26 @@ export const authConfig: AuthOptions = {
             token.email = user.email;
             token.providerId = user.providerId;
             token.authProvider = user.authProvider;
-          }
 
+            await prisma.credential.create({
+              data: {
+                type: account.provider.toUpperCase(), 
+                key: {
+                  accessToken: account.access_token,
+                  refreshToken: account.refresh_token,
+                  accessTokenExpires: account.expires_at, 
+                  scope: account.scope,
+                  tokenType: account.token_type,
+                  idToken: account.id_token,
+                },
+                userId: user.id,
+              },
+            });
+          } else {
+            
           await prisma.credential.upsert({
             where: {
-              userId: user.id,
+              id: user.credentials[0].id,
             },
             create: {
               type: account.provider.toUpperCase(), 
@@ -100,6 +123,7 @@ export const authConfig: AuthOptions = {
               },
             },
           });
+          }
       }
 
         return token;
