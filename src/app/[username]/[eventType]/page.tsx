@@ -8,7 +8,6 @@ import EventType from "./event-type";
 import { EventType as Event } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
 
-// export const dynamic = "force-dynamic"
 export const revalidate = 0;
 
 export async function generateStaticParams() {
