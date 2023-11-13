@@ -49,7 +49,7 @@ export async function POST(request: Request) {
         if(events.data.items && events.data.items.length > 0) {
             await createOrUpdateEvents(events, userId);
         }  
-
+        
         return NextResponse.json({success: true}, { status: 200 });
     } catch (error) {
         if(error instanceof Error) {
