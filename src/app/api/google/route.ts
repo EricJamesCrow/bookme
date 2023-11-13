@@ -38,10 +38,15 @@ export async function POST(request: Request) {
             calendarId: 'primary'
           });
 
+        const baseAddress = process.env.VERCEL_ENV === 'preview'
+          ? process.env.PREVIEW_GOOGLE_WEBHOOK_ADDRESS
+          : process.env.GOOGLE_WEBHOOK_ADDRESS;
+
         // store webhook
         await prisma.webhook.create({
             data: {
                 id: webhookId,
+                address: `${baseAddress}/api/webhook/google-calendar`,
                 userId: userId,
                 resourceId: channel.data.resourceId as string,
                 expiration: channel.data.expiration as string,
