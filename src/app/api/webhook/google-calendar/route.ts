@@ -8,6 +8,7 @@ import { initializeCalendarForUser } from "@/lib/utils/googleCalendarUtils";
 export async function POST(request: Request) {
     // check if the request is from google
     if(request.headers.get('x-goog-channel-token') !== process.env.GOOGLE_WEBHOOK_TOKEN) {
+        console.error('Invalid webhook token.')
         return NextResponse.json({success: false}, { status: 401 });
     }
     
