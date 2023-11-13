@@ -8,7 +8,7 @@ import { initializeCalendarForUser } from "@/lib/utils/googleCalendarUtils";
 export async function POST(request: Request) {
     // check if the request is from google
     if(request.headers.get('x-goog-channel-token') !== process.env.GOOGLE_WEBHOOK_TOKEN) {
-        console.error('Invalid webhook token.')
+        console.error('Invalid Google webhook token.')
         return NextResponse.json({success: false}, { status: 401 });
     }
     
@@ -26,6 +26,7 @@ export async function POST(request: Request) {
 
         // if webhook doesn't exist, return 404
         if(!webhook) {
+            console.error('Google webhook not found for user.');
             return NextResponse.json({success: false}, { status: 404 });
         }
         
@@ -54,6 +55,7 @@ export async function POST(request: Request) {
         if(error instanceof Error) {
             console.error(error);
             if (error.message === 'Google credentials not found for user.') {
+                console.error('Google credentials not found for user.');
                 return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 404 });
             }
             return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });

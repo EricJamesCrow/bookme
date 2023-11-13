@@ -64,6 +64,7 @@ export async function POST(request: Request) {
         if(error instanceof Error) {
             console.error(error);
             if (error.message === 'Google credentials not found for user.') {
+                console.error('Google credentials not found for user.');
                 return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 404 });
             }
             return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
