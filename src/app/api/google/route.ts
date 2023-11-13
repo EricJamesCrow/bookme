@@ -1,26 +1,12 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { google } from 'googleapis';
 import { v4 as uuidv4 } from 'uuid';
 
+// utils
+import { createOrUpdateEvents } from "@/lib/utils/googleCalendarUtils";
+import { createGoogleCalendar, fetchUserGoogleCredentials } from "@/lib/utils/googleCalendarUtils";
+
 interface RequestBody {
-    userId: number;
-}
-
-interface KeyJson {
-    accessToken: string;
-    refreshToken: string;
-    accessTokenExpires: number;
-    scope: string;
-    tokenType: string;
-    idToken: string;
-}
-
-interface Unavailability {
-    eventId: string;
-    startTime: string;
-    endTime: string;
-    timeZone: string;
     userId: number;
 }
 
@@ -29,27 +15,18 @@ export async function POST(request: Request) {
     const body: RequestBody = await request.json();
     const { userId } = body;
 
-    const credentials = await prisma.credential.findUnique({
-        where: {
-            userId: userId,
-        }
-    });
+    const { 
+        credentials, 
+        key, 
+        userWithGoogleCredential
+    } = await fetchUserGoogleCredentials(userId);
 
-    const key = credentials?.key as unknown as KeyJson;
+    if(!credentials || !key || !userWithGoogleCredential) {
+        return NextResponse.json({success: false});
+    }
 
     try {
-        const auth = new google.auth.OAuth2(
-            process.env.GOOGLE_CLIENT_ID,
-            process.env.GOOGLE_CLIENT_SECRET,
-            process.env.NEXTAUTH_URL);
-        
-        auth.setCredentials({ 
-            access_token: key.accessToken, 
-            refresh_token: key.refreshToken, 
-            expiry_date: key.accessTokenExpires 
-        });
-
-        const calendar = google.calendar({ version: 'v3', auth });
+        const calendar = await createGoogleCalendar(credentials, key);
 
         const webhookId = uuidv4();
 
@@ -58,7 +35,7 @@ export async function POST(request: Request) {
             requestBody: {
                 id: webhookId,
                 type: 'web_hook',
-                address: 'https://68c2-67-170-200-235.ngrok-free.app/api/webhook/google-calendar',
+                address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhook/google-calendar`,
                 token: process.env.GOOGLE_WEBHOOK_TOKEN,
             }
         });
@@ -77,46 +54,14 @@ export async function POST(request: Request) {
                 syncToken: events.data.nextSyncToken as string,
             }
         });
-
-        // refresh access token if needed
-        const currentTokens = auth.credentials;
-        if (currentTokens.access_token !== key.accessToken) {
-            await prisma.credential.update({
-                where: { userId: userId },
-                data: { 
-                    key: {
-                        ...key,
-                        accessToken: currentTokens.access_token,
-                        accessTokenExpires: currentTokens.expiry_date,
-                        refreshToken: currentTokens.refresh_token || key.refreshToken,
-                    },
-                },
-            });
-        }
         
         if(events.data.items && events.data.items.length > 0) {
-            const unavailabilities: Unavailability[] = [];
-            events.data.items.forEach((event) => {
-                if(event.status === 'confirmed') {
-                    unavailabilities.push({
-                        eventId: event.id as string,
-                        startTime: event.start?.dateTime as string,
-                        endTime: event.end?.dateTime as string,
-                        timeZone: event.start?.timeZone as string,
-                        userId: userId,
-                    });
-                }
-            });
-    
-            await prisma.unavailability.createMany({
-                data: unavailabilities,
-                skipDuplicates: true,
-            });
+            await createOrUpdateEvents(events, userId);
         }
 
         return NextResponse.json(events.data.items, { status: 200 });
     } catch (error) {
-        console.error('Google Calendar API error:', error);
+        console.error(error);
         return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
     }
 

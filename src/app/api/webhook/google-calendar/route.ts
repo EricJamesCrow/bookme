@@ -1,24 +1,19 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from 'next/server';
-import { google } from 'googleapis';
 
-interface KeyJson {
-    accessToken: string;
-    refreshToken: string;
-    accessTokenExpires: number;
-    scope: string;
-    tokenType: string;
-    idToken: string;
-}
+// utils
+import { createOrUpdateEvents } from "@/lib/utils/googleCalendarUtils";
+import { createGoogleCalendar, fetchUserGoogleCredentials } from "@/lib/utils/googleCalendarUtils";
 
 export async function POST(request: Request) {
+    // check if the request is from google
+    if(request.headers.get('x-goog-channel-token') !== process.env.GOOGLE_WEBHOOK_TOKEN) {
+        return NextResponse.json({success: false}, { status: 401 });
+    }
+    
     try {
-        const token = request.headers.get('x-goog-channel-token');
-        if(token !== process.env.GOOGLE_WEBHOOK_TOKEN) {
-            return NextResponse.json({success: false});
-        }
+        // find which user this webhook belongs to
         const channelId = request.headers.get('x-goog-channel-id');
-
         const webhook = await prisma.webhook.findUnique({
             where: {
                 id: channelId as string,
@@ -27,51 +22,28 @@ export async function POST(request: Request) {
                 user: true,
             }
         });
+        // if webhook doesn't exist, return 404
+        if(!webhook) {
+            return NextResponse.json({success: false}, { status: 404 });
+        }
+        // 
+        const userId = webhook.userId;
+        const { 
+            credentials, 
+            key, 
+            userWithGoogleCredential
+        } = await fetchUserGoogleCredentials(userId);
 
-        const credentials = await prisma.credential.findUnique({
-            where: {
-                userId: webhook?.userId,
-            }
-        });
-
-        const userId = webhook?.userId as number;
-    
-        const key = credentials?.key as unknown as KeyJson;
-
-        const auth = new google.auth.OAuth2(
-            process.env.GOOGLE_CLIENT_ID,
-            process.env.GOOGLE_CLIENT_SECRET,
-            process.env.NEXTAUTH_URL);
-        
-        auth.setCredentials({ 
-            access_token: key.accessToken, 
-            refresh_token: key.refreshToken, 
-            expiry_date: key.accessTokenExpires 
-        });
-
-        const calendar = google.calendar({ version: 'v3', auth });
-
-        const events = await calendar.events.list({
-            calendarId: 'primary',
-            syncToken: webhook?.syncToken as string,
-          });
-        
-        // refresh access token if needed
-        const currentTokens = auth.credentials;
-        if (currentTokens.access_token !== key.accessToken) {
-            await prisma.credential.update({
-                where: { userId: userId },
-                data: { 
-                    key: {
-                        ...key,
-                        accessToken: currentTokens.access_token,
-                        accessTokenExpires: currentTokens.expiry_date,
-                        refreshToken: currentTokens.refresh_token || key.refreshToken,
-                    },
-                },
-            });
+        if(!credentials || !key || !userWithGoogleCredential) {
+            return NextResponse.json({success: false}, { status: 404 });
         }
 
+        // initialize calendar, get events, update sync token
+        const calendar = await createGoogleCalendar(credentials, key);
+        const events = await calendar.events.list({
+            calendarId: 'primary',
+            syncToken: webhook.syncToken as string,
+          });
         const newSyncToken = events.data.nextSyncToken;
         await prisma.webhook.update({
             where: { id: channelId as string },
@@ -80,36 +52,14 @@ export async function POST(request: Request) {
             },
         });
         
-        // need to add in logic for when events are deleted
         if(events.data.items && events.data.items.length > 0) {
-            for (const event of events.data.items) {
-                if (event.status === 'confirmed') {
-                    await prisma.unavailability.upsert({
-                        where: { eventId: event.id as string},
-                        update: {
-                            startTime: event.start?.dateTime as string,
-                            endTime: event.end?.dateTime as string,
-                            timeZone: event.start?.timeZone as string,
-                            userId: userId,
-                        },
-                        create: {
-                            eventId: event.id as string,
-                            startTime: event.start?.dateTime as string,
-                            endTime: event.end?.dateTime as string,
-                            timeZone: event.start?.timeZone as string,
-                            userId: userId,
-                        },
-                    });
-                } else if (event.status === 'cancelled') {
-                    await prisma.unavailability.delete({
-                        where: { eventId: event.id as string},
-                    });
-                }
-            }
+            await createOrUpdateEvents(events, userId);
         }  
-        return NextResponse.json({success: true});
+
+        return NextResponse.json({success: true}, { status: 200 });
     } catch (error) {
-        return NextResponse.json({success: false});
+        console.error(error);
+        return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
     }
 
 }
