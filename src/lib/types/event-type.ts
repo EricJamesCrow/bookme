@@ -1,4 +1,5 @@
 import { Availability } from './availability';
+import { Unavailability } from './unavailability';
 
 export interface EventType {
     id: number;
@@ -23,4 +24,5 @@ export interface PickTimeProps {
     setSelectedTime: (time: string | null) => void;
     timeZone: string;
     setTimeZone: (timeZone: string) => void;
+    unavailableTimes: Unavailability[];
 }

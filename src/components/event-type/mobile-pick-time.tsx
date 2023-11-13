@@ -22,7 +22,8 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
     selectedTime, 
     setSelectedTime, 
     timeZone, 
-    setTimeZone
+    setTimeZone,
+    unavailableTimes
     }) => {
     
     const duration = event.duration as number;
@@ -70,6 +71,9 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
                             is24HourFormat={is24HourFormat}
+                            date={date}
+                            timeZone={timeZone}
+                            unavailableTimes={unavailableTimes}
                             />
                         </div>
                     </ScrollArea>

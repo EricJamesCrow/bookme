@@ -11,6 +11,34 @@ generator client {
   provider = "prisma-client-js"
 }
 
+model Availability {
+  id             Int          @id @default(autoincrement())
+  userId         Int          @unique
+  user           User         @relation(fields: [userId], references: [id])
+  days           Int[]
+  startTime      DateTime     @db.Time
+  endTime        DateTime     @db.Time
+  eventTypes     EventType[]
+}
+
+model Booking {
+  id             Int          @id @default(autoincrement())
+  name           String
+  email          String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Credential {
+  id          Int      @id @default(autoincrement())
+  type        String
+  key         Json
+  userId      Int?         
+  user        User?    @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 model EventType {
   id                              Int          @id @default(autoincrement())
   title                           String
@@ -26,15 +54,14 @@ model EventType {
   user                            User         @relation(fields: [userId], references: [id])
 }
 
-
-model Availability {
-  id             Int          @id @default(autoincrement())
-  userId         Int          @unique
-  user           User         @relation(fields: [userId], references: [id])
-  days           Int[]
-  startTime      DateTime     @db.Time
-  endTime        DateTime     @db.Time
-  eventTypes     EventType[]
+model Unavailability {
+  id          Int      @id @default(autoincrement())
+  eventId     String   @unique
+  startTime   DateTime
+  endTime     DateTime
+  timeZone    String
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
 }
 
 model User {
@@ -46,7 +73,22 @@ model User {
   password       String?      // Make this nullable since OAuth users might not have a password stored
   username       String       
   eventTypes     EventType[]  @relation()
+  credentials    Credential[]
   availability   Availability?
+  unavailability Unavailability[]
+  webhooks       Webhook[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Webhook {
+  id             String       @id @unique
+  address        String
+  resourceId     String
+  expiration     String
+  syncToken      String?
+  userId         Int
+  user           User         @relation(fields: [userId], references: [id])
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 }

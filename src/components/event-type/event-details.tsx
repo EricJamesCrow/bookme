@@ -23,13 +23,13 @@ import {
   import { useForm } from "react-hook-form"
 
 // validators and types
-import { EventDetailsSchema, TEventDetailsSchema } from "@/lib/validators/event-type";
+import { BookingSchema, TBookingSchema } from "@/lib/validators/booking";
 
 const EventDetails: React.FC = () => {
     const [guestEmails, setGuestEmails] = useState<boolean>(false);
 
-    const form = useForm<TEventDetailsSchema>({
-        resolver: zodResolver(EventDetailsSchema),
+    const form = useForm<TBookingSchema>({
+        resolver: zodResolver(BookingSchema),
         defaultValues: {
             name: '',
             email: '',
@@ -38,7 +38,7 @@ const EventDetails: React.FC = () => {
         }
     })
 
-    const onSubmit = async (values: TEventDetailsSchema) => {
+    const onSubmit = async (values: TBookingSchema) => {
         console.log(values);
     }
 

@@ -1,3 +1,6 @@
+// types
+import { Unavailability } from "@/lib/types/unavailability";
+
 interface TimeButtonProps {
   time: string;
   isSelected: boolean;
@@ -56,6 +59,9 @@ interface TimeButtonsProps {
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
     is24HourFormat: boolean;
+    date: Date | undefined;
+    timeZone: string;
+    unavailableTimes: Unavailability[];
 }
   
 const TimeButtons: React.FC<TimeButtonsProps> = ({
@@ -65,8 +71,38 @@ const TimeButtons: React.FC<TimeButtonsProps> = ({
   setEventTime, 
   selectedTime, 
   setSelectedTime, 
-  is24HourFormat 
+  is24HourFormat,
+  date,
+  timeZone,
+  unavailableTimes
 }) => {
+  
+  const doesOverlapWithUnavailability = (timeSlot: string) => {
+    // Function to convert 12-hour format to 24-hour format
+    const convertTo24Hour = (time: string) => {
+        const [timePart, modifier] = time.split(' ');
+        let [hours, minutes] = timePart.split(':').map(Number);
+
+        if (modifier === 'PM' && hours < 12) hours += 12;
+        else if (modifier === 'AM' && hours === 12) hours = 0;
+
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+    };
+
+    // Check if the timeSlot is in 12-hour format and convert if necessary
+    const is12HourFormat = /AM|PM/.test(timeSlot);
+    const timeSlot24Hour = is12HourFormat ? convertTo24Hour(timeSlot) : timeSlot;
+
+    // Construct the Date object with the time slot
+    const timeSlotDateTime = new Date(`${date?.toISOString().split('T')[0]}T${timeSlot24Hour}`);
+
+    return unavailableTimes.some(unavailable => {
+        const start = new Date(unavailable.startTime.toLocaleString('en-US', { timeZone }));
+        const end = new Date(unavailable.endTime.toLocaleString('en-US', { timeZone }));
+        return timeSlotDateTime >= start && timeSlotDateTime < end;
+    });
+};
+
   const beforeMidnight = [];
   const afterMidnight = [];
   
@@ -75,12 +111,13 @@ const TimeButtons: React.FC<TimeButtonsProps> = ({
 
   while (currentTime <= endHour) {
     const formattedTime = decimalToHoursAndMinutes(currentTime, is24HourFormat);
-    
-    // If the time is for the next day, add to the afterMidnight array
-    if (currentTime >= 24) {
-      afterMidnight.push(formattedTime);
-    } else {
-      beforeMidnight.push(formattedTime);
+
+    if (!doesOverlapWithUnavailability(formattedTime)) {
+      if (currentTime >= 24) {
+        afterMidnight.push(formattedTime);
+      } else {
+        beforeMidnight.push(formattedTime);
+      }
     }
 
     currentTime += increment;
