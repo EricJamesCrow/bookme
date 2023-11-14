@@ -5,7 +5,29 @@ import { NextResponse } from 'next/server';
 import { createOrUpdateEvents } from "@/lib/utils/googleCalendarUtils";
 import { initializeCalendarForUser } from "@/lib/utils/googleCalendarUtils";
 
+// zod
+import { z } from 'zod';
+
+const googleWebhookSchema = z.object({
+  'x-goog-channel-id': z.string(),
+  'x-goog-channel-token': z.string(),
+});
+
 export async function POST(request: Request) {
+    const headers = {
+        'x-goog-channel-id': request.headers.get('x-goog-channel-id'),
+        'x-goog-channel-token': request.headers.get('x-goog-channel-token'),
+      };
+
+    const validatedHeaders = googleWebhookSchema.safeParse(headers);
+    
+    if(!validatedHeaders.success) {
+        let errors = {};
+        validatedHeaders.error.issues.forEach((issue) => {
+            errors = {...errors, [issue.path[0]]: issue.message};
+        });
+        return NextResponse.json({errors: errors}, { status: 422 });
+    }
     // check if the request is from google
     if(request.headers.get('x-goog-channel-token') !== process.env.GOOGLE_WEBHOOK_TOKEN) {
         console.error('Invalid Google webhook token.')
