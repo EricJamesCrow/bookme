@@ -5,41 +5,37 @@ import { NextResponse } from 'next/server';
 import { createOrUpdateEvents } from "@/lib/utils/googleCalendarUtils";
 import { initializeCalendarForUser } from "@/lib/utils/googleCalendarUtils";
 
-// zod
-import { z } from 'zod';
-
-const googleWebhookSchema = z.object({
-  'x-goog-channel-id': z.string(),
-  'x-goog-channel-token': z.string(),
-});
+// validators
+import { googleWebhookSchema } from "@/lib/validators/google-calendar";
 
 export async function POST(request: Request) {
+    // check if the request has the correct headers
     const headers = {
-        'x-goog-channel-id': request.headers.get('x-goog-channel-id'),
-        'x-goog-channel-token': request.headers.get('x-goog-channel-token'),
+        xGoogChannelId: request.headers.get('x-goog-channel-id'),
+        xGoogChannelToken: request.headers.get('x-goog-channel-token'),
       };
-
     const validatedHeaders = googleWebhookSchema.safeParse(headers);
-    
     if(!validatedHeaders.success) {
         let errors = {};
         validatedHeaders.error.issues.forEach((issue) => {
             errors = {...errors, [issue.path[0]]: issue.message};
         });
+        console.error('Invalid Google webhook headers: ', errors);
         return NextResponse.json({errors: errors}, { status: 422 });
     }
+    const { xGoogChannelId, xGoogChannelToken } = validatedHeaders.data;
+    
     // check if the request is from google
-    if(request.headers.get('x-goog-channel-token') !== process.env.GOOGLE_WEBHOOK_TOKEN) {
+    if(xGoogChannelToken !== process.env.GOOGLE_WEBHOOK_TOKEN) {
         console.error('Invalid Google webhook token.')
         return NextResponse.json({success: false}, { status: 401 });
     }
     
     try {
         // find which user this webhook belongs to
-        const channelId = request.headers.get('x-goog-channel-id');
         const webhook = await prisma.webhook.findUnique({
             where: {
-                id: channelId as string,
+                id: xGoogChannelId,
             },
             include: {
                 user: true,
@@ -61,9 +57,9 @@ export async function POST(request: Request) {
           });
         const newSyncToken = events.data.nextSyncToken;
         await prisma.webhook.update({
-            where: { id: channelId as string },
+            where: { id: xGoogChannelId },
             data: { 
-                syncToken: newSyncToken as string,
+                syncToken: newSyncToken,
             },
         });
         
@@ -75,13 +71,14 @@ export async function POST(request: Request) {
         return NextResponse.json({success: true}, { status: 200 });
     } catch (error) {
         if(error instanceof Error) {
-            console.error(error);
             if (error.message === 'Google credentials not found for user.') {
                 console.error('Google credentials not found for user.');
                 return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 404 });
             }
+            console.error(error);
             return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
         }
+        console.error(error);
         return NextResponse.json({ errors: { general: 'Unknown Error.' }}, { status: 500 });
     }
 
