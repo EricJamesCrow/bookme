@@ -32,25 +32,27 @@ export async function POST(request: Request) {
                 token: process.env.GOOGLE_WEBHOOK_TOKEN,
             }
         });
+
+        // if channel isn't created, return 503
+        if(!channel.data.resourceId || !channel.data.expiration) {
+            console.error('Google was unable to create the webhook.');
+            return NextResponse.json({ success: false }, { status: 503 });
+        }
         
         // fetch events, also grabs the sync token
         const events = await calendar.events.list({
             calendarId: 'primary'
           });
 
-        const baseAddress = process.env.VERCEL_ENV === 'preview'
-          ? process.env.PREVIEW_GOOGLE_WEBHOOK_ADDRESS
-          : process.env.GOOGLE_WEBHOOK_ADDRESS;
-
         // store webhook
         await prisma.webhook.create({
             data: {
                 id: webhookId,
-                address: `${baseAddress}/api/webhook/google-calendar`,
+                address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhook/google-calendar`,
                 userId: userId,
-                resourceId: channel.data.resourceId as string,
-                expiration: channel.data.expiration as string,
-                syncToken: events.data.nextSyncToken as string, // future webhooks will use this
+                resourceId: channel.data.resourceId,
+                expiration: channel.data.expiration,
+                syncToken: events.data.nextSyncToken, // future webhooks will use this
             }
         });
         
@@ -62,13 +64,14 @@ export async function POST(request: Request) {
         return NextResponse.json(events.data.items, { status: 200 });
     } catch (error) {
         if(error instanceof Error) {
-            console.error(error);
             if (error.message === 'Google credentials not found for user.') {
                 console.error('Google credentials not found for user.');
                 return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 404 });
             }
+            console.error(error);
             return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
         }
+        console.error(error);
         return NextResponse.json({ errors: { general: 'Unknown Error.' }}, { status: 500 });
     }
 
