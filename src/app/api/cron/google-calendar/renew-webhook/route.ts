@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import { Logger } from 'next-axiom';
 
 export async function GET(request: Request) {
-    console.error('Cron job works!')
-    return NextResponse.json({message: "Cron job works!"}, { status: 400 });
+    const log = new Logger();
+    log.info('Cron job works!');
+    return NextResponse.json({success: "Cron job works!"}, { status: 200 });
 }

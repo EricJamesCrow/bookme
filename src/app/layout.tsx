@@ -2,6 +2,7 @@ import './globals.css'
 import { Metadata } from 'next'
 import Providers from '@/components/Providers'
 import { Manrope } from 'next/font/google'
+import { AxiomWebVitals } from 'next-axiom';
 
 // layout
 import Header from '@/components/layout/header'
@@ -26,6 +27,7 @@ export default function RootLayout({
     <html lang="en">
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <body className={`${manrope.className} text-sm`}>
+        <AxiomWebVitals />
         <Providers>
           <Header />
           {children}
