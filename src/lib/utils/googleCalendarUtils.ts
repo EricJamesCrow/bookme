@@ -87,7 +87,7 @@ export async function renewWebhook(userId: number) {
         requestBody: {
             id: webhookId,
             type: 'web_hook',
-            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhook/google-calendar`,
+            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhooks/google-calendar`,
             token: process.env.GOOGLE_WEBHOOK_TOKEN,
         }
     });
@@ -110,7 +110,7 @@ export async function renewWebhook(userId: number) {
     await prisma.webhook.create({
         data: {
             id: webhookId,
-            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhook/google-calendar`,
+            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhooks/google-calendar`,
             userId: userId,
             resourceId: channel.data.resourceId,
             expiration: expirationDate,
