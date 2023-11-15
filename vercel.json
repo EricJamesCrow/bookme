@@ -1,7 +1,7 @@
 {
     "crons": [
       {
-        "path": "/api/cron/google-calendar/renew-webhook",
+        "path": "/api/crons/google-calendar/renew-webhook",
         "schedule": "0 1 * * *"
       }
     ]

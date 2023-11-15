@@ -4,7 +4,7 @@ import GoogleProvider from "next-auth/providers/google";
 import prisma from "@/lib/prisma";
 import { AuthProvider } from "@prisma/client";
 
-const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/login`
+const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/auth/login`
 
 export const authConfig: AuthOptions = {
     providers: [
@@ -51,8 +51,8 @@ export const authConfig: AuthOptions = {
       })
     ],
     callbacks: {
-      async jwt({token, account}) {
-        if(account) {
+      async jwt({token, user, account}) {
+        if(account && account.provider === "GOOGLE") {
           let user;
           user = await prisma.user.findUnique({
             where: {
@@ -124,9 +124,10 @@ export const authConfig: AuthOptions = {
             },
           });
           }
+          return token;
       }
 
-        return token;
+        return {...token, ...user};
       },
 
       async session({session, token}) {
