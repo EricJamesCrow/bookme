@@ -19,6 +19,7 @@ export async function GET() {
     
         for(const webhook of webhooks) {
             const userId = webhook.userId;
+            // maybe pass in the original address the webhook used too...?
             await renewWebhook(userId);
         }
         
