@@ -2,6 +2,7 @@ import { google } from 'googleapis';
 import prisma from "@/lib/prisma";
 import { Credential } from '@prisma/client';
 import { initGoogleAuthWithRefresh } from "@/lib/utils/googleAuthUtils";
+import { v4 as uuidv4 } from 'uuid';
 
 // types
 import { Key } from "@/lib/types/google";
@@ -71,4 +72,54 @@ export async function initializeCalendarForUser(userId: number) {
         throw new Error('Google credentials not found for user.');
     }
     return createGoogleCalendar(credentials, key);
+}
+
+export async function renewWebhook(userId: number) {
+    // initialize calendar
+    const calendar = await initializeCalendarForUser(userId);
+
+    // create unique webhook id
+    const webhookId = uuidv4();
+
+    // create webhook
+    const channel = await calendar.events.watch({
+        calendarId: 'primary',
+        requestBody: {
+            id: webhookId,
+            type: 'web_hook',
+            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhook/google-calendar`,
+            token: process.env.GOOGLE_WEBHOOK_TOKEN,
+        }
+    });
+
+    
+    // if channel isn't created, return 503
+    if(!channel.data.resourceId || !channel.data.expiration) {
+        console.error('Google was unable to create the webhook.');
+        throw new Error('Google was unable to create the webhook.');
+    }
+    
+    // fetch events, also grabs the sync token
+    const events = await calendar.events.list({
+        calendarId: 'primary'
+        });
+
+    const expirationDate = new Date(parseInt(channel.data.expiration));
+
+    // store webhook
+    await prisma.webhook.create({
+        data: {
+            id: webhookId,
+            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhook/google-calendar`,
+            userId: userId,
+            resourceId: channel.data.resourceId,
+            expiration: expirationDate,
+            syncToken: events.data.nextSyncToken, // future webhooks will use this
+        }
+    });
+    
+    // create events
+    if(events.data.items && events.data.items.length > 0) {
+        await createOrUpdateEvents(events, userId);
+    }
 }

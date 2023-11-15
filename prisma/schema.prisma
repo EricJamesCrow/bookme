@@ -85,7 +85,7 @@ model Webhook {
   id             String       @id @unique
   address        String
   resourceId     String
-  expiration     String
+  expiration     DateTime
   syncToken      String?
   userId         Int
   user           User         @relation(fields: [userId], references: [id])
