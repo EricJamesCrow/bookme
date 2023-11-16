@@ -11,6 +11,16 @@ generator client {
   provider = "prisma-client-js"
 }
 
+model Attendee {
+  id             Int          @id @default(autoincrement())
+  email          String
+  name           String
+  timeZone       String
+  locale         String?      @default("en")
+  booking        Booking?    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingId      Int?
+}
+
 model Availability {
   id             Int          @id @default(autoincrement())
   userId         Int          @unique
@@ -21,12 +31,28 @@ model Availability {
   eventTypes     EventType[]
 }
 
+enum BookingStatus {
+  ACCEPTED
+  CANCELLED
+  PENDING
+  REJECTED
+}
+
 model Booking {
-  id             Int          @id @default(autoincrement())
+  id             Int                  @id @default(autoincrement())
+  user           User?                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         Int?
   name           String
   email          String
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
+  eventType      EventType            @relation(fields: [eventTypeId], references: [id])
+  eventTypeId    Int
+  startTime      DateTime
+  endTime        DateTime
+  attendees      Attendee[]
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  status         BookingStatus        @default(ACCEPTED)
+  paid           Boolean              @default(false)
 }
 
 model Credential {
@@ -50,6 +76,7 @@ model EventType {
   availability                    Availability? @relation(fields: [availabilityId], references: [id])
   periodStartDate                 DateTime?
   periodEndDate                   DateTime?
+  bookings                        Booking[]
   userId                          Int      
   user                            User         @relation(fields: [userId], references: [id])
 }
@@ -64,6 +91,12 @@ model Unavailability {
   user        User     @relation(fields: [userId], references: [id])
 }
 
+enum AuthProvider {
+  CREDENTIALS
+  GOOGLE
+  MICROSOFT
+}
+
 model User {
   id             Int          @id @default(autoincrement())
   authProvider   AuthProvider
@@ -76,6 +109,7 @@ model User {
   credentials    Credential[]
   availability   Availability?
   unavailability Unavailability[]
+  bookings       Booking[]
   webhooks       Webhook[]
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
@@ -91,10 +125,4 @@ model Webhook {
   user           User         @relation(fields: [userId], references: [id])
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
-}
-
-enum AuthProvider {
-  CREDENTIALS
-  GOOGLE
-  MICROSOFT
 }
