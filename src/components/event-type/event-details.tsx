@@ -63,13 +63,13 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event }) => {
             name: '',
             email: '',
             message: '',
-            guestEmails: []
+            attendees: []
         }
     })
 
     const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number);
 
-    console.log(startTime, endTime)
+    // console.log(startTime, endTime)
     // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
     const onSubmit = async (values: Booking) => {
         const res = await fetch(BOOKINGS_URL, {
@@ -131,7 +131,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event }) => {
                         {guestEmails && 
                             <FormField
                             control={form.control}
-                            name="guestEmails"
+                            name="attendees"
                             render={({ field: { onChange, value } }) => (
                                 <FormItem className="grid w-full">
                                     <FormLabel className="font-semibold">Guest Emails</FormLabel>
