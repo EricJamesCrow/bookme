@@ -23,12 +23,41 @@ import {
   import { useForm } from "react-hook-form"
 
 // validators and types
-import { BookingSchema, TBookingSchema } from "@/lib/validators/booking";
+import { BookingSchema, Booking } from "@/lib/validators/booking";
+import { EventType } from "@/lib/types/event-type";
 
-const EventDetails: React.FC = () => {
-    const [guestEmails, setGuestEmails] = useState<boolean>(false);
+const BOOKINGS_URL = `${process.env.NEXTAUTH_URL}/api/bookings`;
 
-    const form = useForm<TBookingSchema>({
+const convertToDateTime = (date: Date | undefined, timeStr: string | null, duration: number): { startTime: Date | null, endTime: Date | null } => {
+    if (!date || !timeStr) return { startTime: null, endTime: null };
+
+    const [hours, minutesPart] = timeStr.split(':');
+    const [minutes, period] = minutesPart.split(' ');
+    let hourNumber = parseInt(hours, 10);
+    const minuteNumber = parseInt(minutes, 10);
+
+    // Convert to 24-hour format
+    if (period.toLowerCase() === 'pm' && hourNumber < 12) hourNumber += 12;
+    if (period.toLowerCase() === 'am' && hourNumber === 12) hourNumber = 0;
+
+    const startTime = new Date(date);
+    startTime.setHours(hourNumber, minuteNumber);
+
+    const endTime = new Date(startTime);
+    endTime.setMinutes(startTime.getMinutes() + duration);
+
+    return { startTime, endTime };
+};
+interface Props {
+    date : Date | undefined;
+    selectedTime: string | null;
+    event: EventType;
+}
+
+const EventDetails: React.FC<Props> = ({ date, selectedTime, event }) => {
+    const [guestEmails, setGuestEmails] = useState(false);
+
+    const form = useForm<Booking>({
         resolver: zodResolver(BookingSchema),
         defaultValues: {
             name: '',
@@ -38,8 +67,21 @@ const EventDetails: React.FC = () => {
         }
     })
 
-    const onSubmit = async (values: TBookingSchema) => {
-        console.log(values);
+    const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number);
+
+    console.log(startTime, endTime)
+    // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
+    const onSubmit = async (values: Booking) => {
+        const res = await fetch(BOOKINGS_URL, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                ...values,
+                eventTypeId: event.id,
+                startTime,
+                endTime,
+            }),
+        })
     }
 
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {

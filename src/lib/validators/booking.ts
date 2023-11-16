@@ -16,4 +16,4 @@ export const BookingSchema = z.object({
       }, "Each email address must be unique."),
 });
 
-export type TBookingSchema = z.infer<typeof BookingSchema>
+export type Booking = z.infer<typeof BookingSchema>
