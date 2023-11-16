@@ -1,6 +1,6 @@
 import * as z from "zod"
 
-export const BookingSchema = z.object({
+export const BookingFormSchema = z.object({
     name: z.string().min(1, "Please enter your name."),
     email: z.string()
     .email("Please enter a valid email address."),
@@ -36,4 +36,4 @@ export const BackendBookingSchema = z.object({
 });
 
 
-export type Booking = z.infer<typeof BookingSchema>
+export type BookingForm = z.infer<typeof BookingFormSchema>
