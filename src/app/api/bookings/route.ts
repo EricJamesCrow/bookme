@@ -19,9 +19,8 @@ export async function POST(request: Request) {
     }
 
     const { 
-        name, 
-        email, 
         eventTypeId, 
+        timeZone,
         startTime, 
         endTime, 
         message, 
@@ -31,15 +30,23 @@ export async function POST(request: Request) {
     try {
         // create unique webhook id
         const bookingUuid = uuidv4();
-        const booking = await prisma.booking.create({
+        // Create the booking along with attendees
+        await prisma.booking.create({
             data: {
                 uuid: bookingUuid,
-                name: name,
-                email: email,
+                name: attendees[0].name,
+                email: attendees[0].email,
                 eventTypeId: eventTypeId,
-                startTime: startTime,
-                endTime: endTime,
+                startTime: new Date(startTime),
+                endTime: new Date(endTime),
                 message: message,
+                attendees: {
+                    create: attendees.map(attendee => ({
+                        name: attendee.name,
+                        email: attendee.email,
+                        timeZone: timeZone,
+                    })),
+                },
             },
         });
         return NextResponse.json({success: true}, { status: 201 });
