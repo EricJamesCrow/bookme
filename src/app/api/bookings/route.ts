@@ -1,10 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
+// maybe changed this to use uuidv5 instead
 import { v4 as uuidv4 } from 'uuid';
-
-// date-fns
-import { format } from 'date-fns';
-import { utcToZonedTime } from 'date-fns-tz';
 
 // validators and types
 import { BackendBookingSchema } from "@/lib/validators/booking";
@@ -80,7 +77,7 @@ export async function POST(request: Request) {
         // create unique webhook id
         const bookingUuid = uuidv4();
         // Create the booking along with attendees
-        await prisma.booking.create({
+        const booking = await prisma.booking.create({
             data: {
                 uuid: bookingUuid,
                 name: attendees[0].name,
@@ -98,7 +95,7 @@ export async function POST(request: Request) {
                 },
             },
         });
-        return NextResponse.json({success: true}, { status: 201 });
+        return NextResponse.json({booking: booking}, { status: 201 });
     } catch (error) {
         return NextResponse.json({ 
             errors: { 
