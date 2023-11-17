@@ -77,7 +77,7 @@ const TimeButtons: React.FC<TimeButtonsProps> = ({
   unavailableTimes
 }) => {
   
-  const doesOverlapWithUnavailability = (timeSlot: string) => {
+const doesOverlapWithUnavailability = (timeSlot: string) => {
     // Function to convert 12-hour format to 24-hour format
     const convertTo24Hour = (time: string) => {
         const [timePart, modifier] = time.split(' ');
