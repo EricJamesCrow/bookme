@@ -21,6 +21,8 @@ const AttendeeSchema = z.object({
   email: z.string().email("Please enter a valid email address.")
 });
 
+export type Attendee = z.infer<typeof AttendeeSchema>
+
 export const BackendBookingSchema = z.object({
   eventTypeId: z.number().int().min(1, "Please enter an event type id."),
   timeZone: z.string().min(1, "Please enter a time zone."),

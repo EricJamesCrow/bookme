@@ -23,7 +23,7 @@ import {
   import { useForm } from "react-hook-form"
 
 // validators and types
-import { BookingFormSchema, BookingForm } from "@/lib/validators/booking";
+import { Attendee, BookingFormSchema, BookingForm } from "@/lib/validators/booking";
 import { EventType } from "@/lib/types/event-type";
 
 const BOOKINGS_URL = `${process.env.NEXTAUTH_URL}/api/bookings`;
@@ -72,15 +72,27 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event }) => {
     // console.log(startTime, endTime)
     // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
     const onSubmit = async (values: BookingForm) => {
+        let attendeeObjects: Attendee[] = [];
+
+        if (values.attendees) {
+            attendeeObjects = values.attendees.map(email => ({ name: email.split('@')[0], email }));
+        }
+        // Prepare the payload for the backend
+        const payload = {
+            attendees: [
+                { name: values.name, email: values.email },
+                ...attendeeObjects
+            ],
+            eventTypeId: event.id,
+            timeZone: event.timeZone,
+            startTime,
+            endTime,
+            message: values.message,
+        };
         const res = await fetch(BOOKINGS_URL, {
             method: 'POST',
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                ...values,
-                eventTypeId: event.id,
-                startTime,
-                endTime,
-            }),
+            body: JSON.stringify(payload),
         })
     }
 
