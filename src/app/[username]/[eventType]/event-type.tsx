@@ -53,6 +53,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 date={date}
                 selectedTime={selectedTime}
                 event={event}
+                timeZone={timeZone}
                 />}
             </div>
             

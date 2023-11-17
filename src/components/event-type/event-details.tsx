@@ -52,9 +52,10 @@ interface Props {
     date : Date | undefined;
     selectedTime: string | null;
     event: EventType;
+    timeZone: string;
 }
 
-const EventDetails: React.FC<Props> = ({ date, selectedTime, event }) => {
+const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) => {
     const [guestEmails, setGuestEmails] = useState(false);
 
     const form = useForm<BookingForm>({
@@ -84,7 +85,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event }) => {
                 ...attendeeObjects
             ],
             eventTypeId: event.id,
-            timeZone: event.timeZone,
+            timeZone: "America/Los_Angeles",
             startTime,
             endTime,
             message: values.message,

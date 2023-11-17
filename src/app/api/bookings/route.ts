@@ -7,7 +7,6 @@ import { BackendBookingSchema } from "@/lib/validators/booking";
 
 export async function POST(request: Request) {
     const body: unknown = await request.json();
-
     const validatedBody = BackendBookingSchema.safeParse(body);
 
     if(!validatedBody.success) {
