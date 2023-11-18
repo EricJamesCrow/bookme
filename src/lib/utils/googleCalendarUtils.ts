@@ -9,7 +9,8 @@ import { Key } from "@/lib/types/google";
 
 export async function createGoogleCalendar(credentials: Credential, key: Key) {
     const auth = await initGoogleAuthWithRefresh(credentials, key);
-    return google.calendar({ version: 'v3', auth })
+    const calendar = google.calendar({ version: 'v3', auth })
+    return { auth, calendar }
 }
 
 export async function createOrUpdateEvents(events: any, userId: number) {
@@ -76,7 +77,7 @@ export async function initializeCalendarForUser(userId: number) {
 
 export async function renewWebhook(userId: number) {
     // initialize calendar
-    const calendar = await initializeCalendarForUser(userId);
+    const { calendar } = await initializeCalendarForUser(userId);
 
     // create unique webhook id
     const webhookId = uuidv4();

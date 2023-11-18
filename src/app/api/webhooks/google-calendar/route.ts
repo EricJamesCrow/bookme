@@ -50,7 +50,7 @@ export async function POST(request: Request) {
         
         // initialize calendar, fetch events, and update sync token
         const userId = webhook.userId;
-        const calendar = await initializeCalendarForUser(userId);
+        const { calendar } = await initializeCalendarForUser(userId);
         const events = await calendar.events.list({
             calendarId: 'primary',
             syncToken: webhook.syncToken as string,

@@ -5,7 +5,13 @@ import { v4 as uuidv4 } from 'uuid';
 
 // validators and types
 import { BackendBookingSchema } from "@/lib/validators/booking";
-import { Unavailability } from "@prisma/client";
+import { Attendee, Booking, Unavailability } from "@prisma/client";
+
+// update google calendar
+import { initializeCalendarForUser } from "@/lib/utils/googleCalendarUtils";
+
+import { format } from 'date-fns';
+import { utcToZonedTime } from 'date-fns-tz';
 
 const doesOverlapWithUnavailability = (
     startTime: string, 
@@ -25,6 +31,52 @@ const doesOverlapWithUnavailability = (
                (endDateTime > unavailableStart && endDateTime <= unavailableEnd);
     });
 };
+
+const formatDateTimeForGoogleCalendar = (date: Date, timeZone: string): string => {
+    // Convert UTC date to the specified timezone
+    const zonedTime = utcToZonedTime(date, timeZone);
+
+    // Format the date to RFC3339 (without 'Z' UTC offset)
+    return format(zonedTime, "yyyy-MM-dd'T'HH:mm:ssXXX");
+};
+
+async function updateExternalCalendars(
+    booking: Booking & { 
+        attendees: Attendee[] 
+    }, 
+    timeZone: string, 
+    userId: number) {
+    // just updates google calendar for now
+    const { auth, calendar } = await initializeCalendarForUser(userId);
+    
+    const event = {
+        summary: booking.name, 
+        description: booking.message,
+        start: {
+            dateTime: formatDateTimeForGoogleCalendar(booking.startTime, timeZone),
+            timeZone: timeZone, 
+        },
+        end: {
+            dateTime: formatDateTimeForGoogleCalendar(booking.endTime, timeZone),
+            timeZone: timeZone,
+        },
+        attendees: booking.attendees.map(attendee => ({
+            email: attendee.email,
+        })),
+    };
+
+    calendar.events.insert({
+        auth: auth,
+        calendarId: 'primary',
+        requestBody: event,
+    }, function(err: any) {
+        if (err) {
+          console.log('There was an error contacting the Calendar service: ' + err);
+          return;
+        }
+        console.log('Event created');
+      });
+}
 
 export async function POST(request: Request) {
     const body: unknown = await request.json();
@@ -54,6 +106,7 @@ export async function POST(request: Request) {
             include: {
                 user: {
                     select: {
+                        id: true,
                         unavailability: true,
                     },
                 },
@@ -83,8 +136,8 @@ export async function POST(request: Request) {
                 name: attendees[0].name,
                 email: attendees[0].email,
                 eventTypeId: eventTypeId,
-                startTime: new Date(startTime),
-                endTime: new Date(endTime),
+                startTime: startTime,
+                endTime: endTime,
                 message: message,
                 attendees: {
                     create: attendees.map(attendee => ({
@@ -94,9 +147,24 @@ export async function POST(request: Request) {
                     })),
                 },
             },
+            include: {
+                attendees: true, 
+            },
         });
+        if(!booking) {
+            return NextResponse.json({ 
+                errors: { 
+                    general: 'Failed to create booking.' 
+                }
+            }, { status: 500 });
+        }
+
+        // update external calendars
+        await updateExternalCalendars(booking, timeZone, event.user.id);
+
         return NextResponse.json({booking: booking}, { status: 201 });
     } catch (error) {
+        console.error(error)
         return NextResponse.json({ 
             errors: { 
                 general: 'Internal Server Error.' 
