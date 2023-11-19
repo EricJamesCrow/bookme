@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 // validators and types
 import { BackendBookingSchema } from "@/lib/validators/booking";
-import { Unavailability } from "@prisma/client";
+import { Attendee, Booking, Unavailability } from "@prisma/client";
 
 // update google calendar
 import { updateGoogleCalendar } from "@/lib/utils/googleCalendarUtils";
@@ -29,6 +29,31 @@ const doesOverlapWithUnavailability = (
                (endDateTime > unavailableStart && endDateTime <= unavailableEnd);
     });
 };
+
+async function updateExternalCalendars(
+    booking: Booking & { 
+        attendees: Attendee[] 
+    }, 
+    timeZone: string, 
+    userId: number) {
+    const credentials = await prisma.credential.findMany({
+        where: {
+            userId: userId,
+        },
+    });
+    if (!credentials) {
+        return;
+    }
+    for (const credential of credentials) {
+        switch (credential.type) {
+            case 'GOOGLE':
+                await updateGoogleCalendar(booking, timeZone, userId);
+                break;
+            default:
+                break;
+        }
+    }  
+}
 
 export async function POST(request: Request) {
     const body: unknown = await request.json();
@@ -118,7 +143,7 @@ export async function POST(request: Request) {
          * credentials and updates their calendars with each appropriate function.
          * use switch-case to determine which function to call.
          */
-        await updateGoogleCalendar(booking, timeZone, event.user.id);
+        await updateExternalCalendars(booking, timeZone, event.user.id);
 
         return NextResponse.json({booking: booking}, { status: 201 });
     } catch (error) {
