@@ -17,24 +17,22 @@ import {
 import * as React from 'react';
 
 interface ConfirmationEmailProps {
-  preview?: string;
-  attendee?: string;
-  eventTypeTitle?: string;
-  eventTypeCreator?: string;
-  date?: string;
-  time?: string;
+  attendee: string;
+  eventTypeTitle: string;
+  eventTypeCreator: string;
+  date: string;
+  time: string;
   addToCalendar?: string;
   reschedule?: string;
   cancel?: string;
 }
 
 export const ConfirmationEmail = ({
-  preview = "BookMe - Confirmation",
-  attendee = "Eric Crow",
-  eventTypeTitle = "30 Minute Meeting",
-  eventTypeCreator = "John Doe",
-  date = "Sunday, November 19, 2023",
-  time = "03:00pm (Pacific Time - US & Canada)",
+  attendee,
+  eventTypeTitle,
+  eventTypeCreator,
+  date,
+  time,
   addToCalendar = "https://book-me-omega.vercel.app/",
   reschedule = "https://book-me-omega.vercel.app/",
   cancel = "https://book-me-omega.vercel.app/",
@@ -43,7 +41,6 @@ export const ConfirmationEmail = ({
   <Tailwind>
       <Html lang="en">
           <Head/>
-          <Preview>{preview}</Preview>
               <Body 
               className="w-full bg-white text-black font-sans">
                   <Container className="w-full h-full px-8">

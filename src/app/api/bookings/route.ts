@@ -5,10 +5,13 @@ import { v4 as uuidv4 } from 'uuid';
 
 // validators and types
 import { BackendBookingSchema } from "@/lib/validators/booking";
-import { Attendee, Booking, Unavailability } from "@prisma/client";
+import { Unavailability } from "@prisma/client";
 
-// update google calendar
-import { updateGoogleCalendar } from "@/lib/utils/googleCalendarUtils";
+// credentials utils
+import { updateExternalCalendars } from "@/lib/utils/credentials-utils";
+
+// resend utils
+import { sendConfirmationEmails } from "@/lib/utils/resend-utils";
 
 
 const doesOverlapWithUnavailability = (
@@ -29,31 +32,6 @@ const doesOverlapWithUnavailability = (
                (endDateTime > unavailableStart && endDateTime <= unavailableEnd);
     });
 };
-
-async function updateExternalCalendars(
-    booking: Booking & { 
-        attendees: Attendee[] 
-    }, 
-    timeZone: string, 
-    userId: number) {
-    const credentials = await prisma.credential.findMany({
-        where: {
-            userId: userId,
-        },
-    });
-    if (!credentials) {
-        return;
-    }
-    for (const credential of credentials) {
-        switch (credential.type) {
-            case 'GOOGLE':
-                await updateGoogleCalendar(booking, timeZone, userId);
-                break;
-            default:
-                break;
-        }
-    }  
-}
 
 export async function POST(request: Request) {
     const body: unknown = await request.json();
@@ -126,6 +104,11 @@ export async function POST(request: Request) {
             },
             include: {
                 attendees: true, 
+                eventType: {
+                    include: {
+                        user: true // need to refactor this so it doesn't include all of user
+                    }
+                },
             },
         });
         if(!booking) {
@@ -137,13 +120,10 @@ export async function POST(request: Request) {
         }
 
         // update external calendars
-        /**
-         * TODO:
-         * Create function that iterates through all of the event type creator's
-         * credentials and updates their calendars with each appropriate function.
-         * use switch-case to determine which function to call.
-         */
         await updateExternalCalendars(booking, timeZone, event.user.id);
+
+        // send confirmation emails
+        await sendConfirmationEmails(booking);
 
         return NextResponse.json({booking: booking}, { status: 201 });
     } catch (error) {
