@@ -1,4 +1,4 @@
-import { Email } from '@/components/email/template';
+import { ConfirmationEmail } from '@/components/email/confirmation-email';
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
@@ -10,7 +10,7 @@ export async function POST() {
       from: 'bookme@crowdevelopment.io',
       to: 'EricCrow@pm.me',
       subject: 'Hello world',
-      react: Email({ url: 'BookMe'})
+      react: ConfirmationEmail({ attendee: 'Eric Crow'})
     });
 
     return NextResponse.json(data);
