@@ -1,4 +1,4 @@
-import { EmailTemplate } from '@/components/email/template';
+import { XandraSwimwearEmail } from '@/components/email/xandra-swimwear-nov-2';
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
@@ -10,8 +10,7 @@ export async function POST() {
       from: 'bookme@crowdevelopment.io',
       to: 'EricCrow@pm.me',
       subject: 'Hello world',
-      react: EmailTemplate({ firstName: 'John' }),
-      text: 'Hello world',
+      react: XandraSwimwearEmail({ hero: 'BookMe'})
     });
 
     return NextResponse.json(data);

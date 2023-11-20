@@ -1,13 +1,15 @@
 import * as React from 'react';
+import { Html } from '@react-email/html';
+import { Button } from '@react-email/button';
 
-interface EmailTemplateProps {
-  firstName: string;
+export function Email(props: any) {
+  const { url } = props;
+
+  return (
+    <Html lang="en">
+      <Button href={url}>Click me</Button>
+    </Html>
+  );
 }
 
-export const EmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
-  firstName,
-}) => (
-  <div>
-    <h1>Welcome, {firstName}!</h1>
-  </div>
-);
+export default Email;
