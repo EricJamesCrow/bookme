@@ -1,3 +1,5 @@
+import { createEvent } from 'ics';
+
 // emails
 import { Resend } from 'resend';
 import { ConfirmationEmail } from '@/components/email/confirmation-email';
@@ -32,6 +34,16 @@ function formatTitle(title: string): string {
     return title.replace(/-/g, ' ');
 }
 
+function formatICSDate(date: Date): [number, number, number, number, number] {
+    return [
+        date.getUTCFullYear(),
+        date.getUTCMonth() + 1, // months are 0-indexed
+        date.getUTCDate(),
+        date.getUTCHours(),
+        date.getUTCMinutes()
+    ];
+}
+
 export async function sendConfirmationEmails( booking: Booking & { 
     attendees: Attendee[],
     eventType: EventType & {
@@ -39,8 +51,10 @@ export async function sendConfirmationEmails( booking: Booking & {
         },
     
 }, ) {
-    const { attendees, eventType, startTime} = booking;
+    const { attendees, eventType, startTime, endTime} = booking;
     const resend = new Resend(process.env.RESEND_API_KEY);
+
+
     for(const attendee of attendees) {
         const { title, user } = eventType;
         const { name, email, timeZone } = attendee;
@@ -48,6 +62,30 @@ export async function sendConfirmationEmails( booking: Booking & {
         const formattedTitle = formatTitle(title);
         const eventTypeCreator = user.name as string;
         const subject = `Confirmed: ${formattedTitle} with ${eventTypeCreator} on ${formattedDate}`
+
+        // Generate ICS file content
+        const event = {
+            start: formatICSDate(startTime),
+            end: formatICSDate(endTime),
+            title: formattedTitle,
+            method: 'REQUEST',
+            organizer: { name: eventTypeCreator, email: 'no-reply@crowdevelopment.io' },
+            attendees: attendees.map(attendee => ({
+                email: attendee.email,
+                name: attendee.name,
+            })),
+            description: `Event Name: ${formattedTitle}\nDate & Time: ${formattedDate} at ${formattedTime}\n\nNeed to make changes to this event?\nCancel: [Cancellation URL]\nReschedule: [Rescheduling URL]\n`,
+        };
+
+        const { error, value: icsFile } = createEvent(event);
+
+        if (error || !icsFile) {
+            console.log('Error generating .ics file:', error);
+            return;
+        }
+
+        const icsBuffer = Buffer.from(icsFile, 'utf-8');
+
         await resend.emails.send({
             from: 'bookme@crowdevelopment.io',
             to: email,
@@ -58,7 +96,13 @@ export async function sendConfirmationEmails( booking: Booking & {
                 eventTypeCreator: eventTypeCreator,
                 date: formattedDate,
                 time: formattedTime,
-            })
+            }),
+            attachments: [
+                {
+                  filename: 'invite.ics',
+                  content: icsBuffer,
+                },
+            ]
         });
     }
 }
