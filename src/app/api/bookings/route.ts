@@ -105,8 +105,13 @@ export async function POST(request: Request) {
             include: {
                 attendees: true, 
                 eventType: {
-                    include: {
-                        user: true // need to refactor this so it doesn't include all of user
+                    select: {
+                        title: true,
+                        user: {
+                            select: {
+                                name: true,
+                            },
+                        },
                     }
                 },
             },

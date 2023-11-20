@@ -5,7 +5,14 @@ import { Resend } from 'resend';
 import { ConfirmationEmail } from '@/components/email/confirmation-email';
 
 // types
-import { Attendee, Booking, EventType, User } from "@prisma/client";
+import { Attendee, Booking } from "@prisma/client";
+
+type EventType = {
+    title: string;
+    user: {
+        name: string | null;
+      };
+}
 
 function formatDateTime(date: Date, timeZone: string): { formattedDate: string; formattedTime: string } {
     const optionsDate: Intl.DateTimeFormatOptions = { 
@@ -104,9 +111,7 @@ async function sendConfirmationEmail(
 export async function sendConfirmationEmails( 
     booking: Booking & { 
         attendees: Attendee[],
-        eventType: EventType & {
-            user: User
-        },
+        eventType: EventType,
 }, ) {
     const { attendees, eventType, startTime, endTime} = booking;
 
