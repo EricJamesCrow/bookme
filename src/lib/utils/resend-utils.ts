@@ -101,12 +101,12 @@ async function sendConfirmationEmail(
     });
 }
 
-export async function sendConfirmationEmails( booking: Booking & { 
-    attendees: Attendee[],
-    eventType: EventType & {
-        user: User
+export async function sendConfirmationEmails( 
+    booking: Booking & { 
+        attendees: Attendee[],
+        eventType: EventType & {
+            user: User
         },
-    
 }, ) {
     const { attendees, eventType, startTime, endTime} = booking;
 
