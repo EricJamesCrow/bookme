@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePathname, useRouter } from 'next/navigation'
 
 // shadcn
 import { Button } from "@/components/ui/button"
@@ -28,7 +29,14 @@ import { EventType } from "@/lib/types/event-type";
 
 const BOOKINGS_URL = `${process.env.NEXTAUTH_URL}/api/bookings`;
 
-const convertToDateTime = (date: Date | undefined, timeStr: string | null, duration: number): { startTime: Date | null, endTime: Date | null } => {
+const convertToDateTime = (
+    date: Date | undefined, 
+    timeStr: string | null, 
+    duration: number
+    ): { 
+        startTime: Date | null, 
+        endTime: Date | null 
+    } => {
     if (!date || !timeStr) return { startTime: null, endTime: null };
 
     const [hours, minutesPart] = timeStr.split(':');
@@ -56,6 +64,8 @@ interface Props {
 }
 
 const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) => {
+    const pathname = usePathname();
+    const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
 
     const form = useForm<BookingForm>({
@@ -95,6 +105,14 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
         })
+        const data = await res.json();
+        if (data.error) {
+            console.error(data.error);
+        } else {
+            console.log(data);
+            const { booking } = data;
+            router.push(`${pathname}/booking/${booking.uuid}`);
+        }
     }
 
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
