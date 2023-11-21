@@ -108,7 +108,6 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
         if (data.error) {
             console.error(data.error);
         } else {
-            console.log(data);
             const { booking } = data;
             router.push(`${pathname}/booking/${booking.uuid}`);
         }
