@@ -1,15 +1,18 @@
 import { google } from 'googleapis';
 import prisma from "@/lib/prisma";
-import { Credential } from '@prisma/client';
+import { Attendee, Booking, Credential } from '@prisma/client';
 import { initGoogleAuthWithRefresh } from "@/lib/utils/googleAuthUtils";
 import { v4 as uuidv4 } from 'uuid';
+import { format } from 'date-fns';
+import { utcToZonedTime } from 'date-fns-tz';
 
 // types
 import { Key } from "@/lib/types/google";
 
 export async function createGoogleCalendar(credentials: Credential, key: Key) {
     const auth = await initGoogleAuthWithRefresh(credentials, key);
-    return google.calendar({ version: 'v3', auth })
+    const calendar = google.calendar({ version: 'v3', auth })
+    return { auth, calendar }
 }
 
 export async function createOrUpdateEvents(events: any, userId: number) {
@@ -76,7 +79,7 @@ export async function initializeCalendarForUser(userId: number) {
 
 export async function renewWebhook(userId: number) {
     // initialize calendar
-    const calendar = await initializeCalendarForUser(userId);
+    const { calendar } = await initializeCalendarForUser(userId);
 
     // create unique webhook id
     const webhookId = uuidv4();
@@ -122,4 +125,50 @@ export async function renewWebhook(userId: number) {
     if(events.data.items && events.data.items.length > 0) {
         await createOrUpdateEvents(events, userId);
     }
+}
+
+const formatDateTimeForGoogleCalendar = (date: Date, timeZone: string): string => {
+    // Convert UTC date to the specified timezone
+    const zonedTime = utcToZonedTime(date, timeZone);
+
+    // Format the date to RFC3339 (without 'Z' UTC offset)
+    return format(zonedTime, "yyyy-MM-dd'T'HH:mm:ssXXX");
+};
+
+export async function updateGoogleCalendar(
+    booking: Booking & { 
+        attendees: Attendee[] 
+    }, 
+    timeZone: string, 
+    userId: number) {
+    // just updates google calendar for now
+    const { auth, calendar } = await initializeCalendarForUser(userId);
+    
+    const event = {
+        summary: booking.name, 
+        description: booking.message,
+        start: {
+            dateTime: formatDateTimeForGoogleCalendar(booking.startTime, timeZone),
+            timeZone: timeZone, 
+        },
+        end: {
+            dateTime: formatDateTimeForGoogleCalendar(booking.endTime, timeZone),
+            timeZone: timeZone,
+        },
+        attendees: booking.attendees.map(attendee => ({
+            email: attendee.email,
+        })),
+    };
+
+    calendar.events.insert({
+        auth: auth,
+        calendarId: 'primary',
+        requestBody: event,
+    }, function(err: any) {
+        if (err) {
+          console.log('There was an error contacting the Calendar service: ' + err);
+          return;
+        }
+        console.log('Event created');
+      });
 }

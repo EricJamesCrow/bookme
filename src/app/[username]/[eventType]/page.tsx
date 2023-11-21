@@ -38,6 +38,7 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
               description: true,
               duration: true,
               location: true,
+              timeZone: true,
               periodStartDate: true,
               periodEndDate: true,
               availability: {

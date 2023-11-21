@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePathname, useRouter } from 'next/navigation'
 
 // shadcn
 import { Button } from "@/components/ui/button"
@@ -23,23 +24,93 @@ import {
   import { useForm } from "react-hook-form"
 
 // validators and types
-import { BookingSchema, TBookingSchema } from "@/lib/validators/booking";
+import { Attendee, BookingFormSchema, BookingForm } from "@/lib/validators/booking";
+import { EventType } from "@/lib/types/event-type";
 
-const EventDetails: React.FC = () => {
-    const [guestEmails, setGuestEmails] = useState<boolean>(false);
+const BOOKINGS_URL = `${process.env.NEXTAUTH_URL}/api/bookings`;
 
-    const form = useForm<TBookingSchema>({
-        resolver: zodResolver(BookingSchema),
+const convertToDateTime = (
+    date: Date | undefined, 
+    timeStr: string | null, 
+    duration: number
+    ): { 
+        startTime: Date | null, 
+        endTime: Date | null 
+    } => {
+    if (!date || !timeStr) return { startTime: null, endTime: null };
+
+    const [hours, minutesPart] = timeStr.split(':');
+    const [minutes, period] = minutesPart.split(' ');
+    let hourNumber = parseInt(hours, 10);
+    const minuteNumber = parseInt(minutes, 10);
+
+    // Convert to 24-hour format
+    if (period.toLowerCase() === 'pm' && hourNumber < 12) hourNumber += 12;
+    if (period.toLowerCase() === 'am' && hourNumber === 12) hourNumber = 0;
+
+    const startTime = new Date(date);
+    startTime.setHours(hourNumber, minuteNumber);
+
+    const endTime = new Date(startTime);
+    endTime.setMinutes(startTime.getMinutes() + duration);
+
+    return { startTime, endTime };
+};
+interface Props {
+    date : Date | undefined;
+    selectedTime: string | null;
+    event: EventType;
+    timeZone: string;
+}
+
+const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) => {
+    const pathname = usePathname();
+    const router = useRouter();
+    const [guestEmails, setGuestEmails] = useState(false);
+
+    const form = useForm<BookingForm>({
+        resolver: zodResolver(BookingFormSchema),
         defaultValues: {
             name: '',
             email: '',
             message: '',
-            guestEmails: []
+            attendees: []
         }
     })
 
-    const onSubmit = async (values: TBookingSchema) => {
-        console.log(values);
+    const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number);
+    // console.log(startTime, endTime)
+    // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
+    const onSubmit = async (values: BookingForm) => {
+        let attendeeObjects: Attendee[] = [];
+
+        if (values.attendees) {
+            attendeeObjects = values.attendees.map(email => ({ name: email.split('@')[0], email }));
+        }
+        // Prepare the payload for the backend
+        const payload = {
+            attendees: [
+                { name: values.name, email: values.email },
+                ...attendeeObjects
+            ],
+            eventTypeId: event.id,
+            timeZone: timeZone,
+            startTime,
+            endTime,
+            message: values.message,
+        };
+        const res = await fetch(BOOKINGS_URL, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        })
+        const data = await res.json();
+        if (data.error) {
+            console.error(data.error);
+        } else {
+            const { booking } = data;
+            router.push(`${pathname}/booking/${booking.uuid}`);
+        }
     }
 
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
@@ -89,7 +160,7 @@ const EventDetails: React.FC = () => {
                         {guestEmails && 
                             <FormField
                             control={form.control}
-                            name="guestEmails"
+                            name="attendees"
                             render={({ field: { onChange, value } }) => (
                                 <FormItem className="grid w-full">
                                     <FormLabel className="font-semibold">Guest Emails</FormLabel>
