@@ -79,7 +79,6 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
     })
 
     const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number);
-
     // console.log(startTime, endTime)
     // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
     const onSubmit = async (values: BookingForm) => {
@@ -95,7 +94,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
                 ...attendeeObjects
             ],
             eventTypeId: event.id,
-            timeZone: "America/Los_Angeles",
+            timeZone: timeZone,
             startTime,
             endTime,
             message: values.message,

@@ -85,6 +85,7 @@ const BookingPage = async({ params: { uuid } }: { params: { uuid: string } }) =>
     const { title, location, user } = booking.eventType;
     const { timeZone } = booking.attendees[0];
     const formattedDateRange = formatDateRange(startTime, endTime);
+    
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
             <section className="flex flex-col justify-between w-full sm:max-w-[680px] lg:max-w-[1040px] min-h-[693px] sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md transition-all duration-200 ease-in-out">
