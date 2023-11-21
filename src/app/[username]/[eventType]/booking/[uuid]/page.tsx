@@ -55,7 +55,7 @@ export async function generateStaticParams() {
     );
 }
 
-const BookingPage = async({ params: { username, eventType, uuid } }: { params: { username: string, eventType: string, uuid: string } }) => {
+const BookingPage = async({ params: { uuid } }: { params: { uuid: string } }) => {
     const booking = await prisma.booking.findFirst({
         where: {
             uuid: uuid,
