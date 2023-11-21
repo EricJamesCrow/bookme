@@ -37,7 +37,7 @@ function formatDateTime(date: Date, timeZone: string): { formattedDate: string; 
     return { formattedDate, formattedTime };
 }
 
-function formatTitle(title: string): string {
+export function formatTitle(title: string): string {
     return title.replace(/-/g, ' ');
 }
 
