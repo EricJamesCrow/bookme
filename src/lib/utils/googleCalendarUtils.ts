@@ -84,28 +84,35 @@ export async function renewWebhook(userId: number) {
     // create unique webhook id
     const webhookId = uuidv4();
 
-    // create webhook
-    const channel = await calendar.events.watch({
-        calendarId: 'primary',
-        requestBody: {
-            id: webhookId,
-            type: 'web_hook',
-            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhooks/google-calendar`,
-            token: process.env.GOOGLE_WEBHOOK_TOKEN,
-        }
-    });
+    let channel;
+    try {
+        // create unique webhook id
+        const webhookId = uuidv4();
 
-    
-    // if channel isn't created, return 503
-    if(!channel.data.resourceId || !channel.data.expiration) {
-        console.error('Google was unable to create the webhook.');
-        throw new Error('Google was unable to create the webhook.');
+        // create webhook
+        channel = await calendar.events.watch({
+            calendarId: 'primary',
+            requestBody: {
+                id: webhookId,
+                type: 'web_hook',
+                address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhooks/google-calendar`,
+                token: process.env.GOOGLE_WEBHOOK_TOKEN,
+            }
+        });
+
+        if (!channel || !channel.data.resourceId || !channel.data.expiration) {
+            throw new Error('Google was unable to create the webhook.');
+        }
+    } catch (error: any) {
+        console.error('Error creating webhook:', error.message);
+        throw new Error('Failed to create webhook.');
     }
     
     // fetch events, also grabs the sync token
     const events = await calendar.events.list({
         calendarId: 'primary'
         });
+        
 
     const expirationDate = new Date(parseInt(channel.data.expiration));
 

@@ -24,6 +24,9 @@ export async function POST(request: Request) {
             } else if (error.message === 'Google was unable to create the webhook.') {
                 console.error('Google was unable to create the webhook.');
                 return NextResponse.json({ errors: { general: 'Google Webhook Creation Error' }}, { status: 503 });
+            } else if (error.message === 'Failed to create webhook.') {
+                console.error('Google credentials are invalid.');
+                return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 401 });
             }
             console.error(error);
             return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
