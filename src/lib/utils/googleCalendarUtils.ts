@@ -205,7 +205,7 @@ export async function updateGoogleCalendar(
         requestBody: event,
     }, function(err: any) {
         if (err) {
-          console.log('There was an error contacting the Calendar service: ' + err);
+          console.error('There was an error contacting the Calendar service: ' + err);
           return;
         }
         console.log('Event created');

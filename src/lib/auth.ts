@@ -4,6 +4,9 @@ import GoogleProvider from "next-auth/providers/google";
 import prisma from "@/lib/prisma";
 import { AuthProvider } from "@prisma/client";
 
+// utils
+import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
+
 const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/auth/login`
 
 export const authConfig: AuthOptions = {
@@ -52,7 +55,7 @@ export const authConfig: AuthOptions = {
     ],
     callbacks: {
       async jwt({token, user, account}) {
-        if(account && account.provider === "GOOGLE") {
+        if(account && account.provider.toLowerCase() === "google") {
           let user;
           user = await prisma.user.findUnique({
             where: {
@@ -97,6 +100,8 @@ export const authConfig: AuthOptions = {
                 userId: user.id,
               },
             });
+
+            renewWebhook(user.id);
           } else {
             
           await prisma.credential.upsert({

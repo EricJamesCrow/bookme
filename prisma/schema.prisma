@@ -4,7 +4,6 @@
 datasource db {
   provider = "postgresql"
   url      = env("POSTGRES_PRISMA_URL")
-  relationMode = "prisma"
 }
 
 generator client {
@@ -19,12 +18,14 @@ model Attendee {
   locale         String?     @default("en")
   booking        Booking?    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   bookingId      Int?
+
+  @@index([bookingId])
 }
 
 model Availability {
   id             Int          @id @default(autoincrement())
   userId         Int          @unique
-  user           User         @relation(fields: [userId], references: [id])
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   days           Int[]
   startTime      DateTime     @db.Time
   endTime        DateTime     @db.Time
@@ -55,6 +56,9 @@ model Booking {
   updatedAt      DateTime             @updatedAt
   status         BookingStatus        @default(ACCEPTED)
   paid           Boolean              @default(false)
+
+  @@index([userId])
+  @@index([eventTypeId])
 }
 
 model Credential {
@@ -62,9 +66,11 @@ model Credential {
   type        String
   key         Json
   userId      Int?         
-  user        User?    @relation(fields: [userId], references: [id])
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([userId])
 }
 
 model EventType {
@@ -80,7 +86,10 @@ model EventType {
   periodEndDate                   DateTime?
   bookings                        Booking[]
   userId                          Int      
-  user                            User         @relation(fields: [userId], references: [id])
+  user                            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([availabilityId])
 }
 
 model Unavailability {
@@ -90,7 +99,9 @@ model Unavailability {
   endTime     DateTime
   timeZone    String
   userId      Int
-  user        User     @relation(fields: [userId], references: [id])
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 enum AuthProvider {
@@ -124,7 +135,9 @@ model Webhook {
   expiration     DateTime
   syncToken      String?
   userId         Int
-  user           User         @relation(fields: [userId], references: [id])
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
+
+  @@index([userId])
 }
