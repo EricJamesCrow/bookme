@@ -9,6 +9,9 @@ import { utcToZonedTime } from 'date-fns-tz';
 // types
 import { Key } from "@/lib/types/google";
 
+// errors
+import { GoogleError, GoogleErrorPayload }  from "@/lib/errors/google";
+
 export async function createGoogleCalendar(credentials: Credential, key: Key) {
     const auth = await initGoogleAuthWithRefresh(credentials, key);
     const calendar = google.calendar({ version: 'v3', auth })
@@ -70,60 +73,120 @@ export async function fetchUserGoogleCredentials(userId: number) {
 }
 
 export async function initializeCalendarForUser(userId: number) {
-    const { credentials, key, userWithGoogleCredential } = await fetchUserGoogleCredentials(userId);
-    if (!credentials || !key || !userWithGoogleCredential) {
-        throw new Error('Google credentials not found for user.');
+    let credentials, key, userWithGoogleCredential;
+
+    try {
+        ({ credentials, key, userWithGoogleCredential } = await fetchUserGoogleCredentials(userId));
+
+        if (!credentials || !key || !userWithGoogleCredential) {
+            const errorResponse: GoogleErrorPayload = {
+                message: 'Google credentials not found for user.',
+                status: 404,
+                service: 'Calendar',
+                location: '@lib/utils/googleCalendarUtils.ts, Line 89, initializeCalendarForUser()',
+                details: 'Credentials, key, or userWithGoogleCredential is null.',
+            }
+            throw new GoogleError(errorResponse);
+        }
+    } catch (error) {
+        if (error instanceof GoogleError) {
+            throw error;
+        } else {
+            console.error(error);
+            const errorResponse: GoogleErrorPayload = {
+                message: 'Error fetching user Google credentials.',
+                status: 500,
+                service: 'Calendar',
+                location: '@lib/utils/googleCalendarUtils.ts, Line 103, initializeCalendarForUser()',
+                details: error,
+            }
+            throw new GoogleError(errorResponse);
+        }
     }
+
     return createGoogleCalendar(credentials, key);
 }
 
+
 export async function renewWebhook(userId: number) {
-    // initialize calendar
-    const { calendar } = await initializeCalendarForUser(userId);
-
-    // create unique webhook id
-    const webhookId = uuidv4();
-
-    // create webhook
-    const channel = await calendar.events.watch({
-        calendarId: 'primary',
-        requestBody: {
-            id: webhookId,
-            type: 'web_hook',
-            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhooks/google-calendar`,
-            token: process.env.GOOGLE_WEBHOOK_TOKEN,
-        }
-    });
-
-    
-    // if channel isn't created, return 503
-    if(!channel.data.resourceId || !channel.data.expiration) {
-        console.error('Google was unable to create the webhook.');
-        throw new Error('Google was unable to create the webhook.');
-    }
-    
-    // fetch events, also grabs the sync token
-    const events = await calendar.events.list({
-        calendarId: 'primary'
+    try {
+        // initialize calendar
+        const { calendar } = await initializeCalendarForUser(userId);
+        // create unique webhook id
+        const webhookId = uuidv4();
+        // create webhook
+        const channel = await calendar.events.watch({
+            calendarId: 'primary',
+            requestBody: {
+                id: webhookId,
+                type: 'web_hook',
+                address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhooks/google-calendar`,
+                token: process.env.GOOGLE_WEBHOOK_TOKEN,
+            }
         });
 
-    const expirationDate = new Date(parseInt(channel.data.expiration));
-
-    // store webhook
-    await prisma.webhook.create({
-        data: {
-            id: webhookId,
-            address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhooks/google-calendar`,
-            userId: userId,
-            resourceId: channel.data.resourceId,
-            expiration: expirationDate,
-            syncToken: events.data.nextSyncToken, // future webhooks will use this
+        if (!channel) {
+            const errorResponse: GoogleErrorPayload = {
+                message: 'Failed to create webhook.',
+                status: 401,
+                service: 'Calendar',
+                location: '@lib/utils/googleCalendarUtils.ts, Line 136, renewWebhook()',
+                details: 'Failed to create channel for webhook. Channel is null.',
+            }
+            throw new GoogleError(errorResponse);
         }
-    });
-    
-    // create events
-    if(events.data.items && events.data.items.length > 0) {
-        await createOrUpdateEvents(events, userId);
+
+        const resourceId = channel.data.resourceId;
+        const expiration = channel.data.expiration;
+
+        if (!resourceId || !expiration) {
+            const errorResponse: GoogleErrorPayload = {
+                message: 'Failed to create webhook.',
+                status: 401,
+                service: 'Calendar',
+                location: '@lib/utils/googleCalendarUtils.ts, Line 147, renewWebhook()',
+                details: `resouceId: ${resourceId} or expiration: ${expiration} is null.`,
+            }
+            throw new GoogleError(errorResponse);
+        }
+        
+        // fetch events, also grabs the sync token
+        const events = await calendar.events.list({
+            calendarId: 'primary'
+            });
+            
+
+        const expirationDate = new Date(parseInt(expiration));
+
+        // store webhook
+        await prisma.webhook.create({
+            data: {
+                id: webhookId,
+                address: `${process.env.GOOGLE_WEBHOOK_ADDRESS}/api/webhooks/google-calendar`,
+                userId: userId,
+                resourceId: resourceId,
+                expiration: expirationDate,
+                syncToken: events.data.nextSyncToken, // future webhooks will use this
+            }
+        });
+        
+        // create events
+        if(events.data.items && events.data.items.length > 0) {
+            await createOrUpdateEvents(events, userId);
+        }
+    } catch (error) {
+        if (error instanceof GoogleError) {
+            throw error;
+        } else {
+            const errorResponse: GoogleErrorPayload = {
+                message: 'Failed to create webhook.',
+                status: 400,
+                service: 'Calendar',
+                location: '@lib/utils/googleCalendarUtils.ts, Line 188, renewWebhook()',
+                details: error,
+            }
+            throw new GoogleError(errorResponse);
+        }
     }
 }
 

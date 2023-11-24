@@ -127,8 +127,10 @@ export async function POST(request: Request) {
         // update external calendars
         await updateExternalCalendars(booking, timeZone, event.user.id);
 
-        // send confirmation emails
-        await sendConfirmationEmails(booking);
+        // send confirmation emails without await
+        sendConfirmationEmails(booking).catch(error => {
+            console.error('Failed to send confirmation emails:', error);
+        });
 
         return NextResponse.json({booking: booking}, { status: 201 });
     } catch (error) {
