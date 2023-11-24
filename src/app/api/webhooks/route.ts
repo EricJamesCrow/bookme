@@ -29,7 +29,10 @@ export async function POST(request: Request) {
                     details: error.details
                 }}, { status: error.status });
         }
-        return NextResponse.json({ errors: { general: 'Unknown Error.' }}, { status: 500 });
+        return NextResponse.json({ errors: 
+            { 
+                general: 'Unknown Internal Server Error.' 
+            }}, { status: 500 });
     }
 
 }
