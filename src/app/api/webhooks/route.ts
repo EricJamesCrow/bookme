@@ -3,6 +3,9 @@ import { NextResponse } from "next/server";
 // utils
 import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
 
+// errors
+import { GoogleError } from "@/lib/errors/google";
+
 interface RequestBody {
     userId: number;
 }
@@ -17,21 +20,15 @@ export async function POST(request: Request) {
 
         return NextResponse.json({success: true}, { status: 200 });
     } catch (error) {
-        if(error instanceof Error) {
-            if (error.message === 'Google credentials not found for user.') {
-                console.error('Google credentials not found for user.');
-                return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 404 });
-            } else if (error.message === 'Google was unable to create the webhook.') {
-                console.error('Google was unable to create the webhook.');
-                return NextResponse.json({ errors: { general: 'Google Webhook Creation Error' }}, { status: 503 });
-            } else if (error.message === 'Failed to create webhook.') {
-                console.error('Google credentials are invalid.');
-                return NextResponse.json({ errors: { general: 'Credentials Error' }}, { status: 401 });
-            }
-            console.error(error);
-            return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
+        if(error instanceof GoogleError) {
+            return NextResponse.json({ errors: 
+                { 
+                    message: error.message,
+                    service: error.service,
+                    location: error.location,
+                    details: error.details
+                }}, { status: error.status });
         }
-        console.error(error);
         return NextResponse.json({ errors: { general: 'Unknown Error.' }}, { status: 500 });
     }
 
