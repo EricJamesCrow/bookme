@@ -4,7 +4,7 @@ import { Credential } from '@prisma/client';
 
 // types
 import { AuthProvider } from "@prisma/client";
-import { Key } from "@/lib/types/google";
+import { GoogleAccount, UserToken, Key } from "@/lib/types/google";
 
 // utils
 import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
@@ -103,7 +103,7 @@ export async function initGoogleAuthWithRefresh(credentials: Credential, key: Ke
 }
 
 // refactor this so it has type definitions for account and token
-export async function loginWithGoogle(account: any, token: any) {
+export async function loginWithGoogle(account: GoogleAccount, token: UserToken) {
     if (!token.email) {
         // Handle the error or throw an exception
         console.error('No email found in token.');
@@ -205,7 +205,7 @@ export async function loginWithGoogle(account: any, token: any) {
             message: 'Error with Prisma while logging in with Google.',
             status: 500,
             service: 'Prisma',
-            location: '@lib/utils/googleAuthUtils.ts, Line 187, loginWithGoogle()',
+            location: '@lib/utils/googleAuthUtils.ts, loginWithGoogle()',
             details: error,
         }
         throw new PrismaError(errorResponse);

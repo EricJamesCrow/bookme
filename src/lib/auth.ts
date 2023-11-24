@@ -6,7 +6,8 @@ import GoogleProvider from "next-auth/providers/google";
 import { loginWithGoogle } from "./utils/googleAuthUtils";
 
 // types
-import { PrismaError } from "./errors/prisma";
+import { PrismaError } from "@lib/errors/prisma";
+import { GoogleAccount, UserToken } from "@/lib/types/google";
 
 const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/auth/login`
 
@@ -58,7 +59,7 @@ export const authConfig: AuthOptions = {
       async jwt({token, user, account}) {
         if(account && account.provider.toLowerCase() === "google") {
           try {
-            return await loginWithGoogle(account, token);
+            return await loginWithGoogle(account as GoogleAccount, token as UserToken);
           } catch (error) {
             if(error instanceof PrismaError) {
               console.error(error)
