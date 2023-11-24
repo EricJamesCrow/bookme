@@ -1,10 +1,12 @@
 import { google } from 'googleapis';
 import prisma from "@/lib/prisma";
 import { Attendee, Booking, Credential } from '@prisma/client';
-import { initGoogleAuthWithRefresh } from "@/lib/utils/googleAuthUtils";
 import { v4 as uuidv4 } from 'uuid';
 import { format } from 'date-fns';
 import { utcToZonedTime } from 'date-fns-tz';
+
+// utils
+import { fetchUserGoogleCredentials, initGoogleAuthWithRefresh } from "@/lib/utils/googleAuthUtils";
 
 // types
 import { Key } from "@/lib/types/google";
@@ -46,32 +48,6 @@ export async function createOrUpdateEvents(events: any, userId: number) {
     }
 }
 
-export async function fetchUserGoogleCredentials(userId: number) {
-    const userWithGoogleCredential = await prisma.user.findUnique({
-        where: {
-            id: userId,
-        },
-        include: {
-            credentials: {
-                where: { 
-                    type: "GOOGLE" 
-                },
-                take: 1, 
-            },
-        },
-    });
-
-    if (!userWithGoogleCredential || userWithGoogleCredential.credentials.length === 0) {
-        return { credentials: null, key: null, userWithGoogleCredential: null };
-    }
-
-    const credentials = userWithGoogleCredential.credentials[0];
-
-    const key = credentials.key as unknown as Key;
-
-    return { credentials, key, userWithGoogleCredential };
-}
-
 export async function initializeCalendarForUser(userId: number) {
     let credentials, key, userWithGoogleCredential;
 
@@ -82,7 +58,7 @@ export async function initializeCalendarForUser(userId: number) {
             const errorResponse: GoogleErrorPayload = {
                 message: 'Google credentials not found for user.',
                 status: 404,
-                service: 'Calendar',
+                service: 'Google Calendar',
                 location: '@lib/utils/googleCalendarUtils.ts, Line 89, initializeCalendarForUser()',
                 details: 'Credentials, key, or userWithGoogleCredential is null.',
             }
@@ -96,7 +72,7 @@ export async function initializeCalendarForUser(userId: number) {
             const errorResponse: GoogleErrorPayload = {
                 message: 'Error fetching user Google credentials.',
                 status: 500,
-                service: 'Calendar',
+                service: 'Google Calendar',
                 location: '@lib/utils/googleCalendarUtils.ts, Line 103, initializeCalendarForUser()',
                 details: error,
             }
@@ -129,7 +105,7 @@ export async function renewWebhook(userId: number) {
             const errorResponse: GoogleErrorPayload = {
                 message: 'Failed to create webhook.',
                 status: 401,
-                service: 'Calendar',
+                service: 'Google Calendar',
                 location: '@lib/utils/googleCalendarUtils.ts, Line 136, renewWebhook()',
                 details: 'Failed to create channel for webhook. Channel is null.',
             }
@@ -143,7 +119,7 @@ export async function renewWebhook(userId: number) {
             const errorResponse: GoogleErrorPayload = {
                 message: 'Failed to create webhook.',
                 status: 401,
-                service: 'Calendar',
+                service: 'Google Calendar',
                 location: '@lib/utils/googleCalendarUtils.ts, Line 147, renewWebhook()',
                 details: `resouceId: ${resourceId} or expiration: ${expiration} is null.`,
             }
@@ -181,7 +157,7 @@ export async function renewWebhook(userId: number) {
             const errorResponse: GoogleErrorPayload = {
                 message: 'Failed to create webhook.',
                 status: 400,
-                service: 'Calendar',
+                service: 'Google Calendar',
                 location: '@lib/utils/googleCalendarUtils.ts, Line 188, renewWebhook()',
                 details: error,
             }
