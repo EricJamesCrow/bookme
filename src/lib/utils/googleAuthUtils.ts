@@ -3,10 +3,15 @@ import prisma from "@/lib/prisma";
 import { Credential } from '@prisma/client';
 
 // types
+import { AuthProvider } from "@prisma/client";
 import { Key } from "@/lib/types/google";
+
+// utils
+import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
 
 // errors
 import { GoogleError, GoogleErrorPayload } from '@lib/errors/google';
+import { PrismaError, PrismaErrorPayload } from '@lib/errors/prisma';
 
 export async function fetchUserGoogleCredentials(userId: number) {
     const userWithGoogleCredential = await prisma.user.findUnique({
@@ -95,4 +100,115 @@ export async function initGoogleAuthWithRefresh(credentials: Credential, key: Ke
     // });
 
     return auth;
+}
+
+// refactor this so it has type definitions for account and token
+export async function loginWithGoogle(account: any, token: any) {
+    if (!token.email) {
+        // Handle the error or throw an exception
+        console.error('No email found in token.');
+      }
+
+    try {
+        let user;
+        user = await prisma.user.findUnique({
+            where: {
+                email: token.email,
+            },
+            include: {
+                credentials: {
+                    where: { 
+                        type: "GOOGLE" 
+                    },
+                    take: 1, 
+                },
+            },
+            });
+    
+        if(!user) {
+            user = await prisma.user.create({
+                data: {
+                    name: token.name as string,
+                    email: token.email as string,
+                    username: token.email?.split('@')[0].toLowerCase() as string,
+                    authProvider: account.provider.toUpperCase() as AuthProvider,
+                    providerId: token.email as string,
+                }
+            });
+            token.id = user.id;
+            token.email = user.email;
+            token.providerId = user.providerId;
+            token.authProvider = user.authProvider;
+    
+            await prisma.credential.create({
+                data: {
+                    type: account.provider.toUpperCase(), 
+                key: {
+                    accessToken: account.access_token,
+                    refreshToken: account.refresh_token,
+                    accessTokenExpires: account.expires_at, 
+                    scope: account.scope,
+                    tokenType: account.token_type,
+                    idToken: account.id_token,
+                },
+                userId: user.id,
+                },
+            });
+            renewWebhook(user.id);
+        } else if (!user.credentials || user.credentials.length === 0) {
+            await prisma.credential.create({
+                data: {
+                    type: account.provider.toUpperCase(), 
+                    key: {
+                        accessToken: account.access_token,
+                        refreshToken: account.refresh_token,
+                        accessTokenExpires: account.expires_at, 
+                        scope: account.scope,
+                        tokenType: account.token_type,
+                        idToken: account.id_token,
+                    },
+                    userId: user.id,
+                },
+            });
+            renewWebhook(user.id);
+        } else {
+            await prisma.credential.upsert({
+                where: {
+                    id: user.credentials[0].id,
+                },
+                create: {
+                    type: account.provider.toUpperCase(), 
+                    key: {
+                        accessToken: account.access_token,
+                        refreshToken: account.refresh_token,
+                        accessTokenExpires: account.expires_at, 
+                        scope: account.scope,
+                        tokenType: account.token_type,
+                        idToken: account.id_token,
+                    },
+                    userId: user.id,
+                },
+                update: {
+                    key: {
+                        accessToken: account.access_token,
+                        refreshToken: account.refresh_token,
+                        accessTokenExpires: account.expires_at,
+                    },
+                },
+            });
+        }
+
+        return token;
+    } catch (error) {
+        console.error(error)
+        const errorResponse: PrismaErrorPayload = {
+            message: 'Error with Prisma while logging in with Google.',
+            status: 500,
+            service: 'Prisma',
+            location: '@lib/utils/googleAuthUtils.ts, Line 187, loginWithGoogle()',
+            details: error,
+        }
+        throw new PrismaError(errorResponse);
+    }
+
 }

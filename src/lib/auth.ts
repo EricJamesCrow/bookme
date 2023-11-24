@@ -1,11 +1,12 @@
 import { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
-import prisma from "@/lib/prisma";
-import { AuthProvider } from "@prisma/client";
 
 // utils
-import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
+import { loginWithGoogle } from "./utils/googleAuthUtils";
+
+// types
+import { PrismaError } from "./errors/prisma";
 
 const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/auth/login`
 
@@ -56,82 +57,17 @@ export const authConfig: AuthOptions = {
     callbacks: {
       async jwt({token, user, account}) {
         if(account && account.provider.toLowerCase() === "google") {
-          let user;
-          user = await prisma.user.findUnique({
-            where: {
-              email: token.email as string,
-            },
-            include: {
-              credentials: {
-                  where: { 
-                      type: "GOOGLE" 
-                  },
-                  take: 1, 
-              },
-          },
-          });
-
-          if(!user) {
-            user = await prisma.user.create({
-              data: {
-                name: token.name as string,
-                email: token.email as string,
-                username: token.email?.split('@')[0].toLowerCase() as string,
-                authProvider: account.provider.toUpperCase() as AuthProvider,
-                providerId: token.email as string,
-              }
-            });
-            token.id = user.id;
-            token.email = user.email;
-            token.providerId = user.providerId;
-            token.authProvider = user.authProvider;
-
-            await prisma.credential.create({
-              data: {
-                type: account.provider.toUpperCase(), 
-                key: {
-                  accessToken: account.access_token,
-                  refreshToken: account.refresh_token,
-                  accessTokenExpires: account.expires_at, 
-                  scope: account.scope,
-                  tokenType: account.token_type,
-                  idToken: account.id_token,
-                },
-                userId: user.id,
-              },
-            });
-
-            renewWebhook(user.id);
-          } else {
-            
-          await prisma.credential.upsert({
-            where: {
-              id: user.credentials[0].id,
-            },
-            create: {
-              type: account.provider.toUpperCase(), 
-              key: {
-                accessToken: account.access_token,
-                refreshToken: account.refresh_token,
-                accessTokenExpires: account.expires_at, 
-                scope: account.scope,
-                tokenType: account.token_type,
-                idToken: account.id_token,
-              },
-              userId: user.id,
-            },
-            update: {
-              key: {
-                accessToken: account.access_token,
-                refreshToken: account.refresh_token,
-                accessTokenExpires: account.expires_at,
-              },
-            },
-          });
+          try {
+            return await loginWithGoogle(account, token);
+          } catch (error) {
+            if(error instanceof PrismaError) {
+              console.error(error)
+              throw error;
+            }
+            console.error("Error logging in with Google: ", error)
+            throw error;
           }
-          return token;
       }
-
         return {...token, ...user};
       },
 
