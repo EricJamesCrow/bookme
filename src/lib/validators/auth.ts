@@ -25,11 +25,11 @@ export type TAppLoginSchema = z.infer<typeof AppLoginSchema>
 
 export const LoginSchema = z.object({
     email: z.string().email("Please enter a valid email address."),
-    password: z.string(),
+    password: z.string().min(1, "Please enter your password."),
 });
 
 export const LoginPasswordSchema = z.object({
-    password: z.string()
+    password: z.string().min(1, "Please enter your password."),
 });
 
 export type TLoginPasswordSchema = z.infer<typeof LoginPasswordSchema>

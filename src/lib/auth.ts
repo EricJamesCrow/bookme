@@ -6,7 +6,8 @@ import GoogleProvider from "next-auth/providers/google";
 import { loginWithGoogle } from "./utils/googleAuthUtils";
 
 // types
-import { PrismaError } from "./errors/prisma";
+import { PrismaError } from "@lib/errors/prisma";
+import { GoogleAccount, UserToken } from "@/lib/types/google"; // maybe use next-auth types instead
 
 const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/auth/login`
 
@@ -32,13 +33,14 @@ export const authConfig: AuthOptions = {
 
             if (res.ok) {
               return user
-            } else {
-              if(user.errors) {
-                const errors = user.errors;
-                return new Error(errors.email || errors.password || errors.general);
-              }
-              return new Error("An unexpected error occurred during sign-in.");
+            } 
+            
+            if(user.errors) {
+              const errors = user.errors;
+              throw new Error(errors.email || errors.password || errors.general);
             }
+            throw new Error("An unexpected error occurred during sign-in.");
+            
         }
       }),
       GoogleProvider({
@@ -58,7 +60,7 @@ export const authConfig: AuthOptions = {
       async jwt({token, user, account}) {
         if(account && account.provider.toLowerCase() === "google") {
           try {
-            return await loginWithGoogle(account, token);
+            return loginWithGoogle(account as GoogleAccount, token as UserToken);
           } catch (error) {
             if(error instanceof PrismaError) {
               console.error(error)
@@ -78,5 +80,6 @@ export const authConfig: AuthOptions = {
     },
     pages: {
         signIn: '/app/login',
+        error: '/auth/error',
     },
 };

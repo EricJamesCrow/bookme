@@ -15,6 +15,7 @@ const LoginPage: NextPage = () => {
 
   const email = searchParams.get('email');
   const provider = searchParams.get('provider');
+  const error = searchParams.get('error');
 
   if(provider === 'GOOGLE' && email) {
     isGoogleUser = true;
@@ -28,7 +29,7 @@ const LoginPage: NextPage = () => {
           <LoginWithGoogle /> : 
           email && provider ? 
           <LoginWithPassword email={email}/> :
-          <LoginCredsOrOAuth email={email || ""}/>
+          <LoginCredsOrOAuth email={email || ""} error={error || ""}/>
       }
       </div>
       <LanguageSelect />

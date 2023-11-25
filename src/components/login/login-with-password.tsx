@@ -41,10 +41,20 @@ const LoginWithPassword: React.FC<Props> = ({ email }) => {
         password: values.password,
         redirect: false
       });
-      if(!res?.ok) {
-        return
+      if (res?.error) {
+        console.log(res.error);
+        
+        // Assuming the error response has a field indicating the error's source, e.g., 'password'
+        if (res.error) {
+          form.setError("password", {
+            type: "manual",
+            message: res.error,
+          });
+        }
+        return;
       }
-      return router.push("/")
+    
+      return router.push("/");
     }
 
     return (
