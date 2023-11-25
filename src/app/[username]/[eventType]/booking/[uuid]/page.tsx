@@ -5,6 +5,8 @@ import prisma from "@/lib/prisma";
 // utils
 import { formatTitle } from "@/lib/utils/resend-utils";
 
+// TODO: Github actions will fail to generate if there are no bookings
+
 export const revalidate = 0;
 
 function formatDateRange(startDate: Date, endDate: Date): string {
