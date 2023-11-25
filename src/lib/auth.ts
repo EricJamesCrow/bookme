@@ -33,13 +33,14 @@ export const authConfig: AuthOptions = {
 
             if (res.ok) {
               return user
-            } else {
-              if(user.errors) {
-                const errors = user.errors;
-                return new Error(errors.email || errors.password || errors.general);
-              }
-              return new Error("An unexpected error occurred during sign-in.");
+            } 
+            
+            if(user.errors) {
+              const errors = user.errors;
+              throw new Error(errors.email || errors.password || errors.general);
             }
+            throw new Error("An unexpected error occurred during sign-in.");
+            
         }
       }),
       GoogleProvider({

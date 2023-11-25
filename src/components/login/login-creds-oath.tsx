@@ -26,9 +26,10 @@ import { useCheckUser } from '@/hooks/useCheckUser';
 
 interface Props {
   email: string;
+  error: string;
 }
 
-const LoginCredsOrOAuth: React.FC<Props> = ({ email }) => {
+const LoginCredsOrOAuth: React.FC<Props> = ({ email, error }) => {
     const { checkUser } = useCheckUser();
 
     const form = useForm<TAppLoginSchema>({
@@ -58,7 +59,7 @@ const LoginCredsOrOAuth: React.FC<Props> = ({ email }) => {
                       disabled={form.formState.isSubmitting}
                       className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
                     </FormControl>
-                    <FormMessage/>
+                    <FormMessage>{error}</FormMessage>
                   </FormItem>)}
                 />
               <Button type="submit" disabled={form.formState.isSubmitting} className="w-full h-[48px] rounded-3xl my-5">Continue</Button>
