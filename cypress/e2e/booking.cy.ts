@@ -22,6 +22,6 @@ describe('Booking Test', () => {
 
         cy.url().should('include', '/google/30-minute-meeting/booking/');
 
-        cy.contains('span', '9:00 AM - 9:30 AM').should('exist');
+        cy.contains('span', '9:00 AM - 9:30 AM, Monday, December 25, 2023').should('exist');
     })
 })
