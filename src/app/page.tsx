@@ -12,7 +12,7 @@ const Home: NextPage = () =>  {
     return (
       <div className="mt-20 flex justify-center items-center gap-3">
         <p id="session-user-email">Signed in as: {session.user.email}</p>
-        <Button className="rounded-3xl" onClick={() => signOut()}>Sign out</Button>
+        <Button id="sign-out" className="rounded-3xl" onClick={() => signOut()}>Sign out</Button>
       </div>
     )
   }
