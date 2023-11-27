@@ -4,7 +4,7 @@ describe('Booking Test', () => {
 
         cy.get('a[href="/google/30-minute-meeting"]').click()
 
-        cy.get('button[name=next-month]').click().click();
+        cy.get('button[name=next-month]').click();
 
         cy.contains('button[name="day"]', '25').click();
 
