@@ -4,11 +4,11 @@ describe('Booking Test', () => {
 
         cy.get('a[href="/google/30-minute-meeting"]').click()
 
-        cy.get('button[name=next-month]').click();
+        cy.get('button[name=next-month]').click().click();
 
         cy.contains('button[name="day"]', '25').click();
-        // on actions server, this is inputting into database as 09:00 UTC
-        cy.contains('button', '09:00 AM').click();
+
+        cy.contains('button', '05:00 PM').click();
 
         cy.contains('button', 'Next').click();
 
@@ -22,6 +22,6 @@ describe('Booking Test', () => {
 
         cy.url().should('include', '/google/30-minute-meeting/booking/');
 
-        cy.contains('span', '9:00 AM - 9:30 AM, Monday, December 25, 2023').should('exist');
+        cy.contains('span', '5:00 PM - 5:30 PM, Monday, December 25, 2023').should('exist');
     })
 })

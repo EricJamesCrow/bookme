@@ -23,10 +23,18 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const [timeZone, setTimeZone] = useState(event.timeZone as string);
     const [is24HourFormat, setIs24HourFormat] = useState(false);
     const [showEventDetails, setShowEventDetails] = useState(false)
+    const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
     useEffect(() => {
         setSelectedTime(null);
     }, [date])
+
+    useEffect(() => {
+        setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+        setTimeZoneUpdated(true);
+    }, [])
+
+    if(!timeZoneUpdated) return null;
 
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">

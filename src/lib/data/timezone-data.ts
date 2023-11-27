@@ -129,7 +129,7 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
             };
         }),
     'UTC': [
-            { label: "UTC Time", timeZone: "Etc/UTC" }
+            { label: "UTC Time", timeZone: "UTC" }
         ].map(zone => {
             const times = getTimeForTimeZone(zone.timeZone);
             return {
