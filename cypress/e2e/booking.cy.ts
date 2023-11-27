@@ -10,9 +10,7 @@ describe('Booking Test', () => {
 
         cy.contains('button', '05:00 PM').click();
 
-        cy.wait(1000);
-
-        cy.contains('button', 'Next').click();
+        cy.get('div').contains('05:00 PM').parent().find('button').contains('Next').click();
 
         cy.get('input[name=name]').type('John Doe')
 
