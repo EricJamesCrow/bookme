@@ -13,7 +13,6 @@ import { updateExternalCalendars } from "@/lib/utils/credentials-utils";
 // resend utils
 import { sendConfirmationEmails } from "@/lib/utils/resend-utils";
 
-
 const doesOverlapWithUnavailability = (
     startTime: string, 
     endTime: string,
