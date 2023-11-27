@@ -12,5 +12,6 @@ declare module "next-auth" {
             accessToken?: string;
             accessTokenExpiration?: number;
         }
+        error?: "RefreshAccessTokenError"
     }
 }

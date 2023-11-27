@@ -5,6 +5,7 @@ import { Credential } from '@prisma/client';
 // types
 import { AuthProvider } from "@prisma/client";
 import { GoogleAccount, UserToken, Key } from "@/lib/types/google";
+import { type TokenSet } from "next-auth";
 
 // utils
 import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
@@ -226,12 +227,10 @@ export async function loginWithGoogle(account: GoogleAccount, token: UserToken) 
 
 export async function refreshAccessToken(token: UserToken) {
     if(token.accessTokenExpiration * 1000 < Date.now()) {
-        console.log('Access token expired, refreshing...')
+        console.log('Google access token expired, refreshing...')
         try {
-            // https://accounts.google.com/.well-known/openid-configuration
-            // We need the `token_endpoint`.
-            const { key } = await fetchUserGoogleCredentials(token.id);
-            if(!key) {
+            const { key, credentials } = await fetchUserGoogleCredentials(token.id);
+            if(!key || !credentials) {
                 const errorResponse: GoogleErrorPayload = {
                     message: 'No Google credentials found for user.',
                     status: 404,
@@ -242,6 +241,8 @@ export async function refreshAccessToken(token: UserToken) {
                 throw new GoogleError(errorResponse);
             }
             const refresh_token = key.refreshToken;
+            // https://accounts.google.com/.well-known/openid-configuration
+            // We need the `token_endpoint`.
             const response = await fetch("https://oauth2.googleapis.com/token", {
               headers: { "Content-Type": "application/x-www-form-urlencoded" },
               body: new URLSearchParams({
@@ -252,9 +253,38 @@ export async function refreshAccessToken(token: UserToken) {
               }),
               method: "POST",
             })
+
+            const tokens: TokenSet = await response.json()
+
+            if (!response.ok) throw tokens
+
+            const expires_in = tokens.expires_in as number;
+            const accessToken = tokens.access_token;
+            const accessTokenExpires = Math.floor(Date.now() / 1000 + expires_in);
+            const refreshToken = tokens.refresh_token ?? key.refreshToken;
+            // Update access_token in database
+            await prisma.credential.update({
+                where: { id: credentials.id },
+                data: { 
+                    key: {
+                        ...key,
+                        accessToken: accessToken,
+                        accessTokenExpires: accessTokenExpires,
+                        refreshToken: refreshToken,
+                    },
+                },
+            });
+
+            return {
+                ...token,
+                accessToken: accessToken,
+                accessTokenExpiration: accessTokenExpires,
+                refreshToken: refreshToken,
+            }
   
           } catch (error) {
             console.error("Error refreshing access token", error)
+            return { ...token, error: "RefreshAccessTokenError" as const }
           }
         }
     
