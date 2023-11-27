@@ -75,8 +75,14 @@ export const authConfig: AuthOptions = {
 
       async session({session, token}) {
         if(token.authProvider === "GOOGLE") {
-          session.user = await refreshAccessToken(token as UserToken);
-          return session;
+          try {
+            const user = await refreshAccessToken(token as UserToken);
+            session.user = user;
+            return session;
+          } catch (error) {
+            console.error("Error refreshing access token: ", error)
+            throw error;
+          }
         }
         session.user = token as any;
         return session; 
