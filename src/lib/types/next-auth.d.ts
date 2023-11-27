@@ -5,11 +5,13 @@ declare module "next-auth" {
     interface Session {
         user: {
             id: number;
-            authProvider: AuthProvider;
-            providerId?: string;
-            name?: string;
             email: string;
-            accessToken: string;
+            name: string;
+            providerId: string | null;
+            authProvider: AuthProvider;
+            accessToken?: string;
+            accessTokenExpiration?: number;
         }
+        error?: "RefreshAccessTokenError"
     }
 }

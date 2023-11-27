@@ -4,10 +4,10 @@ describe('Booking Test', () => {
 
         cy.get('a[href="/google/30-minute-meeting"]').click()
 
-        cy.get('button[name=next-month]').click()
+        cy.get('button[name=next-month]').click();
 
         cy.contains('button[name="day"]', '25').click();
-
+        // on actions server, this is inputting into database as 09:00 UTC
         cy.contains('button', '09:00 AM').click();
 
         cy.contains('button', 'Next').click();

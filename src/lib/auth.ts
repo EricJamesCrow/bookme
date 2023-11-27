@@ -3,7 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 
 // utils
-import { loginWithGoogle } from "./utils/googleAuthUtils";
+import { loginWithGoogle, refreshAccessToken } from "./utils/googleAuthUtils";
 
 // types
 import { PrismaError } from "@lib/errors/prisma";
@@ -74,6 +74,16 @@ export const authConfig: AuthOptions = {
       },
 
       async session({session, token}) {
+        if(token.authProvider === "GOOGLE") {
+          try {
+            const user = await refreshAccessToken(token as UserToken);
+            session.user = user;
+            return session;
+          } catch (error) {
+            console.error("Error refreshing access token: ", error)
+            throw error;
+          }
+        }
         session.user = token as any;
         return session; 
       }
