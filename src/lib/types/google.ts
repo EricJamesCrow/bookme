@@ -20,11 +20,13 @@ export type GoogleAccount = {
   }
 
 export type UserToken = {
-    id?: number;
+    id: number;
     name: string;
     email: string;
-    providerId: string | null;
-    authProvider?: string;
+    providerId: string;
+    authProvider: string;
+    accessToken: string;
+    accessTokenExpiration: number;
     picture: string;
     sub: string;
   }

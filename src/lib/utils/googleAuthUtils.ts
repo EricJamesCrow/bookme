@@ -135,10 +135,6 @@ export async function loginWithGoogle(account: GoogleAccount, token: UserToken) 
                     providerId: token.email as string,
                 }
             });
-            token.id = user.id;
-            token.email = user.email;
-            token.providerId = user.providerId;
-            token.authProvider = user.authProvider;
     
             await prisma.credential.create({
                 data: {
@@ -154,6 +150,11 @@ export async function loginWithGoogle(account: GoogleAccount, token: UserToken) 
                 userId: user.id,
                 },
             });
+
+            token.id = user.id;
+            token.email = user.email;
+            token.providerId = user.providerId as string;
+            token.authProvider = user.authProvider;
             renewWebhook(user.id);
         } else if (!user.credentials || user.credentials.length === 0) {
             await prisma.credential.create({
@@ -170,6 +171,10 @@ export async function loginWithGoogle(account: GoogleAccount, token: UserToken) 
                     userId: user.id,
                 },
             });
+            token.id = user.id;
+            token.email = user.email;
+            token.providerId = user.providerId as string;
+            token.authProvider = user.authProvider;
             renewWebhook(user.id);
         } else {
             await prisma.credential.upsert({
@@ -196,7 +201,13 @@ export async function loginWithGoogle(account: GoogleAccount, token: UserToken) 
                     },
                 },
             });
+            token.id = user.id;
+            token.email = user.email;
+            token.providerId = user.providerId as string;
+            token.authProvider = user.authProvider;
         }
+        token.accessToken = account.access_token;
+        token.accessTokenExpiration = account.expires_at;
 
         return token;
     } catch (error) {
@@ -210,5 +221,42 @@ export async function loginWithGoogle(account: GoogleAccount, token: UserToken) 
         }
         throw new PrismaError(errorResponse);
     }
+    
+}
 
+export async function refreshAccessToken(token: UserToken) {
+    if(token.accessTokenExpiration * 1000 < Date.now()) {
+        console.log('Access token expired, refreshing...')
+        try {
+            // https://accounts.google.com/.well-known/openid-configuration
+            // We need the `token_endpoint`.
+            const { key } = await fetchUserGoogleCredentials(token.id);
+            if(!key) {
+                const errorResponse: GoogleErrorPayload = {
+                    message: 'No Google credentials found for user.',
+                    status: 404,
+                    service: 'Google Auth',
+                    location: '@lib/utils/googleAuthUtils.ts, refreshAccessToken()',
+                    details: 'Key is null.',
+                };
+                throw new GoogleError(errorResponse);
+            }
+            const refresh_token = key.refreshToken;
+            const response = await fetch("https://oauth2.googleapis.com/token", {
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams({
+                client_id: process.env.GOOGLE_CLIENT_ID as string,
+                client_secret: process.env.GOOGLE_CLIENT_SECRET as string,
+                grant_type: "refresh_token",
+                refresh_token: refresh_token,
+              }),
+              method: "POST",
+            })
+  
+          } catch (error) {
+            console.error("Error refreshing access token", error)
+          }
+        }
+    
+    return token;
 }
