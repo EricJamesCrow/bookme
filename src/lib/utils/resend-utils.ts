@@ -19,20 +19,20 @@ function formatDateTime(date: Date, timeZone: string): { formattedDate: string; 
         weekday: 'long', 
         year: 'numeric', 
         month: 'long', 
-        day: 'numeric' 
+        day: 'numeric',
+        timeZone // Apply timezone to date
     };
     const optionsTime: Intl.DateTimeFormatOptions = { 
         hour: 'numeric', 
         minute: 'numeric', 
         hour12: true, 
         timeZoneName: 'short',
-        timeZone: timeZone
+        timeZone // Apply timezone to time
     };
 
-    const dateTimezone: Date = new Date(date.toLocaleString('en-US', { timeZone: timeZone }));
-
-    const formattedDate: string = new Intl.DateTimeFormat('en-US', optionsDate).format(dateTimezone);
-    const formattedTime: string = new Intl.DateTimeFormat('en-US', optionsTime).format(dateTimezone);
+    // The date object is formatted directly without conversion to a local string
+    const formattedDate: string = new Intl.DateTimeFormat('en-US', optionsDate).format(date);
+    const formattedTime: string = new Intl.DateTimeFormat('en-US', optionsTime).format(date);
 
     return { formattedDate, formattedTime };
 }
