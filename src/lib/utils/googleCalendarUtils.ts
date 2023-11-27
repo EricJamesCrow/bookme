@@ -168,7 +168,7 @@ export async function renewWebhook(userId: number) {
 
 const formatDateTimeForGoogleCalendar = (date: Date, timeZone: string): string => {
     // Convert UTC date to the specified timezone
-    const zonedTime = utcToZonedTime(date, timeZone);
+    const zonedTime = utcToZonedTime(date, "UTC");
 
     // Format the date to RFC3339 (without 'Z' UTC offset)
     return format(zonedTime, "yyyy-MM-dd'T'HH:mm:ssXXX");

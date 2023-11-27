@@ -27,16 +27,17 @@ import {
 import { Attendee, BookingFormSchema, BookingForm } from "@/lib/validators/booking";
 import { EventType } from "@/lib/types/event-type";
 
+import { setHours, setMinutes, addMinutes } from 'date-fns';
+import { zonedTimeToUtc } from 'date-fns-tz';
+
 const BOOKINGS_URL = `${process.env.NEXTAUTH_URL}/api/bookings`;
 
 const convertToDateTime = (
     date: Date | undefined, 
     timeStr: string | null, 
-    duration: number
-    ): { 
-        startTime: Date | null, 
-        endTime: Date | null 
-    } => {
+    duration: number,
+    timeZone: string
+): { startTime: Date | null, endTime: Date | null } => {
     if (!date || !timeStr) return { startTime: null, endTime: null };
 
     const [hours, minutesPart] = timeStr.split(':');
@@ -48,13 +49,16 @@ const convertToDateTime = (
     if (period.toLowerCase() === 'pm' && hourNumber < 12) hourNumber += 12;
     if (period.toLowerCase() === 'am' && hourNumber === 12) hourNumber = 0;
 
-    const startTime = new Date(date);
-    startTime.setHours(hourNumber, minuteNumber);
+    // Set the time in the specified time zone
+    let startTimeInTimeZone = new Date(date);
+    startTimeInTimeZone = setHours(startTimeInTimeZone, hourNumber);
+    startTimeInTimeZone = setMinutes(startTimeInTimeZone, minuteNumber);
 
-    const endTime = new Date(startTime);
-    endTime.setMinutes(startTime.getMinutes() + duration);
+    // Convert the time to UTC
+    const startTimeUTC = zonedTimeToUtc(startTimeInTimeZone, timeZone);
+    let endTimeUTC = addMinutes(startTimeUTC, duration);
 
-    return { startTime, endTime };
+    return { startTime: startTimeUTC, endTime: endTimeUTC };
 };
 interface Props {
     date : Date | undefined;
@@ -78,8 +82,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
         }
     })
 
-    const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number);
-    // console.log(startTime, endTime)
+    const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
     // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
     const onSubmit = async (values: BookingForm) => {
         let attendeeObjects: Attendee[] = [];

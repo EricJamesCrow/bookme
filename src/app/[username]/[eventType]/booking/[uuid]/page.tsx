@@ -9,20 +9,22 @@ import { formatTitle } from "@/lib/utils/resend-utils";
 
 export const revalidate = 0;
 
-function formatDateRange(startDate: Date, endDate: Date): string {
+function formatDateRange(startDate: Date, endDate: Date, timeZone: string): string {
     // Options for date formatting
     const dateOptions: Intl.DateTimeFormatOptions = {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
-        year: 'numeric'
+        year: 'numeric',
+        timeZone: timeZone
     };
 
     // Options for time formatting
     const timeOptions: Intl.DateTimeFormatOptions = {
         hour: 'numeric',
         minute: 'numeric',
-        hour12: true
+        hour12: true,
+        timeZone: timeZone
     };
 
     // Format the start and end times
@@ -86,7 +88,7 @@ const BookingPage = async({ params: { uuid } }: { params: { uuid: string } }) =>
     const { startTime, endTime } = booking;
     const { title, location, user } = booking.eventType;
     const { timeZone } = booking.attendees[0];
-    const formattedDateRange = formatDateRange(startTime, endTime);
+    const formattedDateRange = formatDateRange(startTime, endTime, timeZone);
     
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
