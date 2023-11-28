@@ -133,6 +133,7 @@ model Webhook {
   address        String
   resourceId     String
   expiration     DateTime
+  createdByCron  Boolean      @default(false)
   syncToken      String?
   userId         Int
   user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)

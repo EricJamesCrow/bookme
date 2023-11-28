@@ -84,7 +84,7 @@ export async function initializeCalendarForUser(userId: number) {
 }
 
 
-export async function renewWebhook(userId: number) {
+export async function renewWebhook(userId: number, createdByCron: boolean = false) {
     try {
         // initialize calendar
         const { calendar } = await initializeCalendarForUser(userId);
@@ -143,6 +143,7 @@ export async function renewWebhook(userId: number) {
                 resourceId: resourceId,
                 expiration: expirationDate,
                 syncToken: events.data.nextSyncToken, // future webhooks will use this
+                createdByCron: createdByCron,
             }
         });
         

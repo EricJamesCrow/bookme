@@ -20,7 +20,7 @@ export async function GET() {
         for(const webhook of webhooks) {
             const userId = webhook.userId;
             try {
-                await renewWebhook(userId);
+                await renewWebhook(userId, true);
             } catch (error) {
                 console.error(`Error renewing webhook for user ${userId}:`, error);
             }
