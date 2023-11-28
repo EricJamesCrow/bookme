@@ -140,6 +140,7 @@ export async function POST(request: Request) {
 
         // send confirmation emails
         await sendConfirmationEmails(booking).catch(error => {
+            // may need to add better error handling for this
             console.error('Failed to send confirmation emails:', error);
         });
 

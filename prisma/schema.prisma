@@ -79,6 +79,7 @@ model EventType {
   location                        String
   duration                        Int?       
   description                     String?
+  hidden                          Boolean?     @default(false)
   timeZone                        String?
   availabilityId                  Int?        
   availability                    Availability? @relation(fields: [availabilityId], references: [id])

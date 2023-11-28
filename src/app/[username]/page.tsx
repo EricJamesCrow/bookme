@@ -29,7 +29,11 @@ const SchedulingPage = async ({ params: { username } }: { params: { username: st
             name: true,
             email: true,
             username: true,
-            eventTypes: true,
+            eventTypes: {
+                where: {
+                    hidden: false,
+                }
+            },
         }
     })
 

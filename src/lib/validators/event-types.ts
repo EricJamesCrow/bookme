@@ -7,6 +7,7 @@ export const EventTypesSchema = z.object({
     description: z.string()
     .max(255, "Please enter a description that is less than 255 characters.")
     .optional(),
+    hidden: z.boolean().optional(),
     timeZone: z.string().min(1, "Please enter a time zone."),
     availabilityId: z.number().min(1, "Please enter an availability id."),
     periodStartDate: z.string().min(1, "Please enter a period start date."),
