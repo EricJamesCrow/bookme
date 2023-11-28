@@ -8,6 +8,7 @@ import { Attendee, Booking } from "@prisma/client";
 
 // errors
 import { GoogleError }  from "@/lib/errors/google";
+import { PrismaError, PrismaErrorPayload } from "@/lib/errors/prisma";
 
 export async function updateExternalCalendars(
     booking: Booking & { 
@@ -22,7 +23,14 @@ export async function updateExternalCalendars(
             },
         });
         if (!credentials) {
-            return;
+            const errorResponse: PrismaErrorPayload = {
+                message: 'Credentials not found for user.',
+                status: 404,
+                service: 'prisma',
+                location: '@lib/utils/credentials-utils.ts, updateExternalCalendars()',
+                details: `Credentials not found for user with id: ${userId}.`
+            };
+            throw new PrismaError(errorResponse);
         }
         for (const credential of credentials) {
             switch (credential.type) {
@@ -34,9 +42,10 @@ export async function updateExternalCalendars(
             }
         }
     } catch (error) {
-        if (error instanceof GoogleError) {
+        if (error instanceof GoogleError || error instanceof PrismaError) {
             throw error;
         }
-        console.log(error);
+        // make custom error object for this
+        throw new Error("Error updating external calendars.");
     }
 }

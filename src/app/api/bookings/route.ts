@@ -15,6 +15,7 @@ import { sendConfirmationEmails } from "@/lib/utils/resend-utils";
 
 // errors
 import { GoogleError } from "@/lib/errors/google";
+import { PrismaError } from "@/lib/errors/prisma";
 
 const doesOverlapWithUnavailability = (
     startTime: string, 
@@ -136,7 +137,7 @@ export async function POST(request: Request) {
 
         return NextResponse.json({booking: booking}, { status: 201 });
     } catch (error) {
-        if(error instanceof GoogleError) {
+        if(error instanceof GoogleError || error instanceof PrismaError) {
             return NextResponse.json({ errors: 
                 { 
                     message: error.message,
