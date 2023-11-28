@@ -13,6 +13,9 @@ import { updateExternalCalendars } from "@/lib/utils/credentials-utils";
 // resend utils
 import { sendConfirmationEmails } from "@/lib/utils/resend-utils";
 
+// errors
+import { GoogleError } from "@/lib/errors/google";
+
 const doesOverlapWithUnavailability = (
     startTime: string, 
     endTime: string,
@@ -133,10 +136,18 @@ export async function POST(request: Request) {
 
         return NextResponse.json({booking: booking}, { status: 201 });
     } catch (error) {
-        console.error(error)
+        if(error instanceof GoogleError) {
+            return NextResponse.json({ errors: 
+                { 
+                    message: error.message,
+                    service: error.service,
+                    location: error.location,
+                    details: error.details
+                }}, { status: error.status });
+        }
         return NextResponse.json({ 
             errors: { 
-                general: 'Internal Server Error.' 
+                general: 'Unknown Internal Server Error.' 
             }
         }, { status: 500 });
     }
