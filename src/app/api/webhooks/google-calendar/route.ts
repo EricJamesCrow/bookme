@@ -2,8 +2,8 @@ import prisma from "@/lib/prisma";
 import { NextResponse } from 'next/server';
 
 // utils
-import { createOrUpdateEvents } from "@/lib/utils/googleCalendarUtils";
-import { initializeCalendarForUser } from "@/lib/utils/googleCalendarUtils";
+import { createOrUpdateEvents } from "@/lib/utils/google-calendar-utils";
+import { initializeCalendarForUser } from "@/lib/utils/google-calendar-utils";
 
 // validators
 import { googleWebhookSchema } from "@/lib/validators/google-calendar";

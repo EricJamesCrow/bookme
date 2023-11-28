@@ -1,7 +1,7 @@
 import prisma from "@/lib/prisma";
 
 // update google calendar
-import { updateGoogleCalendar } from "@/lib/utils/googleCalendarUtils";
+import { updateGoogleCalendar } from "@/lib/utils/google-calendar-utils";
 
 // types
 import { Attendee, Booking } from "@prisma/client";

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 // utils
-import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
+import { renewWebhook } from "@/lib/utils/google-calendar-utils";
 
 // errors
 import { GoogleError } from "@/lib/errors/google";

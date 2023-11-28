@@ -6,7 +6,7 @@ import { format } from 'date-fns';
 import { utcToZonedTime } from 'date-fns-tz';
 
 // utils
-import { fetchUserGoogleCredentials, initGoogleAuthWithRefresh } from "@/lib/utils/googleAuthUtils";
+import { fetchUserGoogleCredentials, initGoogleAuthWithRefresh } from "@/lib/utils/google-auth-utils";
 
 // types
 import { Key } from "@/lib/types/google";
@@ -166,7 +166,7 @@ export async function renewWebhook(userId: number) {
     }
 }
 
-const formatDateTimeForGoogleCalendar = (date: Date, timeZone: string): string => {
+const formatDateTimeForGoogleCalendar = (date: Date): string => {
     // Convert UTC date to the specified timezone
     const zonedTime = utcToZonedTime(date, "UTC");
 
@@ -187,11 +187,11 @@ export async function updateGoogleCalendar(
         summary: booking.name, 
         description: booking.message,
         start: {
-            dateTime: formatDateTimeForGoogleCalendar(booking.startTime, timeZone),
+            dateTime: formatDateTimeForGoogleCalendar(booking.startTime),
             timeZone: timeZone, 
         },
         end: {
-            dateTime: formatDateTimeForGoogleCalendar(booking.endTime, timeZone),
+            dateTime: formatDateTimeForGoogleCalendar(booking.endTime),
             timeZone: timeZone,
         },
         attendees: booking.attendees.map(attendee => ({

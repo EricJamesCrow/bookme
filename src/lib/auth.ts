@@ -3,7 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 
 // utils
-import { loginWithGoogle, refreshAccessToken } from "./utils/googleAuthUtils";
+import { loginWithGoogle, refreshAccessToken } from "./utils/google-auth-utils";
 
 // types
 import { PrismaError } from "@lib/errors/prisma";

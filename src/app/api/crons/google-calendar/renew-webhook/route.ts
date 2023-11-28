@@ -2,7 +2,7 @@ import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 // utils
-import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
+import { renewWebhook } from "@/lib/utils/google-calendar-utils";
 
 export async function GET() {
     const expirationThreshold = new Date();

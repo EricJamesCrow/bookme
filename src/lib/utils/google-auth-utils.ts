@@ -8,7 +8,7 @@ import { GoogleAccount, UserToken, Key } from "@/lib/types/google";
 import { type TokenSet } from "next-auth";
 
 // utils
-import { renewWebhook } from "@/lib/utils/googleCalendarUtils";
+import { renewWebhook } from "@/lib/utils/google-calendar-utils";
 
 // errors
 import { GoogleError, GoogleErrorPayload } from '@lib/errors/google';
@@ -53,6 +53,62 @@ export async function initGoogleAuthWithRefresh(credentials: Credential, key: Ke
         };
         throw new GoogleError(errorResponse);
     }
+
+    if(key.accessTokenExpires * 1000 < Date.now()) {
+        try {
+            if(!key || !credentials) {
+                const errorResponse: GoogleErrorPayload = {
+                    message: 'No Google credentials found for user.',
+                    status: 404,
+                    service: 'Google Auth',
+                    location: '@lib/utils/googleAuthUtils.ts, refreshAccessToken()',
+                    details: 'Key is null.',
+                };
+                throw new GoogleError(errorResponse);
+            }
+            const refresh_token = key.refreshToken;
+            // https://accounts.google.com/.well-known/openid-configuration
+            // We need the `token_endpoint`.
+            const response = await fetch("https://oauth2.googleapis.com/token", {
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams({
+                client_id: process.env.GOOGLE_CLIENT_ID as string,
+                client_secret: process.env.GOOGLE_CLIENT_SECRET as string,
+                grant_type: "refresh_token",
+                refresh_token: refresh_token,
+              }),
+              method: "POST",
+            })
+
+            const tokens: TokenSet = await response.json()
+
+            if (!response.ok) throw tokens
+
+            const expires_in = tokens.expires_in as number;
+            const accessToken = tokens.access_token;
+            const accessTokenExpires = Math.floor(Date.now() / 1000 + expires_in);
+            const refreshToken = tokens.refresh_token ?? key.refreshToken;
+            key.accessToken = accessToken as string;
+            key.accessTokenExpires = accessTokenExpires;
+            key.refreshToken = refreshToken;
+            // Update access_token in database
+            await prisma.credential.update({
+                where: { id: credentials.id },
+                data: { 
+                    key: {
+                        ...key,
+                        accessToken: accessToken,
+                        accessTokenExpires: accessTokenExpires,
+                        refreshToken: refreshToken,
+                    },
+                },
+            });
+          } catch (error) {
+            console.error("Error refreshing access token", error)
+            throw new Error("RefreshAccessTokenError")
+          }
+    }
+
     const auth = new google.auth.OAuth2(
         process.env.GOOGLE_CLIENT_ID,
         process.env.GOOGLE_CLIENT_SECRET,
@@ -64,41 +120,6 @@ export async function initGoogleAuthWithRefresh(credentials: Credential, key: Ke
         refresh_token: key.refreshToken, 
         expiry_date: key.accessTokenExpires 
     });
-
-    const currentTokens = auth.credentials;
-    // Refresh the access token if needed
-    if (currentTokens.access_token !== key.accessToken) {
-        await prisma.credential.update({
-            where: { id: credentials.id },
-            data: { 
-                key: {
-                    ...key,
-                    accessToken: currentTokens.access_token,
-                    accessTokenExpires: currentTokens.expiry_date,
-                    refreshToken: currentTokens.refresh_token || key.refreshToken,
-                },
-            },
-        });
-    }
-
-    // // Listen for tokens refresh
-    // auth.on('tokens', async (tokens) => {
-    //     if (tokens.refresh_token) {
-    //         // Save new refresh_token
-    //         key.refreshToken = tokens.refresh_token;
-    //     }
-    //     // Save new access_token and expiry_date
-    //     key.accessToken = tokens.access_token as string;
-    //     key.accessTokenExpires = tokens.expiry_date as number;
-
-    //     // Update credentials in database
-    //     await prisma.credential.update({
-    //         where: { id: credentials.id },
-    //         data: { 
-    //             key: key,
-    //         },
-    //     });
-    // });
 
     return auth;
 }
