@@ -14,13 +14,13 @@ import { Key } from "@/lib/types/google";
 // errors
 import { GoogleError, GoogleErrorPayload }  from "@/lib/errors/google";
 
-export async function createGoogleCalendar(credentials: Credential, key: Key) {
+async function createGoogleCalendar(credentials: Credential, key: Key) {
     const auth = await initGoogleAuthWithRefresh(credentials, key);
     const calendar = google.calendar({ version: 'v3', auth })
     return { auth, calendar }
 }
 
-export async function createOrUpdateEvents(events: any, userId: number) {
+async function createOrUpdateEvents(events: any, userId: number) {
     // TODO: need to handle all day events
     for (const event of events.data.items) {
         if (event.status === 'confirmed') {
@@ -48,7 +48,7 @@ export async function createOrUpdateEvents(events: any, userId: number) {
     }
 }
 
-export async function initializeCalendarForUser(userId: number) {
+async function initializeCalendarForUser(userId: number) {
     let credentials, key, userWithGoogleCredential;
 
     try {
@@ -84,7 +84,7 @@ export async function initializeCalendarForUser(userId: number) {
 }
 
 
-export async function renewWebhook(userId: number, createdByCron: boolean = false) {
+async function renewWebhook(userId: number, createdByCron: boolean = false) {
     try {
         // initialize calendar
         const { calendar } = await initializeCalendarForUser(userId);
@@ -175,7 +175,7 @@ const formatDateTimeForGoogleCalendar = (date: Date): string => {
     return format(zonedTime, "yyyy-MM-dd'T'HH:mm:ssXXX");
 };
 
-export async function updateGoogleCalendar(
+async function updateGoogleCalendar(
     booking: Booking & { 
         attendees: Attendee[] 
     }, 
@@ -231,4 +231,12 @@ export async function updateGoogleCalendar(
             throw new GoogleError(errorResponse);
         }
     }
+}
+
+export { 
+    createGoogleCalendar, 
+    createOrUpdateEvents, 
+    initializeCalendarForUser,
+    renewWebhook,
+    updateGoogleCalendar
 }

@@ -26,10 +26,13 @@ export async function POST(request: Request) {
         });
         
         if (existingUser) {
-            return NextResponse.json({ errors: { email: "An account with this email already exists." } }, { status: 409 });
+            return NextResponse.json({ errors: { 
+                message: "An account with this email already exists." 
+            } }, { status: 409 });
         }
 
         // TODO: this generates a username from the email, need to insure that the username is unique!
+        // just have it add digits to the end of the username until it is unique
         const user = await prisma.user.create({
             data: {
                 email: email.toLowerCase(),
@@ -43,7 +46,9 @@ export async function POST(request: Request) {
         const {password: _, ...userWithoutPass} = user;
         return NextResponse.json(userWithoutPass, { status: 201 });
     } catch (error) {
-        return NextResponse.json({ errors: { general: 'Internal Server Error.' }}, { status: 500 });
+        return NextResponse.json({ errors: { 
+            message: 'Unknown Internal Server Error.' 
+        }}, { status: 500 });
     }
 }
 
