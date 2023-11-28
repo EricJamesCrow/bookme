@@ -13,6 +13,11 @@ import { updateExternalCalendars } from "@/lib/utils/credentials-utils";
 // resend utils
 import { sendConfirmationEmails } from "@/lib/utils/resend-utils";
 
+// errors
+import { CredentialsError } from "@/lib/errors/credentials";
+import { GoogleError } from "@/lib/errors/google";
+import { PrismaError, PrismaErrorPayload } from "@/lib/errors/prisma";
+
 const doesOverlapWithUnavailability = (
     startTime: string, 
     endTime: string,
@@ -66,17 +71,20 @@ export async function POST(request: Request) {
                 },
                 },
         });
-        if (!event || !event.user) {
-            return NextResponse.json({ 
-                errors: { 
-                    general: 'Event or user who created event does not exist.' 
-                }
-            }, { status: 404 });
+        if (!event) {
+            const errorResponse: PrismaErrorPayload = {
+                message: `Event with id: ${eventTypeId} not found.`,
+                status: 404,
+                service: 'Create Booking',
+                location: '@api/booking/route.ts, POST()',
+                details: `Event with id: ${eventTypeId} not found.`
+            };
+            throw new PrismaError(errorResponse);
         }
         if (doesOverlapWithUnavailability(startTime, endTime, timeZone, event.user.unavailability)) {
             return NextResponse.json({ 
                 errors: { 
-                    general: 'Time slot is unavailable.' 
+                    message: `Time slot is unavailable for ${startTime} - ${endTime} ${timeZone}.` 
                 }
             }, { status: 422 });
         }
@@ -116,27 +124,39 @@ export async function POST(request: Request) {
             },
         });
         if(!booking) {
-            return NextResponse.json({ 
-                errors: { 
-                    general: 'Failed to create booking.' 
-                }
-            }, { status: 500 });
+            const errorResponse: PrismaErrorPayload = {
+                // type: PrismaError, maybe make a CustomError class that extends Error
+                message: 'Error creating booking.',
+                status: 500,
+                service: 'Create Booking',
+                location: '@api/booking/route.ts, POST()',
+                details: 'Booking is null.',
+            }
+            throw new PrismaError(errorResponse);
         }
 
         // update external calendars
         await updateExternalCalendars(booking, timeZone, event.user.id);
 
-        // send confirmation emails without await
+        // send confirmation emails
         await sendConfirmationEmails(booking).catch(error => {
             console.error('Failed to send confirmation emails:', error);
         });
 
         return NextResponse.json({booking: booking}, { status: 201 });
     } catch (error) {
-        console.error(error)
+        if(error instanceof GoogleError || error instanceof PrismaError || error instanceof CredentialsError) {
+            return NextResponse.json({ errors: 
+                { 
+                    message: error.message,
+                    service: error.service,
+                    location: error.location,
+                    details: error.details
+                }}, { status: error.status });
+        }
         return NextResponse.json({ 
             errors: { 
-                general: 'Internal Server Error.' 
+                general: 'Unknown Internal Server Error.' 
             }
         }, { status: 500 });
     }

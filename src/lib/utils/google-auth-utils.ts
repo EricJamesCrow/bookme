@@ -14,41 +14,52 @@ import { renewWebhook } from "@/lib/utils/google-calendar-utils";
 import { GoogleError, GoogleErrorPayload } from '@lib/errors/google';
 import { PrismaError, PrismaErrorPayload } from '@lib/errors/prisma';
 
-export async function fetchUserGoogleCredentials(userId: number) {
-    const userWithGoogleCredential = await prisma.user.findUnique({
-        where: {
-            id: userId,
-        },
-        include: {
-            credentials: {
-                where: { 
-                    type: "GOOGLE" 
-                },
-                take: 1, 
+async function fetchUserGoogleCredentials(userId: number) {
+    try {
+        const userWithGoogleCredential = await prisma.user.findUnique({
+            where: {
+                id: userId,
             },
-        },
-    });
-
-    if (!userWithGoogleCredential || userWithGoogleCredential.credentials.length === 0) {
-        return { credentials: null, key: null, userWithGoogleCredential: null };
+            include: {
+                credentials: {
+                    where: { 
+                        type: "GOOGLE" 
+                    },
+                    take: 1, 
+                },
+            },
+        });
+    
+        if (!userWithGoogleCredential || userWithGoogleCredential.credentials.length === 0) {
+            return { credentials: null, key: null, userWithGoogleCredential: null };
+        }
+    
+        const credentials = userWithGoogleCredential.credentials[0];
+    
+        const key = credentials.key as unknown as Key;
+    
+        return { credentials, key, userWithGoogleCredential };
+    } catch (error) {
+        console.error(error);
+        const errorResponse: PrismaErrorPayload = {
+            message: 'Error with Prisma while fetching Google credentials.',
+            status: 500,
+            service: 'Prisma',
+            location: '@lib/utils/googleAuthUtils.ts, fetchUserGoogleCredentials()',
+            details: error,
+        }
+        throw new PrismaError(errorResponse);
     }
-
-    const credentials = userWithGoogleCredential.credentials[0];
-
-    const key = credentials.key as unknown as Key;
-
-    return { credentials, key, userWithGoogleCredential };
 }
 
 // initialize google auth with refresh token, updates the refresh token if needed
-export async function initGoogleAuthWithRefresh(credentials: Credential, key: Key) {
-    // TODO: needs to refresh the refresh token if needed
+async function initGoogleAuthWithRefresh(credentials: Credential, key: Key) {
     if(!credentials || !key) {
         const errorResponse: GoogleErrorPayload = {
             message: 'Google credentials not provided for user.',
             status: 404,
             service: 'Google Auth',
-            location: '@lib/utils/googleAuthUtils.ts, Line 47, initGoogleAuthWithRefresh()',
+            location: '@lib/utils/google-auth-utils.ts, initGoogleAuthWithRefresh()',
             details: 'Credentials or key is null.',
         };
         throw new GoogleError(errorResponse);
@@ -56,16 +67,6 @@ export async function initGoogleAuthWithRefresh(credentials: Credential, key: Ke
 
     if(key.accessTokenExpires * 1000 < Date.now()) {
         try {
-            if(!key || !credentials) {
-                const errorResponse: GoogleErrorPayload = {
-                    message: 'No Google credentials found for user.',
-                    status: 404,
-                    service: 'Google Auth',
-                    location: '@lib/utils/googleAuthUtils.ts, refreshAccessToken()',
-                    details: 'Key is null.',
-                };
-                throw new GoogleError(errorResponse);
-            }
             const refresh_token = key.refreshToken;
             // https://accounts.google.com/.well-known/openid-configuration
             // We need the `token_endpoint`.
@@ -92,7 +93,7 @@ export async function initGoogleAuthWithRefresh(credentials: Credential, key: Ke
             key.accessTokenExpires = accessTokenExpires;
             key.refreshToken = refreshToken;
             // Update access_token in database
-            await prisma.credential.update({
+            const credential = await prisma.credential.update({
                 where: { id: credentials.id },
                 data: { 
                     key: {
@@ -103,29 +104,60 @@ export async function initGoogleAuthWithRefresh(credentials: Credential, key: Ke
                     },
                 },
             });
+            if(!credential) {
+                const errorResponse: GoogleErrorPayload = {
+                    message: 'Error updating Google credentials.',
+                    status: 500,
+                    service: 'Google Auth',
+                    location: '@lib/utils/google-auth-utils.ts, initGoogleAuthWithRefresh()',
+                    details: 'Credential is null.',
+                };
+                throw new GoogleError(errorResponse);
+            }
           } catch (error) {
+            if (error instanceof GoogleError) {
+                throw error;
+            }
             console.error("Error refreshing access token", error)
-            throw new Error("RefreshAccessTokenError")
+            const errorResponse: GoogleErrorPayload = {
+                message: 'Error refreshing access token.',
+                status: 500,
+                service: 'Google Auth',
+                location: '@lib/utils/google-auth-utils.ts, initGoogleAuthWithRefresh()',
+                details: error,
+            }
+            throw new GoogleError(errorResponse);
           }
     }
 
-    const auth = new google.auth.OAuth2(
-        process.env.GOOGLE_CLIENT_ID,
-        process.env.GOOGLE_CLIENT_SECRET,
-        process.env.NEXTAUTH_URL
-    );
+    try {
+        const auth = new google.auth.OAuth2(
+            process.env.GOOGLE_CLIENT_ID,
+            process.env.GOOGLE_CLIENT_SECRET,
+            process.env.NEXTAUTH_URL
+        );
 
-    auth.setCredentials({ 
-        access_token: key.accessToken, 
-        refresh_token: key.refreshToken, 
-        expiry_date: key.accessTokenExpires 
-    });
+        auth.setCredentials({ 
+            access_token: key.accessToken, 
+            refresh_token: key.refreshToken, 
+            expiry_date: key.accessTokenExpires 
+        });
 
-    return auth;
+        return auth;
+    } catch (error) {
+        console.error(error);
+        const errorResponse: GoogleErrorPayload = {
+            message: 'Error initializing Google Auth with access token.',
+            status: 500,
+            service: 'Google Auth',
+            location: '@lib/utils/google-auth-utils.ts, initGoogleAuthWithRefresh()',
+            details: error,
+        }
+        throw new GoogleError(errorResponse);
+    }
 }
 
-// refactor this so it has type definitions for account and token
-export async function loginWithGoogle(account: GoogleAccount, token: UserToken) {
+async function loginWithGoogle(account: GoogleAccount, token: UserToken) {
     if (!token.email) {
         // Handle the error or throw an exception
         console.error('No email found in token.');
@@ -242,11 +274,10 @@ export async function loginWithGoogle(account: GoogleAccount, token: UserToken) 
             details: error,
         }
         throw new PrismaError(errorResponse);
-    }
-    
+    }  
 }
 
-export async function refreshAccessToken(token: UserToken) {
+async function refreshAccessToken(token: UserToken) {
     if(token.accessTokenExpiration * 1000 < Date.now()) {
         console.log('Google access token expired, refreshing...')
         try {
@@ -302,7 +333,6 @@ export async function refreshAccessToken(token: UserToken) {
                 accessTokenExpiration: accessTokenExpires,
                 refreshToken: refreshToken,
             }
-  
           } catch (error) {
             console.error("Error refreshing access token", error)
             return { ...token, error: "RefreshAccessTokenError" as const }
@@ -310,4 +340,11 @@ export async function refreshAccessToken(token: UserToken) {
         }
     
     return token;
+}
+
+export {
+    fetchUserGoogleCredentials,
+    initGoogleAuthWithRefresh,
+    loginWithGoogle,
+    refreshAccessToken,
 }

@@ -14,13 +14,13 @@ import { Key } from "@/lib/types/google";
 // errors
 import { GoogleError, GoogleErrorPayload }  from "@/lib/errors/google";
 
-export async function createGoogleCalendar(credentials: Credential, key: Key) {
+async function createGoogleCalendar(credentials: Credential, key: Key) {
     const auth = await initGoogleAuthWithRefresh(credentials, key);
     const calendar = google.calendar({ version: 'v3', auth })
     return { auth, calendar }
 }
 
-export async function createOrUpdateEvents(events: any, userId: number) {
+async function createOrUpdateEvents(events: any, userId: number) {
     // TODO: need to handle all day events
     for (const event of events.data.items) {
         if (event.status === 'confirmed') {
@@ -48,7 +48,7 @@ export async function createOrUpdateEvents(events: any, userId: number) {
     }
 }
 
-export async function initializeCalendarForUser(userId: number) {
+async function initializeCalendarForUser(userId: number) {
     let credentials, key, userWithGoogleCredential;
 
     try {
@@ -84,7 +84,7 @@ export async function initializeCalendarForUser(userId: number) {
 }
 
 
-export async function renewWebhook(userId: number, createdByCron: boolean = false) {
+async function renewWebhook(userId: number, createdByCron: boolean = false) {
     try {
         // initialize calendar
         const { calendar } = await initializeCalendarForUser(userId);
@@ -175,40 +175,68 @@ const formatDateTimeForGoogleCalendar = (date: Date): string => {
     return format(zonedTime, "yyyy-MM-dd'T'HH:mm:ssXXX");
 };
 
-export async function updateGoogleCalendar(
+async function updateGoogleCalendar(
     booking: Booking & { 
         attendees: Attendee[] 
     }, 
     timeZone: string, 
     userId: number) {
-    // just updates google calendar for now
-    const { auth, calendar } = await initializeCalendarForUser(userId);
-    
-    const event = {
-        summary: booking.name, 
-        description: booking.message,
-        start: {
-            dateTime: formatDateTimeForGoogleCalendar(booking.startTime),
-            timeZone: timeZone, 
-        },
-        end: {
-            dateTime: formatDateTimeForGoogleCalendar(booking.endTime),
-            timeZone: timeZone,
-        },
-        attendees: booking.attendees.map(attendee => ({
-            email: attendee.email,
-        })),
-    };
+    try {
+        // just updates google calendar for now
+        const { auth, calendar } = await initializeCalendarForUser(userId);
+        
+        const event = {
+            summary: booking.name, 
+            description: booking.message,
+            start: {
+                dateTime: formatDateTimeForGoogleCalendar(booking.startTime),
+                timeZone: timeZone, 
+            },
+            end: {
+                dateTime: formatDateTimeForGoogleCalendar(booking.endTime),
+                timeZone: timeZone,
+            },
+            attendees: booking.attendees.map(attendee => ({
+                email: attendee.email,
+            })),
+        };
 
-    calendar.events.insert({
-        auth: auth,
-        calendarId: 'primary',
-        requestBody: event,
-    }, function(err: any) {
-        if (err) {
-          console.error('There was an error contacting the Calendar service: ' + err);
-          return;
+        const events = await calendar.events.insert({
+            auth: auth,
+            calendarId: 'primary',
+            requestBody: event,
+        });
+        if(!events) {
+            const errorResponse: GoogleErrorPayload = {
+                message: 'Error updating Google Calendar.',
+                status: 500,
+                service: 'Google Calendar',
+                location: '@lib/utils/googleCalendarUtils.ts, updateGoogleCalendar()',
+                details: 'Events is null.',
+            }
+            throw new GoogleError(errorResponse);
         }
-        console.log('Event created');
-      });
+    } catch (error) {
+        if (error instanceof GoogleError) {
+            throw error;
+        } else {
+            console.error(error);
+            const errorResponse: GoogleErrorPayload = {
+                message: 'Error updating Google Calendar.',
+                status: 500,
+                service: 'Google Calendar',
+                location: '@lib/utils/googleCalendarUtils.ts, updateGoogleCalendar()',
+                details: error,
+            }
+            throw new GoogleError(errorResponse);
+        }
+    }
+}
+
+export { 
+    createGoogleCalendar, 
+    createOrUpdateEvents, 
+    initializeCalendarForUser,
+    renewWebhook,
+    updateGoogleCalendar
 }
