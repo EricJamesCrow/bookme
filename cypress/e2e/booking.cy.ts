@@ -8,9 +8,9 @@ describe('Booking Test', () => {
 
         cy.contains('button[name="day"]', '25').click();
 
-        cy.contains('button', '05:35 PM').click();
+        cy.contains('button', '05:30 PM').click();
 
-        cy.get('div').contains('05:35 PM').parent().find('button').contains('Next').click();
+        cy.get('div').contains('05:30 PM').parent().find('button').contains('Next').click();
 
         cy.get('input[name=name]').type('Eric')
 
