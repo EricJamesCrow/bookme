@@ -51,10 +51,10 @@ describe('Login Test', () => {
   it('Google Email Redirect', () => {
     cy.visit('http://localhost:3000/login')
 
-    cy.get('input[name=email]').type('ericcrowsvhs@gmail.com')
+    cy.get('input[name=email]').type('ecrow5@wgu.edu')
 
     cy.get('button[type=submit]').click()
 
-    cy.url().should('include', '/app/login?email=ericcrowsvhs@gmail.com&provider=GOOGLE');
+    cy.url().should('include', '/app/login?email=ecrow5@wgu.edu&provider=GOOGLE');
   })
 })

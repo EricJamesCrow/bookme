@@ -8,11 +8,11 @@ describe('Booking Test', () => {
 
         cy.contains('button[name="day"]', '25').click();
 
-        cy.contains('button', '05:00 PM').click();
+        cy.contains('button', '05:35 PM').click();
 
-        cy.get('div').contains('05:00 PM').parent().find('button').contains('Next').click();
+        cy.get('div').contains('05:35 PM').parent().find('button').contains('Next').click();
 
-        cy.get('input[name=name]').type('John Doe')
+        cy.get('input[name=name]').type('Eric')
 
         cy.get('input[name=email]').type('EricCrow@pm.me')
         // disabling for now
