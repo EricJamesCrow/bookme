@@ -37,7 +37,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
                 <section>
                     <header className="flex flex-col items-center lg:items-start mt-2 lg:mt-6">
                         <h2 className="text-gray-calendar-500 font-semibold">{name}</h2>
-                        <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">{event.title.replace(/-/g, ' ')}</h3>
+                        <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">{event.title}</h3>
                     </header>
                     <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
                         <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-4 lg:gap-2 mt-4 lg:mt-8">
@@ -57,7 +57,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
                                     width={20}
                                     height={20}
                                 />
-                                <span className="text-gray-calendar-500 font-semibold leading-tight">{event.location}</span>
+                                <span className="text-gray-calendar-500 font-semibold leading-tight">Web Conferencing details provided upon Confirmation</span>
                             </div>
                         </div>
                         <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">{event.description}</p>

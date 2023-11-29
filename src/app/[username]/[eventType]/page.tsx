@@ -20,7 +20,7 @@ export async function generateStaticParams() {
     return users.flatMap(user =>
       user.eventTypes.map(eventType => ({
         username: user.username,
-        eventType: eventType.title.toLowerCase(),
+        eventType: eventType.slug,
       }))
     );
   }
@@ -35,12 +35,11 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
             select: {
               id: true,
               title: true,
+              slug: true,
+              locations: true,
               description: true,
               duration: true,
-              location: true,
               timeZone: true,
-              periodStartDate: true,
-              periodEndDate: true,
               availability: {
                 select: {
                   id: true,
@@ -49,6 +48,14 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
                   endTime: true,
                 }
               },
+              periodStartDate: true,
+              periodEndDate: true,
+              minimumBookingNotice: true,
+              beforeEventBuffer: true,
+              afterEventBuffer: true,
+              disableGuests: true,
+              schedulingType: true,
+              customInputs: true,
             },
           },
           unavailability: {
@@ -65,7 +72,7 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
     
       if (!user) return notFound();
 
-      const selectedEventType: Event | undefined = user.eventTypes.find(e => e.title.toLowerCase() === eventType);
+      const selectedEventType: Event | undefined = user.eventTypes.find(e => e.slug === eventType);
     
       if (!selectedEventType) return notFound();
 

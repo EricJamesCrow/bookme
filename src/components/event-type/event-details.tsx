@@ -71,6 +71,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
+    const disableGuestEmails = event.disableGuests;
 
     const form = useForm<BookingForm>({
         resolver: zodResolver(BookingFormSchema),
@@ -159,7 +160,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
                                 <FormMessage/>
                             </FormItem>)}
                         />
-                        {!guestEmails && <Button onClick={handleClick} className="sm:w-28 h-9 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Add Guests</Button>}
+                        {!disableGuestEmails && !guestEmails && <Button onClick={handleClick} className="sm:w-28 h-9 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Add Guests</Button>}
                         {guestEmails && 
                             <FormField
                             control={form.control}

@@ -19,14 +19,21 @@ export async function POST(request: Request) {
 
     const { 
         title, 
-        location, 
+        slug,
+        locations,
         duration, 
         description,
         hidden, 
         timeZone, 
         availabilityId, 
         periodStartDate, 
-        periodEndDate, 
+        periodEndDate,
+        minimumBookingNotice,
+        beforeEventBuffer,
+        afterEventBuffer,
+        disableGuests,
+        schedulingType,
+        customInputs, 
         userId 
     } = validatedBody.data;
 
@@ -34,7 +41,8 @@ export async function POST(request: Request) {
         const eventType = await prisma.eventType.create({
             data: {
                 title,
-                location,
+                slug,
+                locations,
                 duration,
                 description,
                 hidden,
@@ -42,12 +50,17 @@ export async function POST(request: Request) {
                 availabilityId,
                 periodStartDate,
                 periodEndDate,
+                minimumBookingNotice,
+                beforeEventBuffer,
+                afterEventBuffer,
+                disableGuests,
                 userId,
             }
         })
 
         return NextResponse.json(eventType, { status: 201 });
     } catch (error) {
+        console.error(error);
         return NextResponse.json({ errors: { message: 'Internal Server Error.' }}, { status: 500 });
     }
 

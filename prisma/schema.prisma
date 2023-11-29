@@ -73,10 +73,39 @@ model Credential {
   @@index([userId])
 }
 
+enum SchedulingType {
+  ROUND_ROBIN
+  COLLECTIVE  
+  MANAGED     
+}
+
+enum EventTypeCustomInputType {
+  TEXT     
+  TEXTLONG 
+  NUMBER   
+  BOOL     
+  RADIO    
+  PHONE    
+}
+
+model EventTypeCustomInput {
+  id          Int                      @id @default(autoincrement())
+  eventTypeId Int
+  eventType   EventType                @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
+  label       String
+  type        EventTypeCustomInputType
+  options     Json?
+  required    Boolean
+  placeholder String                   @default("")
+
+  @@index([eventTypeId])
+}
+
 model EventType {
   id                              Int          @id @default(autoincrement())
   title                           String
-  location                        String
+  slug                            String
+  locations                       Json?
   duration                        Int?       
   description                     String?
   hidden                          Boolean?     @default(false)
@@ -85,10 +114,17 @@ model EventType {
   availability                    Availability? @relation(fields: [availabilityId], references: [id])
   periodStartDate                 DateTime?
   periodEndDate                   DateTime?
+  minimumBookingNotice            Int                     @default(120)
+  beforeEventBuffer               Int                     @default(0)
+  afterEventBuffer                Int                     @default(0)
+  disableGuests                   Boolean                 @default(false)
+  schedulingType                  SchedulingType?
+  customInputs                    EventTypeCustomInput[]
   bookings                        Booking[]
   userId                          Int      
   user                            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, slug])
   @@index([userId])
   @@index([availabilityId])
 }

@@ -1,8 +1,8 @@
 describe('Booking Test', () => {
     it('Successful Booking', () => {
-        cy.visit('http://localhost:3000/google')
+        cy.visit('http://localhost:3000/ecrow5')
 
-        cy.get('a[href="/google/30-minute-meeting"]').click()
+        cy.get('a[href="/ecrow5/30-minute-meeting"]').click()
 
         cy.get('button[name=next-month]').click();
 
