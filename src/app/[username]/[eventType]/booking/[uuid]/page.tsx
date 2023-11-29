@@ -68,7 +68,7 @@ const BookingPage = async({ params: { uuid } }: { params: { uuid: string } }) =>
             eventType: {
                 select: {
                     title: true,
-                    location: true,
+                    locations: true,
                     user: {
                         select: {
                             name: true,
@@ -86,7 +86,7 @@ const BookingPage = async({ params: { uuid } }: { params: { uuid: string } }) =>
 
     if (!booking) return notFound();
     const { startTime, endTime } = booking;
-    const { title, location, user } = booking.eventType;
+    const { title, user } = booking.eventType;
     const { timeZone } = booking.attendees[0];
     const formattedDateRange = formatDateRange(startTime, endTime, timeZone);
     
@@ -116,7 +116,7 @@ const BookingPage = async({ params: { uuid } }: { params: { uuid: string } }) =>
                                     width={20}
                                     height={20}
                                 />
-                                <span className="text-gray-calendar-500 font-semibold leading-tight">{location}</span>
+                                <span className="text-gray-calendar-500 font-semibold leading-tight">Web Conferencing details provided upon Confirmation</span>
                             </div>
                             <div className="flex items-start sm:items-center lg:items-start gap-2">
                                 <Image
