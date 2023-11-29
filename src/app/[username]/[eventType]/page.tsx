@@ -8,9 +8,6 @@ import EventType from "./event-type";
 import { EventType as Event } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
 
-import { startOfDay } from 'date-fns';
-import { utcToZonedTime, zonedTimeToUtc } from 'date-fns-tz';
-
 export const revalidate = 0;
 
 export async function generateStaticParams() {
@@ -72,16 +69,15 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
     
       if (!selectedEventType) return notFound();
 
-      const unavailableTimes = user.unavailability as Unavailability[];
+      const unavailableTimes = user.unavailability as Unavailability[] ?? [];
 
-      const nowInTimeZone = utcToZonedTime(new Date(), "UTC");
-      const startOfToday = startOfDay(nowInTimeZone);
-      const startOfTodayUTC = zonedTimeToUtc(startOfToday, "UTC");
+      const now = new Date();
+      const epochStart = new Date(0);
       unavailableTimes.push({
           id: -1, 
           eventId: '', 
-          startTime: startOfTodayUTC,
-          endTime: new Date(), 
+          startTime: epochStart,
+          endTime: now, 
           timeZone: "UTC"
       });
 

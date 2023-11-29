@@ -19,7 +19,7 @@ export async function generateStaticParams() {
     }))
   }
 
-const SchedulingPage = async ({ params: { username } }: { params: { username: string}}) => {
+const SchedulingPage = async ({ params: { username } }: { params: { username: string } }) => {
     const user = await prisma.user.findFirst({
         where: {
             username: username,

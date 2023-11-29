@@ -143,6 +143,10 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
           setEventTime={setEventTime}
         />
       ))}
+      {
+        times.length === 0 && 
+        <p className="text-gray-calendar-700 text-center">No times available</p>
+      }
     </div>
   );
 };
