@@ -1,8 +1,20 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation'
 
+// components
+import BackArrowIcon from "@/components/ui/back-arrow-icon";
+
 // types
 import { EventType } from "@/lib/types/event-type";
+
+const colorMap: Record<ColorKey, string> = {
+    RED: 'text-[#E60023]',
+    PINK: 'text-[#FF1493]',
+    VIOLET: 'text-[#7A5AF8]',
+    BLUE: 'text-[#4169E1]',
+    GREEN: 'text-[#32CD32]',
+};
+type ColorKey = 'RED' | 'PINK' | 'VIOLET' | 'BLUE' | 'GREEN';
 
 interface Props {
     name: string | null;
@@ -17,19 +29,25 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
         e.preventDefault();
         return eventDetails && setEventDetails(!eventDetails);
     }
-    const handleGoBack: React.MouseEventHandler<HTMLImageElement> = (e) => {
+    const handleGoBack: React.MouseEventHandler<SVGSVGElement> = (e) => {
         e.preventDefault();
         if(!eventDetails) return router.back();
     }
 
+    const colorClass = colorMap[event.color as ColorKey] || colorMap['VIOLET'];
+
     return (
         <aside className="relative lg:w-45/100 sm:min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
             <button aria-label="Go back" onClick={handleClick} className="absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
-                <Image
+                {/* <Image
                 src="/arrow-back.svg"
                 alt="Go back"
                 width={24}
                 height={24}
+                onClick={handleGoBack}
+                /> */}
+                <BackArrowIcon 
+                color={event.color}
                 onClick={handleGoBack}
                 />
             </button>
@@ -64,7 +82,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
                     </div>
                 </section>
                 <footer className="mb-8 -ml-1 hidden lg:block">
-                    <button className="text-primary font-medium text-xs mt-20 hover:underline">Cookie Settings</button>
+                    <button className={`${colorClass} font-medium text-xs mt-20 hover:underline`}>Cookie Settings</button>
                 </footer>
             </div>
         </aside>

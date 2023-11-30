@@ -1,7 +1,7 @@
 const colorMap: Record<ColorKey, string> = {
     RED: 'text-[#E60023]',
     PINK: 'text-[#FF1493]',
-    VIOLET: 'text-[#7A4AEC]',
+    VIOLET: 'text-[#7A5AF8]',
     BLUE: 'text-[#4169E1]',
     GREEN: 'text-[#32CD32]',
 };
