@@ -4,6 +4,11 @@
  
 @layer base {
   :root {
+    --theme-primary: #7A5AF8;
+    --theme-primary-50: #F4F3FF;
+    --theme-primary-100: #EBE9FE;
+    --theme-primary-200: #A883FF;
+
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
 

@@ -7,6 +7,9 @@ import SelectDateTime from "@/components/event-type/select-date-time";
 import MobilePickTime from "@/components/event-type/mobile-pick-time";
 import EventDetails from "@/components/event-type/event-details";
 
+// utils
+import { getEventColors, ColorKey } from '@/lib/utils/theme-utils';
+
 // types
 import { EventType } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
@@ -30,6 +33,10 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     }, [date])
 
     useEffect(() => {
+        const { primaryColor, primary50Color } = getEventColors(event.color as ColorKey);
+
+        document.documentElement.style.setProperty('--theme-primary', primaryColor);
+        document.documentElement.style.setProperty('--theme-primary-50', primary50Color);
         setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
         setTimeZoneUpdated(true);
     }, [])
@@ -39,7 +46,12 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">
             <div className={`transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${date && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
-                <AppointmentInfo name={name} event={event} eventDetails={showEventDetails} setEventDetails={setShowEventDetails}/>
+                <AppointmentInfo 
+                name={name} 
+                event={event} 
+                eventDetails={showEventDetails} 
+                setEventDetails={setShowEventDetails}
+                />
 
                 {!showEventDetails && 
                 <SelectDateTime 

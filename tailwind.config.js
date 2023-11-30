@@ -37,10 +37,10 @@ module.exports = {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "#7A5AF8",
-          '200': '#A883FF',
-          '100': '#EBE9FE',
-          '50': "#F4F3FF",
+          DEFAULT: "var(--theme-primary)",
+          '200': 'var(--theme-primary-200)',
+          '100': 'var(--theme-primary-100)',
+          '50': "var(--theme-primary-50)",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {

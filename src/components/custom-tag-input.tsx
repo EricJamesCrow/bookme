@@ -21,7 +21,7 @@ const CustomTagInput: React.FC<Props> = ({ selected, setSelected, disabled }) =>
         onBlur={() => setIsFocused(false)}
         style={{ 
             boxShadow: 'none', 
-            borderColor: isFocused ? '#7A5AF8' : '#d1d5db',  
+            borderColor: isFocused ? 'var(--theme-primary)' : '#d1d5db',  
             borderRadius: '6px',
             transition: 'all 200ms ease-in-out'
         }}

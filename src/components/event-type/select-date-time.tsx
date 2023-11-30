@@ -10,6 +10,7 @@ import { PickTimeProps } from "@/lib/types/event-type";
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
 import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
+import { getEventColors, ColorKey } from '@/lib/utils/theme-utils';
 
 function generateDisabledWeekdays(
     fromDate: Date,
@@ -46,7 +47,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     setTimeZone,
     unavailableTimes
     }) => {
-    
+    const { primaryColor, primary50Color } = getEventColors(event.color as ColorKey);
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
@@ -88,7 +89,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             setIs24HourFormat={setIs24HourFormat}
                             />
                             <footer className="my-4 block lg:hidden">
-                                <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
+                                <button className={`${primaryColor} font-medium text-xs hover:underline`}>Cookie Settings</button>
                             </footer>
                         </div>
                     </div>
