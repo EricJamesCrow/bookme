@@ -8,7 +8,7 @@ import MobilePickTime from "@/components/event-type/mobile-pick-time";
 import EventDetails from "@/components/event-type/event-details";
 
 // utils
-import { getEventColors, ColorKey } from '@/lib/utils/theme-utils';
+import applyThemeColors, { ColorKey } from '@/lib/utils/theme-utils';
 
 // types
 import { EventType } from "@/lib/types/event-type";
@@ -33,12 +33,11 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     }, [date])
 
     useEffect(() => {
-        const { primaryColor, primary50Color } = getEventColors(event.color as ColorKey);
-
-        document.documentElement.style.setProperty('--theme-primary', primaryColor);
-        document.documentElement.style.setProperty('--theme-primary-50', primary50Color);
+        const resetTheme = applyThemeColors(event.color as ColorKey);
         setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
         setTimeZoneUpdated(true);
+        
+        return resetTheme;
     }, [])
 
     if(!timeZoneUpdated) return null;

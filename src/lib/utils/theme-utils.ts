@@ -14,7 +14,7 @@ const primary50ColorMap: Record<ColorKey, string> = {
 };
 export type ColorKey = 'RED' | 'PINK' | 'VIOLET' | 'BLUE' | 'GREEN';
 
-function getEventColors(color: ColorKey | undefined): { primaryColor: string, primary50Color: string } {
+export function getEventColors(color: ColorKey | undefined): { primaryColor: string, primary50Color: string } {
     const defaultColor: ColorKey = 'VIOLET';
     const resolvedColor = color ? color : defaultColor;
 
@@ -24,4 +24,15 @@ function getEventColors(color: ColorKey | undefined): { primaryColor: string, pr
     };
 }
 
-export { getEventColors };
+export default function applyThemeColors(eventColor: ColorKey | undefined): () => void {
+    const { primaryColor, primary50Color } = getEventColors(eventColor);
+
+    document.documentElement.style.setProperty('--theme-primary', primaryColor);
+    document.documentElement.style.setProperty('--theme-primary-50', primary50Color);
+
+    return () => {
+        const { primaryColor: defaultPrimary, primary50Color: defaultPrimary50 } = getEventColors('VIOLET');
+        document.documentElement.style.setProperty('--theme-primary', defaultPrimary);
+        document.documentElement.style.setProperty('--theme-primary-50', defaultPrimary50);
+    };
+}
