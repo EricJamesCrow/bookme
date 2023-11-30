@@ -36,6 +36,7 @@ const EventTypePage = async({ params: { username, eventType } }: { params: { use
               id: true,
               title: true,
               slug: true,
+              color: true,
               locations: true,
               description: true,
               duration: true,

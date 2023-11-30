@@ -20,6 +20,7 @@ export async function POST(request: Request) {
     const { 
         title, 
         slug,
+        color,
         locations,
         duration, 
         description,
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
             data: {
                 title,
                 slug,
+                color,
                 locations,
                 duration,
                 description,
