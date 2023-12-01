@@ -95,7 +95,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                         <header className="mt-8">
                             <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(date)}`}</h3>
                         </header>
-                        <ScrollArea className="mt-4 p-4 w-full sm:h-[500px] lg:h-[550px]">
+                        <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
                             <TimeButtons 
                             startHour={startTime} 
                             endHour={endTime} 
