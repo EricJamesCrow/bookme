@@ -88,6 +88,14 @@ enum EventTypeCustomInputType {
   PHONE    
 }
 
+enum EventTypeColor {
+  RED 
+  PINK   
+  VIOLET           
+  BLUE        
+  GREEN 
+}
+
 model EventTypeCustomInput {
   id          Int                      @id @default(autoincrement())
   eventTypeId Int
@@ -105,6 +113,7 @@ model EventType {
   id                              Int          @id @default(autoincrement())
   title                           String
   slug                            String
+  color                           EventTypeColor       @default(VIOLET)
   locations                       Json?
   duration                        Int?       
   description                     String?

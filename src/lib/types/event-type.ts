@@ -5,6 +5,7 @@ export interface EventType {
     id: number;
     title: string;
     slug: string;
+    color: string;
     duration?: number | null;
     timeZone?: string | null;
     description?: string | null;

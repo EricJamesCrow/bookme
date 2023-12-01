@@ -19,9 +19,9 @@ import {
     FormDescription
   } from "@/components/ui/form"
   
-  // react-hook-form
-  import { zodResolver } from "@hookform/resolvers/zod"
-  import { useForm } from "react-hook-form"
+// react-hook-form
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
 
 // validators and types
 import { Attendee, BookingFormSchema, BookingForm } from "@/lib/validators/booking";
@@ -205,7 +205,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
                 </Form>
                 <div className="mt-8 my-4">
                     <footer className="block lg:hidden">
-                        <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
+                        <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
                     </footer>
                 </div>
             </section>

@@ -1,10 +1,14 @@
 import * as z from "zod"
+import { EventTypeColor } from "@prisma/client";
 
 const jsonObjectSchema = z.union([z.record(z.any()), z.array(z.any())]);
+
+const ZodEventTypeColor = z.nativeEnum(EventTypeColor).transform(val => val as EventTypeColor).optional();
 
 export const EventTypesSchema = z.object({
     title: z.string().min(1, "Please enter a title."),
     slug: z.string().min(1, "Please enter a slug."),
+    color: ZodEventTypeColor,
     locations: jsonObjectSchema.optional(), 
     duration: z.number().min(1, "Please enter a duration."),
     description: z.string()

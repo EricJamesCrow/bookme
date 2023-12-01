@@ -48,9 +48,17 @@ const SchedulingPage = async ({ params: { username } }: { params: { username: st
                     <h2 className="text-gray-calendar-500 font-bold">{user.name}</h2>
                     <h3 className="text-gray-calendar-400 max-w-[273px]">Welcome to my scheduling page. Please follow the instructions to add an event to my calendar.</h3>
                 </header>
-                <div className="w-full sm:w-auto min-h-[432px] mt-4 sm:mt-0 px-4 mx-auto grid grid-cols-1 sm:grid-cols-2 sm:gap-8">
+                <span className="mt-8"></span>
+                <div className="w-full sm:w-auto min-h-[432px] sm:mt-0 px-4 mx-auto grid grid-cols-1 sm:grid-cols-2 sm:gap-8">
                 {eventTypes.map((event) => (
-                    <MeetingCard key={event.id} username={username} title={event.title} slug={event.slug} description={event.description}/>
+                    <MeetingCard 
+                    key={event.id} 
+                    username={username} 
+                    title={event.title} 
+                    slug={event.slug} 
+                    color={event.color} 
+                    description={event.description}
+                    />
                 ))}
                 </div>
                 <footer className="mb-8 ml-10">

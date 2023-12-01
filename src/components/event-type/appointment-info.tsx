@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation'
 
+// components
+import BackArrowIcon from "@/components/ui/back-arrow-icon";
+
 // types
 import { EventType } from "@/lib/types/event-type";
 
@@ -15,22 +18,15 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
-        return eventDetails && setEventDetails(!eventDetails);
-    }
-    const handleGoBack: React.MouseEventHandler<HTMLImageElement> = (e) => {
-        e.preventDefault();
         if(!eventDetails) return router.back();
+        return eventDetails && setEventDetails(!eventDetails);
     }
 
     return (
         <aside className="relative lg:w-45/100 sm:min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
-            <button aria-label="Go back" onClick={handleClick} className="absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
-                <Image
-                src="/arrow-back.svg"
-                alt="Go back"
-                width={24}
-                height={24}
-                onClick={handleGoBack}
+            <button aria-label="Go back" onClick={handleClick} className='absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center'>
+                <BackArrowIcon 
+                color={event.color}
                 />
             </button>
             <div className="flex flex-col h-full justify-between lg:ml-1">
@@ -64,7 +60,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
                     </div>
                 </section>
                 <footer className="mb-8 -ml-1 hidden lg:block">
-                    <button className="text-primary font-medium text-xs mt-20 hover:underline">Cookie Settings</button>
+                    <button className='text-primary font-medium text-xs mt-20 hover:underline'>Cookie Settings</button>
                 </footer>
             </div>
         </aside>

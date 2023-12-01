@@ -1,6 +1,5 @@
-import Image from 'next/image';
-
 // components
+import BackArrowIcon from "@/components/ui/back-arrow-icon";
 import TimezoneSelect from '@/components/event-type/timezone-select';
 import { ScrollArea } from '@/components/ui/scroll-area'
 import TimeButtons from '@/components/event-type/time-buttons';
@@ -25,7 +24,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
     setTimeZone,
     unavailableTimes
     }) => {
-    
+
     const duration = event.duration as number;
     const startTime = convertDateToIntegerHours(event.availability?.startTime as Date, timeZone);
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date, timeZone);
@@ -34,11 +33,8 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
         <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
             <aside className="relative w-full pb-4 px-4">
                 <button aria-label="Go back" onClick={() => setDate(undefined)} className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
-                    <Image
-                    src="/arrow-back.svg"
-                    alt="Go back"
-                    width={24}
-                    height={24}
+                    <BackArrowIcon 
+                    color={event.color}
                     />
                 </button>
                 <section className="w-full flex flex-col items-center mt-2 gap-2">
@@ -79,7 +75,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                     </ScrollArea>
                     <div className="ml-3">
                             <footer className="mt-6">
-                                <button className="text-primary font-medium text-xs hover:underline">Cookie Settings</button>
+                                <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
                             </footer>
                         </div>
                 </section>
