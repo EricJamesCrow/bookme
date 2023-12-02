@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react"
+import { useRouter, useSearchParams } from 'next/navigation'
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 
@@ -7,28 +8,6 @@ import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
-
-function generateDisabledWeekdays(
-  fromDate: Date,
-  toDate: Date,
-  weekdays: number[]
-): Date[] {
-  const disabledDates: Date[] = [];
-  let currentDate = new Date(fromDate);
-  
-  while (currentDate <= toDate) {
-    if (weekdays.includes(currentDate.getDay())) {
-      disabledDates.push(new Date(currentDate));
-    }
-    currentDate.setDate(currentDate.getDate() + 1);
-  }
-
-  if (weekdays.includes(toDate.getDay())) {
-    disabledDates.push(new Date(toDate));
-  }
-  
-  return disabledDates;
-}
 
 function Calendar({
   className,
@@ -39,6 +18,20 @@ function Calendar({
   disabled,
   ...props
 }: CalendarProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const monthParams = searchParams.get('month');
+  const month = new Date(monthParams as string);
+
+  const setMonth = (date: Date) => {
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    const monthString = month < 10 ? `0${month}` : `${month}`;
+    router.push(`?month=${year}-${monthString}`, { 
+      scroll: false
+    })
+  }
+
   const isSelected = props.selected !== null && props.selected !== undefined;
   const currentDate = new Date();
   let date: Date;
@@ -51,6 +44,7 @@ function Calendar({
   return (
     <DayPicker
       ISOWeek
+      onMonthChange={setMonth}
       disabled={disabled}
       fromDate={date}
       toDate={toDate}
