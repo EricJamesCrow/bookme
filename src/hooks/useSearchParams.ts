@@ -20,9 +20,7 @@ export const useDateFromSearchParams = () => {
 
     // Synchronize state with URL parameters
     useEffect(() => {
-        if (dayParams !== null) {
-            setDay(parsedDay);
-        }
+        setDay(parsedDay);
     }, [parsedDay, dayParams])
 
     const handleDayChange = (newDay: Date | undefined) => {

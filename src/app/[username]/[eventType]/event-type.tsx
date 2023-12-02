@@ -34,6 +34,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
     useEffect(() => {
         setSelectedTime(null);
+        console.log(day)
     }, [day])
 
     useEffect(() => {
