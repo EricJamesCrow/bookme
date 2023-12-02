@@ -38,6 +38,17 @@ function Calendar({
     setMonth(parseMonthParams(monthParams));
   }, [monthParams]);
 
+  React.useEffect(() => {
+    if (!monthParams) {
+      const currentYear = month.getFullYear();
+      const currentMonth = month.getMonth() + 1; // JavaScript months are 0-indexed
+      const monthString = currentMonth < 10 ? `0${currentMonth}` : `${currentMonth}`;
+      router.push(`?month=${currentYear}-${monthString}`, { 
+        scroll: false 
+      });
+    }
+  }, []);
+
   const handleMonthChange = (newMonth: Date) => {
     const year = newMonth.getFullYear();
     const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
