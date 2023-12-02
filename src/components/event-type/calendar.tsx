@@ -22,8 +22,21 @@ function Calendar({
   const searchParams = useSearchParams();
   const monthParams = searchParams.get('month');
 
+  // Function to parse monthParams into a Date object
+  const parseMonthParams = (params: string | null): Date => {
+    if (params) {
+      const [year, month] = params.split('-').map(Number);
+      return new Date(year, month - 1, 1); // month - 1 because JS months are 0-indexed
+    }
+    return new Date(); // Defaults to current date
+  };
+
   // State for the month
-  const [month, setMonth] = React.useState<Date>(monthParams ? new Date(monthParams) : new Date());
+  const [month, setMonth] = React.useState<Date>(parseMonthParams(monthParams));
+
+  React.useEffect(() => {
+    setMonth(parseMonthParams(monthParams));
+  }, [monthParams]);
 
   const handleMonthChange = (newMonth: Date) => {
     const year = newMonth.getFullYear();
