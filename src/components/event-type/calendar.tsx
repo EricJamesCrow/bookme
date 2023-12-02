@@ -21,16 +21,30 @@ function Calendar({
   const router = useRouter();
   const searchParams = useSearchParams();
   const monthParams = searchParams.get('month');
-  const month = new Date(monthParams as string);
 
-  const setMonth = (date: Date) => {
-    const month = date.getMonth() + 1;
-    const year = date.getFullYear();
+  // State for the month
+  const [month, setMonth] = React.useState<Date>(monthParams ? new Date(monthParams) : new Date());
+
+  // Update month when monthParams changes
+  React.useEffect(() => {
+    if (monthParams) {
+      setMonth(new Date(monthParams));
+    }
+  }, [monthParams]);
+
+  const handleMonthChange = (newMonth: Date) => {
+    const year = newMonth.getFullYear();
+    const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
     const monthString = month < 10 ? `0${month}` : `${month}`;
+
+    // Update the URL with the new month
     router.push(`?month=${year}-${monthString}`, { 
-      scroll: false
-    })
-  }
+      scroll: false 
+    });
+
+    // Update the month state
+    setMonth(newMonth);
+  };
 
   const isSelected = props.selected !== null && props.selected !== undefined;
   const currentDate = new Date();
@@ -44,7 +58,8 @@ function Calendar({
   return (
     <DayPicker
       ISOWeek
-      onMonthChange={setMonth}
+      month={month}
+      onMonthChange={handleMonthChange}
       disabled={disabled}
       fromDate={date}
       toDate={toDate}
