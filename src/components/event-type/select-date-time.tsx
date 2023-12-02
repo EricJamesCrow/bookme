@@ -1,6 +1,3 @@
-"use client";
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
 // components
 import { Calendar } from "@/components/event-type/calendar"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -50,62 +47,14 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     setTimeZone,
     unavailableTimes
     }) => {
-    const { day, handleDayChange } = useDateFromSearchParams();
-    const router = useRouter();
-    const searchParams = useSearchParams();
-    const dayParams = searchParams.get('day');
-    const monthParams = searchParams.get('month');
-  
-    /**
-     * Functions to parse monthParams into a Date object
-     * @param params 
-     * @returns 
-     */
-    // Function to parse monthParams into a Date object
-    const parseMonthParams = (params: string | null): Date => {
-      if (params) {
-        const [year, month] = params.split('-').map(Number);
-        return new Date(year, month - 1, 1); // month - 1 because JS months are 0-indexed
-      }
-      return new Date(); // Defaults to current date
-    };
-  
-    // State for the month
-    const [month, setMonth] = useState<Date>(parseMonthParams(monthParams));
-  
-    useEffect(() => {
-      setMonth(parseMonthParams(monthParams));
-    }, [monthParams]);
-  
-    useEffect(() => {
-      if (!monthParams) {
-        const currentYear = month.getFullYear();
-        const currentMonth = month.getMonth() + 1; // JavaScript months are 0-indexed
-        const monthString = currentMonth < 10 ? `0${currentMonth}` : `${currentMonth}`;
-        router.push(`?month=${currentYear}-${monthString}`, { 
-          scroll: false 
-        });
-      }
-    }, []);
-  
-    const handleMonthChange = (newMonth: Date) => {
-      const year = newMonth.getFullYear();
-      const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
-      const monthString = month < 10 ? `0${month}` : `${month}`;
-  
-      // Update the month state
-      setMonth(newMonth);
-        
-      if(!dayParams) {
-        return router.push(`?month=${year}-${monthString}`, { 
-            scroll: false 
-        });
-      }
-      return router.push(`?month=${year}-${monthString}&day=${dayParams}`, {
-        scroll: false
-      });
-    };
 
+    const { 
+      day, 
+      handleDayChange, 
+      month, 
+      handleMonthChange 
+    } = useDateFromSearchParams();
+    
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
