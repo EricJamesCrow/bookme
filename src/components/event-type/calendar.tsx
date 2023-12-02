@@ -44,7 +44,6 @@ function Calendar({
   return (
     <DayPicker
       ISOWeek
-      month={month}
       onMonthChange={setMonth}
       disabled={disabled}
       fromDate={date}
