@@ -74,6 +74,7 @@ export const useDateFromSearchParams = () => {
           }, []);
         
         const handleMonthChange = (newMonth: Date) => {
+            console.log(newMonth);
             const year = newMonth.getFullYear();
             const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
             const monthString = month < 10 ? `0${month}` : `${month}`;
@@ -90,6 +91,24 @@ export const useDateFromSearchParams = () => {
               scroll: false
             });
           };
+
+        // useEffect to update the URL whenever the month state changes
+        useEffect(() => {
+            if (month) {
+                const year = month.getFullYear();
+                const monthIndex = month.getMonth() + 1; // JavaScript months are 0-indexed
+                const monthString = monthIndex < 10 ? `0${monthIndex}` : `${monthIndex}`;
+        
+                if(!dayParams) {
+                    return router.push(`?month=${year}-${monthString}`, { 
+                        scroll: false 
+                    });
+                  }
+                  return router.push(`?month=${year}-${monthString}&day=${dayParams}`, {
+                    scroll: false
+                  });
+            }
+        }, [month, dayParams, router]);
 
     return { day, handleDayChange, month, handleMonthChange };
 }

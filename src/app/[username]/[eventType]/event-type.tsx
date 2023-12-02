@@ -25,7 +25,6 @@ interface Props {
 
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const { day } = useDateFromSearchParams();
-    const [date, setDate] = useState<Date | undefined>(undefined)
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [timeZone, setTimeZone] = useState(event.timeZone as string);
     const [is24HourFormat, setIs24HourFormat] = useState(false);
