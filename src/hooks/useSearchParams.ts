@@ -22,78 +22,79 @@ export const useDateFromSearchParams = () => {
     useEffect(() => {
         setDay(parsedDay);
     }, [parsedDay, dayParams])
-
+    // Set the day state when the day changes.
     const handleDayChange = (newDay: Date | undefined) => {
-        if (newDay) {
-          const year = newDay.getFullYear();
-          const month = newDay.getMonth() + 1; // JavaScript months are 0-indexed
-          const day = newDay.getDate();
-          const monthString = month < 10 ? `0${month}` : `${month}`;
-          const dayString = day < 10 ? `0${day}` : `${day}`;
-      
-          // Update the day state
-          setDay(newDay);
-      
-          // Update the URL with the new day
-          return router.push(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
-            scroll: false 
-          });
-        } 
-        setDay(undefined);
+        setDay(newDay); // This will trigger the useEffect hook below.
+    };
     
-        return router.push(`?month=${monthParams}`, { 
-        scroll: false 
-        }); 
-      };
-
-        // Function to parse monthParams into a Date object
-        const parseMonthParams = (params: string | null): Date => {
-            if (params) {
-              const [year, month] = params.split('-').map(Number);
-              return new Date(year, month - 1, 1); // month - 1 because JS months are 0-indexed
-            }
-            return new Date(); // Defaults to current date
-          };
+    // Use useEffect to handle URL updates when day state changes.
+    useEffect(() => {
+        if (day) {
+            const year = day.getFullYear();
+            const month = day.getMonth() + 1; // JavaScript months are 0-indexed
+            const dayOfMonth = day.getDate();
+            const monthString = month < 10 ? `0${month}` : `${month}`;
+            const dayString = dayOfMonth < 10 ? `0${dayOfMonth}` : `${dayOfMonth}`;
         
-        // State for the month
-        const [month, setMonth] = useState<Date>(parseMonthParams(monthParams));
-        
-        useEffect(() => {
-            setMonth(parseMonthParams(monthParams));
-          }, [monthParams]);
-        
-        useEffect(() => {
-            if (!monthParams) {
-              const currentYear = month.getFullYear();
-              const currentMonth = month.getMonth() + 1; // JavaScript months are 0-indexed
-              const monthString = currentMonth < 10 ? `0${currentMonth}` : `${currentMonth}`;
-              router.push(`?month=${currentYear}-${monthString}`, { 
+            // Update the URL with the new day
+            router.push(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
                 scroll: false 
-              });
+            });
+        } else {
+            // If day is undefined, update the URL to remove the day parameter.
+            router.push(`?month=${monthParams}`, { 
+                scroll: false 
+            });
             }
-          }, []);
-        
-        const handleMonthChange = (newMonth: Date) => {
-            setMonth(newMonth);
-          };
+    }, [day, monthParams, router]);
 
-        // useEffect to update the URL whenever the month state changes
-        useEffect(() => {
-            if (month) {
-                const year = month.getFullYear();
-                const monthIndex = month.getMonth() + 1; // JavaScript months are 0-indexed
-                const monthString = monthIndex < 10 ? `0${monthIndex}` : `${monthIndex}`;
-        
-                if(!dayParams) {
-                    return router.push(`?month=${year}-${monthString}`, { 
-                        scroll: false 
-                    });
-                  }
-                  return router.push(`?month=${year}-${monthString}&day=${dayParams}`, {
-                    scroll: false
-                  });
-            }
-        }, [month, dayParams, router]);
+    // Function to parse monthParams into a Date object
+    const parseMonthParams = (params: string | null): Date => {
+        if (params) {
+            const [year, month] = params.split('-').map(Number);
+            return new Date(year, month - 1, 1); // month - 1 because JS months are 0-indexed
+        }
+        return new Date(); // Defaults to current date
+        };
+    
+    // State for the month
+    const [month, setMonth] = useState<Date>(parseMonthParams(monthParams));
+    
+    useEffect(() => {
+        setMonth(parseMonthParams(monthParams));
+        }, [monthParams]);
+    
+    useEffect(() => {
+        if (!monthParams) {
+            const currentYear = month.getFullYear();
+            const currentMonth = month.getMonth() + 1; // JavaScript months are 0-indexed
+            const monthString = currentMonth < 10 ? `0${currentMonth}` : `${currentMonth}`;
+            router.push(`?month=${currentYear}-${monthString}`, { 
+            scroll: false 
+            });
+        }
+        }, []);
+    
+    const handleMonthChange = (newMonth: Date) => {
+        setMonth(newMonth);
+        };
+
+    useEffect(() => {
+        if (month) {
+            const year = month.getFullYear();
+            const monthIndex = month.getMonth() + 1; // JavaScript months are 0-indexed
+            const monthString = monthIndex < 10 ? `0${monthIndex}` : `${monthIndex}`;
+    
+            if(!dayParams) {
+                return router.push(`?month=${year}-${monthString}`, { 
+                    scroll: false 
+                });
+                }
+                return router.push(`?month=${year}-${monthString}&day=${dayParams}`, {
+                scroll: false
+                });
+        }
+    }, [month, dayParams, router]);
 
     return { day, handleDayChange, month, handleMonthChange };
 }
