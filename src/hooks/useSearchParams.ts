@@ -23,6 +23,7 @@ export const useDateFromSearchParams = () => {
     useEffect(() => {
         setDay(parsedDay);
     }, [parsedDay, dayParams])
+    
     // Set the day state when the day changes.
     const handleDayChange = (newDay: Date | undefined) => {
         setDay(newDay);
@@ -30,9 +31,9 @@ export const useDateFromSearchParams = () => {
     
     // Use useEffect to handle URL updates when day state changes.
     useEffect(() => {
-        if (!monthParams) {
-            return;
-        }
+        const newUrl = new URL(window.location.href);
+        const currentMonthParams = newUrl.searchParams.get('month');
+        if(!currentMonthParams) return;
         if (day) {
             const year = day.getFullYear();
             const month = day.getMonth() + 1; // JavaScript months are 0-indexed
@@ -40,20 +41,17 @@ export const useDateFromSearchParams = () => {
             const monthString = month < 10 ? `0${month}` : `${month}`;
             const dayString = dayOfMonth < 10 ? `0${dayOfMonth}` : `${dayOfMonth}`;
         
-            const newUrl = new URL(pathname.toString(), window.location.origin);
-            newUrl.searchParams.set('month', monthParams); // Keep the original month parameter
+            newUrl.searchParams.set('month', currentMonthParams); // Keep the original month parameter
             newUrl.searchParams.set('day', `${year}-${monthString}-${dayString}`);
     
             window.history.replaceState({}, '', newUrl);
         } else {
-            const newUrl = new URL(pathname.toString(), window.location.origin);
-            newUrl.searchParams.set('month', monthParams); // Keep the original month parameter
+            newUrl.searchParams.set('month', currentMonthParams); // Keep the original month parameter
             newUrl.searchParams.delete('day');
     
             window.history.replaceState({}, '', newUrl);
         }
-        return
-    }, [day]);
+    }, [day, monthParams, pathname]);
 
     // Function to parse monthParams into a Date object
     const parseMonthParams = (params: string | null): Date => {
@@ -80,7 +78,7 @@ export const useDateFromSearchParams = () => {
             scroll: false 
             });
         }
-        }, []);
+    }, []);
     
     const handleMonthChange = (newMonth: Date) => {
         setMonth(newMonth);
@@ -92,11 +90,12 @@ export const useDateFromSearchParams = () => {
             const monthIndex = month.getMonth() + 1; // JavaScript months are 0-indexed
             const monthString = monthIndex < 10 ? `0${monthIndex}` : `${monthIndex}`;
     
-            const newUrl = new URL(pathname.toString(), window.location.origin);
+            const newUrl = new URL(window.location.href);
+            const currentDayParams = newUrl.searchParams.get('day');
             newUrl.searchParams.set('month', `${year}-${monthString}`);
             
-            if (dayParams) {
-                newUrl.searchParams.set('day', dayParams);
+            if (currentDayParams) {
+                newUrl.searchParams.set('day', currentDayParams);
             } else {
                 newUrl.searchParams.delete('day');
             }

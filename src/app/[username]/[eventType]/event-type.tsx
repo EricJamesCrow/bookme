@@ -24,6 +24,7 @@ interface Props {
 }
 
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
+    // hook for getting the day and month from the url
     const { 
         day, 
         handleDayChange, 
