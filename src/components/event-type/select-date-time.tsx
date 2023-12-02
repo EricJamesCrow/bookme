@@ -93,10 +93,14 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
   
       // Update the month state
       setMonth(newMonth);
-  
-      // Update the URL with the new month
-      router.push(`?month=${year}-${monthString}`, { 
-        scroll: false 
+        
+      if(!dayParams) {
+        return router.push(`?month=${year}-${monthString}`, { 
+            scroll: false 
+        });
+      }
+      return router.push(`?month=${year}-${monthString}&day=${dayParams}`, {
+        scroll: false
       });
     };
 
@@ -130,21 +134,16 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
           setDate(newDay);
       
           // Update the URL with the new day
-          router.push(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
+          return router.push(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
             scroll: false 
           });
-        } else {
-          // Handle the scenario where newDay is undefined
-          // For example, clear the day state or update the URL differently
-          setDay(undefined);
-          setDate(undefined);
-      
-          // Update the URL to reflect that no day is selected
-          // This is optional and depends on your application's logic
-          router.push(`?month=${monthParams}`, { 
-            scroll: false 
-          });
-        }
+        } 
+        setDay(undefined);
+        setDate(undefined);
+    
+        return router.push(`?month=${monthParams}`, { 
+        scroll: false 
+        }); 
       };
 
     const fromDate = event.periodStartDate as Date;
