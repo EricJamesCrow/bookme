@@ -30,6 +30,9 @@ export const useDateFromSearchParams = () => {
     
     // Use useEffect to handle URL updates when day state changes.
     useEffect(() => {
+        if (!monthParams) {
+            return;
+        }
         if (day) {
             const year = day.getFullYear();
             const month = day.getMonth() + 1; // JavaScript months are 0-indexed
@@ -37,16 +40,18 @@ export const useDateFromSearchParams = () => {
             const monthString = month < 10 ? `0${month}` : `${month}`;
             const dayString = dayOfMonth < 10 ? `0${dayOfMonth}` : `${dayOfMonth}`;
         
-            // Update the URL with the new day
-            router.replace(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
-                scroll: false 
-            });
+            const newUrl = new URL(pathname.toString(), window.location.origin);
+            newUrl.searchParams.set('month', monthParams); // Keep the original month parameter
+            newUrl.searchParams.set('day', `${year}-${monthString}-${dayString}`);
+    
+            window.history.replaceState({}, '', newUrl);
         } else {
-            // If day is undefined, update the URL to remove the day parameter.
-            router.replace(`?month=${monthParams}`, { 
-                scroll: false 
-            });
-            }
+            const newUrl = new URL(pathname.toString(), window.location.origin);
+            newUrl.searchParams.set('month', monthParams); // Keep the original month parameter
+            newUrl.searchParams.delete('day');
+    
+            window.history.replaceState({}, '', newUrl);
+        }
     }, [day, monthParams, router]);
 
     // Function to parse monthParams into a Date object
