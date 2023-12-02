@@ -1,6 +1,3 @@
-"use client";
-import * as React from "react"
-import { useRouter, useSearchParams } from 'next/navigation'
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 
@@ -18,56 +15,6 @@ function Calendar({
   disabled,
   ...props
 }: CalendarProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const monthParams = searchParams.get('month');
-  
-  /**
-   * Functions to parse monthParams into a Date object
-   * @param params 
-   * @returns 
-   */
-  // Function to parse monthParams into a Date object
-  const parseMonthParams = (params: string | null): Date => {
-    if (params) {
-      const [year, month] = params.split('-').map(Number);
-      return new Date(year, month - 1, 1); // month - 1 because JS months are 0-indexed
-    }
-    return new Date(); // Defaults to current date
-  };
-
-  // State for the month
-  const [month, setMonth] = React.useState<Date>(parseMonthParams(monthParams));
-
-  React.useEffect(() => {
-    setMonth(parseMonthParams(monthParams));
-  }, [monthParams]);
-
-  React.useEffect(() => {
-    if (!monthParams) {
-      const currentYear = month.getFullYear();
-      const currentMonth = month.getMonth() + 1; // JavaScript months are 0-indexed
-      const monthString = currentMonth < 10 ? `0${currentMonth}` : `${currentMonth}`;
-      router.push(`?month=${currentYear}-${monthString}`, { 
-        scroll: false 
-      });
-    }
-  }, []);
-
-  const handleMonthChange = (newMonth: Date) => {
-    const year = newMonth.getFullYear();
-    const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
-    const monthString = month < 10 ? `0${month}` : `${month}`;
-
-    // Update the month state
-    setMonth(newMonth);
-
-    // Update the URL with the new month
-    router.push(`?month=${year}-${monthString}`, { 
-      scroll: false 
-    });
-  };
-
   /**
    * Functions for setting the current month upon initial load
    */
@@ -83,8 +30,6 @@ function Calendar({
   return (
     <DayPicker
       ISOWeek
-      month={month}
-      onMonthChange={handleMonthChange}
       disabled={disabled}
       fromDate={date}
       toDate={toDate}

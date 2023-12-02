@@ -52,6 +52,53 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     const router = useRouter();
     const searchParams = useSearchParams();
     const dayParams = searchParams.get('day');
+    const monthParams = searchParams.get('month');
+  
+    /**
+     * Functions to parse monthParams into a Date object
+     * @param params 
+     * @returns 
+     */
+    // Function to parse monthParams into a Date object
+    const parseMonthParams = (params: string | null): Date => {
+      if (params) {
+        const [year, month] = params.split('-').map(Number);
+        return new Date(year, month - 1, 1); // month - 1 because JS months are 0-indexed
+      }
+      return new Date(); // Defaults to current date
+    };
+  
+    // State for the month
+    const [month, setMonth] = useState<Date>(parseMonthParams(monthParams));
+  
+    useEffect(() => {
+      setMonth(parseMonthParams(monthParams));
+    }, [monthParams]);
+  
+    useEffect(() => {
+      if (!monthParams) {
+        const currentYear = month.getFullYear();
+        const currentMonth = month.getMonth() + 1; // JavaScript months are 0-indexed
+        const monthString = currentMonth < 10 ? `0${currentMonth}` : `${currentMonth}`;
+        router.push(`?month=${currentYear}-${monthString}`, { 
+          scroll: false 
+        });
+      }
+    }, []);
+  
+    const handleMonthChange = (newMonth: Date) => {
+      const year = newMonth.getFullYear();
+      const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
+      const monthString = month < 10 ? `0${month}` : `${month}`;
+  
+      // Update the month state
+      setMonth(newMonth);
+  
+      // Update the URL with the new month
+      router.push(`?month=${year}-${monthString}`, { 
+        scroll: false 
+      });
+    };
 
     // Function to parse dayParams into a Date object
     const parseDayParams = (params: string | null): Date | undefined => {
@@ -83,7 +130,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
           setDate(newDay);
       
           // Update the URL with the new day
-          router.push(`?day=${year}-${monthString}-${dayString}`, { 
+          router.push(`?month=${monthParams}&?day=${year}-${monthString}-${dayString}`, { 
             scroll: false 
           });
         } else {
@@ -94,7 +141,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
       
           // Update the URL to reflect that no day is selected
           // This is optional and depends on your application's logic
-          router.push(`?day=`, { 
+          router.push(`?month=${monthParams}`, { 
             scroll: false 
           });
         }
@@ -131,6 +178,8 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             toDate={toDate}
                             selected={day}
                             onSelect={handleDayChange}
+                            month={month}
+                            onMonthChange={handleMonthChange}
                             />
                         </div>
                         <div className="ml-3 mt-8">
