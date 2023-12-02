@@ -59,6 +59,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 {!showEventDetails && 
                 <SelectDateTime 
                     event={event}
+                    setDate={setDate}
                     setEventTime={setShowEventDetails}
                     is24HourFormat={is24HourFormat}
                     setIs24HourFormat={setIs24HourFormat}
