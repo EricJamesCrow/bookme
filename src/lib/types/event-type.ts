@@ -18,7 +18,6 @@ export interface EventType {
 export interface PickTimeProps {
     date?: Date;
     event: EventType;
-    setDate?: (date: Date | undefined) => void;
     setEventTime: (event: boolean) => void;
     is24HourFormat: boolean;
     setIs24HourFormat: (format: boolean) => void;
