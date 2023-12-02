@@ -1,3 +1,6 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 // components
 import { Calendar } from "@/components/event-type/calendar"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -46,6 +49,57 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     setTimeZone,
     unavailableTimes
     }) => {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const dayParams = searchParams.get('day');
+
+    // Function to parse dayParams into a Date object
+    const parseDayParams = (params: string | null): Date | undefined => {
+        if (params) {
+          const [year, month, day] = params.split('-').map(Number);
+          return new Date(year, month - 1, day); // month - 1 because JS months are 0-indexed
+        }
+        return undefined;
+      };
+
+    // State for the day
+    const [day, setDay] = useState<Date | undefined>(parseDayParams(dayParams));
+
+    useEffect(() => {
+        setDay(parseDayParams(dayParams));
+        setDate(parseDayParams(dayParams));
+    }, [dayParams]);
+
+    const handleDayChange = (newDay: Date | undefined) => {
+        if (newDay) {
+          const year = newDay.getFullYear();
+          const month = newDay.getMonth() + 1; // JavaScript months are 0-indexed
+          const day = newDay.getDate();
+          const monthString = month < 10 ? `0${month}` : `${month}`;
+          const dayString = day < 10 ? `0${day}` : `${day}`;
+      
+          // Update the day state
+          setDay(newDay);
+          setDate(newDay);
+      
+          // Update the URL with the new day
+          router.push(`?day=${year}-${monthString}-${dayString}`, { 
+            scroll: false 
+          });
+        } else {
+          // Handle the scenario where newDay is undefined
+          // For example, clear the day state or update the URL differently
+          setDay(undefined);
+          setDate(undefined);
+      
+          // Update the URL to reflect that no day is selected
+          // This is optional and depends on your application's logic
+          router.push(`?day=`, { 
+            scroll: false 
+          });
+        }
+      };
+
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
@@ -71,12 +125,12 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                     <div>
                         <div className="sm:mt-4 flex justify-center w-full">
                             <Calendar
+                            mode="single"
                             disabled={disabledDays} 
                             fromDate={fromDate}
                             toDate={toDate}
-                            mode="single"
-                            selected={date}
-                            onSelect={setDate}
+                            selected={day}
+                            onSelect={handleDayChange}
                             />
                         </div>
                         <div className="ml-3 mt-8">

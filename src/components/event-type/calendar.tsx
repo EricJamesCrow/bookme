@@ -21,7 +21,12 @@ function Calendar({
   const router = useRouter();
   const searchParams = useSearchParams();
   const monthParams = searchParams.get('month');
-
+  
+  /**
+   * Functions to parse monthParams into a Date object
+   * @param params 
+   * @returns 
+   */
   // Function to parse monthParams into a Date object
   const parseMonthParams = (params: string | null): Date => {
     if (params) {
@@ -63,6 +68,9 @@ function Calendar({
     });
   };
 
+  /**
+   * Functions for setting the current month upon initial load
+   */
   const isSelected = props.selected !== null && props.selected !== undefined;
   const currentDate = new Date();
   let date: Date;
