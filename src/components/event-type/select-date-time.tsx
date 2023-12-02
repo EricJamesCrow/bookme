@@ -130,7 +130,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
           setDate(newDay);
       
           // Update the URL with the new day
-          router.push(`?month=${monthParams}&?day=${year}-${monthString}-${dayString}`, { 
+          router.push(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
             scroll: false 
           });
         } else {
