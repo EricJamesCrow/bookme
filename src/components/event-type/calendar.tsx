@@ -37,13 +37,13 @@ function Calendar({
     const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
     const monthString = month < 10 ? `0${month}` : `${month}`;
 
+    // Update the month state
+    setMonth(newMonth);
+
     // Update the URL with the new month
     router.push(`?month=${year}-${monthString}`, { 
       scroll: false 
     });
-
-    // Update the month state
-    setMonth(newMonth);
   };
 
   const isSelected = props.selected !== null && props.selected !== undefined;
