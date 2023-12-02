@@ -161,8 +161,8 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     }
 
     return (
-        <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
-            <section className={`flex flex-col md:items-start ${date ? "sm:w-full" : ""}`}>
+        <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''} lg:items-start`}>
+            <section className={`flex flex-col md:items-start ${day ? "sm:w-full" : ""}`}>
                 <header>
                     <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
                     <h2 className="sm:hidden w-full text-center font-bold text-gray-800 my-2 text-xl">Select a Day</h2>
@@ -193,9 +193,9 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             </footer>
                         </div>
                     </div>
-                    <section className={`${date ? 'hidden sm:block' : 'hidden'} lg:min-w-[165px] w-full`}>
+                    <section className={`${day ? 'hidden sm:block' : 'hidden'} lg:min-w-[165px] w-full`}>
                         <header className="mt-8">
-                            <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(date)}`}</h3>
+                            <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(day)}`}</h3>
                         </header>
                         <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
                             <TimeButtons 
