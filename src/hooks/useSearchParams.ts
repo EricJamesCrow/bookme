@@ -1,8 +1,9 @@
 import { useEffect, useState, useMemo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 
 export const useDateFromSearchParams = () => {
     const router = useRouter();
+    const pathname = usePathname();
     const searchParams = useSearchParams();
     const dayParams = searchParams.get('day');
     const monthParams = searchParams.get('month');
@@ -85,16 +86,18 @@ export const useDateFromSearchParams = () => {
             const monthIndex = month.getMonth() + 1; // JavaScript months are 0-indexed
             const monthString = monthIndex < 10 ? `0${monthIndex}` : `${monthIndex}`;
     
-            if(!dayParams) {
-                return router.replace(`?month=${year}-${monthString}`, { 
-                    scroll: false 
-                });
-                }
-                return router.replace(`?month=${year}-${monthString}&day=${dayParams}`, {
-                scroll: false
-                });
+            const newUrl = new URL(pathname.toString(), window.location.origin);
+            newUrl.searchParams.set('month', `${year}-${monthString}`);
+            
+            if (dayParams) {
+                newUrl.searchParams.set('day', dayParams);
+            } else {
+                newUrl.searchParams.delete('day');
+            }
+    
+            window.history.replaceState({}, '', newUrl);
         }
-    }, [month, dayParams, router]);
+    }, [month, dayParams]);
 
     return { day, handleDayChange, month, handleMonthChange };
 }
