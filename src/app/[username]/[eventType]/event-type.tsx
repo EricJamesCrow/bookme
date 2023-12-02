@@ -24,7 +24,13 @@ interface Props {
 }
 
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
-    const { day } = useDateFromSearchParams();
+    const { 
+        day, 
+        handleDayChange, 
+        month, 
+        handleMonthChange 
+      } = useDateFromSearchParams();
+
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [timeZone, setTimeZone] = useState(event.timeZone as string);
     const [is24HourFormat, setIs24HourFormat] = useState(false);
@@ -33,7 +39,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
     useEffect(() => {
         setSelectedTime(null);
-        console.log(day)
     }, [day])
 
     useEffect(() => {
@@ -58,6 +63,10 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
                 {!showEventDetails && 
                 <SelectDateTime 
+                    day={day}
+                    month={month}
+                    handleDayChange={handleDayChange}
+                    handleMonthChange={handleMonthChange}
                     event={event}
                     setEventTime={setShowEventDetails}
                     is24HourFormat={is24HourFormat}
@@ -80,7 +89,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             
             {!showEventDetails && 
             <MobilePickTime 
-                date={day} 
+                day={day} 
                 event={event}
                 setEventTime={setShowEventDetails}
                 is24HourFormat={is24HourFormat}

@@ -25,7 +25,7 @@ export const useDateFromSearchParams = () => {
     }, [parsedDay, dayParams])
     // Set the day state when the day changes.
     const handleDayChange = (newDay: Date | undefined) => {
-        setDay(newDay); // This will trigger the useEffect hook below.
+        setDay(newDay);
     };
     
     // Use useEffect to handle URL updates when day state changes.
@@ -52,7 +52,8 @@ export const useDateFromSearchParams = () => {
     
             window.history.replaceState({}, '', newUrl);
         }
-    }, [day, monthParams, router]);
+        return
+    }, [day]);
 
     // Function to parse monthParams into a Date object
     const parseMonthParams = (params: string | null): Date => {

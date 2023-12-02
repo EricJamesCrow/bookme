@@ -7,9 +7,6 @@ import TimeButtons from "./time-buttons";
 // types
 import { PickTimeProps } from "@/lib/types/event-type";
 
-// hooks
-import { useDateFromSearchParams } from "@/hooks/useSearchParams";
-
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
 import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
@@ -37,6 +34,10 @@ function generateDisabledWeekdays(
   }
 
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
+    day,
+    month,
+    handleDayChange,
+    handleMonthChange,
     event, 
     setEventTime,
     is24HourFormat, 
@@ -48,13 +49,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     unavailableTimes
     }) => {
 
-    const { 
-      day, 
-      handleDayChange, 
-      month, 
-      handleMonthChange 
-    } = useDateFromSearchParams();
-    
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
