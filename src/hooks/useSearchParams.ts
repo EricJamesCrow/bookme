@@ -37,12 +37,12 @@ export const useDateFromSearchParams = () => {
             const dayString = dayOfMonth < 10 ? `0${dayOfMonth}` : `${dayOfMonth}`;
         
             // Update the URL with the new day
-            router.push(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
+            router.replace(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
                 scroll: false 
             });
         } else {
             // If day is undefined, update the URL to remove the day parameter.
-            router.push(`?month=${monthParams}`, { 
+            router.replace(`?month=${monthParams}`, { 
                 scroll: false 
             });
             }
@@ -69,7 +69,7 @@ export const useDateFromSearchParams = () => {
             const currentYear = month.getFullYear();
             const currentMonth = month.getMonth() + 1; // JavaScript months are 0-indexed
             const monthString = currentMonth < 10 ? `0${currentMonth}` : `${currentMonth}`;
-            router.push(`?month=${currentYear}-${monthString}`, { 
+            router.replace(`?month=${currentYear}-${monthString}`, { 
             scroll: false 
             });
         }
