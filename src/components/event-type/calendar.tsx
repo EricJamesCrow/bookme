@@ -25,13 +25,6 @@ function Calendar({
   // State for the month
   const [month, setMonth] = React.useState<Date>(monthParams ? new Date(monthParams) : new Date());
 
-  // Update month when monthParams changes
-  React.useEffect(() => {
-    if (monthParams) {
-      setMonth(new Date(monthParams));
-    }
-  }, [monthParams]);
-
   const handleMonthChange = (newMonth: Date) => {
     const year = newMonth.getFullYear();
     const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
