@@ -10,6 +10,9 @@ import TimeButtons from "./time-buttons";
 // types
 import { PickTimeProps } from "@/lib/types/event-type";
 
+// hooks
+import { useDateFromSearchParams } from "@/hooks/useSearchParams";
+
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
 import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
@@ -38,7 +41,6 @@ function generateDisabledWeekdays(
 
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
     event, 
-    setDate, 
     setEventTime,
     is24HourFormat, 
     setIs24HourFormat, 
@@ -48,6 +50,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     setTimeZone,
     unavailableTimes
     }) => {
+    const { day, handleDayChange } = useDateFromSearchParams();
     const router = useRouter();
     const searchParams = useSearchParams();
     const dayParams = searchParams.get('day');
@@ -102,48 +105,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
         scroll: false
       });
     };
-
-    // Function to parse dayParams into a Date object
-    const parseDayParams = (params: string | null): Date | undefined => {
-        if (params) {
-          const [year, month, day] = params.split('-').map(Number);
-          return new Date(year, month - 1, day); // month - 1 because JS months are 0-indexed
-        }
-        return undefined;
-      };
-
-    // State for the day
-    const [day, setDay] = useState<Date | undefined>(parseDayParams(dayParams));
-
-    useEffect(() => {
-        setDay(parseDayParams(dayParams));
-        setDate(parseDayParams(dayParams));
-    }, [dayParams]);
-
-    const handleDayChange = (newDay: Date | undefined) => {
-        if (newDay) {
-          const year = newDay.getFullYear();
-          const month = newDay.getMonth() + 1; // JavaScript months are 0-indexed
-          const day = newDay.getDate();
-          const monthString = month < 10 ? `0${month}` : `${month}`;
-          const dayString = day < 10 ? `0${day}` : `${day}`;
-      
-          // Update the day state
-          setDay(newDay);
-          setDate(newDay);
-      
-          // Update the URL with the new day
-          return router.push(`?month=${monthParams}&day=${year}-${monthString}-${dayString}`, { 
-            scroll: false 
-          });
-        } 
-        setDay(undefined);
-        setDate(undefined);
-    
-        return router.push(`?month=${monthParams}`, { 
-        scroll: false 
-        }); 
-      };
 
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;

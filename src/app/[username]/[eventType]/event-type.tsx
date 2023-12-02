@@ -10,6 +10,9 @@ import EventDetails from "@/components/event-type/event-details";
 // utils
 import applyThemeColors, { ColorKey } from '@/lib/utils/theme-utils';
 
+// hooks
+import { useDateFromSearchParams } from "@/hooks/useSearchParams";
+
 // types
 import { EventType } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
@@ -21,6 +24,7 @@ interface Props {
 }
 
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
+    const { day } = useDateFromSearchParams();
     const [date, setDate] = useState<Date | undefined>(undefined)
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [timeZone, setTimeZone] = useState(event.timeZone as string);
@@ -30,7 +34,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
     useEffect(() => {
         setSelectedTime(null);
-    }, [date])
+    }, [day])
 
     useEffect(() => {
         const resetTheme = applyThemeColors(event.color as ColorKey);
@@ -44,7 +48,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               
-            <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${date || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${date && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
+            <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${day || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${day && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
                 <AppointmentInfo 
                 name={name} 
                 event={event} 
@@ -55,7 +59,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 {!showEventDetails && 
                 <SelectDateTime 
                     event={event}
-                    setDate={setDate} 
                     setEventTime={setShowEventDetails}
                     is24HourFormat={is24HourFormat}
                     setIs24HourFormat={setIs24HourFormat}
@@ -68,7 +71,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
                 {showEventDetails && 
                 <EventDetails 
-                date={date}
+                date={day}
                 selectedTime={selectedTime}
                 event={event}
                 timeZone={timeZone}
@@ -77,7 +80,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             
             {!showEventDetails && 
             <MobilePickTime 
-                date={date} 
+                date={day} 
                 event={event}
                 setDate={setDate} 
                 setEventTime={setShowEventDetails}
