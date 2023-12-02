@@ -86,11 +86,11 @@ export const useDateFromSearchParams = () => {
             const monthString = monthIndex < 10 ? `0${monthIndex}` : `${monthIndex}`;
     
             if(!dayParams) {
-                return router.push(`?month=${year}-${monthString}`, { 
+                return router.replace(`?month=${year}-${monthString}`, { 
                     scroll: false 
                 });
                 }
-                return router.push(`?month=${year}-${monthString}&day=${dayParams}`, {
+                return router.replace(`?month=${year}-${monthString}&day=${dayParams}`, {
                 scroll: false
                 });
         }
