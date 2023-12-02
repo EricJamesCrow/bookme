@@ -74,22 +74,7 @@ export const useDateFromSearchParams = () => {
           }, []);
         
         const handleMonthChange = (newMonth: Date) => {
-            console.log(newMonth);
-            const year = newMonth.getFullYear();
-            const month = newMonth.getMonth() + 1; // JavaScript months are 0-indexed
-            const monthString = month < 10 ? `0${month}` : `${month}`;
-        
-            // Update the month state
             setMonth(newMonth);
-              
-            if(!dayParams) {
-              return router.push(`?month=${year}-${monthString}`, { 
-                  scroll: false 
-              });
-            }
-            return router.push(`?month=${year}-${monthString}&day=${dayParams}`, {
-              scroll: false
-            });
           };
 
         // useEffect to update the URL whenever the month state changes
