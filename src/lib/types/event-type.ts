@@ -16,7 +16,7 @@ export interface EventType {
 }
 
 export interface PickTimeProps {
-    date: Date | undefined;
+    date?: Date;
     event: EventType;
     setDate: (date: Date | undefined) => void;
     setEventTime: (event: boolean) => void;

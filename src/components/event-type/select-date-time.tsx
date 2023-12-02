@@ -37,7 +37,6 @@ function generateDisabledWeekdays(
   }
 
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
-    date, 
     event, 
     setDate, 
     setEventTime,
@@ -206,7 +205,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
                             is24HourFormat={is24HourFormat}
-                            date={date}
+                            date={day}
                             timeZone={timeZone}
                             unavailableTimes={unavailableTimes}
                             />

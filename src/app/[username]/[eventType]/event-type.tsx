@@ -54,7 +54,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
                 {!showEventDetails && 
                 <SelectDateTime 
-                    date={date} 
                     event={event}
                     setDate={setDate} 
                     setEventTime={setShowEventDetails}
