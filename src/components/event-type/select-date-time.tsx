@@ -36,8 +36,8 @@ function generateDisabledWeekdays(
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
     day,
     month,
-    handleDayChange,
-    handleMonthChange,
+    setDay,
+    setMonth,
     event, 
     setEventTime,
     is24HourFormat, 
@@ -79,9 +79,9 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             fromDate={fromDate}
                             toDate={toDate}
                             selected={day}
-                            onSelect={handleDayChange}
+                            onSelect={setDay}
                             month={month}
-                            onMonthChange={handleMonthChange}
+                            onMonthChange={setMonth}
                             />
                         </div>
                         <div className="ml-3 mt-8">

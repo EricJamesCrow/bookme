@@ -27,9 +27,9 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     // hook for getting the day and month from the url
     const { 
         day, 
-        handleDayChange, 
+        setDay, 
         month, 
-        handleMonthChange,
+        setMonth,
         selectedTime,
         setSelectedTime
       } = useDateFromSearchParams();
@@ -38,11 +38,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const [is24HourFormat, setIs24HourFormat] = useState(false);
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
-
-
-    const handleSelectedTimeChange = (time: string | null) => {
-        setSelectedTime(time);
-    }
 
     const handleTimeZoneChange = (timeZone: string) => {
         setTimeZone(timeZone);
@@ -98,14 +93,14 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 <SelectDateTime 
                     day={day}
                     month={month}
-                    handleDayChange={handleDayChange}
-                    handleMonthChange={handleMonthChange}
+                    setDay={setDay}
+                    setMonth={setMonth}
                     event={event}
                     setEventTime={setShowEventDetails}
                     is24HourFormat={is24HourFormat}
                     setIs24HourFormat={handle24HourFormatChange}
                     selectedTime={selectedTime}
-                    setSelectedTime={handleSelectedTimeChange}
+                    setSelectedTime={setSelectedTime}
                     timeZone={timeZone}
                     setTimeZone={handleTimeZoneChange}
                     unavailableTimes={unavailableTimes}
@@ -128,7 +123,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 is24HourFormat={is24HourFormat}
                 setIs24HourFormat={handle24HourFormatChange}
                 selectedTime={selectedTime}
-                setSelectedTime={handleSelectedTimeChange}
+                setSelectedTime={setSelectedTime}
                 timeZone={timeZone}
                 setTimeZone={handleTimeZoneChange}
                 unavailableTimes={unavailableTimes}

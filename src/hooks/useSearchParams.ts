@@ -19,6 +19,12 @@ export const useDateFromSearchParams = () => {
     const [selectedTime, setSelectedTime] = useState<string | null>(decodeTimeParams(timeParams));
 
     useEffect(() => {
+        setSelectedTime(decodeTimeParams(timeParams));
+        }, [timeParams]);
+
+    useEffect(() => {
+        console.log('timeParams', timeParams);
+        console.log('selectedTime', selectedTime);
         const newUrl = new URL(window.location.href);
         const currentMonthParams = newUrl.searchParams.get('month');
         const currentDayParams = newUrl.searchParams.get('day');
@@ -53,11 +59,6 @@ export const useDateFromSearchParams = () => {
     useEffect(() => {
         setDay(parsedDay);
     }, [parsedDay, dayParams])
-    
-    // Set the day state when the day changes.
-    const handleDayChange = (newDay: Date | undefined) => {
-        setDay(newDay);
-    };
     
     // Use useEffect to handle URL updates when day state changes.
     useEffect(() => {
@@ -109,10 +110,6 @@ export const useDateFromSearchParams = () => {
             });
         }
     }, []);
-    
-    const handleMonthChange = (newMonth: Date) => {
-        setMonth(newMonth);
-        };
 
     useEffect(() => {
         if (month) {
@@ -136,9 +133,9 @@ export const useDateFromSearchParams = () => {
 
     return { 
         day, 
-        handleDayChange, 
+        setDay, 
         month, 
-        handleMonthChange,
+        setMonth,
         selectedTime,
         setSelectedTime
      };
