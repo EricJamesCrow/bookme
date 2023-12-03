@@ -7,6 +7,36 @@ export const useDateFromSearchParams = () => {
     const searchParams = useSearchParams();
     const dayParams = searchParams.get('day');
     const monthParams = searchParams.get('month');
+    const timeParams = searchParams.get('time');
+
+    const decodeTimeParams = (params: string | null): string | null => {
+        if (!params) return null;
+        const decodedParams = decodeURIComponent(params);
+        const match = decodedParams.match(/time=(.+)/);
+        return match ? match[1] : null;
+      };
+
+    const [selectedTime, setSelectedTime] = useState<string | null>(decodeTimeParams(timeParams));
+
+    useEffect(() => {
+        const newUrl = new URL(window.location.href);
+        const currentMonthParams = newUrl.searchParams.get('month');
+        const currentDayParams = newUrl.searchParams.get('day');
+        if(!currentMonthParams || !currentDayParams) return;
+        if (selectedTime) {
+            newUrl.searchParams.set('month', currentMonthParams); // Keep the original month parameter
+            newUrl.searchParams.set('day', currentDayParams); // Keep the original day parameter
+            newUrl.searchParams.set('time', selectedTime);
+    
+            window.history.replaceState({}, '', newUrl);
+        } else {
+            newUrl.searchParams.set('month', currentMonthParams); // Keep the original month parameter
+            newUrl.searchParams.set('day', currentDayParams); // Keep the original day parameter
+            newUrl.searchParams.delete('time');
+    
+            window.history.replaceState({}, '', newUrl);
+        }
+    }, [selectedTime])
 
     const parsedDay = useMemo(() => {
         if (dayParams) {
@@ -104,5 +134,12 @@ export const useDateFromSearchParams = () => {
         }
     }, [month, dayParams]);
 
-    return { day, handleDayChange, month, handleMonthChange };
+    return { 
+        day, 
+        handleDayChange, 
+        month, 
+        handleMonthChange,
+        selectedTime,
+        setSelectedTime
+     };
 }

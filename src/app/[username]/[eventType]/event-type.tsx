@@ -29,14 +29,20 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         day, 
         handleDayChange, 
         month, 
-        handleMonthChange 
+        handleMonthChange,
+        selectedTime,
+        setSelectedTime
       } = useDateFromSearchParams();
     
-    const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [timeZone, setTimeZone] = useState(event.timeZone as string);
     const [is24HourFormat, setIs24HourFormat] = useState(false);
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
+
+
+    const handleSelectedTimeChange = (time: string | null) => {
+        setSelectedTime(time);
+    }
 
     const handleTimeZoneChange = (timeZone: string) => {
         setTimeZone(timeZone);
@@ -82,11 +88,11 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               
             <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${day || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${day && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
                 <AppointmentInfo 
-                name={name} 
-                event={event} 
-                eventDetails={showEventDetails} 
-                setEventDetails={setShowEventDetails}
-                />
+                    name={name} 
+                    event={event} 
+                    eventDetails={showEventDetails} 
+                    setEventDetails={setShowEventDetails}
+                    />
 
                 {!showEventDetails && 
                 <SelectDateTime 
@@ -99,7 +105,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     is24HourFormat={is24HourFormat}
                     setIs24HourFormat={handle24HourFormatChange}
                     selectedTime={selectedTime}
-                    setSelectedTime={setSelectedTime}
+                    setSelectedTime={handleSelectedTimeChange}
                     timeZone={timeZone}
                     setTimeZone={handleTimeZoneChange}
                     unavailableTimes={unavailableTimes}
@@ -107,11 +113,11 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
                 {showEventDetails && 
                 <EventDetails 
-                date={day}
-                selectedTime={selectedTime}
-                event={event}
-                timeZone={timeZone}
-                />}
+                    date={day}
+                    selectedTime={selectedTime}
+                    event={event}
+                    timeZone={timeZone}
+                    />}
             </div>
             
             {!showEventDetails && 
@@ -122,7 +128,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 is24HourFormat={is24HourFormat}
                 setIs24HourFormat={handle24HourFormatChange}
                 selectedTime={selectedTime}
-                setSelectedTime={setSelectedTime}
+                setSelectedTime={handleSelectedTimeChange}
                 timeZone={timeZone}
                 setTimeZone={handleTimeZoneChange}
                 unavailableTimes={unavailableTimes}
