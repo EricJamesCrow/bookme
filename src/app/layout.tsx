@@ -28,6 +28,7 @@ export default function RootLayout({
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="preload" href="/clock.svg" as="image" />
       <link rel="preload" href="/video.svg" as="image" />
+      <link rel="preload" href="/bold-arrow-right.svg" as="image"/>
       <body className={`${manrope.className} text-sm`}>
         {/* <AxiomWebVitals /> */}
         <Providers>
