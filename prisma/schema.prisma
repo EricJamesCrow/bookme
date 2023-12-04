@@ -115,7 +115,7 @@ model EventType {
   slug                            String
   color                           EventTypeColor       @default(VIOLET)
   locations                       Json?
-  duration                        Int?       
+  duration                        Int       
   description                     String?
   hidden                          Boolean?     @default(false)
   timeZone                        String?
@@ -135,6 +135,7 @@ model EventType {
 
   @@unique([userId, slug])
   @@index([userId])
+  @@index([hidden])
   @@index([availabilityId])
 }
 
@@ -163,7 +164,7 @@ model User {
   name           String?       
   email          String       @unique
   password       String?      // Make this nullable since OAuth users might not have a password stored
-  username       String       
+  username       String       @unique
   eventTypes     EventType[]  @relation()
   credentials    Credential[]
   availability   Availability?
@@ -172,6 +173,8 @@ model User {
   webhooks       Webhook[]
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
+
+  @@index([username])
 }
 
 model Webhook {

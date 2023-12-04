@@ -55,12 +55,14 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         setSelectedTime(null);
     }
 
+    // when there is a time query param, show event details
     useEffect(() => {
         if(selectedTime) {
             setShowEventDetails(true);
         }
     }, [selectedTime])
 
+    // when next is clicked, show event details
     useEffect(() => {
         if(showEventDetails && time) {
             setSelectedTime(time);
@@ -97,6 +99,10 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         }
     
     }, []);
+
+    // if(!timeZoneUpdated) return (<main className="my-4 w-full flex flex-col items-center sm:px-6">
+    //                                 <div className="w-full sm:max-w-[680px] lg:max-w-[300px] min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md"/>
+    //                             </main>)
 
     if(!timeZoneUpdated) return null;
 
