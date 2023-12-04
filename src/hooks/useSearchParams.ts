@@ -36,7 +36,6 @@ export const useDateFromSearchParams = () => {
 
     // Synchronize selectedTime with URL
     useEffect(() => {
-        console.log(selectedTime)
         const newUrl = new URL(window.location.href);
         updateURLParameter('time', selectedTime, newUrl);
     }, [selectedTime]);

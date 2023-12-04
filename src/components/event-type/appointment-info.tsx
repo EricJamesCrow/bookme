@@ -1,6 +1,10 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation'
 
+// images
+import Video from '@/public/video.svg';
+import Clock from '@/public/clock.svg';
+
 // components
 import BackArrowIcon from "@/components/ui/back-arrow-icon";
 
@@ -39,7 +43,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack })
                         <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-3 mt-4 lg:mt-8">
                             <div className="flex gap-2">
                                 <Image
-                                    src="/clock.svg"
+                                    src={Clock}
                                     alt="Clock image"
                                     width={20}
                                     height={20}
@@ -48,7 +52,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack })
                             </div>
                             <div className="flex items-start sm:items-center lg:items-start gap-2">
                                 <Image
-                                    src="/video.svg"
+                                    src={Video}
                                     alt="Video image"
                                     width={20}
                                     height={20}
