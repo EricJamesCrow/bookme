@@ -131,7 +131,6 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   const handleButtonClick = (time: string) => {
     setSelectedTime(time);
   };
-
   return (
     <div>
       {times.map((time, index) => (

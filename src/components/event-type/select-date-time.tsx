@@ -34,9 +34,11 @@ function generateDisabledWeekdays(
   }
 
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
-    date, 
+    day,
+    month,
+    setDay,
+    setMonth,
     event, 
-    setDate, 
     setEventTime,
     is24HourFormat, 
     setIs24HourFormat, 
@@ -46,6 +48,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     setTimeZone,
     unavailableTimes
     }) => {
+
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
@@ -61,8 +64,8 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     }
 
     return (
-        <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''} lg:items-start`}>
-            <section className={`flex flex-col md:items-start ${date ? "sm:w-full" : ""}`}>
+        <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''} lg:items-start`}>
+            <section className={`flex flex-col md:items-start ${day ? "sm:w-full" : ""}`}>
                 <header>
                     <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
                     <h2 className="sm:hidden w-full text-center font-bold text-gray-800 my-2 text-xl">Select a Day</h2>
@@ -71,43 +74,45 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                     <div>
                         <div className="sm:mt-4 flex justify-center w-full">
                             <Calendar
-                            disabled={disabledDays} 
-                            fromDate={fromDate}
-                            toDate={toDate}
-                            mode="single"
-                            selected={date}
-                            onSelect={setDate}
-                            />
+                                mode="single"
+                                disabled={disabledDays} 
+                                fromDate={fromDate}
+                                toDate={toDate}
+                                selected={day}
+                                onSelect={setDay}
+                                month={month}
+                                onMonthChange={setMonth}
+                                />
                         </div>
                         <div className="ml-3 mt-8">
                             <TimezoneSelect 
-                            timeZone={timeZone}
-                            setTimeZone={setTimeZone}
-                            is24HourFormat={is24HourFormat}
-                            setIs24HourFormat={setIs24HourFormat}
-                            />
+                                timeZone={timeZone}
+                                setTimeZone={setTimeZone}
+                                is24HourFormat={is24HourFormat}
+                                setIs24HourFormat={setIs24HourFormat}
+                                />
                             <footer className="my-4 block lg:hidden">
                                 <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
                             </footer>
                         </div>
                     </div>
-                    <section className={`${date ? 'hidden sm:block' : 'hidden'} lg:min-w-[165px] w-full`}>
+                    <section className={`${day ? 'hidden sm:block' : 'hidden'} lg:min-w-[165px] w-full`}>
                         <header className="mt-8">
-                            <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(date)}`}</h3>
+                            <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(day)}`}</h3>
                         </header>
                         <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
                             <TimeButtons 
-                            startHour={startTime} 
-                            endHour={endTime} 
-                            duration={duration}
-                            setEventTime={setEventTime}
-                            selectedTime={selectedTime}
-                            setSelectedTime={setSelectedTime}
-                            is24HourFormat={is24HourFormat}
-                            date={date}
-                            timeZone={timeZone}
-                            unavailableTimes={unavailableTimes}
-                            />
+                                startHour={startTime} 
+                                endHour={endTime} 
+                                duration={duration}
+                                setEventTime={setEventTime}
+                                selectedTime={selectedTime}
+                                setSelectedTime={setSelectedTime}
+                                is24HourFormat={is24HourFormat}
+                                date={day}
+                                timeZone={timeZone}
+                                unavailableTimes={unavailableTimes}
+                                />
                         </ScrollArea>
                     </section>
                 </div>

@@ -1,5 +1,3 @@
-"use client";
-import * as React from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 
@@ -7,28 +5,6 @@ import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
-
-function generateDisabledWeekdays(
-  fromDate: Date,
-  toDate: Date,
-  weekdays: number[]
-): Date[] {
-  const disabledDates: Date[] = [];
-  let currentDate = new Date(fromDate);
-  
-  while (currentDate <= toDate) {
-    if (weekdays.includes(currentDate.getDay())) {
-      disabledDates.push(new Date(currentDate));
-    }
-    currentDate.setDate(currentDate.getDate() + 1);
-  }
-
-  if (weekdays.includes(toDate.getDay())) {
-    disabledDates.push(new Date(toDate));
-  }
-  
-  return disabledDates;
-}
 
 function Calendar({
   className,
@@ -39,6 +15,9 @@ function Calendar({
   disabled,
   ...props
 }: CalendarProps) {
+  /**
+   * Functions for setting the current month upon initial load
+   */
   const isSelected = props.selected !== null && props.selected !== undefined;
   const currentDate = new Date();
   let date: Date;

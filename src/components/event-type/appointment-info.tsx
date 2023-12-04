@@ -11,15 +11,15 @@ interface Props {
     name: string | null;
     event: EventType;
     eventDetails: boolean;
-    setEventDetails: (value: boolean) => void;
+    goBack: () => void;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventDetails }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         if(!eventDetails) return router.back();
-        return eventDetails && setEventDetails(!eventDetails);
+        goBack();
     }
 
     return (
@@ -31,12 +31,12 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventD
             </button>
             <div className="flex flex-col h-full justify-between lg:ml-1">
                 <section>
-                    <header className="flex flex-col items-center lg:items-start mt-2 lg:mt-6">
+                    <header className="flex flex-col items-center gap-1 lg:items-start mt-2 lg:mt-6">
                         <h2 className="text-gray-calendar-500 font-semibold">{name}</h2>
-                        <h3 className="mt-1 font-bold text-2xl text-gray-calendar-800">{event.title}</h3>
+                        <h3 className="font-bold text-2xl text-gray-calendar-800">{event.title}</h3>
                     </header>
                     <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
-                        <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-4 lg:gap-2 mt-4 lg:mt-8">
+                        <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-3 mt-4 lg:mt-8">
                             <div className="flex gap-2">
                                 <Image
                                     src="/clock.svg"

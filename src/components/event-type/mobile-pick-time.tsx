@@ -12,9 +12,8 @@ import { formatSimpleDate, getDay } from '@/lib/utils/calendar-utils';
 import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
 
 const MobilePickTime: React.FC<PickTimeProps> = ({
-    date, 
+    day,
     event, 
-    setDate, 
     setEventTime, 
     is24HourFormat, 
     setIs24HourFormat, 
@@ -30,17 +29,17 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date, timeZone);
 
     return (
-        <div className={`transition-all duration-200 ease-in-out w-full ${date ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
+        <div className={`transition-all duration-200 ease-in-out w-full ${day ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
             <aside className="relative w-full pb-4 px-4">
-                <button aria-label="Go back" onClick={() => setDate(undefined)} className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
+                <button aria-label="Go back" className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
                     <BackArrowIcon 
                     color={event.color}
                     />
                 </button>
                 <section className="w-full flex flex-col items-center mt-2 gap-2">
                     <header className="text-center">
-                        <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(date)}</h3>
-                        <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(date)}</h2>
+                        <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(day)}</h3>
+                        <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(day)}</h2>
                     </header>
                     <TimezoneSelect 
                     topView={true} 
@@ -51,8 +50,8 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                     />
                 </section>
             </aside>
-            <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${date ? 'sm:pr-0' : ''}`}>
-                <section className={`flex flex-col ${date ? "w-full" : ""}`}>
+            <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''}`}>
+                <section className={`flex flex-col ${day? "w-full" : ""}`}>
                     <ScrollArea className="h-[50vh]">
                         <header className="text-center">
                             <h2 className="font-bold text-gray-800 text-xl mt-3">Select a Time</h2>
@@ -67,7 +66,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
                             is24HourFormat={is24HourFormat}
-                            date={date}
+                            date={day}
                             timeZone={timeZone}
                             unavailableTimes={unavailableTimes}
                             />
