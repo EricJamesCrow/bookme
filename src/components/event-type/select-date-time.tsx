@@ -74,23 +74,23 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                     <div>
                         <div className="sm:mt-4 flex justify-center w-full">
                             <Calendar
-                            mode="single"
-                            disabled={disabledDays} 
-                            fromDate={fromDate}
-                            toDate={toDate}
-                            selected={day}
-                            onSelect={setDay}
-                            month={month}
-                            onMonthChange={setMonth}
-                            />
+                                mode="single"
+                                disabled={disabledDays} 
+                                fromDate={fromDate}
+                                toDate={toDate}
+                                selected={day}
+                                onSelect={setDay}
+                                month={month}
+                                onMonthChange={setMonth}
+                                />
                         </div>
                         <div className="ml-3 mt-8">
                             <TimezoneSelect 
-                            timeZone={timeZone}
-                            setTimeZone={setTimeZone}
-                            is24HourFormat={is24HourFormat}
-                            setIs24HourFormat={setIs24HourFormat}
-                            />
+                                timeZone={timeZone}
+                                setTimeZone={setTimeZone}
+                                is24HourFormat={is24HourFormat}
+                                setIs24HourFormat={setIs24HourFormat}
+                                />
                             <footer className="my-4 block lg:hidden">
                                 <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
                             </footer>
@@ -102,17 +102,17 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                         </header>
                         <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
                             <TimeButtons 
-                            startHour={startTime} 
-                            endHour={endTime} 
-                            duration={duration}
-                            setEventTime={setEventTime}
-                            selectedTime={selectedTime}
-                            setSelectedTime={setSelectedTime}
-                            is24HourFormat={is24HourFormat}
-                            date={day}
-                            timeZone={timeZone}
-                            unavailableTimes={unavailableTimes}
-                            />
+                                startHour={startTime} 
+                                endHour={endTime} 
+                                duration={duration}
+                                setEventTime={setEventTime}
+                                selectedTime={selectedTime}
+                                setSelectedTime={setSelectedTime}
+                                is24HourFormat={is24HourFormat}
+                                date={day}
+                                timeZone={timeZone}
+                                unavailableTimes={unavailableTimes}
+                                />
                         </ScrollArea>
                     </section>
                 </div>

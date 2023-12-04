@@ -21,7 +21,7 @@ export interface PickTimeProps {
     setDay?: (newDay: Date | undefined) => void;
     setMonth?: (newMonth: Date ) => void;
     event: EventType;
-    setEventTime: (event: boolean) => void;
+    setEventTime: (time: boolean) => void;
     is24HourFormat: boolean;
     setIs24HourFormat: (format: boolean) => void;
     selectedTime: string | null;

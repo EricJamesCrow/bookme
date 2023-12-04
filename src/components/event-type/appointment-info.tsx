@@ -11,15 +11,15 @@ interface Props {
     name: string | null;
     event: EventType;
     eventDetails: boolean;
-    setEventDetails: (value: boolean) => void;
+    goBack: () => void;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, setEventDetails }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         if(!eventDetails) return router.back();
-        return eventDetails && setEventDetails(!eventDetails);
+        goBack();
     }
 
     return (

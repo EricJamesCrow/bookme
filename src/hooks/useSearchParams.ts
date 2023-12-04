@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 // Utility function to decode time parameters
 const decodeTimeParams = (params: string | null): string | null => {
     if (!params) return null;
-    return decodeURIComponent(params).match(/time=(.+)/)?.[1] ?? null;
+    return decodeURIComponent(params);
 };
 
 // Utility function to update URL parameters
@@ -36,6 +36,7 @@ export const useDateFromSearchParams = () => {
 
     // Synchronize selectedTime with URL
     useEffect(() => {
+        console.log(selectedTime)
         const newUrl = new URL(window.location.href);
         updateURLParameter('time', selectedTime, newUrl);
     }, [selectedTime]);
