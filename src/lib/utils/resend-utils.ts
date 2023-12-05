@@ -14,7 +14,7 @@ type EventType = {
       };
 }
 
-function formatDateTime(date: Date, timeZone: string): { formattedDate: string; formattedTime: string } {
+export function formatDateTime(date: Date, timeZone: string): { formattedDate: string; formattedTime: string } {
     const optionsDate: Intl.DateTimeFormatOptions = { 
         weekday: 'long', 
         year: 'numeric', 

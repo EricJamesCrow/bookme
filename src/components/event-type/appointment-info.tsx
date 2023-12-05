@@ -4,23 +4,64 @@ import { useRouter } from 'next/navigation'
 // components
 import BackArrowIcon from "@/components/ui/back-arrow-icon";
 
+// utils
+import { convertToDateTime } from './event-details';
+import { formatDateTime } from '@/lib/utils/resend-utils'; // needs to be moved into own utils
+
 // types
 import { EventType } from "@/lib/types/event-type";
+
+function formatDateRange(startDate: Date, endDate: Date, timeZone: string): string {
+    // Options for date formatting
+    const dateOptions: Intl.DateTimeFormatOptions = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: timeZone
+    };
+
+    // Options for time formatting
+    const timeOptions: Intl.DateTimeFormatOptions = {
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: true,
+        timeZone: timeZone
+    };
+
+    // Format the start and end times
+    const formattedStartTime = new Intl.DateTimeFormat('en-US', timeOptions).format(startDate);
+    const formattedEndTime = new Intl.DateTimeFormat('en-US', timeOptions).format(endDate);
+
+    // Assuming both dates are on the same day, format only one date
+    const formattedDate = new Intl.DateTimeFormat('en-US', dateOptions).format(startDate);
+
+    return `${formattedStartTime} - ${formattedEndTime}, ${formattedDate}`;
+}
 
 interface Props {
     name: string | null;
     event: EventType;
     eventDetails: boolean;
     goBack: () => void;
+    timeZone: string;
+    date: Date | undefined;
+    selectedTime: string | null;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack, timeZone, date, selectedTime }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         if(!eventDetails) return router.back();
         goBack();
     }
+    const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
+
+    const { formattedDate, formattedTime }  = formatDateTime(startTime as Date, timeZone);
+
+    const formattedDateRange = formatDateRange(startTime as Date, endTime as Date, timeZone);
+
 
     return (
         <aside className="relative lg:w-45/100 sm:min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
@@ -36,7 +77,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack })
                         <h3 className="font-bold text-2xl text-gray-calendar-800">{event.title}</h3>
                     </header>
                     <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
-                        <div className="flex justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-3 mt-4 lg:mt-8">
+                        <div className="flex flex-wrap justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-3 mt-4 lg:mt-8">
                             <div className="flex gap-2">
                                 <Image
                                     src="/clock.svg"
@@ -55,6 +96,28 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack })
                                 />
                                 <span className="text-gray-calendar-500 font-semibold leading-tight">Web Conferencing details provided upon Confirmation</span>
                             </div>
+                            {eventDetails && (
+                                <>
+                                <div className="flex gap-2">
+                                    <Image
+                                        src="/calendar.svg"
+                                        alt="Clock image"
+                                        width={20}
+                                        height={20}
+                                    />
+                                    <span className="text-gray-calendar-500 font-semibold">{formattedDateRange}</span>
+                                </div>
+                                <div className="flex gap-2">
+                                    <Image
+                                        src="/global.svg"
+                                        alt="Clock image"
+                                        width={20}
+                                        height={20}
+                                    />
+                                    <span className="text-gray-calendar-500 font-semibold">{timeZone}</span>
+                                </div>
+                                </>
+                            )}
                         </div>
                         <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">{event.description}</p>
                     </div>

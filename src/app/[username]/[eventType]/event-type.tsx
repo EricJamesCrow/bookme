@@ -114,6 +114,9 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     event={event} 
                     eventDetails={showEventDetails} 
                     goBack={handleGoBack}
+                    timeZone={timeZone}
+                    selectedTime={selectedTime}
+                    date={day}
                     />
 
                 {!showEventDetails && 
