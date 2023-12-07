@@ -6,7 +6,6 @@ import BackArrowIcon from "@/components/ui/back-arrow-icon";
 
 // utils
 import { convertToDateTime } from './event-details';
-import { formatDateTime } from '@/lib/utils/resend-utils'; // needs to be moved into own utils
 
 // types
 import { EventType } from "@/lib/types/event-type";
@@ -57,8 +56,6 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack, t
         goBack();
     }
     const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
-
-    const { formattedDate, formattedTime }  = formatDateTime(startTime as Date, timeZone);
 
     const formattedDateRange = formatDateRange(startTime as Date, endTime as Date, timeZone);
 
