@@ -96,7 +96,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             </footer>
                         </div>
                     </div>
-                    <section className={`${day ? 'hidden sm:block' : 'hidden'} lg:min-w-[165px] w-full`}>
+                    <section className={`${day ? 'hidden sm:block' : 'hidden'} lg:min-w-[175px] w-full`}>
                         <header className="mt-8">
                             <h3 className="ml-4 text-sm text-gray-calendar-900">{`${formatFullDate(day)}`}</h3>
                         </header>
