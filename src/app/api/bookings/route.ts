@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 // validators and types
 import { BackendBookingSchema } from "@/lib/validators/booking";
-import { Unavailability } from "@prisma/client";
+import { Availability, Unavailability } from "@prisma/client";
 
 // credentials utils
 import { updateExternalCalendars } from "@/lib/utils/credentials-utils";
@@ -69,6 +69,7 @@ export async function POST(request: Request) {
                         unavailability: true,
                     },
                 },
+                availability: true,
                 },
         });
         if (!event) {
@@ -81,6 +82,7 @@ export async function POST(request: Request) {
             };
             throw new PrismaError(errorResponse);
         }
+
         const { minimumBookingNotice, duration } = event;
         const now = new Date();
         const bookingStartTime = new Date(startTime);
@@ -109,6 +111,28 @@ export async function POST(request: Request) {
                 }
             }, { status: 422 });
         }
+        // Check if booking day is within the available days
+        const { days, startTime: availStartTime, endTime: availEndTime } = event.availability as Availability;
+        const bookingDayOfWeek = bookingStartTime.getUTCDay();
+        if (days.includes(bookingDayOfWeek)) {
+            return NextResponse.json({ 
+                errors: { 
+                    message: `Booking is not available on selected day.` 
+                }
+            }, { status: 422 });
+        }
+        // // Compare booking start and end times with availability start and end times
+        // const bookingStartDatePart = bookingStartTime.toISOString().split('T')[0];
+        // const bookingEndDatePart = bookingEndTime.toISOString().split('T')[0];
+        // const availabilityStartUTC = new Date(`${bookingStartDatePart}T${availStartTime.toISOString().split('T')[1]}`);
+        // const availabilityEndUTC = new Date(`${bookingEndDatePart}T${availEndTime.toISOString().split('T')[1]}`);
+        // if (bookingStartTime < availabilityStartUTC || bookingEndTime > availabilityEndUTC) {
+        //     return NextResponse.json({ 
+        //         errors: { 
+        //             message: `Booking time must be within available hours.` 
+        //         }
+        //     }, { status: 422 });
+        // }
 
         // create unique webhook id
         const bookingUuid = uuidv4();
