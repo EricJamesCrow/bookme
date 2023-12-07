@@ -81,14 +81,23 @@ export async function POST(request: Request) {
             };
             throw new PrismaError(errorResponse);
         }
-        const { minimumBookingNotice } = event;
+        const { minimumBookingNotice, duration } = event;
         const now = new Date();
         const bookingStartTime = new Date(startTime);
+        const bookingEndTime = new Date(endTime);
         // check if booking is within minimum booking notice
         if (((bookingStartTime.getTime() - now.getTime()) / 60000) < minimumBookingNotice) {
             return NextResponse.json({ 
                 errors: { 
                     message: `Booking must be made at least ${minimumBookingNotice} minutes in advance.` 
+                }
+            }, { status: 422 });
+        }
+        // check if booking is within duration
+        if (((bookingEndTime.getTime() - bookingStartTime.getTime()) / 60000) !== duration) {
+            return NextResponse.json({ 
+                errors: { 
+                    message: `Booking must be ${duration} minutes.` 
                 }
             }, { status: 422 });
         }
