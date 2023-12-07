@@ -34,7 +34,12 @@ export const BackendBookingSchema = z.object({
   attendees: z.array(AttendeeSchema)
   .min(1, "Please add at least one attendee.")
   .max(10, "You can only add up to 10 attendees.")
-});
+}).refine((data) => {
+    return new Date(data.startTime) < new Date(data.endTime);
+  }, {
+    message: "Start time must be before end time.",
+    path: ["endTime"], 
+});;
 
 
 export type BookingForm = z.infer<typeof BookingFormSchema>
