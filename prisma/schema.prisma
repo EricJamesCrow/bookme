@@ -134,6 +134,7 @@ model EventType {
   user                            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, slug])
+  @@index([id])
   @@index([userId])
   @@index([hidden])
   @@index([availabilityId])
