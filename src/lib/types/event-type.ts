@@ -13,6 +13,7 @@ export interface EventType {
     periodEndDate: Date | null;
     availability: Availability | null;
     disableGuests: boolean;
+    minimumBookingNotice: number;
 }
 
 export interface PickTimeProps {
