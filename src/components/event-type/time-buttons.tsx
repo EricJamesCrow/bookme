@@ -62,6 +62,7 @@ interface TimeButtonsProps {
     date: Date | undefined;
     timeZone: string;
     unavailableTimes: Unavailability[];
+    minimumBookingNotice: number;
 }
   
 const TimeButtons: React.FC<TimeButtonsProps> = ({
@@ -74,8 +75,13 @@ const TimeButtons: React.FC<TimeButtonsProps> = ({
   is24HourFormat,
   date,
   timeZone,
-  unavailableTimes
+  unavailableTimes,
+  minimumBookingNotice
 }) => {
+
+const isWithinMinimumNotice = (timeSlot: string) => {
+    return false
+};
   
 const doesOverlapWithUnavailability = (timeSlot: string) => {
     // Function to convert 12-hour format to 24-hour format
@@ -112,7 +118,7 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   while (currentTime <= endHour) {
     const formattedTime = decimalToHoursAndMinutes(currentTime, is24HourFormat);
 
-    if (!doesOverlapWithUnavailability(formattedTime)) {
+    if (!isWithinMinimumNotice(formattedTime) && !doesOverlapWithUnavailability(formattedTime)) {
       if (currentTime >= 24) {
         afterMidnight.push(formattedTime);
       } else {
@@ -151,5 +157,5 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
 };
 
   
-  export default TimeButtons;
+export default TimeButtons;
   

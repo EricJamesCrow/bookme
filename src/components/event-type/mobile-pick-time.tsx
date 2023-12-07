@@ -69,6 +69,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             date={day}
                             timeZone={timeZone}
                             unavailableTimes={unavailableTimes}
+                            minimumBookingNotice={event.minimumBookingNotice}
                             />
                         </div>
                     </ScrollArea>

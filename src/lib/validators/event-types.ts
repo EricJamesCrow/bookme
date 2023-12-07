@@ -1,9 +1,23 @@
 import * as z from "zod"
-import { EventTypeColor } from "@prisma/client";
+import { EventTypeColor, EventTypeCustomInputType, SchedulingType } from "@prisma/client";
 
 const jsonObjectSchema = z.union([z.record(z.any()), z.array(z.any())]);
 
 const ZodEventTypeColor = z.nativeEnum(EventTypeColor).transform(val => val as EventTypeColor).optional();
+
+const ZodSchedulingType = z.nativeEnum(SchedulingType).transform(val => val as SchedulingType).optional();
+
+const ZodEventTypeCustomInputType = z.nativeEnum(EventTypeCustomInputType);
+
+const EventTypeCustomInputSchema = z.object({
+  id: z.number().int(), // Assuming id validation is not needed since it's auto-generated
+  eventTypeId: z.number().int().min(1, "Please enter a valid event type ID."),
+  label: z.string().min(1, "Please enter a label."),
+  type: ZodEventTypeCustomInputType,
+  options: z.union([z.string(), z.array(z.string()), z.null()]).optional(), // If options is a JSON field that can be string or array or null
+  required: z.boolean(),
+  placeholder: z.string().optional(), // .default("") is not needed here as it's handled by Prisma during the actual database operation
+});
 
 export const EventTypesSchema = z.object({
     title: z.string().min(1, "Please enter a title."),
@@ -23,7 +37,7 @@ export const EventTypesSchema = z.object({
     beforeEventBuffer: z.number().optional(),
     afterEventBuffer: z.number().optional(),
     disableGuests: z.boolean().optional(),
-    schedulingType: z.string().optional(),
-    customInputs: z.array(z.any()).optional(),
+    schedulingType: ZodSchedulingType,
+    customInputs: z.array(EventTypeCustomInputSchema).optional(),
     userId: z.number().min(1, "Please enter a user id."),
 });

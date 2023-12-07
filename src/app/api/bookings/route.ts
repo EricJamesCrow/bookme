@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
-// maybe changed this to use uuidv5 instead
+// maybe change this to use uuidv5 instead
 import { v4 as uuidv4 } from 'uuid';
 
 // validators and types
@@ -81,6 +81,18 @@ export async function POST(request: Request) {
             };
             throw new PrismaError(errorResponse);
         }
+        const { minimumBookingNotice } = event;
+        const now = new Date();
+        const bookingStartTime = new Date(startTime);
+        // check if booking is within minimum booking notice
+        if (((bookingStartTime.getTime() - now.getTime()) / 60000) < minimumBookingNotice) {
+            return NextResponse.json({ 
+                errors: { 
+                    message: `Booking must be made at least ${minimumBookingNotice} minutes in advance.` 
+                }
+            }, { status: 422 });
+        }
+        // check if time slot is available
         if (doesOverlapWithUnavailability(startTime, endTime, timeZone, event.user.unavailability)) {
             return NextResponse.json({ 
                 errors: { 
@@ -144,7 +156,7 @@ export async function POST(request: Request) {
             console.error('Failed to send confirmation emails:', error);
         });
 
-        return NextResponse.json({booking: booking}, { status: 201 });
+        return NextResponse.json({ booking: booking }, { status: 201 });
     } catch (error) {
         if(error instanceof GoogleError || error instanceof PrismaError || error instanceof CredentialsError) {
             return NextResponse.json({ errors: 

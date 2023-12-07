@@ -32,7 +32,7 @@ import { zonedTimeToUtc } from 'date-fns-tz';
 
 const BOOKINGS_URL = `${process.env.NEXTAUTH_URL}/api/bookings`;
 
-const convertToDateTime = (
+export const convertToDateTime = (
     date: Date | undefined, 
     timeStr: string | null, 
     duration: number,
