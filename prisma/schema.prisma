@@ -110,17 +110,17 @@ model EventTypeCustomInput {
 }
 
 model EventType {
-  id                              Int          @id @default(autoincrement())
+  id                              Int                     @id @default(autoincrement())
   title                           String
   slug                            String
-  color                           EventTypeColor       @default(VIOLET)
-  locations                       Json?
+  color                           EventTypeColor          @default(VIOLET)
+  locations                       Location[]
   duration                        Int       
   description                     String?
-  hidden                          Boolean?     @default(false)
+  hidden                          Boolean?                @default(false)
   timeZone                        String?
   availabilityId                  Int?        
-  availability                    Availability? @relation(fields: [availabilityId], references: [id])
+  availability                    Availability?           @relation(fields: [availabilityId], references: [id])
   periodStartDate                 DateTime?
   periodEndDate                   DateTime?
   minimumBookingNotice            Int                     @default(120)
@@ -131,13 +131,28 @@ model EventType {
   customInputs                    EventTypeCustomInput[]
   bookings                        Booking[]
   userId                          Int      
-  user                            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user                            User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, slug])
   @@index([id])
   @@index([userId])
   @@index([hidden])
   @@index([availabilityId])
+}
+
+enum LocationType {
+  CONFERENCING
+  IN_PERSON
+  PHONE
+  OTHER
+}
+
+model Location {
+  id          Int       @id @default(autoincrement())
+  type        LocationType
+  details     Json 
+  eventType   EventType @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
+  eventTypeId Int
 }
 
 model Unavailability {

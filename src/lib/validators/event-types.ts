@@ -1,13 +1,18 @@
 import * as z from "zod"
-import { EventTypeColor, EventTypeCustomInputType, SchedulingType } from "@prisma/client";
-
-const jsonObjectSchema = z.union([z.record(z.any()), z.array(z.any())]);
+import { EventTypeColor, EventTypeCustomInputType, SchedulingType, LocationType } from "@prisma/client";
 
 const ZodEventTypeColor = z.nativeEnum(EventTypeColor).transform(val => val as EventTypeColor).optional();
 
 const ZodSchedulingType = z.nativeEnum(SchedulingType).transform(val => val as SchedulingType).optional();
 
 const ZodEventTypeCustomInputType = z.nativeEnum(EventTypeCustomInputType);
+
+const ZodLocationType = z.nativeEnum(LocationType)
+
+const LocationSchema = z.object({
+  type: ZodLocationType,
+  details: z.record(z.any()),
+});
 
 const EventTypeCustomInputSchema = z.object({
   id: z.number().int(), // Assuming id validation is not needed since it's auto-generated
@@ -23,7 +28,7 @@ export const EventTypesSchema = z.object({
     title: z.string().min(1, "Please enter a title."),
     slug: z.string().min(1, "Please enter a slug."),
     color: ZodEventTypeColor,
-    locations: jsonObjectSchema.optional(), 
+    locations: z.array(LocationSchema), 
     duration: z.number().min(1, "Please enter a duration."),
     description: z.string()
     .max(255, "Please enter a description that is less than 255 characters.")

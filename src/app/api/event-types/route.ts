@@ -14,7 +14,7 @@ export async function POST(request: Request) {
         validatedBody.error.issues.forEach((issue) => {
             errors = {...errors, [issue.path[0]]: issue.message};
         });
-        return NextResponse.json({errors: errors}, { status: 400 });
+        return NextResponse.json({errors: errors}, { status: 422 });
     }
 
     const { 
@@ -44,7 +44,12 @@ export async function POST(request: Request) {
                 title,
                 slug,
                 color,
-                locations,
+                locations: {
+                    create: locations.map(location => ({
+                        type: location.type,
+                        details: location.details,
+                    })),
+                },
                 duration,
                 description,
                 hidden,
