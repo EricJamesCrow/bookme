@@ -79,22 +79,33 @@ const TimeButtons: React.FC<TimeButtonsProps> = ({
   minimumBookingNotice
 }) => {
 
-const isWithinMinimumNotice = (timeSlot: string) => {
-    return false
+const convertTo24Hour = (time: string) => {
+  const [timePart, modifier] = time.split(' ');
+  let [hours, minutes] = timePart.split(':').map(Number);
+
+  if (modifier === 'PM' && hours < 12) hours += 12;
+  else if (modifier === 'AM' && hours === 12) hours = 0;
+
+  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
 };
+
+const isWithinMinimumNotice = (timeSlot: string) => {
+  const is12HourFormat = /AM|PM/.test(timeSlot);
+  const timeSlot24Hour = is12HourFormat ? convertTo24Hour(timeSlot) : timeSlot;
+  
+  // Ensure both dates are in the same timezone
+  const timeSlotDateTime = new Date(`${date?.toISOString().split('T')[0]}T${timeSlot24Hour}`);
+  
+  const nowInTimeZone = new Date(new Date().toLocaleString('en-US', { timeZone: timeZone }));
+
+  const minimumNotice = minimumBookingNotice * 60 * 1000;
+  const timeDifference = timeSlotDateTime.getTime() - nowInTimeZone.getTime();
+
+  return timeDifference < minimumNotice;
+};
+
   
 const doesOverlapWithUnavailability = (timeSlot: string) => {
-    // Function to convert 12-hour format to 24-hour format
-    const convertTo24Hour = (time: string) => {
-        const [timePart, modifier] = time.split(' ');
-        let [hours, minutes] = timePart.split(':').map(Number);
-
-        if (modifier === 'PM' && hours < 12) hours += 12;
-        else if (modifier === 'AM' && hours === 12) hours = 0;
-
-        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
-    };
-
     // Check if the timeSlot is in 12-hour format and convert if necessary
     const is12HourFormat = /AM|PM/.test(timeSlot);
     const timeSlot24Hour = is12HourFormat ? convertTo24Hour(timeSlot) : timeSlot;
