@@ -112,7 +112,7 @@ export async function POST(request: Request) {
             }, { status: 422 });
         }
         // Check if booking day is within the available days
-        const { days, startTime: availStartTime, endTime: availEndTime } = event.availability as Availability;
+        const { days } = event.availability as Availability;
         const bookingDayOfWeek = bookingStartTime.getUTCDay();
         if (days.includes(bookingDayOfWeek)) {
             return NextResponse.json({ 
