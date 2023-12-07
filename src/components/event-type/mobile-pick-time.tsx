@@ -13,6 +13,7 @@ import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
 
 const MobilePickTime: React.FC<PickTimeProps> = ({
     day,
+    setDay,
     event, 
     setEventTime, 
     is24HourFormat, 
@@ -28,10 +29,15 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
     const startTime = convertDateToIntegerHours(event.availability?.startTime as Date, timeZone);
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date, timeZone);
 
+    const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
+        e.preventDefault();
+        return setDay && setDay(undefined);
+    }
+
     return (
         <div className={`transition-all duration-200 ease-in-out w-full ${day ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
             <aside className="relative w-full pb-4 px-4">
-                <button aria-label="Go back" className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
+                <button aria-label="Go back" onClick={handleClick} className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
                     <BackArrowIcon 
                     color={event.color}
                     />

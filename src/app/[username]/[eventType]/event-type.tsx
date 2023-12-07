@@ -148,6 +148,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             {!showEventDetails && 
             <MobilePickTime 
                 day={day} 
+                setDay={setDay}
                 event={event}
                 setEventTime={setShowEventDetails}
                 is24HourFormat={is24HourFormat}
