@@ -15,10 +15,6 @@ export async function generateStaticParams() {
       include: {
         eventTypes: true,
       },
-      cacheStrategy: {
-        ttl: 60,
-        swr: 10,
-      },
     });
   
     return users.flatMap(user =>
