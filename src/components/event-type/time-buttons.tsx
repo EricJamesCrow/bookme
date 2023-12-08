@@ -1,3 +1,5 @@
+import * as React from "react";
+
 // types
 import { Unavailability } from "@/lib/types/unavailability";
 
@@ -8,7 +10,7 @@ interface TimeButtonProps {
   setEventTime?: (event: boolean) => void;
 }
   
-const TimeButton: React.FC<TimeButtonProps> = ({ time, isSelected, handleButtonClick, setEventTime }) => {
+const TimeButton: React.FC<TimeButtonProps> = React.memo(({ time, isSelected, handleButtonClick, setEventTime }) => {
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         handleButtonClick(time);
@@ -29,7 +31,7 @@ const TimeButton: React.FC<TimeButtonProps> = ({ time, isSelected, handleButtonC
             </button>
         </div>
     );
-};
+});
 
 function decimalToHoursAndMinutes(decimalHours: number, is24HourFormat: boolean) {
   let hours = Math.floor(decimalHours);
