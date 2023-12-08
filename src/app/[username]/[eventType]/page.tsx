@@ -9,6 +9,7 @@ import { EventType as Event } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
 
 export const revalidate = 0;
+export const runtime = "edge";
 
 export async function generateStaticParams() {
     const users = await prisma.user.findMany({
