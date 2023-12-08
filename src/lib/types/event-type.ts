@@ -1,11 +1,18 @@
 import { Availability } from './availability';
 import { Unavailability } from './unavailability';
 
+type Location = {
+    id: number;
+    type: string;
+    details: any;
+}
+
 export interface EventType {
     id: number;
     title: string;
     slug: string;
     color: string;
+    locations: Location[];
     duration?: number | null;
     timeZone?: string | null;
     description?: string | null;

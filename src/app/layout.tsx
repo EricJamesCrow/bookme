@@ -30,6 +30,9 @@ export default function RootLayout({
       <link rel="preload" href="/video.svg" as="image" />
       <link rel="preload" href="/calendar.svg" as="image" />
       <link rel="preload" href="/global.svg" as="image" />
+      <link rel="preload" href="/microsoft-teams.svg" as="image"/>
+      <link rel="preload" href="/google-meet.svg" as="image"/>
+      <link rel="preload" href="/zoom-video.svg" as="image"/>
       <link rel="preload" href="/bold-arrow-right.svg" as="image"/>
       <body className={`${manrope.className} text-sm`}>
         {/* <AxiomWebVitals /> */}

@@ -84,15 +84,17 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack, t
                                 />
                                 <span className="text-gray-calendar-500 font-semibold">{`${event.duration} min`}</span>
                             </div>
-                            <div className="flex items-start sm:items-center lg:items-start gap-2">
-                                <Image
-                                    src="/video.svg"
-                                    alt="Video image"
-                                    width={20}
-                                    height={20}
-                                />
-                                <span className="text-gray-calendar-500 font-semibold leading-tight">Web Conferencing details provided upon Confirmation</span>
-                            </div>
+                            {event.locations && event.locations.map((location, index) => (
+                                <div key={index} className="flex gap-2">
+                                    <Image
+                                        src={location.details.src}
+                                        alt={`${location.details.name} image`}
+                                        width={20}
+                                        height={20}
+                                    />
+                                    <span className="text-gray-calendar-500 font-semibold">{location.details.name}</span>
+                                </div>
+                            ))}
                             {eventDetails && (
                                 <>
                                 <div className="flex gap-2">
