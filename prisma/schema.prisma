@@ -211,4 +211,6 @@ model Webhook {
   previousWebhook Webhook[]  @relation("Renewal")
 
   @@index([userId])
+  @@index([expiration])
+  @@index([id])
 }
