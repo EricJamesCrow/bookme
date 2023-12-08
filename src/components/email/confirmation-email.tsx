@@ -63,8 +63,8 @@ export const ConfirmationEmail = ({
 
                       <Section className="text-center my-2">
                           <Button 
-                          pX={20}
-                          pY={12}
+                        //   pX={20}
+                        //   pY={12}
                           href={addToCalendar}
                           className="bg-[#7A4AEC] rounded-md text-white no-underline text-center font-bold">
                           Add to Calendar
@@ -76,16 +76,16 @@ export const ConfirmationEmail = ({
                           <Text className="font-bold mb-8 text-center">Make changes to this event:</Text>
                           <Section align="center" className="text-center">
                               <Button 
-                              pX={20}
-                              pY={12}
+                            //   pX={20}
+                            //   pY={12}
                               href={reschedule} 
                               className="mx-6 w-full max-w-[165px] mb-4"
                               style={global.button}>
                               Reschedule
                               </Button>
                               <Button 
-                              pX={20}
-                              pY={12}
+                            //   pX={20}
+                            //   pY={12}
                               href={cancel}
                               className="mx-6 w-full max-w-[165px]"
                               style={global.button}>
@@ -99,8 +99,8 @@ export const ConfirmationEmail = ({
                           <Row align="center" className="max-w-[450px]">
                               <Column align="left">
                                   <Button 
-                                  pX={20}
-                                  pY={12}
+                                //   pX={20}
+                                //   pY={12}
                                   href="https://book-me-omega.vercel.app/" 
                                   className="w-full max-w-[165px]"
                                   style={global.button}>
@@ -109,8 +109,8 @@ export const ConfirmationEmail = ({
                               </Column>
                               <Column align="right">
                                   <Button 
-                                  pX={20}
-                                  pY={12}
+                                //   pX={20}
+                                //   pY={12}
                                   href="https://book-me-omega.vercel.app/" 
                                   className="w-full max-w-[165px]"
                                   style={global.button}>
