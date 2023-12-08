@@ -38,8 +38,8 @@ export const ConfirmationEmail = ({
   cancel = "https://book-me-omega.vercel.app/",
 }: ConfirmationEmailProps) => {
   return (
-  <Tailwind>
       <Html lang="en">
+        <Tailwind>
           <Head/>
               <Body 
               className="w-full bg-white text-black font-sans">
@@ -128,8 +128,8 @@ export const ConfirmationEmail = ({
                       
                   </Container>
               </Body>
+            </Tailwind>
       </Html>
-  </Tailwind>
   );
 };
 
