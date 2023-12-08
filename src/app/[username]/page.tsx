@@ -14,7 +14,11 @@ export async function generateStaticParams() {
             name: true,
             email: true,
             username: true,
-        }
+        },
+        cacheStrategy: {
+            ttl: 60,
+            swr: 10,
+          },
     });
    
     return users.map((user) => ({
