@@ -62,35 +62,29 @@ export const ConfirmationEmail = ({
                       </Section>
 
                       <Section className="text-center my-2">
-                          <Button 
-                        //   pX={20}
-                        //   pY={12}
-                          href={addToCalendar}
-                          className="bg-[#7A4AEC] rounded-md text-white no-underline text-center font-bold">
-                          Add to Calendar
-                          </Button>
+                            <Button 
+                            href={addToCalendar}
+                            className="bg-[#7A4AEC] rounded-md text-white no-underline text-center font-bold px-5 py-3 max-w-[165px]">
+                            Add to Calendar
+                            </Button>
                       </Section>
 
 
                       <Section className="sm:hidden mt-8">
                           <Text className="font-bold mb-8 text-center">Make changes to this event:</Text>
                           <Section align="center" className="text-center">
-                              <Button 
-                            //   pX={20}
-                            //   pY={12}
-                              href={reschedule} 
-                              className="mx-6 w-full max-w-[165px] mb-4"
-                              style={global.button}>
-                              Reschedule
-                              </Button>
-                              <Button 
-                            //   pX={20}
-                            //   pY={12}
-                              href={cancel}
-                              className="mx-6 w-full max-w-[165px]"
-                              style={global.button}>
-                              Cancel
-                              </Button>
+                                <Button 
+                                href={reschedule} 
+                                style={global.button}
+                                className="mx-6 px-5 py-3 mb-4 w-[165px]">
+                                Reschedule
+                                </Button>
+                                <Button 
+                                href={cancel}
+                                style={global.button}
+                                className="mx-6 px-5 py-3 w-[165px]">
+                                Cancel
+                                </Button>
                           </Section>
                       </Section>
 
@@ -98,24 +92,25 @@ export const ConfirmationEmail = ({
                           <Text className="font-bold mb-8">Make changes to this event:</Text>
                           <Row align="center" className="max-w-[450px]">
                               <Column align="left">
-                                  <Button 
-                                //   pX={20}
-                                //   pY={12}
-                                  href="https://book-me-omega.vercel.app/" 
-                                  className="w-full max-w-[165px]"
-                                  style={global.button}>
-                                  Reschedule
-                                  </Button>
+                                    <Button 
+                                    style={{ 
+                                        ...global.button
+                                        }}
+                                    href="https://book-me-omega.vercel.app/" 
+                                    className="px-5 py-3 w-[165px]">
+                                    Reschedule
+                                    </Button>
                               </Column>
                               <Column align="right">
-                                  <Button 
-                                //   pX={20}
-                                //   pY={12}
-                                  href="https://book-me-omega.vercel.app/" 
-                                  className="w-full max-w-[165px]"
-                                  style={global.button}>
-                                  Cancel
-                                  </Button>
+                                    <Button 
+                                    style={{ 
+                                    ...global.button
+                                    }}
+                                    href="https://book-me-omega.vercel.app/" 
+                                    className="px-5 py-3 w-[165px]"
+                                    >
+                                    Cancel
+                                    </Button>
                               </Column>
                           </Row>
                       </Section>
@@ -142,7 +137,8 @@ const global = {
       display: 'block',
       textAlign: 'center',
       fontWeight: 400,
-      color: '#7A5AF8'
+      color: '#7A5AF8',
+      maxWidth: '165px',
   } as React.CSSProperties,
 }
 
