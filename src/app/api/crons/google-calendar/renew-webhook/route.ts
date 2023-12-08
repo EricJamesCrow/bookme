@@ -21,6 +21,14 @@ export async function GET() {
             const userId = webhook.userId;
             try {
                 await renewWebhook(userId, true);
+                await prisma.webhook.update({
+                    where: {
+                        id: webhook.id,
+                    },
+                    data: {
+                        renewed: true,
+                    },
+                });
             } catch (error) {
                 console.error(`Error renewing webhook for user ${userId}:`, error);
             }
