@@ -4,6 +4,8 @@ import prisma from "@/lib/prisma";
 // components
 import MeetingCard from "@/components/scheduling-page/meeting-card";
 
+export const revalidate = 0;
+
 export async function generateStaticParams() {
     const users = await prisma.user.findMany({
         select: {
