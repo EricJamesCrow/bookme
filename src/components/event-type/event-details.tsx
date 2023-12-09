@@ -66,15 +66,17 @@ export const convertToDateTime = (
 interface Props {
     date : Date | undefined;
     selectedTime: string | null;
-    event: EventType;
 }
 
-const EventDetails: React.FC<Props> = ({ date, selectedTime, event }) => {
+const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
+    const event = useStore(state => state.event);
+    if (!event) return null;
     const disableGuestEmails = event.disableGuests;
     const timeZone = useStore(state => state.timeZone);
+
 
     const form = useForm<BookingForm>({
         resolver: zodResolver(BookingFormSchema),

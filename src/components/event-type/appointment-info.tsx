@@ -43,14 +43,13 @@ function formatDateRange(startDate: Date, endDate: Date, timeZone: string): stri
 
 interface Props {
     name: string | null;
-    event: EventType;
     eventDetails: boolean;
     goBack: () => void;
     date: Date | undefined;
     selectedTime: string | null;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack, date, selectedTime }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack, date, selectedTime }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
@@ -58,6 +57,8 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack, d
         goBack();
     }
     const timeZone = useStore((state) => state.timeZone);
+    const event = useStore((state) => state.event);
+    if(!event) return null;
     const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
 
     const formattedDateRange = formatDateRange(startTime as Date, endTime as Date, timeZone);

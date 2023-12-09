@@ -41,13 +41,15 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     month,
     setDay,
     setMonth,
-    event, 
     setEventTime,
     selectedTime, 
-    setSelectedTime, 
-    unavailableTimes
+    setSelectedTime
     }) => {
-    const timeZone = useStore(state => state.timeZone);
+    const { timeZone, event } = useStore((state) => ({
+        timeZone: state.timeZone,
+        event: state.event,
+    }));
+    if (!event) return null;
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
@@ -104,7 +106,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                                 selectedTime={selectedTime}
                                 setSelectedTime={setSelectedTime}
                                 date={day}
-                                unavailableTimes={unavailableTimes}
                                 minimumBookingNotice={event.minimumBookingNotice}
                                 />
                         </ScrollArea>

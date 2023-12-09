@@ -3,9 +3,6 @@ import { useCallback, useMemo, memo } from "react";
 // store
 import useStore from "@store/useStore";
 
-// types
-import { Unavailability } from "@/lib/types/unavailability";
-
 interface TimeButtonProps {
   time: string;
   isSelected: boolean;
@@ -66,7 +63,6 @@ interface TimeButtonsProps {
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
     date: Date | undefined;
-    unavailableTimes: Unavailability[];
     minimumBookingNotice: number;
 }
   
@@ -78,11 +74,13 @@ const TimeButtons: React.FC<TimeButtonsProps> = memo(({
   selectedTime, 
   setSelectedTime, 
   date,
-  unavailableTimes,
   minimumBookingNotice
 }) => {
-const is24HourFormat = useStore(state => state.is24HourFormat);
-const timeZone = useStore(state => state.timeZone);
+const { is24HourFormat, timeZone, unavailableTimes } = useStore(state => ({
+    is24HourFormat: state.is24HourFormat,
+    timeZone: state.timeZone,
+    unavailableTimes: state.unavailableTimes,
+}));
 
 const convertTo24Hour = (time: string) => {
   const [timePart, modifier] = time.split(' ');

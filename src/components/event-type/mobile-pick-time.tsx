@@ -17,13 +17,15 @@ import useStore from "@store/useStore";
 const MobilePickTime: React.FC<PickTimeProps> = ({
     day,
     setDay,
-    event, 
     setEventTime, 
     selectedTime, 
-    setSelectedTime, 
-    unavailableTimes
+    setSelectedTime
     }) => {
-    const timeZone = useStore((state) => state.timeZone);
+    const { timeZone, event } = useStore((state) => ({
+        timeZone: state.timeZone,
+        event: state.event,
+    }));
+    if (!event) return null;
     const duration = event.duration as number;
     const startTime = convertDateToIntegerHours(event.availability?.startTime as Date, timeZone);
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date, timeZone);
@@ -66,7 +68,6 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
                             date={day}
-                            unavailableTimes={unavailableTimes}
                             minimumBookingNotice={event.minimumBookingNotice}
                             />
                         </div>

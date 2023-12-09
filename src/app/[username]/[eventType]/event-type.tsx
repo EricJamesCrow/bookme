@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 
+// store
+import useStore from "@store/useStore";
+
 // components
 import AppointmentInfo from "@/components/event-type/appointment-info";
 import SelectDateTime from "@/components/event-type/select-date-time";
@@ -37,6 +40,16 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const [time, setTime] = useState<string | null>(null);
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
+
+    const { setEvent, setUnavailableTimes } = useStore(state => ({
+        setEvent: state.setEvent,
+        setUnavailableTimes: state.setUnavailableTimes,
+    }));
+
+    useEffect(() => {
+        setEvent(event);
+        setUnavailableTimes(unavailableTimes);
+    }, [event, unavailableTimes, setEvent, setUnavailableTimes]);
 
     const handleGoBack = () => {
         setShowEventDetails(false);
@@ -79,7 +92,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${day || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${day && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
                 <AppointmentInfo 
                     name={name} 
-                    event={event} 
                     eventDetails={showEventDetails} 
                     goBack={handleGoBack}
                     selectedTime={selectedTime}
@@ -92,18 +104,15 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     month={month}
                     setDay={setDay}
                     setMonth={setMonth}
-                    event={event}
                     setEventTime={setShowEventDetails}
                     selectedTime={time}
                     setSelectedTime={setTime}
-                    unavailableTimes={unavailableTimes}
                     />}
 
                 {showEventDetails && 
                 <EventDetails 
                     date={day}
                     selectedTime={selectedTime}
-                    event={event}
                     />}
             </div>
             
@@ -111,11 +120,9 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             <MobilePickTime 
                 day={day} 
                 setDay={setDay}
-                event={event}
                 setEventTime={setShowEventDetails}
                 selectedTime={time}
                 setSelectedTime={setTime}
-                unavailableTimes={unavailableTimes}
                 />}
         </main>
     )

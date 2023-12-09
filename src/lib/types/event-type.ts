@@ -28,9 +28,7 @@ export interface PickTimeProps {
     month?: Date;
     setDay?: (newDay: Date | undefined) => void;
     setMonth?: (newMonth: Date ) => void;
-    event: EventType;
     setEventTime: (time: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
-    unavailableTimes: Unavailability[];
 }
