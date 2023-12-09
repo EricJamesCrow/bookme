@@ -72,10 +72,12 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
-    const event = useStore(state => state.event);
+    const { event, timeZone } = useStore((state) => ({
+        event: state.event,
+        timeZone: state.timeZone,
+    }));
     if (!event) return null;
     const disableGuestEmails = event.disableGuests;
-    const timeZone = useStore(state => state.timeZone);
 
 
     const form = useForm<BookingForm>({
