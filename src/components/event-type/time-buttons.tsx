@@ -1,3 +1,5 @@
+import { useCallback } from "react";
+
 // types
 import { Unavailability } from "@/lib/types/unavailability";
 
@@ -145,9 +147,10 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   // Combine the times with afterMidnight times first
   const times = [...afterMidnight, ...beforeMidnight];
 
-  const handleButtonClick = (time: string) => {
+  const handleButtonClick = useCallback((time: string) => {
     setSelectedTime(time);
-  };
+  }, [setSelectedTime]);
+  
   return (
     <div>
       {times.map((time, index) => (
