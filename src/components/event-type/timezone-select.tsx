@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 
 // shadcn
 import {
@@ -88,7 +88,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
         setSelectedTimeZone(findTimeZone(timeZone));
     }, [timeZone]);
 
-    const updateTimes = () => {
+    const updateTimes = useCallback(() => {
         // Get updated times for all zones and update state
         const updatedZones = {...zonesData};
         Object.keys(updatedZones).forEach(key => {
@@ -102,7 +102,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
             });
         });
         setZonesData(updatedZones);
-    };
+    }, [zonesData]);
 
     useEffect(() => {
         // Calculate milliseconds until the next minute
