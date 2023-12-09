@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from "react";
+import { useCallback, useMemo, memo } from "react";
 
 // types
 import { Unavailability } from "@/lib/types/unavailability";
@@ -10,7 +10,7 @@ interface TimeButtonProps {
   setEventTime?: (event: boolean) => void;
 }
   
-const TimeButton: React.FC<TimeButtonProps> = React.memo(({ time, isSelected, handleButtonClick, setEventTime }) => {
+const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleButtonClick, setEventTime }) => {
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         handleButtonClick(time);
@@ -69,7 +69,7 @@ interface TimeButtonsProps {
     minimumBookingNotice: number;
 }
   
-const TimeButtons: React.FC<TimeButtonsProps> = ({
+const TimeButtons: React.FC<TimeButtonsProps> = memo(({
   startHour, 
   endHour, 
   duration, 
@@ -173,8 +173,9 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
       }
     </div>
   );
-};
+});
 
+TimeButtons.displayName = 'TimeButtons';
   
 export default TimeButtons;
   
