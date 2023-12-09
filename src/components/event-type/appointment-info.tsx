@@ -61,7 +61,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack, t
 
 
     return (
-        <aside className="relative lg:w-45/100 sm:min-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
+        <aside className="relative lg:w-45/100 sm:min-w-[390px] lg:max-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
             <button aria-label="Go back" onClick={handleClick} className='absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center'>
                 <BackArrowIcon 
                 color={event.color}
