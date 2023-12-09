@@ -10,6 +10,9 @@ import { convertToDateTime } from './event-details';
 // types
 import { EventType } from "@/lib/types/event-type";
 
+// store
+import useStore from "@store/useStore";
+
 function formatDateRange(startDate: Date, endDate: Date, timeZone: string): string {
     // Options for date formatting
     const dateOptions: Intl.DateTimeFormatOptions = {
@@ -43,23 +46,23 @@ interface Props {
     event: EventType;
     eventDetails: boolean;
     goBack: () => void;
-    timeZone: string;
     date: Date | undefined;
     selectedTime: string | null;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack, timeZone, date, selectedTime }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, event, eventDetails, goBack, date, selectedTime }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         if(!eventDetails) return router.back();
         goBack();
     }
+    const timeZone = useStore((state) => state.timeZone);
     const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
 
     const formattedDateRange = formatDateRange(startTime as Date, endTime as Date, timeZone);
 
-
+    console.log("AppointmentInfo.tsx rendering")
     return (
         <aside className="relative lg:w-45/100 sm:min-w-[390px] lg:max-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
             <button aria-label="Go back" onClick={handleClick} className='absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center'>

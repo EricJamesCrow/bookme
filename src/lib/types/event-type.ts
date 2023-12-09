@@ -32,7 +32,5 @@ export interface PickTimeProps {
     setEventTime: (time: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
-    timeZone: string;
-    setTimeZone: (timeZone: string) => void;
     unavailableTimes: Unavailability[];
 }

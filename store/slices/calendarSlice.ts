@@ -11,6 +11,13 @@ const createCalendarSlice: StateCreator<CalendarSlice> = (set, get) => ({
         }
         set({ is24HourFormat: format });
     },
+    timeZone: typeof window !== 'undefined' ? localStorage.getItem('time.zone') || Intl.DateTimeFormat().resolvedOptions().timeZone : Intl.DateTimeFormat().resolvedOptions().timeZone,
+    setTimeZone: (timeZone: string) => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('time.zone', timeZone);
+        }
+        set({ timeZone });
+    },
 });
 
 export default createCalendarSlice;

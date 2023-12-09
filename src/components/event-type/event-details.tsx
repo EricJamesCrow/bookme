@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { usePathname, useRouter } from 'next/navigation'
 
+// store
+import useStore from "@store/useStore";
+
 // shadcn
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -64,14 +67,14 @@ interface Props {
     date : Date | undefined;
     selectedTime: string | null;
     event: EventType;
-    timeZone: string;
 }
 
-const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) => {
+const EventDetails: React.FC<Props> = ({ date, selectedTime, event }) => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
     const disableGuestEmails = event.disableGuests;
+    const timeZone = useStore(state => state.timeZone);
 
     const form = useForm<BookingForm>({
         resolver: zodResolver(BookingFormSchema),
@@ -122,6 +125,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime, event, timeZone }) 
         setGuestEmails(!guestEmails);
     }
 
+    console.log("EVentDetails.tsx rendering")
     return (
         <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center lg:items-start`}>
             <section className="max-w-[413px] w-full px-4 sm:px-0 sm:ml-4 flex flex-col md:items-start">

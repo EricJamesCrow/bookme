@@ -66,7 +66,6 @@ interface TimeButtonsProps {
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
     date: Date | undefined;
-    timeZone: string;
     unavailableTimes: Unavailability[];
     minimumBookingNotice: number;
 }
@@ -79,11 +78,11 @@ const TimeButtons: React.FC<TimeButtonsProps> = memo(({
   selectedTime, 
   setSelectedTime, 
   date,
-  timeZone,
   unavailableTimes,
   minimumBookingNotice
 }) => {
 const is24HourFormat = useStore(state => state.is24HourFormat);
+const timeZone = useStore(state => state.timeZone);
 
 const convertTo24Hour = (time: string) => {
   const [timePart, modifier] = time.split(' ');
@@ -154,6 +153,8 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   const handleButtonClick = useCallback((time: string) => {
     setSelectedTime(time);
   }, [setSelectedTime]);
+
+  console.log("TimeButtons.tsx rendering")
   
   return (
     <div>

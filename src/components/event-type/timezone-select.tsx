@@ -48,26 +48,25 @@ function findTimeZone(timeZoneToFind: string) {
 
 interface Props {
     topView?: boolean;
-    timeZone: string;
-    setTimeZone: (timeZone: string) => void;
 }
 
-const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZone }) => {
+const TimezoneSelect: React.FC<Props> = ({ topView = false }) => {
     const ref = useRef<React.ElementRef<typeof ScrollAreaPrimitive.Root> | null>(null);
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [zonesData, setZonesData] = useState<ZonesData>(areas);
+    const { is24HourFormat, setIs24HourFormat, timeZone, setTimeZone } = useStore(state => ({
+        is24HourFormat: state.is24HourFormat,
+        setIs24HourFormat: state.setIs24HourFormat,
+        timeZone: state.timeZone,
+        setTimeZone: state.setTimeZone
+    }));
     const userTimeZone = timeZone;
     const matchingZone = findTimeZone(userTimeZone);
 
     const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
 
     const zonesToDisplay: ZonesData = useMemo(() => searchTimeZones(zonesData, searchTerm), [zonesData, searchTerm]);
-
-    const { is24HourFormat, setIs24HourFormat } = useStore(state => ({
-        is24HourFormat: state.is24HourFormat,
-        setIs24HourFormat: state.setIs24HourFormat
-    }));
 
     const toggleFormat = () => {
         setIs24HourFormat(!is24HourFormat);
@@ -131,7 +130,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
         return () => clearTimeout(timeoutId);
     }, []);  // Empty dependency array ensures effect runs once on mount/unmount
 
-
+    console.log("TimezoneSelect.tsx rendering")
     return (
         <Popover open={open} onOpenChange={setOpen} > 
             <div>

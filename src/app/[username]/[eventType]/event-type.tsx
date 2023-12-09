@@ -35,14 +35,8 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
       } = useDateFromSearchParams();
       
     const [time, setTime] = useState<string | null>(null);
-    const [timeZone, setTimeZone] = useState(event.timeZone as string);
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
-
-    const handleTimeZoneChange = (timeZone: string) => {
-        setTimeZone(timeZone);
-        localStorage.setItem('time.selectedTimeZone', timeZone);
-    }
 
     const handleGoBack = () => {
         setShowEventDetails(false);
@@ -71,27 +65,14 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     // set the theme colors
     useEffect(() => {
         const resetTheme = applyThemeColors(event.color as ColorKey);
-        setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
         setTimeZoneUpdated(true);
         
         return resetTheme;
     }, [])
 
-    // set the time zone and 24 hour format from local storage
-    useEffect(() => {
-        const savedTimeZone = localStorage.getItem('time.selectedTimeZone');
-    
-        if (savedTimeZone) {
-            setTimeZone(savedTimeZone);
-        } else {
-            setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
-        }
-    
-    }, []);
-
     if(!timeZoneUpdated) return null;
 
-    console.log("rendering")
+    console.log("EventType.tsx rendering")
 
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               
@@ -101,7 +82,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     event={event} 
                     eventDetails={showEventDetails} 
                     goBack={handleGoBack}
-                    timeZone={timeZone}
                     selectedTime={selectedTime}
                     date={day}
                     />
@@ -116,8 +96,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     setEventTime={setShowEventDetails}
                     selectedTime={time}
                     setSelectedTime={setTime}
-                    timeZone={timeZone}
-                    setTimeZone={handleTimeZoneChange}
                     unavailableTimes={unavailableTimes}
                     />}
 
@@ -126,7 +104,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     date={day}
                     selectedTime={selectedTime}
                     event={event}
-                    timeZone={timeZone}
                     />}
             </div>
             
@@ -138,8 +115,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 setEventTime={setShowEventDetails}
                 selectedTime={time}
                 setSelectedTime={setTime}
-                timeZone={timeZone}
-                setTimeZone={handleTimeZoneChange}
                 unavailableTimes={unavailableTimes}
                 />}
         </main>

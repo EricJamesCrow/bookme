@@ -11,6 +11,9 @@ import { PickTimeProps } from "@/lib/types/event-type";
 import { formatFullDate } from "@/lib/utils/calendar-utils";
 import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
 
+// store
+import useStore from "@store/useStore";
+
 function generateDisabledWeekdays(
     fromDate: Date,
     toDate: Date,
@@ -42,11 +45,9 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     setEventTime,
     selectedTime, 
     setSelectedTime, 
-    timeZone, 
-    setTimeZone,
     unavailableTimes
     }) => {
-
+    const timeZone = useStore(state => state.timeZone);
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
     const days = event.availability?.days as number[];
@@ -61,6 +62,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
         endTime += 24;
     }
 
+    console.log("SelectDateTime.tsx rendering")
     return (
         <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''} lg:items-start`}>
             <section className={`flex flex-col md:items-start ${day ? "sm:w-full" : ""}`}>
@@ -83,10 +85,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                                 />
                         </div>
                         <div className="ml-3 mt-8">
-                            <TimezoneSelect 
-                                timeZone={timeZone}
-                                setTimeZone={setTimeZone}
-                                />
+                            <TimezoneSelect/>
                             <footer className="my-4 block lg:hidden">
                                 <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
                             </footer>
@@ -105,7 +104,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                                 selectedTime={selectedTime}
                                 setSelectedTime={setSelectedTime}
                                 date={day}
-                                timeZone={timeZone}
                                 unavailableTimes={unavailableTimes}
                                 minimumBookingNotice={event.minimumBookingNotice}
                                 />
