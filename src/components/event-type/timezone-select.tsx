@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 
 // shadcn
 import {
@@ -61,7 +61,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
 
     const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
 
-    const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);  
+    const zonesToDisplay: ZonesData = useMemo(() => searchTimeZones(zonesData, searchTerm), [zonesData, searchTerm]);
 
     useEffect(() => {
         setSearchTerm('');
@@ -88,24 +88,23 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
         setSelectedTimeZone(findTimeZone(timeZone));
     }, [timeZone]);
 
-    useEffect(() => {
-        // ChatGPT
-        const updateTimes = () => {
-            // Get updated times for all zones and update state
-            const updatedZones = {...zonesData};
-            Object.keys(updatedZones).forEach(key => {
-                updatedZones[key] = updatedZones[key].map(zone => {
-                    const times = getTimeForTimeZone(zone.timeZone);
-                    return {
-                        ...zone,
-                        time: times.time,
-                        twentyFourHourTime: times.twentyFourHour
-                    };
-                });
+    const updateTimes = () => {
+        // Get updated times for all zones and update state
+        const updatedZones = {...zonesData};
+        Object.keys(updatedZones).forEach(key => {
+            updatedZones[key] = updatedZones[key].map(zone => {
+                const times = getTimeForTimeZone(zone.timeZone);
+                return {
+                    ...zone,
+                    time: times.time,
+                    twentyFourHourTime: times.twentyFourHour
+                };
             });
-            setZonesData(updatedZones);
-        };
-        
+        });
+        setZonesData(updatedZones);
+    };
+
+    useEffect(() => {
         // Calculate milliseconds until the next minute
         const currentSeconds = new Date().getSeconds();
         const delayUntilNextMinute = (60 - currentSeconds) * 1000;
@@ -121,6 +120,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
         // Clean up on unmount
         return () => clearTimeout(timeoutId);
     }, []);  // Empty dependency array ensures effect runs once on mount/unmount
+
 
     return (
         <Popover open={open} onOpenChange={setOpen} > 
