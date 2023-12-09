@@ -100,11 +100,9 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     
     }, []);
 
-    // if(!timeZoneUpdated) return (<main className="my-4 w-full flex flex-col items-center sm:px-6">
-    //                                 <div className="w-full sm:max-w-[680px] lg:max-w-[300px] min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md"/>
-    //                             </main>)
-
     if(!timeZoneUpdated) return null;
+
+    console.log("rendering")
 
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               
