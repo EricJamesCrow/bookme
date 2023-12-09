@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 
 // types
 import { Unavailability } from "@/lib/types/unavailability";
@@ -122,30 +122,33 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
     });
 };
 
-  const beforeMidnight = [];
-  const afterMidnight = [];
+  const times = useMemo(() => {
+    const beforeMidnight = [];
+    const afterMidnight = [];
+    
+    let currentTime = startHour;
+    const increment = duration / 60;
   
-  let currentTime = startHour;
-  const increment = duration / 60;
-
-  while (currentTime <= endHour) {
-    const formattedTime = decimalToHoursAndMinutes(currentTime, is24HourFormat);
-
-    if (!isWithinMinimumNotice(formattedTime) && !doesOverlapWithUnavailability(formattedTime)) {
-      if (currentTime >= 24) {
-        afterMidnight.push(formattedTime);
-      } else {
-        beforeMidnight.push(formattedTime);
+    while (currentTime <= endHour) {
+      const formattedTime = decimalToHoursAndMinutes(currentTime, is24HourFormat);
+  
+      if (!isWithinMinimumNotice(formattedTime) && !doesOverlapWithUnavailability(formattedTime)) {
+        if (currentTime >= 24) {
+          afterMidnight.push(formattedTime);
+        } else {
+          beforeMidnight.push(formattedTime);
+        }
       }
+  
+      currentTime += increment;
+      if (currentTime > endHour) break; // Ensure we don't go past the endHour
+      currentTime = parseFloat(currentTime.toFixed(2)); // Correct rounding errors
     }
-
-    currentTime += increment;
-    if (currentTime > endHour) break; // Ensure we don't go past the endHour
-    currentTime = parseFloat(currentTime.toFixed(2)); // Correct rounding errors
-  }
+    return [...afterMidnight, ...beforeMidnight];
+  }, [startHour, endHour, duration, is24HourFormat, date, timeZone, unavailableTimes, minimumBookingNotice])
 
   // Combine the times with afterMidnight times first
-  const times = [...afterMidnight, ...beforeMidnight];
+  // const times = [...afterMidnight, ...beforeMidnight];
 
   const handleButtonClick = useCallback((time: string) => {
     setSelectedTime(time);
