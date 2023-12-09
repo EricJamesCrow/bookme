@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import MeetingCard from "@/components/scheduling-page/meeting-card";
 
 export const revalidate = 0;
+export const runtime = "edge";
 
 export async function generateStaticParams() {
     const users = await prisma.user.findMany({
@@ -14,6 +15,7 @@ export async function generateStaticParams() {
             email: true,
             username: true,
         },
+        cacheStrategy: { ttl: 60, swr: 10 },
     });
    
     return users.map((user) => ({
