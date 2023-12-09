@@ -27,6 +27,7 @@ function Calendar({
     date = fromDate as Date;
   }
 
+  console.log("Calendar.tsx rendering")
   return (
     <DayPicker
       ISOWeek

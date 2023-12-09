@@ -11,20 +11,21 @@ import { PickTimeProps } from '@/lib/types/event-type';
 import { formatSimpleDate, getDay } from '@/lib/utils/calendar-utils';
 import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
 
+// store
+import useStore from "@store/useStore";
+
 const MobilePickTime: React.FC<PickTimeProps> = ({
     day,
     setDay,
-    event, 
     setEventTime, 
-    is24HourFormat, 
-    setIs24HourFormat, 
     selectedTime, 
-    setSelectedTime, 
-    timeZone, 
-    setTimeZone,
-    unavailableTimes
+    setSelectedTime
     }) => {
-
+    const { timeZone, event } = useStore((state) => ({
+        timeZone: state.timeZone,
+        event: state.event,
+    }));
+    if (!event) return null;
     const duration = event.duration as number;
     const startTime = convertDateToIntegerHours(event.availability?.startTime as Date, timeZone);
     const endTime = convertDateToIntegerHours(event.availability?.endTime as Date, timeZone);
@@ -34,6 +35,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
         return setDay && setDay(undefined);
     }
 
+    console.log("MobilePickTime.tsx rendering")
     return (
         <div className={`transition-all duration-200 ease-in-out w-full ${day ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
             <aside className="relative w-full pb-4 px-4">
@@ -47,13 +49,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                         <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(day)}</h3>
                         <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(day)}</h2>
                     </header>
-                    <TimezoneSelect 
-                    topView={true} 
-                    timeZone={timeZone}
-                    setTimeZone={setTimeZone}
-                    is24HourFormat={is24HourFormat}
-                    setIs24HourFormat={setIs24HourFormat}
-                    />
+                    <TimezoneSelect topView={true} />
                 </section>
             </aside>
             <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''}`}>
@@ -71,10 +67,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             setEventTime={setEventTime}
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
-                            is24HourFormat={is24HourFormat}
                             date={day}
-                            timeZone={timeZone}
-                            unavailableTimes={unavailableTimes}
                             minimumBookingNotice={event.minimumBookingNotice}
                             />
                         </div>

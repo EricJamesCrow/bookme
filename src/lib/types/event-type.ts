@@ -28,13 +28,7 @@ export interface PickTimeProps {
     month?: Date;
     setDay?: (newDay: Date | undefined) => void;
     setMonth?: (newMonth: Date ) => void;
-    event: EventType;
     setEventTime: (time: boolean) => void;
-    is24HourFormat: boolean;
-    setIs24HourFormat: (format: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
-    timeZone: string;
-    setTimeZone: (timeZone: string) => void;
-    unavailableTimes: Unavailability[];
 }

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, memo } from "react";
 
-// types
-import { Unavailability } from "@/lib/types/unavailability";
+// store
+import useStore from "@store/useStore";
 
 interface TimeButtonProps {
   time: string;
@@ -62,10 +62,7 @@ interface TimeButtonsProps {
     setEventTime?: (event: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
-    is24HourFormat: boolean;
     date: Date | undefined;
-    timeZone: string;
-    unavailableTimes: Unavailability[];
     minimumBookingNotice: number;
 }
   
@@ -76,12 +73,14 @@ const TimeButtons: React.FC<TimeButtonsProps> = memo(({
   setEventTime, 
   selectedTime, 
   setSelectedTime, 
-  is24HourFormat,
   date,
-  timeZone,
-  unavailableTimes,
   minimumBookingNotice
 }) => {
+const { is24HourFormat, timeZone, unavailableTimes } = useStore(state => ({
+    is24HourFormat: state.is24HourFormat,
+    timeZone: state.timeZone,
+    unavailableTimes: state.unavailableTimes,
+}));
 
 const convertTo24Hour = (time: string) => {
   const [timePart, modifier] = time.split(' ');
@@ -147,11 +146,13 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
       currentTime = parseFloat(currentTime.toFixed(2)); // Correct rounding errors
     }
     return [...afterMidnight, ...beforeMidnight];
-  }, [startHour, endHour, duration, is24HourFormat, date, timeZone, unavailableTimes, minimumBookingNotice])
+  }, [startHour, endHour, duration, is24HourFormat, date, timeZone, unavailableTimes, minimumBookingNotice, doesOverlapWithUnavailability, isWithinMinimumNotice])
 
   const handleButtonClick = useCallback((time: string) => {
     setSelectedTime(time);
   }, [setSelectedTime]);
+
+  console.log("TimeButtons.tsx rendering")
   
   return (
     <div>
