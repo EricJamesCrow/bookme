@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 
 // shadcn
 import {
@@ -61,7 +61,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
 
     const [selectedTimeZone, setSelectedTimeZone] = useState(matchingZone);
 
-    const zonesToDisplay: ZonesData = searchTimeZones(zonesData, searchTerm);  
+    const zonesToDisplay: ZonesData = useMemo(() => searchTimeZones(zonesData, searchTerm), [zonesData, searchTerm]);
 
     useEffect(() => {
         setSearchTerm('');
@@ -88,24 +88,23 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
         setSelectedTimeZone(findTimeZone(timeZone));
     }, [timeZone]);
 
-    useEffect(() => {
-        // ChatGPT
-        const updateTimes = () => {
-            // Get updated times for all zones and update state
-            const updatedZones = {...zonesData};
-            Object.keys(updatedZones).forEach(key => {
-                updatedZones[key] = updatedZones[key].map(zone => {
-                    const times = getTimeForTimeZone(zone.timeZone);
-                    return {
-                        ...zone,
-                        time: times.time,
-                        twentyFourHourTime: times.twentyFourHour
-                    };
-                });
+    const updateTimes = useCallback(() => {
+        // Get updated times for all zones and update state
+        const updatedZones = {...zonesData};
+        Object.keys(updatedZones).forEach(key => {
+            updatedZones[key] = updatedZones[key].map(zone => {
+                const times = getTimeForTimeZone(zone.timeZone);
+                return {
+                    ...zone,
+                    time: times.time,
+                    twentyFourHourTime: times.twentyFourHour
+                };
             });
-            setZonesData(updatedZones);
-        };
-        
+        });
+        setZonesData(updatedZones);
+    }, [zonesData]);
+
+    useEffect(() => {
         // Calculate milliseconds until the next minute
         const currentSeconds = new Date().getSeconds();
         const delayUntilNextMinute = (60 - currentSeconds) * 1000;
@@ -121,6 +120,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
         // Clean up on unmount
         return () => clearTimeout(timeoutId);
     }, []);  // Empty dependency array ensures effect runs once on mount/unmount
+
 
     return (
         <Popover open={open} onOpenChange={setOpen} > 
@@ -166,20 +166,15 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
                         <div key={area}>
                             <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
                             {zones.map(zone => (
-                            <button
-                            id={zone.timeZone.replace(/\//g, "-")}
-                            aria-label={`Set time zone to ${zone.label}`}
-                            onClick={() => {
-                                setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
-                                setTimeZone(zone.timeZone)
-                                setOpen(false)}}
+                                <TimeZoneButton
                                 key={zone.label}
-                                className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
-                            >
-                                <p>{zone.label}</p>
-                                {!is24HourFormat && <p>{zone.time}</p>}
-                                {is24HourFormat && <p>{zone.twentyFourHourTime}</p>}
-                            </button>
+                                zone={zone}
+                                selectedTimeZone={selectedTimeZone}
+                                setSelectedTimeZone={setSelectedTimeZone}
+                                is24HourFormat={is24HourFormat}
+                                setTimeZone={setTimeZone}
+                                setOpen={setOpen}
+                                />
                             ))}
                         </div>
                         ))}
@@ -189,5 +184,43 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false, timeZone, setTimeZon
         </Popover>
     )
 }
+
+interface TimeZoneButtonProps {
+    zone: {
+        timeZone: string;
+        label: string;
+        time?: string;
+        twentyFourHourTime?: string;
+    };
+    selectedTimeZone: {
+        timeZone: string;
+        label: string;
+    };
+    setSelectedTimeZone: (zone: { timeZone: string; label: string; }) => void;
+    is24HourFormat: boolean;
+    setTimeZone: (timeZone: string) => void;
+    setOpen: (open: boolean) => void;
+}
+
+const TimeZoneButton: React.FC<TimeZoneButtonProps> = memo(({ zone, selectedTimeZone, setSelectedTimeZone, is24HourFormat, setTimeZone, setOpen }) => {
+    return (
+        <button
+        id={zone.timeZone.replace(/\//g, "-")}
+        aria-label={`Set time zone to ${zone.label}`}
+        onClick={() => {
+            setSelectedTimeZone({ timeZone: zone.timeZone, label: zone.label })
+            setTimeZone(zone.timeZone)
+            setOpen(false)}}
+            key={zone.label}
+            className={`p-2 px-4 w-full flex justify-between text-xs text-gray-calendar-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selectedTimeZone.label === zone.label ? 'bg-primary text-white' : 'hover:bg-primary-50'}`}
+        >
+            <p>{zone.label}</p>
+            {!is24HourFormat && <p>{zone.time}</p>}
+            {is24HourFormat && <p>{zone.twentyFourHourTime}</p>}
+        </button>
+    )
+});
+
+TimeZoneButton.displayName = 'TimeZoneButton';
 
 export default TimezoneSelect;

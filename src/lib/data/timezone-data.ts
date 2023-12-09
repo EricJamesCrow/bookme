@@ -178,3 +178,11 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
             };
         }),
 };
+
+// export const timeZoneMap = new Map();
+
+// Object.values(TimeZoneData).forEach(area => {
+//   area.forEach(zone => {
+//     timeZoneMap.set(zone.timeZone, zone);
+//   });
+// });
