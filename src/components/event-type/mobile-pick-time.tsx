@@ -16,8 +16,6 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
     setDay,
     event, 
     setEventTime, 
-    is24HourFormat, 
-    setIs24HourFormat, 
     selectedTime, 
     setSelectedTime, 
     timeZone, 
@@ -51,8 +49,6 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                     topView={true} 
                     timeZone={timeZone}
                     setTimeZone={setTimeZone}
-                    is24HourFormat={is24HourFormat}
-                    setIs24HourFormat={setIs24HourFormat}
                     />
                 </section>
             </aside>
@@ -71,7 +67,6 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             setEventTime={setEventTime}
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
-                            is24HourFormat={is24HourFormat}
                             date={day}
                             timeZone={timeZone}
                             unavailableTimes={unavailableTimes}

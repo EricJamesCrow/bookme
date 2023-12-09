@@ -40,8 +40,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     setMonth,
     event, 
     setEventTime,
-    is24HourFormat, 
-    setIs24HourFormat, 
     selectedTime, 
     setSelectedTime, 
     timeZone, 
@@ -88,8 +86,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             <TimezoneSelect 
                                 timeZone={timeZone}
                                 setTimeZone={setTimeZone}
-                                is24HourFormat={is24HourFormat}
-                                setIs24HourFormat={setIs24HourFormat}
                                 />
                             <footer className="my-4 block lg:hidden">
                                 <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
@@ -108,7 +104,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                                 setEventTime={setEventTime}
                                 selectedTime={selectedTime}
                                 setSelectedTime={setSelectedTime}
-                                is24HourFormat={is24HourFormat}
                                 date={day}
                                 timeZone={timeZone}
                                 unavailableTimes={unavailableTimes}

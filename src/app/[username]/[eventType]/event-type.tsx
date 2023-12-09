@@ -36,7 +36,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
       
     const [time, setTime] = useState<string | null>(null);
     const [timeZone, setTimeZone] = useState(event.timeZone as string);
-    const [is24HourFormat, setIs24HourFormat] = useState(false);
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
@@ -44,11 +43,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         setTimeZone(timeZone);
         localStorage.setItem('time.selectedTimeZone', timeZone);
     }
-
-    const handle24HourFormatChange = (format: boolean) => {
-        setIs24HourFormat(format);
-        localStorage.setItem('time.is24h', format.toString());
-    };
 
     const handleGoBack = () => {
         setShowEventDetails(false);
@@ -86,16 +80,11 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     // set the time zone and 24 hour format from local storage
     useEffect(() => {
         const savedTimeZone = localStorage.getItem('time.selectedTimeZone');
-        const savedFormat = localStorage.getItem('time.is24h');
     
         if (savedTimeZone) {
             setTimeZone(savedTimeZone);
         } else {
             setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
-        }
-    
-        if (savedFormat) {
-            setIs24HourFormat(savedFormat === 'true');
         }
     
     }, []);
@@ -125,8 +114,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     setMonth={setMonth}
                     event={event}
                     setEventTime={setShowEventDetails}
-                    is24HourFormat={is24HourFormat}
-                    setIs24HourFormat={handle24HourFormatChange}
                     selectedTime={time}
                     setSelectedTime={setTime}
                     timeZone={timeZone}
@@ -149,8 +136,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 setDay={setDay}
                 event={event}
                 setEventTime={setShowEventDetails}
-                is24HourFormat={is24HourFormat}
-                setIs24HourFormat={handle24HourFormatChange}
                 selectedTime={time}
                 setSelectedTime={setTime}
                 timeZone={timeZone}
