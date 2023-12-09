@@ -1,9 +1,9 @@
 import { google } from 'googleapis';
 import prisma from "@/lib/prisma";
-import { Credential } from '@prisma/client';
+import { Credential } from '@prisma/client/edge';
 
 // types
-import { AuthProvider } from "@prisma/client";
+import { AuthProvider } from "@prisma/client/edge";
 import { GoogleAccount, UserToken, Key } from "@/lib/types/google";
 import { type TokenSet } from "next-auth";
 
