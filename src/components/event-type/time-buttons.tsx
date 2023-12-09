@@ -149,9 +149,6 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
     return [...afterMidnight, ...beforeMidnight];
   }, [startHour, endHour, duration, is24HourFormat, date, timeZone, unavailableTimes, minimumBookingNotice])
 
-  // Combine the times with afterMidnight times first
-  // const times = [...afterMidnight, ...beforeMidnight];
-
   const handleButtonClick = useCallback((time: string) => {
     setSelectedTime(time);
   }, [setSelectedTime]);
