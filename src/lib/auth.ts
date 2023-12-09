@@ -78,6 +78,7 @@ export const authConfig: AuthOptions = {
           try {
             const user = await refreshAccessToken(token as UserToken);
             session.user = user;
+            console.log("Refreshed access token")
             return session;
           } catch (error) {
             console.error("Error refreshing access token: ", error)
