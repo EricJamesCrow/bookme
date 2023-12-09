@@ -76,8 +76,6 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
         event: state.event,
         timeZone: state.timeZone,
     }));
-    if (!event) return null;
-    const disableGuestEmails = event.disableGuests;
 
 
     const form = useForm<BookingForm>({
@@ -89,6 +87,9 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
             attendees: []
         }
     })
+
+    if (!event) return null;
+    const disableGuestEmails = event.disableGuests;
 
     const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
     // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.

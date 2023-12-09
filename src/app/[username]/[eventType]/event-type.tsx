@@ -68,7 +68,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         if(showEventDetails && time) {
             setSelectedTime(time);
         }
-    }, [showEventDetails])
+    }, [showEventDetails, time, setSelectedTime])
 
     // reset time when day changes
     useEffect(() => {
@@ -81,7 +81,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         setTimeZoneUpdated(true);
         
         return resetTheme;
-    }, [])
+    }, [event.color])
 
     if(!timeZoneUpdated) return null;
 

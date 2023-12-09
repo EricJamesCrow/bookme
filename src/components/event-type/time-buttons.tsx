@@ -146,7 +146,7 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
       currentTime = parseFloat(currentTime.toFixed(2)); // Correct rounding errors
     }
     return [...afterMidnight, ...beforeMidnight];
-  }, [startHour, endHour, duration, is24HourFormat, date, timeZone, unavailableTimes, minimumBookingNotice])
+  }, [startHour, endHour, duration, is24HourFormat, date, timeZone, unavailableTimes, minimumBookingNotice, doesOverlapWithUnavailability, isWithinMinimumNotice])
 
   const handleButtonClick = useCallback((time: string) => {
     setSelectedTime(time);
