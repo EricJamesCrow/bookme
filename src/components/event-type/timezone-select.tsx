@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 
 // store
 import useCalendarStore from "@store/useCalendarStore";
+import { useShallow } from 'zustand/react/shallow'
 
 // shadcn
 import {
@@ -50,17 +51,17 @@ interface Props {
     topView?: boolean;
 }
 
-const TimezoneSelect: React.FC<Props> = ({ topView = false }) => {
+const TimezoneSelect: React.FC<Props> = memo(({ topView = false }) => {
     const ref = useRef<React.ElementRef<typeof ScrollAreaPrimitive.Root> | null>(null);
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [zonesData, setZonesData] = useState<ZonesData>(areas);
-    const { is24HourFormat, setIs24HourFormat, timeZone, setTimeZone } = useCalendarStore(state => ({
+    const { is24HourFormat, setIs24HourFormat, timeZone, setTimeZone } = useCalendarStore(useShallow(state => ({
         is24HourFormat: state.is24HourFormat,
         setIs24HourFormat: state.setIs24HourFormat,
         timeZone: state.timeZone,
         setTimeZone: state.setTimeZone
-    }));
+    })));
     const userTimeZone = timeZone;
     const matchingZone = findTimeZone(userTimeZone);
 
@@ -192,7 +193,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false }) => {
             </div>
         </Popover>
     )
-}
+});
 
 interface TimeZoneButtonProps {
     zone: {
@@ -231,5 +232,6 @@ const TimeZoneButton: React.FC<TimeZoneButtonProps> = memo(({ zone, selectedTime
 });
 
 TimeZoneButton.displayName = 'TimeZoneButton';
+TimezoneSelect.displayName = 'TimezoneSelect';
 
 export default TimezoneSelect;
