@@ -4,14 +4,14 @@ import { useCallback, useMemo, memo } from "react";
 import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
-interface TimeButtonProps {
+interface TimeSlotBtnProps {
   time: string;
   isSelected: boolean;
   handleButtonClick: (time: string) => void;
   setShowFinalizeAppointment?: (show: boolean) => void;
 }
   
-const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleButtonClick, setShowFinalizeAppointment }) => {
+const TimeSlotBtn: React.FC<TimeSlotBtnProps> = memo(({ time, isSelected, handleButtonClick, setShowFinalizeAppointment }) => {
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         handleButtonClick(time);
@@ -34,7 +34,7 @@ const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleBu
     );
 });
 
-TimeButton.displayName = 'TimeButton';
+TimeSlotBtn.displayName = 'TimeSlotBtn';
 
 function decimalToHoursAndMinutes(decimalHours: number, is24HourFormat: boolean) {
   let hours = Math.floor(decimalHours);
@@ -158,7 +158,7 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   return (
     <div>
       {times.map((time, index) => (
-        <TimeButton 
+        <TimeSlotBtn 
           key={index} // Using index as key because time strings might not be unique
           time={time} 
           isSelected={time === selectedTime}
