@@ -42,11 +42,9 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     selectedTime, 
     setSelectedTime
     }) => {
-    const { timeZone, event, month, setMonth, day, setDay } = useCalendarStore(useShallow((state) => ({
+    const { timeZone, event, day, setDay } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
-        month: state.month,
-        setMonth: state.setMonth,
         day: state.day,
         setDay: state.setDay,
     })));
@@ -83,8 +81,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                                 toDate={toDate}
                                 selected={day}
                                 onSelect={setDay}
-                                month={month}
-                                onMonthChange={setMonth}
                                 />
                         </div>
                         <div className="ml-3 mt-8">
