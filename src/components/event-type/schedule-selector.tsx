@@ -37,7 +37,13 @@ function generateDisabledWeekdays(
     return disabledDates;
   }
 
-const SelectDateTime: React.FC<PickTimeProps> = ({ 
+interface Props {
+    setShowFinalizeAppointment: (show: boolean) => void;
+    selectedTime: string | null;
+    setSelectedTime: (time: string | null) => void;
+}
+
+const ScheduleSelector: React.FC<Props> = ({ 
     setShowFinalizeAppointment,
     selectedTime, 
     setSelectedTime
@@ -112,4 +118,4 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     )
 }
 
-export default SelectDateTime;
+export default ScheduleSelector;
