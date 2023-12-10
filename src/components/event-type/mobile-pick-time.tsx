@@ -16,15 +16,15 @@ import useStore from "@store/useStore";
 import { useShallow } from 'zustand/react/shallow'
 
 const MobilePickTime: React.FC<PickTimeProps> = ({
-    day,
-    setDay,
     setEventTime, 
     selectedTime, 
     setSelectedTime
     }) => {
-    const { timeZone, event } = useStore(useShallow((state) => ({
+    const { timeZone, event, day, setDay } = useStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
+        day: state.day,
+        setDay: state.setDay,
     })));
     if (!event) return null;
     const duration = event.duration as number;

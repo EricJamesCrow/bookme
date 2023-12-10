@@ -29,7 +29,6 @@ import { useForm } from "react-hook-form"
 
 // validators and types
 import { Attendee, BookingFormSchema, BookingForm } from "@/lib/validators/booking";
-import { EventType } from "@/lib/types/event-type";
 
 import { setHours, setMinutes, addMinutes } from 'date-fns';
 import { zonedTimeToUtc } from 'date-fns-tz';
@@ -65,17 +64,17 @@ export const convertToDateTime = (
     return { startTime: startTimeUTC, endTime: endTimeUTC };
 };
 interface Props {
-    date : Date | undefined;
     selectedTime: string | null;
 }
 
-const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
+const EventDetails: React.FC<Props> = ({ selectedTime }) => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
-    const { event, timeZone } = useStore(useShallow((state) => ({
+    const { event, timeZone, day } = useStore(useShallow((state) => ({
         event: state.event,
         timeZone: state.timeZone,
+        day: state.day,
     })));
 
 
@@ -92,7 +91,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
     if (!event) return null;
     const disableGuestEmails = event.disableGuests;
 
-    const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
+    const { startTime, endTime } = convertToDateTime(day, selectedTime, event.duration as number, timeZone);
     // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
     const onSubmit = async (values: BookingForm) => {
         let attendeeObjects: Attendee[] = [];

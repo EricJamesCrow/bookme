@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 // slices
-import createCalendarSlice from './slices/calendarSlice';
+import createCalendarSlice  from './slices/calendarSlice';
 
 // types
 import CalendarSlice from './types/CalendarSlice';

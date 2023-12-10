@@ -30,8 +30,6 @@ interface Props {
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     // hook for getting the day and month from the url
     const { 
-        day, 
-        setDay, 
         selectedTime,
         setSelectedTime
       } = useDateFromSearchParams();
@@ -40,9 +38,10 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
-    const { setEvent, setUnavailableTimes } = useStore(useShallow(state => ({
+    const { setEvent, setUnavailableTimes, day } = useStore(useShallow(state => ({
         setEvent: state.setEvent,
         setUnavailableTimes: state.setUnavailableTimes,
+        day: state.day,
     })));
 
     useEffect(() => {
@@ -94,29 +93,20 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     eventDetails={showEventDetails} 
                     goBack={handleGoBack}
                     selectedTime={selectedTime}
-                    date={day}
                     />
 
                 {!showEventDetails && 
                 <SelectDateTime 
-                    day={day}
-                    setDay={setDay}
                     setEventTime={setShowEventDetails}
                     selectedTime={time}
                     setSelectedTime={setTime}
                     />}
 
-                {showEventDetails && 
-                <EventDetails 
-                    date={day}
-                    selectedTime={selectedTime}
-                    />}
+                {showEventDetails && <EventDetails selectedTime={selectedTime}/>}
             </div>
             
             {!showEventDetails && 
             <MobilePickTime 
-                day={day} 
-                setDay={setDay}
                 setEventTime={setShowEventDetails}
                 selectedTime={time}
                 setSelectedTime={setTime}

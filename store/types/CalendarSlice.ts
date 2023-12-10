@@ -2,8 +2,8 @@ import { EventType } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
 
 interface CalendarSlice {
-    // day: Date | undefined;
-    // setDay: (day: Date | undefined) => void;
+    day: Date | undefined;
+    setDay: (day: Date | undefined) => void;
     month: Date | undefined;
     setMonth: (month: Date) => void;
     // selectedTime: string | null;

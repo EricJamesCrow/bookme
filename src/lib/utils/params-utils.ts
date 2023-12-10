@@ -29,4 +29,13 @@ const getMonthFromURL = () => {
     return monthParam ? parseDate(monthParam, true) : new Date();
 };
 
-export { decodeTimeParams, updateURLParameter, parseDate, getMonthFromURL };
+const getDayFromURL = () => {
+    if (typeof window === 'undefined') {
+        return new Date(); // Return a default date if not running in the browser
+    }
+    const searchParams = new URLSearchParams(window.location.search);
+    const dayParam = searchParams.get('day');
+    return dayParam ? parseDate(dayParam) : undefined;
+}
+
+export { decodeTimeParams, updateURLParameter, parseDate, getMonthFromURL, getDayFromURL };

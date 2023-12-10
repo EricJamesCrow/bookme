@@ -38,17 +38,17 @@ function generateDisabledWeekdays(
   }
 
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
-    day,
-    setDay,
     setEventTime,
     selectedTime, 
     setSelectedTime
     }) => {
-    const { timeZone, event, month, setMonth } = useStore(useShallow((state) => ({
+    const { timeZone, event, month, setMonth, day, setDay } = useStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
         month: state.month,
         setMonth: state.setMonth,
+        day: state.day,
+        setDay: state.setDay,
     })));
     if (!event) return null;
     const fromDate = event.periodStartDate as Date;

@@ -46,23 +46,23 @@ interface Props {
     name: string | null;
     eventDetails: boolean;
     goBack: () => void;
-    date: Date | undefined;
     selectedTime: string | null;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack, date, selectedTime }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack, selectedTime }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         if(!eventDetails) return router.back();
         goBack();
     }
-    const { timeZone, event } = useStore(useShallow((state) => ({
+    const { timeZone, event, day } = useStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
+        day: state.day,
     })));
     if(!event) return null;
-    const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
+    const { startTime, endTime } = convertToDateTime(day, selectedTime, event.duration as number, timeZone);
 
     const formattedDateRange = formatDateRange(startTime as Date, endTime as Date, timeZone);
 
