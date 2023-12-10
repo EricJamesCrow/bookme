@@ -73,6 +73,9 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             clearMonth();
             clearTime();
             clearSelectedTime();
+            setEvent(null);
+            setUnavailableTimes([]);
+            setShowFinalizeAppointment(false);
         }
     }, []);
 
