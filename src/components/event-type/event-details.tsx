@@ -128,7 +128,6 @@ const EventDetails: React.FC = () => {
         setGuestEmails(!guestEmails);
     }
 
-    console.log("EVentDetails.tsx rendering")
     return (
         <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center lg:items-start`}>
             <section className="max-w-[413px] w-full px-4 sm:px-0 sm:ml-4 flex flex-col md:items-start">

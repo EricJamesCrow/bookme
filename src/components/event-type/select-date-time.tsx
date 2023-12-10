@@ -63,7 +63,6 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
         endTime += 24;
     }
 
-    console.log("SelectDateTime.tsx rendering")
     return (
         <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''} lg:items-start`}>
             <section className={`flex flex-col md:items-start ${day ? "sm:w-full" : ""}`}>

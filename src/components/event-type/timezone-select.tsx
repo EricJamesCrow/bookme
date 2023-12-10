@@ -131,7 +131,6 @@ const TimezoneSelect: React.FC<Props> = memo(({ topView = false }) => {
         return () => clearTimeout(timeoutId);
     }, []);  // Empty dependency array ensures effect runs once on mount/unmount
 
-    console.log("TimezoneSelect.tsx rendering")
     return (
         <Popover open={open} onOpenChange={setOpen} > 
             <div>
