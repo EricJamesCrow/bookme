@@ -1,13 +1,13 @@
 import { StateCreator } from "zustand";
 
 // utils
-import { updateURLParameter, getMonthFromURL, getDayFromURL } from "@lib/utils/params-utils";
+import { updateURLParameter, getMonthFromURL, getDayFromURL, getTimeFromURL } from "@lib/utils/params-utils";
 
 // types
 import CalendarSlice from "../types/CalendarSlice";
 
 const createCalendarSlice: StateCreator<CalendarSlice> = (set, get) => ({
-    selectedTime: null,
+    selectedTime: getTimeFromURL(),
     setSelectedTime: (time) => {
         const newUrl = new URL(window.location.href);
         updateURLParameter('time', time, newUrl);
