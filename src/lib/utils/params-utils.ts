@@ -39,12 +39,8 @@ const getMonthFromURL = (): Date | undefined => {
     if (monthParam) {
         // Parse the month from URL
         monthDate = parseDate(monthParam, true);
-    } else {
-        // Get the current date and update the URL
-        monthDate = new Date();
-        updateURLWithMonth(monthDate);
     }
-
+    monthDate = undefined;
     return monthDate;
 };
 
