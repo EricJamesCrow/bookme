@@ -36,7 +36,6 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
         return setDay && setDay(undefined);
     }
 
-    console.log("MobilePickTime.tsx rendering")
     return (
         <div className={`transition-all duration-200 ease-in-out w-full ${day ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
             <aside className="relative w-full pb-4 px-4">

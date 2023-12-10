@@ -110,19 +110,21 @@ const isWithinMinimumNotice = (timeSlot: string) => {
 
   
 const doesOverlapWithUnavailability = (timeSlot: string) => {
-    // Check if the timeSlot is in 12-hour format and convert if necessary
-    const is12HourFormat = /AM|PM/.test(timeSlot);
-    const timeSlot24Hour = is12HourFormat ? convertTo24Hour(timeSlot) : timeSlot;
+  // Check if the timeSlot is in 12-hour format and convert if necessary
+  const is12HourFormat = /AM|PM/.test(timeSlot);
+  const timeSlot24Hour = is12HourFormat ? convertTo24Hour(timeSlot) : timeSlot;
 
-    // Construct the Date object with the time slot
-    const timeSlotDateTime = new Date(`${date?.toISOString().split('T')[0]}T${timeSlot24Hour}`);
+  // Construct the Date object with the time slot
+  const timeSlotDateTime = new Date(`${date?.toISOString().split('T')[0]}T${timeSlot24Hour}`);
+  const timeSlotInUTC = timeSlotDateTime.getTime();
 
-    return unavailableTimes.some(unavailable => {
-        const start = new Date(unavailable.startTime.toLocaleString('en-US', { timeZone }));
-        const end = new Date(unavailable.endTime.toLocaleString('en-US', { timeZone }));
-        return timeSlotDateTime >= start && timeSlotDateTime < end;
-    });
+  return unavailableTimes.some(unavailable => {
+    const startInUTC = new Date(unavailable.startTime).getTime();
+    const endInUTC = new Date(unavailable.endTime).getTime();
+    return timeSlotInUTC >= startInUTC && timeSlotInUTC < endInUTC;
+  });
 };
+
 
   const times = useMemo(() => {
     const beforeMidnight = [];
@@ -152,8 +154,6 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   const handleButtonClick = useCallback((time: string) => {
     setSelectedTime(time);
   }, [setSelectedTime]);
-
-  console.log("TimeButtons.tsx rendering")
   
   return (
     <div>

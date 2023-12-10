@@ -19,18 +19,24 @@ model Attendee {
   locale         String?     @default("en")
   booking        Booking?    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   bookingId      Int?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
 
   @@index([bookingId])
 }
 
 model Availability {
   id             Int          @id @default(autoincrement())
-  userId         Int          @unique
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         Int?          
+  user           User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
   days           Int[]
   startTime      DateTime     @db.Time
   endTime        DateTime     @db.Time
   eventTypes     EventType[]
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@index([userId])
 }
 
 enum BookingStatus {
@@ -53,10 +59,10 @@ model Booking {
   startTime      DateTime
   endTime        DateTime
   attendees      Attendee[]
-  createdAt      DateTime             @default(now())
-  updatedAt      DateTime             @updatedAt
   status         BookingStatus        @default(ACCEPTED)
   paid           Boolean              @default(false)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
 
   @@index([userId])
   @@index([eventTypeId])
@@ -106,6 +112,8 @@ model EventTypeCustomInput {
   options     Json?
   required    Boolean
   placeholder String                   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([eventTypeId])
 }
@@ -133,6 +141,8 @@ model EventType {
   bookings                        Booking[]
   userId                          Int      
   user                            User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@unique([userId, slug])
   @@index([id])
@@ -154,6 +164,8 @@ model Location {
   details     Json 
   eventType   EventType @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
   eventTypeId Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model Unavailability {
@@ -164,6 +176,8 @@ model Unavailability {
   timeZone    String
   userId      Int
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([userId])
 }
@@ -184,7 +198,7 @@ model User {
   username       String       @unique
   eventTypes     EventType[]  @relation()
   credentials    Credential[]
-  availability   Availability?
+  availability   Availability[]
   unavailability Unavailability[]
   bookings       Booking[]
   webhooks       Webhook[]

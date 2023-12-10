@@ -76,8 +76,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
     if(!timeZoneUpdated) return null;
 
-    console.log("EventType.tsx rendering")
-
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               
             <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${day || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${day && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
