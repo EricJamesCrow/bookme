@@ -25,7 +25,6 @@ interface Props {
 }
 
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {      
-    const [time, setTime] = useState<string | null>(null);
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
     const { 
@@ -33,7 +32,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         setUnavailableTimes, 
         day, 
         selectedTime, 
-        setSelectedTime,
         showFinalizeAppointment,
         setShowFinalizeAppointment
     } = useCalendarStore(useShallow(state => ({
@@ -51,24 +49,12 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         setUnavailableTimes(unavailableTimes);
     }, [event, unavailableTimes, setEvent, setUnavailableTimes]);
 
-    // when there is a time query param, show event details
+    // when there is a time query param, show event details (initial load only)
     useEffect(() => {
         if(selectedTime) {
             setShowFinalizeAppointment(true);
         }
-    }, [selectedTime])
-
-    // when next is clicked, show event details
-    useEffect(() => {
-        if(showFinalizeAppointment && time) {
-            setSelectedTime(time);
-        }
-    }, [showFinalizeAppointment, time, setSelectedTime])
-
-    // reset time when day changes
-    useEffect(() => {
-        setTime(null);
-    }, [day])
+    }, [])
 
     // set the theme colors
     useEffect(() => {
@@ -83,25 +69,17 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               
             <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${day || showFinalizeAppointment ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${day && !showFinalizeAppointment ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
-                <AppointmentDetails
-                    name={name} 
-                    />
+                <AppointmentDetails name={name} />
 
                 {!showFinalizeAppointment && 
-                <ScheduleSelector
-                    selectedTime={time}
-                    setSelectedTime={setTime}
-                    />}
+                <ScheduleSelector />}
 
                 {showFinalizeAppointment && 
                 <FinalizeAppointment />}
             </div>
             
             {!showFinalizeAppointment && 
-            <MobileTimeSelector 
-                selectedTime={time}
-                setSelectedTime={setTime}
-                />}
+            <MobileTimeSelector />}
         </main>
     )
 }

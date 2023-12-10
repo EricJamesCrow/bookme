@@ -8,6 +8,8 @@ interface iCalendarGeneralSlice {
     setUnavailableTimes: (times: Unavailability[]) => void;
     showFinalizeAppointment: boolean;
     setShowFinalizeAppointment: (show: boolean) => void;
+    time: string | null;
+    setTime: (time: string | null) => void;
 }
 
 export default iCalendarGeneralSlice;

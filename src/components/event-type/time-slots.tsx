@@ -8,10 +8,17 @@ interface TimeSlotBtnProps {
   time: string;
   isSelected: boolean;
   handleButtonClick: (time: string) => void;
-  setShowFinalizeAppointment?: (show: boolean) => void;
+  setShowFinalizeAppointment: (show: boolean) => void;
+  setSelectedTime: (time: string) => void;
 }
   
-const TimeSlotBtn: React.FC<TimeSlotBtnProps> = memo(({ time, isSelected, handleButtonClick, setShowFinalizeAppointment }) => {
+const TimeSlotBtn: React.FC<TimeSlotBtnProps> = memo(({ 
+  time, 
+  isSelected, 
+  handleButtonClick, 
+  setShowFinalizeAppointment,
+  setSelectedTime
+ }) => {
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         handleButtonClick(time);
@@ -19,7 +26,8 @@ const TimeSlotBtn: React.FC<TimeSlotBtnProps> = memo(({ time, isSelected, handle
 
     const handleNext: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
-        setShowFinalizeAppointment && setShowFinalizeAppointment(true);
+        setShowFinalizeAppointment(true);
+        setSelectedTime(time);
     }
 
     return (
@@ -60,8 +68,6 @@ interface TimeSlotsProps {
     startHour: number;
     endHour: number;
     duration: number;
-    selectedTime: string | null;
-    setSelectedTime: (time: string | null) => void;
     date: Date | undefined;
     minimumBookingNotice: number;
 }
@@ -70,16 +76,25 @@ const TimeSlots: React.FC<TimeSlotsProps> = memo(({
   startHour, 
   endHour, 
   duration,  
-  selectedTime, 
-  setSelectedTime, 
   date,
   minimumBookingNotice
 }) => {
-const { is24HourFormat, timeZone, unavailableTimes, setShowFinalizeAppointment } = useCalendarStore(useShallow(state => ({
+const { 
+  is24HourFormat, 
+  timeZone, 
+  unavailableTimes, 
+  setShowFinalizeAppointment,
+  timeSlot,
+  setTime,
+  setSelectedTime
+ } = useCalendarStore(useShallow(state => ({
     is24HourFormat: state.is24HourFormat,
     timeZone: state.timeZone,
     unavailableTimes: state.unavailableTimes,
-    setShowFinalizeAppointment: state.setShowFinalizeAppointment
+    setShowFinalizeAppointment: state.setShowFinalizeAppointment,
+    timeSlot: state.time,
+    setTime: state.setTime,
+    setSelectedTime: state.setSelectedTime
 })));
 
 const convertTo24Hour = (time: string) => {
@@ -151,8 +166,8 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   }, [startHour, endHour, duration, is24HourFormat, date, timeZone, unavailableTimes, minimumBookingNotice, doesOverlapWithUnavailability, isWithinMinimumNotice])
 
   const handleButtonClick = useCallback((time: string) => {
-    setSelectedTime(time);
-  }, [setSelectedTime]);
+    setTime(time);
+  }, [setTime]);
   
   return (
     <div>
@@ -160,9 +175,10 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
         <TimeSlotBtn 
           key={index} // Using index as key because time strings might not be unique
           time={time} 
-          isSelected={time === selectedTime}
+          isSelected={time === timeSlot}
           handleButtonClick={handleButtonClick} 
           setShowFinalizeAppointment={setShowFinalizeAppointment}
+          setSelectedTime={setSelectedTime}
         />
       ))}
       {

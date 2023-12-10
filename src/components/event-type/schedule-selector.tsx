@@ -34,15 +34,7 @@ function generateDisabledWeekdays(
     return disabledDates;
   }
 
-interface Props {
-    selectedTime: string | null;
-    setSelectedTime: (time: string | null) => void;
-}
-
-const ScheduleSelector: React.FC<Props> = ({ 
-    selectedTime, 
-    setSelectedTime
-    }) => {
+const ScheduleSelector: React.FC = () => {
     const { timeZone, event, day, setDay } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
@@ -99,8 +91,6 @@ const ScheduleSelector: React.FC<Props> = ({
                                 startHour={startTime} 
                                 endHour={endTime} 
                                 duration={duration}
-                                selectedTime={selectedTime}
-                                setSelectedTime={setSelectedTime}
                                 date={day}
                                 minimumBookingNotice={event.minimumBookingNotice}
                                 />

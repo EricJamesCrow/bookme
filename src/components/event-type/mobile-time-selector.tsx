@@ -12,15 +12,7 @@ import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
 import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
-interface Props {
-    selectedTime: string | null;
-    setSelectedTime: (time: string | null) => void;
-}
-
-const MobileTimeSelector: React.FC<Props> = ({
-    selectedTime, 
-    setSelectedTime
-    }) => {
+const MobileTimeSelector: React.FC = () => {
     const { timeZone, event, day, setDay } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
@@ -65,8 +57,6 @@ const MobileTimeSelector: React.FC<Props> = ({
                             startHour={startTime} 
                             endHour={endTime} 
                             duration={duration}
-                            selectedTime={selectedTime}
-                            setSelectedTime={setSelectedTime}
                             date={day}
                             minimumBookingNotice={event.minimumBookingNotice}
                             />

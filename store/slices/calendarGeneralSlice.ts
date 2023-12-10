@@ -10,6 +10,8 @@ const createCalendarGeneralSlice: StateCreator<iCalendarGeneralSlice> = (set) =>
     setUnavailableTimes: (times) => set({ unavailableTimes: times }),
     showFinalizeAppointment: false,
     setShowFinalizeAppointment: (show) => set({ showFinalizeAppointment: show }),
+    time: null,
+    setTime: (time) => set({ time }),
 });
 
 export default createCalendarGeneralSlice;
