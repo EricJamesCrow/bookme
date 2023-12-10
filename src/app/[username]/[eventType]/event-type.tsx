@@ -18,7 +18,6 @@ import { getDayFromURL, getMonthFromURL, getTimeFromURL } from "@/lib/utils/para
 // types
 import { EventType } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
-import { set } from "cypress/types/lodash";
 
 interface Props {
     name: string | null;
@@ -74,6 +73,9 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             clearMonth();
             clearTime();
             clearSelectedTime();
+            setEvent(null);
+            setUnavailableTimes([]);
+            setShowFinalizeAppointment(false);
         }
     }, []);
 
