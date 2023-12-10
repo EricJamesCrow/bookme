@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 
 // store
-import useStore from "@store/useStore";
+import useCalendarStore from "@store/useCalendarStore";
 
 // shadcn
 import {
@@ -55,7 +55,7 @@ const TimezoneSelect: React.FC<Props> = ({ topView = false }) => {
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
     const [zonesData, setZonesData] = useState<ZonesData>(areas);
-    const { is24HourFormat, setIs24HourFormat, timeZone, setTimeZone } = useStore(state => ({
+    const { is24HourFormat, setIs24HourFormat, timeZone, setTimeZone } = useCalendarStore(state => ({
         is24HourFormat: state.is24HourFormat,
         setIs24HourFormat: state.setIs24HourFormat,
         timeZone: state.timeZone,

@@ -12,7 +12,7 @@ import { formatSimpleDate, getDay } from '@/lib/utils/calendar-utils';
 import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
 
 // store
-import useStore from "@store/useStore";
+import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
 const MobilePickTime: React.FC<PickTimeProps> = ({
@@ -20,7 +20,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
     selectedTime, 
     setSelectedTime
     }) => {
-    const { timeZone, event, day, setDay } = useStore(useShallow((state) => ({
+    const { timeZone, event, day, setDay } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
         day: state.day,

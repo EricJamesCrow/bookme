@@ -4,29 +4,9 @@ import { StateCreator } from "zustand";
 import { updateURLParameter, getMonthFromURL, getDayFromURL, getTimeFromURL } from "@lib/utils/params-utils";
 
 // types
-import CalendarSlice from "../types/CalendarSlice";
+import CalendarSlice from "../types/iCalendarGeneralSlice";
 
-const createCalendarSlice: StateCreator<CalendarSlice> = (set, get) => ({
-    selectedTime: getTimeFromURL(),
-    setSelectedTime: (time) => {
-        const newUrl = new URL(window.location.href);
-        updateURLParameter('time', time, newUrl);
-        set({ selectedTime: time });
-    },
-    day: getDayFromURL(),
-    setDay: (day) => {
-        const newUrl = new URL(window.location.href);
-        const dayString = day ? day.toISOString().split('T')[0] : null;
-        updateURLParameter('day', dayString, newUrl);
-        set({ day });
-    },
-    month: getMonthFromURL(),
-    setMonth: (month) => {
-        const newUrl = new URL(window.location.href);
-        const monthString = month ? `${month.getFullYear()}-${(month.getMonth() + 1).toString().padStart(2, '0')}` : null;
-        updateURLParameter('month', monthString, newUrl);
-        set({ month });
-    },
+const createCalendarGeneralSlice: StateCreator<CalendarSlice> = (set, get) => ({
     event: null,
     setEvent: (event) => set({ event }),
     unavailableTimes: [],
@@ -47,4 +27,4 @@ const createCalendarSlice: StateCreator<CalendarSlice> = (set, get) => ({
     },
 });
 
-export default createCalendarSlice;
+export default createCalendarGeneralSlice;

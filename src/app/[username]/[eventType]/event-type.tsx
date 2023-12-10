@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 // store
-import useStore from "@store/useStore";
+import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
 // components
@@ -29,7 +29,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
-    const { setEvent, setUnavailableTimes, day, selectedTime, setSelectedTime } = useStore(useShallow(state => ({
+    const { setEvent, setUnavailableTimes, day, selectedTime, setSelectedTime } = useCalendarStore(useShallow(state => ({
         setEvent: state.setEvent,
         setUnavailableTimes: state.setUnavailableTimes,
         day: state.day,

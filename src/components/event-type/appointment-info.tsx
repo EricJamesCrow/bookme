@@ -7,11 +7,8 @@ import BackArrowIcon from "@/components/ui/back-arrow-icon";
 // utils
 import { convertToDateTime } from './event-details';
 
-// types
-import { EventType } from "@/lib/types/event-type";
-
 // store
-import useStore from "@store/useStore";
+import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
 function formatDateRange(startDate: Date, endDate: Date, timeZone: string): string {
@@ -56,7 +53,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack, selected
         if(!eventDetails) return router.back();
         goBack();
     }
-    const { timeZone, event, day } = useStore(useShallow((state) => ({
+    const { timeZone, event, day } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
         day: state.day,

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { usePathname, useRouter } from 'next/navigation'
 
 // store
-import useStore from "@store/useStore";
+import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
 // shadcn
@@ -71,7 +71,7 @@ const EventDetails: React.FC<Props> = ({ selectedTime }) => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
-    const { event, timeZone, day } = useStore(useShallow((state) => ({
+    const { event, timeZone, day } = useCalendarStore(useShallow((state) => ({
         event: state.event,
         timeZone: state.timeZone,
         day: state.day,
