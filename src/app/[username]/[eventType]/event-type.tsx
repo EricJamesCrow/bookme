@@ -33,7 +33,8 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         day, 
         selectedTime, 
         showFinalizeAppointment,
-        setShowFinalizeAppointment
+        setShowFinalizeAppointment,
+        setTime
     } = useCalendarStore(useShallow(state => ({
         setEvent: state.setEvent,
         setUnavailableTimes: state.setUnavailableTimes,
@@ -41,16 +42,16 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         selectedTime: state.selectedTime,
         setSelectedTime: state.setSelectedTime,
         showFinalizeAppointment: state.showFinalizeAppointment,
-        setShowFinalizeAppointment: state.setShowFinalizeAppointment
+        setShowFinalizeAppointment: state.setShowFinalizeAppointment,
+        setTime: state.setTime
     })));
-
-    useEffect(() => {
-        setEvent(event);
-        setUnavailableTimes(unavailableTimes);
-    }, [event, unavailableTimes, setEvent, setUnavailableTimes]);
 
     // when there is a time query param, show event details (initial load only)
     useEffect(() => {
+        setEvent(event);
+        setUnavailableTimes(unavailableTimes);
+        setTime(null);
+            // when there is a time query param, show event details (initial load only)
         if(selectedTime) {
             setShowFinalizeAppointment(true);
         }
