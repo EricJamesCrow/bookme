@@ -2,7 +2,7 @@
 import BackArrowIcon from "@/components/ui/back-arrow-icon";
 import TimezoneSelect from '@/components/event-type/timezone-select';
 import { ScrollArea } from '@/components/ui/scroll-area'
-import TimeButtons from '@/components/event-type/time-buttons';
+import TimeSlots from '@/components/event-type/time-slots';
 
 // types
 import { PickTimeProps } from '@/lib/types/event-type';
@@ -60,7 +60,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             <h2 className="w-full text-center text-gray-800 my-2 text-sm">{`${event.duration} min`}</h2>
                         </header>
                         <div className="p-4">
-                            <TimeButtons 
+                            <TimeSlots 
                             startHour={startTime} 
                             endHour={endTime} 
                             duration={duration}

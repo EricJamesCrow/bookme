@@ -2,7 +2,7 @@
 import { Calendar } from "@/components/event-type/calendar"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import TimezoneSelect from "./timezone-select";
-import TimeButtons from "./time-buttons";
+import TimeSlots from "./time-slots";
 
 // types
 import { PickTimeProps } from "@/lib/types/event-type";
@@ -94,7 +94,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             <h3 className="ml-4 text-sm text-gray-calendar-900 lg:min-w-[175px]">{`${formatFullDate(day)}`}</h3>
                         </header>
                         <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
-                            <TimeButtons 
+                            <TimeSlots 
                                 startHour={startTime} 
                                 endHour={endTime} 
                                 duration={duration}

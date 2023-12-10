@@ -56,7 +56,7 @@ function decimalToHoursAndMinutes(decimalHours: number, is24HourFormat: boolean)
 }
 
 
-interface TimeButtonsProps {
+interface TimeSlotsProps {
     startHour: number;
     endHour: number;
     duration: number;
@@ -67,7 +67,7 @@ interface TimeButtonsProps {
     minimumBookingNotice: number;
 }
   
-const TimeButtons: React.FC<TimeButtonsProps> = memo(({
+const TimeSlots: React.FC<TimeSlotsProps> = memo(({
   startHour, 
   endHour, 
   duration, 
@@ -174,7 +174,7 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   );
 });
 
-TimeButtons.displayName = 'TimeButtons';
+TimeSlots.displayName = 'TimeSlots';
   
-export default TimeButtons;
+export default TimeSlots;
   
