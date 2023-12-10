@@ -3,7 +3,7 @@ import { StateCreator } from "zustand";
 // types
 import iCalendarCookiesSlice from "../types/iCalendarCookiesSlice";
 
-const createCalendarCookiesSlice: StateCreator<iCalendarCookiesSlice> = (set, get) => ({
+const createCalendarCookiesSlice: StateCreator<iCalendarCookiesSlice> = (set) => ({
     is24HourFormat: typeof window !== 'undefined' ? localStorage.getItem('time.is24h') === 'true' : false,
     setIs24HourFormat: (format: boolean) => {
         if (typeof window !== 'undefined') {

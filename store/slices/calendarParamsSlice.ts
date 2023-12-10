@@ -6,7 +6,7 @@ import { updateURLParameter, getMonthFromURL, getDayFromURL, getTimeFromURL } fr
 // types
 import CalendarParamsSlice from "../types/iCalendarParamsSlice";
 
-const createParamsSlice: StateCreator<CalendarParamsSlice> = (set, get) => ({
+const createParamsSlice: StateCreator<CalendarParamsSlice> = (set) => ({
     selectedTime: getTimeFromURL(),
     setSelectedTime: (time) => {
         const newUrl = new URL(window.location.href);
