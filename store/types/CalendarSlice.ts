@@ -6,8 +6,8 @@ interface CalendarSlice {
     setDay: (day: Date | undefined) => void;
     month: Date | undefined;
     setMonth: (month: Date) => void;
-    // selectedTime: string | null;
-    // setSelectedTime: (time: string | null) => void;
+    selectedTime: string | null;
+    setSelectedTime: (time: string | null) => void;
     event: EventType | null;
     setEvent: (event: EventType | null) => void;
     unavailableTimes: Unavailability[];

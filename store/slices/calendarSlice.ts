@@ -7,6 +7,12 @@ import { updateURLParameter, getMonthFromURL, getDayFromURL } from "@lib/utils/p
 import CalendarSlice from "../types/CalendarSlice";
 
 const createCalendarSlice: StateCreator<CalendarSlice> = (set, get) => ({
+    selectedTime: null,
+    setSelectedTime: (time) => {
+        const newUrl = new URL(window.location.href);
+        updateURLParameter('time', time, newUrl);
+        set({ selectedTime: time });
+    },
     day: getDayFromURL(),
     setDay: (day) => {
         const newUrl = new URL(window.location.href);

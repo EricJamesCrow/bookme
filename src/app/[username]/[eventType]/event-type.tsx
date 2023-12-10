@@ -14,9 +14,6 @@ import EventDetails from "@/components/event-type/event-details";
 // utils
 import applyThemeColors, { ColorKey } from '@/lib/utils/theme-utils';
 
-// hooks
-import { useDateFromSearchParams } from "@/hooks/useSearchParams";
-
 // types
 import { EventType } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
@@ -27,21 +24,17 @@ interface Props {
     unavailableTimes: Unavailability[];
 }
 
-const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
-    // hook for getting the day and month from the url
-    const { 
-        selectedTime,
-        setSelectedTime
-      } = useDateFromSearchParams();
-      
+const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {      
     const [time, setTime] = useState<string | null>(null);
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
-    const { setEvent, setUnavailableTimes, day } = useStore(useShallow(state => ({
+    const { setEvent, setUnavailableTimes, day, selectedTime, setSelectedTime } = useStore(useShallow(state => ({
         setEvent: state.setEvent,
         setUnavailableTimes: state.setUnavailableTimes,
         day: state.day,
+        selectedTime: state.selectedTime,
+        setSelectedTime: state.setSelectedTime,
     })));
 
     useEffect(() => {
