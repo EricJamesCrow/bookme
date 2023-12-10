@@ -20,13 +20,32 @@ const parseDate = (dateStr: string | null, isMonth: boolean = false): Date | und
     return isMonth ? new Date(parts[0], parts[1] - 1) : new Date(parts[0], parts[1] - 1, parts[2]);
 };
 
-const getMonthFromURL = () => {
+const updateURLWithMonth = (monthDate: Date): void => {
+    const monthString = `${monthDate.getFullYear()}-${(monthDate.getMonth() + 1).toString().padStart(2, '0')}`;
+    const newUrl = new URL(window.location.href);
+    newUrl.searchParams.set('month', monthString);
+    window.history.replaceState({}, '', newUrl.toString());
+};
+
+
+const getMonthFromURL = (): Date | undefined => {
     if (typeof window === 'undefined') {
         return new Date(); // Return a default date if not running in the browser
     }
     const searchParams = new URLSearchParams(window.location.search);
     const monthParam = searchParams.get('month');
-    return monthParam ? parseDate(monthParam, true) : new Date();
+    let monthDate: Date | undefined;
+
+    if (monthParam) {
+        // Parse the month from URL
+        monthDate = parseDate(monthParam, true);
+    } else {
+        // Get the current date and update the URL
+        monthDate = new Date();
+        updateURLWithMonth(monthDate);
+    }
+
+    return monthDate;
 };
 
 const getDayFromURL = () => {
