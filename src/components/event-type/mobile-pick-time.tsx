@@ -16,7 +16,7 @@ import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
 const MobilePickTime: React.FC<PickTimeProps> = ({
-    setEventTime, 
+    setShowFinalizeAppointment, 
     selectedTime, 
     setSelectedTime
     }) => {
@@ -64,7 +64,7 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             startHour={startTime} 
                             endHour={endTime} 
                             duration={duration}
-                            setEventTime={setEventTime}
+                            setShowFinalizeAppointment={setShowFinalizeAppointment}
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
                             date={day}

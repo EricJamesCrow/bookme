@@ -38,7 +38,7 @@ function generateDisabledWeekdays(
   }
 
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
-    setEventTime,
+    setShowFinalizeAppointment,
     selectedTime, 
     setSelectedTime
     }) => {
@@ -98,7 +98,7 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                                 startHour={startTime} 
                                 endHour={endTime} 
                                 duration={duration}
-                                setEventTime={setEventTime}
+                                setShowFinalizeAppointment={setShowFinalizeAppointment}
                                 selectedTime={selectedTime}
                                 setSelectedTime={setSelectedTime}
                                 date={day}

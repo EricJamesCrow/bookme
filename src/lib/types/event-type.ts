@@ -1,5 +1,4 @@
 import { Availability } from './availability';
-import { Unavailability } from './unavailability';
 
 type Location = {
     id: number;
@@ -24,7 +23,7 @@ export interface EventType {
 }
 
 export interface PickTimeProps {
-    setEventTime: (time: boolean) => void;
+    setShowFinalizeAppointment: (show: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
 }

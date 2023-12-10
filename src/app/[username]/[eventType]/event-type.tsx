@@ -9,7 +9,7 @@ import { useShallow } from 'zustand/react/shallow'
 import AppointmentInfo from "@/components/event-type/appointment-info";
 import SelectDateTime from "@/components/event-type/select-date-time";
 import MobilePickTime from "@/components/event-type/mobile-pick-time";
-import EventDetails from "@/components/event-type/event-details";
+import FinalizeAppointment from "@/components/event-type/finalize-appointment";
 
 // utils
 import applyThemeColors, { ColorKey } from '@/lib/utils/theme-utils';
@@ -26,7 +26,7 @@ interface Props {
 
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {      
     const [time, setTime] = useState<string | null>(null);
-    const [showEventDetails, setShowEventDetails] = useState(false)
+    const [showFinalizeAppointment, setShowFinalizeAppointment] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
     const { setEvent, setUnavailableTimes, day, selectedTime, setSelectedTime } = useCalendarStore(useShallow(state => ({
@@ -43,23 +43,23 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     }, [event, unavailableTimes, setEvent, setUnavailableTimes]);
 
     const handleGoBack = () => {
-        setShowEventDetails(false);
+        setShowFinalizeAppointment(false);
         setSelectedTime(null);
     }
 
     // when there is a time query param, show event details
     useEffect(() => {
         if(selectedTime) {
-            setShowEventDetails(true);
+            setShowFinalizeAppointment(true);
         }
     }, [selectedTime])
 
     // when next is clicked, show event details
     useEffect(() => {
-        if(showEventDetails && time) {
+        if(showFinalizeAppointment && time) {
             setSelectedTime(time);
         }
-    }, [showEventDetails, time, setSelectedTime])
+    }, [showFinalizeAppointment, time, setSelectedTime])
 
     // reset time when day changes
     useEffect(() => {
@@ -78,26 +78,26 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
 
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               
-            <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${day || showEventDetails ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${day && !showEventDetails ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
+            <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${day || showFinalizeAppointment ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${day && !showFinalizeAppointment ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
                 <AppointmentInfo 
                     name={name} 
-                    eventDetails={showEventDetails} 
+                    showFinalizeAppointment={showFinalizeAppointment} 
                     goBack={handleGoBack}
                     />
 
-                {!showEventDetails && 
+                {!showFinalizeAppointment && 
                 <SelectDateTime 
-                    setEventTime={setShowEventDetails}
+                    setShowFinalizeAppointment={setShowFinalizeAppointment}
                     selectedTime={time}
                     setSelectedTime={setTime}
                     />}
 
-                {showEventDetails && <EventDetails />}
+                {showFinalizeAppointment && <FinalizeAppointment />}
             </div>
             
-            {!showEventDetails && 
+            {!showFinalizeAppointment && 
             <MobilePickTime 
-                setEventTime={setShowEventDetails}
+                setShowFinalizeAppointment={setShowFinalizeAppointment}
                 selectedTime={time}
                 setSelectedTime={setTime}
                 />}

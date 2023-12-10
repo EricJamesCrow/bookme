@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import BackArrowIcon from "@/components/ui/back-arrow-icon";
 
 // utils
-import { convertToDateTime } from './event-details';
+import { convertToDateTime } from './finalize-appointment';
 
 // store
 import useCalendarStore from "@store/useCalendarStore";
@@ -41,15 +41,15 @@ function formatDateRange(startDate: Date, endDate: Date, timeZone: string, is24H
 
 interface Props {
     name: string | null;
-    eventDetails: boolean;
+    showFinalizeAppointment: boolean;
     goBack: () => void;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, showFinalizeAppointment, goBack }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
-        if(!eventDetails) return router.back();
+        if(!showFinalizeAppointment) return router.back();
         goBack();
     }
     const { timeZone, event, day, selectedTime, is24HourFormat } = useCalendarStore(useShallow((state) => ({
@@ -100,7 +100,7 @@ const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack }) => {
                                     <span className="text-gray-calendar-500 font-semibold">{location.details.name}</span>
                                 </div>
                             ))}
-                            {eventDetails && (
+                            {showFinalizeAppointment && (
                                 <>
                                 <div className="flex gap-2">
                                     <Image

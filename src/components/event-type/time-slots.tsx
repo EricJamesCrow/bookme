@@ -8,10 +8,10 @@ interface TimeButtonProps {
   time: string;
   isSelected: boolean;
   handleButtonClick: (time: string) => void;
-  setEventTime?: (event: boolean) => void;
+  setShowFinalizeAppointment?: (show: boolean) => void;
 }
   
-const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleButtonClick, setEventTime }) => {
+const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleButtonClick, setShowFinalizeAppointment }) => {
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         handleButtonClick(time);
@@ -19,7 +19,7 @@ const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleBu
 
     const handleNext: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
-        setEventTime && setEventTime(true);
+        setShowFinalizeAppointment && setShowFinalizeAppointment(true);
     }
 
     return (
@@ -60,7 +60,7 @@ interface TimeSlotsProps {
     startHour: number;
     endHour: number;
     duration: number;
-    setEventTime?: (event: boolean) => void;
+    setShowFinalizeAppointment?: (show: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
     date: Date | undefined;
@@ -71,7 +71,7 @@ const TimeSlots: React.FC<TimeSlotsProps> = memo(({
   startHour, 
   endHour, 
   duration, 
-  setEventTime, 
+  setShowFinalizeAppointment, 
   selectedTime, 
   setSelectedTime, 
   date,
@@ -163,7 +163,7 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
           time={time} 
           isSelected={time === selectedTime}
           handleButtonClick={handleButtonClick} 
-          setEventTime={setEventTime}
+          setShowFinalizeAppointment={setShowFinalizeAppointment}
         />
       ))}
       {
