@@ -13,13 +13,11 @@ import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
 interface Props {
-    setShowFinalizeAppointment: (show: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
 }
 
 const MobileTimeSelector: React.FC<Props> = ({
-    setShowFinalizeAppointment, 
     selectedTime, 
     setSelectedTime
     }) => {
@@ -67,7 +65,6 @@ const MobileTimeSelector: React.FC<Props> = ({
                             startHour={startTime} 
                             endHour={endTime} 
                             duration={duration}
-                            setShowFinalizeAppointment={setShowFinalizeAppointment}
                             selectedTime={selectedTime}
                             setSelectedTime={setSelectedTime}
                             date={day}

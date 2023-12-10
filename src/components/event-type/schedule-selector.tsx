@@ -35,13 +35,11 @@ function generateDisabledWeekdays(
   }
 
 interface Props {
-    setShowFinalizeAppointment: (show: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
 }
 
 const ScheduleSelector: React.FC<Props> = ({ 
-    setShowFinalizeAppointment,
     selectedTime, 
     setSelectedTime
     }) => {
@@ -101,7 +99,6 @@ const ScheduleSelector: React.FC<Props> = ({
                                 startHour={startTime} 
                                 endHour={endTime} 
                                 duration={duration}
-                                setShowFinalizeAppointment={setShowFinalizeAppointment}
                                 selectedTime={selectedTime}
                                 setSelectedTime={setSelectedTime}
                                 date={day}

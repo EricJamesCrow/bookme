@@ -60,7 +60,6 @@ interface TimeSlotsProps {
     startHour: number;
     endHour: number;
     duration: number;
-    setShowFinalizeAppointment?: (show: boolean) => void;
     selectedTime: string | null;
     setSelectedTime: (time: string | null) => void;
     date: Date | undefined;
@@ -70,17 +69,17 @@ interface TimeSlotsProps {
 const TimeSlots: React.FC<TimeSlotsProps> = memo(({
   startHour, 
   endHour, 
-  duration, 
-  setShowFinalizeAppointment, 
+  duration,  
   selectedTime, 
   setSelectedTime, 
   date,
   minimumBookingNotice
 }) => {
-const { is24HourFormat, timeZone, unavailableTimes } = useCalendarStore(useShallow(state => ({
+const { is24HourFormat, timeZone, unavailableTimes, setShowFinalizeAppointment } = useCalendarStore(useShallow(state => ({
     is24HourFormat: state.is24HourFormat,
     timeZone: state.timeZone,
     unavailableTimes: state.unavailableTimes,
+    setShowFinalizeAppointment: state.setShowFinalizeAppointment
 })));
 
 const convertTo24Hour = (time: string) => {

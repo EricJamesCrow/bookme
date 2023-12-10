@@ -26,26 +26,30 @@ interface Props {
 
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {      
     const [time, setTime] = useState<string | null>(null);
-    const [showFinalizeAppointment, setShowFinalizeAppointment] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
-    const { setEvent, setUnavailableTimes, day, selectedTime, setSelectedTime } = useCalendarStore(useShallow(state => ({
+    const { 
+        setEvent, 
+        setUnavailableTimes, 
+        day, 
+        selectedTime, 
+        setSelectedTime,
+        showFinalizeAppointment,
+        setShowFinalizeAppointment
+    } = useCalendarStore(useShallow(state => ({
         setEvent: state.setEvent,
         setUnavailableTimes: state.setUnavailableTimes,
         day: state.day,
         selectedTime: state.selectedTime,
         setSelectedTime: state.setSelectedTime,
+        showFinalizeAppointment: state.showFinalizeAppointment,
+        setShowFinalizeAppointment: state.setShowFinalizeAppointment
     })));
 
     useEffect(() => {
         setEvent(event);
         setUnavailableTimes(unavailableTimes);
     }, [event, unavailableTimes, setEvent, setUnavailableTimes]);
-
-    const handleGoBack = () => {
-        setShowFinalizeAppointment(false);
-        setSelectedTime(null);
-    }
 
     // when there is a time query param, show event details
     useEffect(() => {
@@ -81,13 +85,10 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             <div className={`lg:overflow-clip transition-all duration-200 ease-in-out w-full sm:max-w-[680px] ${day || showFinalizeAppointment ? 'sm:flex lg:max-w-[1121px]' : 'lg:max-w-[876px]'} ${day && !showFinalizeAppointment ? 'hidden md:max-w-[830px]' : ''} min-h-[693px] flex flex-col lg:flex-row sm:rounded-xl sm:border border-gray-200 bg-white sm:shadow-md`}>
                 <AppointmentDetails
                     name={name} 
-                    showFinalizeAppointment={showFinalizeAppointment} 
-                    goBack={handleGoBack}
                     />
 
                 {!showFinalizeAppointment && 
                 <ScheduleSelector
-                    setShowFinalizeAppointment={setShowFinalizeAppointment}
                     selectedTime={time}
                     setSelectedTime={setTime}
                     />}
@@ -98,7 +99,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
             
             {!showFinalizeAppointment && 
             <MobileTimeSelector 
-                setShowFinalizeAppointment={setShowFinalizeAppointment}
                 selectedTime={time}
                 setSelectedTime={setTime}
                 />}

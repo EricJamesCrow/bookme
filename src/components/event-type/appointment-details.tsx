@@ -41,23 +41,34 @@ function formatDateRange(startDate: Date, endDate: Date, timeZone: string, is24H
 
 interface Props {
     name: string | null;
-    showFinalizeAppointment: boolean;
-    goBack: () => void;
 }
 
-const AppointmentDetails: React.FC<Props> = ({ name, showFinalizeAppointment, goBack }) => {
+const AppointmentDetails: React.FC<Props> = ({ name }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         if(!showFinalizeAppointment) return router.back();
-        goBack();
+        setShowFinalizeAppointment(false);
+        setSelectedTime(null);
     }
-    const { timeZone, event, day, selectedTime, is24HourFormat } = useCalendarStore(useShallow((state) => ({
+    const { 
+        timeZone, 
+        event, 
+        day, 
+        selectedTime, 
+        setSelectedTime,
+        is24HourFormat,
+        showFinalizeAppointment,
+        setShowFinalizeAppointment
+    } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
         day: state.day,
         selectedTime: state.selectedTime,
-        is24HourFormat: state.is24HourFormat
+        setSelectedTime: state.setSelectedTime,
+        is24HourFormat: state.is24HourFormat,
+        showFinalizeAppointment: state.showFinalizeAppointment,
+        setShowFinalizeAppointment: state.setShowFinalizeAppointment
     })));
     if(!event) return null;
 
