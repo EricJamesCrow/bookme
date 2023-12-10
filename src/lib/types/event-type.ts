@@ -21,9 +21,3 @@ export interface EventType {
     disableGuests: boolean;
     minimumBookingNotice: number;
 }
-
-export interface PickTimeProps {
-    setShowFinalizeAppointment: (show: boolean) => void;
-    selectedTime: string | null;
-    setSelectedTime: (time: string | null) => void;
-}

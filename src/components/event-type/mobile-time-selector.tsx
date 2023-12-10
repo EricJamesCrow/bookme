@@ -4,9 +4,6 @@ import TimezoneSelect from '@/components/event-type/timezone-select';
 import { ScrollArea } from '@/components/ui/scroll-area'
 import TimeSlots from '@/components/event-type/time-slots';
 
-// types
-import { PickTimeProps } from '@/lib/types/event-type';
-
 // utils
 import { formatSimpleDate, getDay } from '@/lib/utils/calendar-utils';
 import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
@@ -15,7 +12,13 @@ import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
 import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
-const MobilePickTime: React.FC<PickTimeProps> = ({
+interface Props {
+    setShowFinalizeAppointment: (show: boolean) => void;
+    selectedTime: string | null;
+    setSelectedTime: (time: string | null) => void;
+}
+
+const MobileTimeSelector: React.FC<Props> = ({
     setShowFinalizeAppointment, 
     selectedTime, 
     setSelectedTime
@@ -83,4 +86,4 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
     )
 }
 
-export default MobilePickTime;
+export default MobileTimeSelector;

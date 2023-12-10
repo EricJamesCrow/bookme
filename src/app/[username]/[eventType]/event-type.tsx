@@ -8,7 +8,7 @@ import { useShallow } from 'zustand/react/shallow'
 // components
 import AppointmentDetails from "@/components/event-type/appointment-details";
 import ScheduleSelector from "@/components/event-type/schedule-selector";
-import MobilePickTime from "@/components/event-type/mobile-pick-time";
+import MobileTimeSelector from "@/components/event-type/mobile-time-selector";
 import FinalizeAppointment from "@/components/event-type/finalize-appointment";
 
 // utils
@@ -92,11 +92,12 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     setSelectedTime={setTime}
                     />}
 
-                {showFinalizeAppointment && <FinalizeAppointment />}
+                {showFinalizeAppointment && 
+                <FinalizeAppointment />}
             </div>
             
             {!showFinalizeAppointment && 
-            <MobilePickTime 
+            <MobileTimeSelector 
                 setShowFinalizeAppointment={setShowFinalizeAppointment}
                 selectedTime={time}
                 setSelectedTime={setTime}

@@ -4,9 +4,6 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import TimezoneSelect from "./timezone-select";
 import TimeSlots from "./time-slots";
 
-// types
-import { PickTimeProps } from "@/lib/types/event-type";
-
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
 import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
