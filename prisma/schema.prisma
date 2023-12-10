@@ -27,14 +27,16 @@ model Attendee {
 
 model Availability {
   id             Int          @id @default(autoincrement())
-  userId         Int          @unique
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         Int?          
+  user           User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
   days           Int[]
   startTime      DateTime     @db.Time
   endTime        DateTime     @db.Time
   eventTypes     EventType[]
   createdAt      DateTime             @default(now())
   updatedAt      DateTime             @updatedAt
+
+  @@index([userId])
 }
 
 enum BookingStatus {
@@ -196,7 +198,7 @@ model User {
   username       String       @unique
   eventTypes     EventType[]  @relation()
   credentials    Credential[]
-  availability   Availability?
+  availability   Availability[]
   unavailability Unavailability[]
   bookings       Booking[]
   webhooks       Webhook[]
