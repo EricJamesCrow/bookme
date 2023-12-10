@@ -4,6 +4,10 @@ import { DayPicker } from "react-day-picker"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
+// store
+import useCalendarStore from "@store/useCalendarStore"
+import { useShallow } from "zustand/react/shallow"
+
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
 function Calendar({
@@ -15,6 +19,12 @@ function Calendar({
   disabled,
   ...props
 }: CalendarProps) {
+  const { month, setMonth } = useCalendarStore(
+    useShallow((state) => ({
+      month: state.month,
+      setMonth: state.setMonth,
+    }))
+  )
   /**
    * Functions for setting the current month upon initial load
    */
@@ -31,6 +41,8 @@ function Calendar({
   return (
     <DayPicker
       ISOWeek
+      month={month}
+      onMonthChange={setMonth}
       disabled={disabled}
       fromDate={date}
       toDate={toDate}

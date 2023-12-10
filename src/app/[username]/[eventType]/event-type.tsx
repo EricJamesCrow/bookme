@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 
 // store
-import useStore from "@store/useStore";
+import useCalendarStore from "@store/useCalendarStore";
+import { useShallow } from 'zustand/react/shallow'
 
 // components
 import AppointmentInfo from "@/components/event-type/appointment-info";
@@ -12,9 +13,6 @@ import EventDetails from "@/components/event-type/event-details";
 
 // utils
 import applyThemeColors, { ColorKey } from '@/lib/utils/theme-utils';
-
-// hooks
-import { useDateFromSearchParams } from "@/hooks/useSearchParams";
 
 // types
 import { EventType } from "@/lib/types/event-type";
@@ -26,25 +24,18 @@ interface Props {
     unavailableTimes: Unavailability[];
 }
 
-const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
-    // hook for getting the day and month from the url
-    const { 
-        day, 
-        setDay, 
-        month, 
-        setMonth,
-        selectedTime,
-        setSelectedTime
-      } = useDateFromSearchParams();
-      
+const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {      
     const [time, setTime] = useState<string | null>(null);
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
-    const { setEvent, setUnavailableTimes } = useStore(state => ({
+    const { setEvent, setUnavailableTimes, day, selectedTime, setSelectedTime } = useCalendarStore(useShallow(state => ({
         setEvent: state.setEvent,
         setUnavailableTimes: state.setUnavailableTimes,
-    }));
+        day: state.day,
+        selectedTime: state.selectedTime,
+        setSelectedTime: state.setSelectedTime,
+    })));
 
     useEffect(() => {
         setEvent(event);
@@ -94,32 +85,20 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     name={name} 
                     eventDetails={showEventDetails} 
                     goBack={handleGoBack}
-                    selectedTime={selectedTime}
-                    date={day}
                     />
 
                 {!showEventDetails && 
                 <SelectDateTime 
-                    day={day}
-                    month={month}
-                    setDay={setDay}
-                    setMonth={setMonth}
                     setEventTime={setShowEventDetails}
                     selectedTime={time}
                     setSelectedTime={setTime}
                     />}
 
-                {showEventDetails && 
-                <EventDetails 
-                    date={day}
-                    selectedTime={selectedTime}
-                    />}
+                {showEventDetails && <EventDetails />}
             </div>
             
             {!showEventDetails && 
             <MobilePickTime 
-                day={day} 
-                setDay={setDay}
                 setEventTime={setShowEventDetails}
                 selectedTime={time}
                 setSelectedTime={setTime}

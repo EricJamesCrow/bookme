@@ -2,7 +2,8 @@ import { useState } from "react";
 import { usePathname, useRouter } from 'next/navigation'
 
 // store
-import useStore from "@store/useStore";
+import useCalendarStore from "@store/useCalendarStore";
+import { useShallow } from 'zustand/react/shallow'
 
 // shadcn
 import { Button } from "@/components/ui/button"
@@ -28,7 +29,6 @@ import { useForm } from "react-hook-form"
 
 // validators and types
 import { Attendee, BookingFormSchema, BookingForm } from "@/lib/validators/booking";
-import { EventType } from "@/lib/types/event-type";
 
 import { setHours, setMinutes, addMinutes } from 'date-fns';
 import { zonedTimeToUtc } from 'date-fns-tz';
@@ -63,19 +63,17 @@ export const convertToDateTime = (
 
     return { startTime: startTimeUTC, endTime: endTimeUTC };
 };
-interface Props {
-    date : Date | undefined;
-    selectedTime: string | null;
-}
 
-const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
+const EventDetails: React.FC = () => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
-    const { event, timeZone } = useStore((state) => ({
+    const { event, timeZone, day, selectedTime } = useCalendarStore(useShallow((state) => ({
         event: state.event,
         timeZone: state.timeZone,
-    }));
+        day: state.day,
+        selectedTime: state.selectedTime,
+    })));
 
 
     const form = useForm<BookingForm>({
@@ -91,7 +89,7 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
     if (!event) return null;
     const disableGuestEmails = event.disableGuests;
 
-    const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
+    const { startTime, endTime } = convertToDateTime(day, selectedTime, event.duration as number, timeZone);
     // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
     const onSubmit = async (values: BookingForm) => {
         let attendeeObjects: Attendee[] = [];
