@@ -13,10 +13,12 @@ import FinalizeAppointment from "@/components/event-type/finalize-appointment";
 
 // utils
 import applyThemeColors, { ColorKey } from '@/lib/utils/theme-utils';
+import { getDayFromURL, getMonthFromURL, getTimeFromURL } from "@/lib/utils/params-utils";
 
 // types
 import { EventType } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
+import { set } from "cypress/types/lodash";
 
 interface Props {
     name: string | null;
@@ -31,31 +33,49 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         setEvent, 
         setUnavailableTimes, 
         day, 
-        selectedTime, 
         showFinalizeAppointment,
         setShowFinalizeAppointment,
-        setTime
+        setMonth,
+        setDay,
+        setSelectedTime,
+        clearDay,
+        clearMonth,
+        clearTime,
+        clearSelectedTime
     } = useCalendarStore(useShallow(state => ({
         setEvent: state.setEvent,
         setUnavailableTimes: state.setUnavailableTimes,
         day: state.day,
-        selectedTime: state.selectedTime,
-        setSelectedTime: state.setSelectedTime,
         showFinalizeAppointment: state.showFinalizeAppointment,
         setShowFinalizeAppointment: state.setShowFinalizeAppointment,
-        setTime: state.setTime
+        setMonth: state.setMonth,
+        setDay: state.setDay,
+        setSelectedTime: state.setSelectedTime,
+        clearDay: state.clearDay,
+        clearMonth: state.clearMonth,
+        clearTime: state.clearTime,
+        clearSelectedTime: state.clearSelectedTime
     })));
 
-    // when there is a time query param, show event details (initial load only)
     useEffect(() => {
         setEvent(event);
         setUnavailableTimes(unavailableTimes);
-        setTime(null);
-            // when there is a time query param, show event details (initial load only)
-        if(selectedTime) {
+        setMonth(getMonthFromURL());
+        setDay(getDayFromURL());
+
+        const timeFromUrl: string | null = getTimeFromURL();
+        if(timeFromUrl) {
+            setSelectedTime(timeFromUrl);
             setShowFinalizeAppointment(true);
         }
-    }, [])
+
+        return () => {
+            clearDay();
+            clearMonth();
+            clearTime();
+            clearSelectedTime();
+        }
+    }, []);
 
     // set the theme colors
     useEffect(() => {

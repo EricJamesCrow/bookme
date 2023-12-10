@@ -10,6 +10,7 @@ interface iCalendarGeneralSlice {
     setShowFinalizeAppointment: (show: boolean) => void;
     time: string | null;
     setTime: (time: string | null) => void;
+    clearTime: () => void;
 }
 
 export default iCalendarGeneralSlice;
