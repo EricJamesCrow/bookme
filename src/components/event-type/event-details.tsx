@@ -43,14 +43,23 @@ export const convertToDateTime = (
 ): { startTime: Date | null, endTime: Date | null } => {
     if (!date || !timeStr) return { startTime: null, endTime: null };
 
-    const [hours, minutesPart] = timeStr.split(':');
-    const [minutes, period] = minutesPart.split(' ');
-    let hourNumber = parseInt(hours, 10);
-    const minuteNumber = parseInt(minutes, 10);
+    let hourNumber, minuteNumber;
 
-    // Convert to 24-hour format
-    if (period.toLowerCase() === 'pm' && hourNumber < 12) hourNumber += 12;
-    if (period.toLowerCase() === 'am' && hourNumber === 12) hourNumber = 0;
+    // Check if the time is in 12-hour or 24-hour format
+    if (timeStr.includes('AM') || timeStr.includes('PM')) {
+        const [hours, minutesPart] = timeStr.split(':');
+        const [minutes, period] = minutesPart.split(' ');
+        hourNumber = parseInt(hours, 10);
+        minuteNumber = parseInt(minutes, 10);
+
+        // Convert to 24-hour format
+        if (period.toLowerCase() === 'pm' && hourNumber < 12) hourNumber += 12;
+        if (period.toLowerCase() === 'am' && hourNumber === 12) hourNumber = 0;
+    } else {
+        const [hours, minutes] = timeStr.split(':');
+        hourNumber = parseInt(hours, 10);
+        minuteNumber = parseInt(minutes, 10);
+    }
 
     // Set the time in the specified time zone
     let startTimeInTimeZone = new Date(date);
@@ -63,6 +72,7 @@ export const convertToDateTime = (
 
     return { startTime: startTimeUTC, endTime: endTimeUTC };
 };
+
 
 const EventDetails: React.FC = () => {
     const pathname = usePathname();

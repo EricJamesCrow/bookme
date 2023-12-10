@@ -11,7 +11,7 @@ import { convertToDateTime } from './event-details';
 import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
-function formatDateRange(startDate: Date, endDate: Date, timeZone: string): string {
+function formatDateRange(startDate: Date, endDate: Date, timeZone: string, is24HourFormat: boolean): string {
     // Options for date formatting
     const dateOptions: Intl.DateTimeFormatOptions = {
         weekday: 'long',
@@ -21,11 +21,11 @@ function formatDateRange(startDate: Date, endDate: Date, timeZone: string): stri
         timeZone: timeZone
     };
 
-    // Options for time formatting
+    // Options for time formatting, adjusted for 24-hour or 12-hour format
     const timeOptions: Intl.DateTimeFormatOptions = {
         hour: 'numeric',
         minute: 'numeric',
-        hour12: true,
+        hour12: !is24HourFormat,
         timeZone: timeZone
     };
 
@@ -52,16 +52,18 @@ const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack }) => {
         if(!eventDetails) return router.back();
         goBack();
     }
-    const { timeZone, event, day, selectedTime } = useCalendarStore(useShallow((state) => ({
+    const { timeZone, event, day, selectedTime, is24HourFormat } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
         day: state.day,
         selectedTime: state.selectedTime,
+        is24HourFormat: state.is24HourFormat
     })));
     if(!event) return null;
+
     const { startTime, endTime } = convertToDateTime(day, selectedTime, event.duration as number, timeZone);
 
-    const formattedDateRange = formatDateRange(startTime as Date, endTime as Date, timeZone);
+    const formattedDateRange = formatDateRange(startTime as Date, endTime as Date, timeZone, is24HourFormat);
 
     return (
         <aside className="relative lg:w-45/100 sm:min-w-[390px] lg:max-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
