@@ -45,7 +45,7 @@ interface Props {
     goBack: () => void;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, showFinalizeAppointment, goBack }) => {
+const AppointmentDetails: React.FC<Props> = ({ name, showFinalizeAppointment, goBack }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
@@ -134,4 +134,4 @@ const AppointmentInfo: React.FC<Props> = ({ name, showFinalizeAppointment, goBac
     )
 }
 
-export default AppointmentInfo;
+export default AppointmentDetails;
