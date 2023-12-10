@@ -12,6 +12,7 @@ import { EventType } from "@/lib/types/event-type";
 
 // store
 import useStore from "@store/useStore";
+import { useShallow } from 'zustand/react/shallow'
 
 function formatDateRange(startDate: Date, endDate: Date, timeZone: string): string {
     // Options for date formatting
@@ -56,8 +57,10 @@ const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack, date, se
         if(!eventDetails) return router.back();
         goBack();
     }
-    const timeZone = useStore((state) => state.timeZone);
-    const event = useStore((state) => state.event);
+    const { timeZone, event } = useStore(useShallow((state) => ({
+        timeZone: state.timeZone,
+        event: state.event,
+    })));
     if(!event) return null;
     const { startTime, endTime } = convertToDateTime(date, selectedTime, event.duration as number, timeZone);
 

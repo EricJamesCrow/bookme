@@ -13,6 +13,7 @@ import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
 
 // store
 import useStore from "@store/useStore";
+import { useShallow } from 'zustand/react/shallow'
 
 function generateDisabledWeekdays(
     fromDate: Date,
@@ -38,17 +39,17 @@ function generateDisabledWeekdays(
 
 const SelectDateTime: React.FC<PickTimeProps> = ({ 
     day,
-    month,
     setDay,
-    setMonth,
     setEventTime,
     selectedTime, 
     setSelectedTime
     }) => {
-    const { timeZone, event } = useStore((state) => ({
+    const { timeZone, event, month, setMonth } = useStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
-    }));
+        month: state.month,
+        setMonth: state.setMonth,
+    })));
     if (!event) return null;
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;

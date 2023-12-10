@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 // store
 import useStore from "@store/useStore";
+import { useShallow } from 'zustand/react/shallow'
 
 // components
 import AppointmentInfo from "@/components/event-type/appointment-info";
@@ -31,8 +32,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const { 
         day, 
         setDay, 
-        month, 
-        setMonth,
         selectedTime,
         setSelectedTime
       } = useDateFromSearchParams();
@@ -41,10 +40,10 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     const [showEventDetails, setShowEventDetails] = useState(false)
     const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
 
-    const { setEvent, setUnavailableTimes } = useStore(state => ({
+    const { setEvent, setUnavailableTimes } = useStore(useShallow(state => ({
         setEvent: state.setEvent,
         setUnavailableTimes: state.setUnavailableTimes,
-    }));
+    })));
 
     useEffect(() => {
         setEvent(event);
@@ -101,9 +100,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                 {!showEventDetails && 
                 <SelectDateTime 
                     day={day}
-                    month={month}
                     setDay={setDay}
-                    setMonth={setMonth}
                     setEventTime={setShowEventDetails}
                     selectedTime={time}
                     setSelectedTime={setTime}

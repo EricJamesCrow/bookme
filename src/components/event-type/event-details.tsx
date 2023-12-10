@@ -3,6 +3,7 @@ import { usePathname, useRouter } from 'next/navigation'
 
 // store
 import useStore from "@store/useStore";
+import { useShallow } from 'zustand/react/shallow'
 
 // shadcn
 import { Button } from "@/components/ui/button"
@@ -72,10 +73,10 @@ const EventDetails: React.FC<Props> = ({ date, selectedTime }) => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
-    const { event, timeZone } = useStore((state) => ({
+    const { event, timeZone } = useStore(useShallow((state) => ({
         event: state.event,
         timeZone: state.timeZone,
-    }));
+    })));
 
 
     const form = useForm<BookingForm>({

@@ -1,0 +1,32 @@
+// Utility function to decode time parameters
+const decodeTimeParams = (params: string | null): string | null => {
+    if (!params) return null;
+    return decodeURIComponent(params);
+};
+
+// Utility function to update URL parameters
+const updateURLParameter = (paramName: string, paramValue: string | null, url: URL) => {
+    if (paramValue) {
+        url.searchParams.set(paramName, paramValue);
+    } else {
+        url.searchParams.delete(paramName);
+    }
+    window.history.replaceState({}, '', url);
+};
+
+const parseDate = (dateStr: string | null, isMonth: boolean = false): Date | undefined => {
+    if (!dateStr) return undefined;
+    const parts = dateStr.split('-').map(Number);
+    return isMonth ? new Date(parts[0], parts[1] - 1) : new Date(parts[0], parts[1] - 1, parts[2]);
+};
+
+const getMonthFromURL = () => {
+    if (typeof window === 'undefined') {
+        return new Date(); // Return a default date if not running in the browser
+    }
+    const searchParams = new URLSearchParams(window.location.search);
+    const monthParam = searchParams.get('month');
+    return monthParam ? parseDate(monthParam, true) : new Date();
+};
+
+export { decodeTimeParams, updateURLParameter, parseDate, getMonthFromURL };

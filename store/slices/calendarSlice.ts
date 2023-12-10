@@ -1,9 +1,19 @@
 import { StateCreator } from "zustand";
 
+// utils
+import { parseDate, decodeTimeParams, updateURLParameter, getMonthFromURL } from "@lib/utils/params-utils";
+
 // types
 import CalendarSlice from "../types/CalendarSlice";
 
 const createCalendarSlice: StateCreator<CalendarSlice> = (set, get) => ({
+    month: getMonthFromURL(),
+    setMonth: (month) => {
+        const newUrl = new URL(window.location.href);
+        const monthString = month ? `${month.getFullYear()}-${(month.getMonth() + 1).toString().padStart(2, '0')}` : null;
+        updateURLParameter('month', monthString, newUrl);
+        set({ month });
+    },
     event: null,
     setEvent: (event) => set({ event }),
     unavailableTimes: [],

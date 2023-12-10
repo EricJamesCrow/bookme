@@ -2,6 +2,7 @@ import { useCallback, useMemo, memo } from "react";
 
 // store
 import useStore from "@store/useStore";
+import { useShallow } from 'zustand/react/shallow'
 
 interface TimeButtonProps {
   time: string;
@@ -76,11 +77,11 @@ const TimeButtons: React.FC<TimeButtonsProps> = memo(({
   date,
   minimumBookingNotice
 }) => {
-const { is24HourFormat, timeZone, unavailableTimes } = useStore(state => ({
+const { is24HourFormat, timeZone, unavailableTimes } = useStore(useShallow(state => ({
     is24HourFormat: state.is24HourFormat,
     timeZone: state.timeZone,
     unavailableTimes: state.unavailableTimes,
-}));
+})));
 
 const convertTo24Hour = (time: string) => {
   const [timePart, modifier] = time.split(' ');
