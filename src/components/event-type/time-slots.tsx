@@ -97,7 +97,8 @@ const {
     setSelectedTime: state.setSelectedTime
 })));
 
-const convertTo24Hour = (time: string) => {
+const convertTo24Hour = (time: string | null) => {
+  if (!time) return null;
   const [timePart, modifier] = time.split(' ');
   let [hours, minutes] = timePart.split(':').map(Number);
 
@@ -175,7 +176,7 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
         <TimeSlotBtn 
           key={index} // Using index as key because time strings might not be unique
           time={time} 
-          isSelected={time === timeSlot}
+          isSelected={convertTo24Hour(time) === convertTo24Hour(timeSlot)}
           handleButtonClick={handleButtonClick} 
           setShowFinalizeAppointment={setShowFinalizeAppointment}
           setSelectedTime={setSelectedTime}
