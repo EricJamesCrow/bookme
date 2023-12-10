@@ -6,10 +6,6 @@ interface iCalendarGeneralSlice {
     setEvent: (event: EventType | null) => void;
     unavailableTimes: Unavailability[];
     setUnavailableTimes: (times: Unavailability[]) => void;
-    is24HourFormat: boolean;
-    setIs24HourFormat: (format: boolean) => void;
-    timeZone: string;
-    setTimeZone: (timeZone: string) => void;
     }
 
 export default iCalendarGeneralSlice;
