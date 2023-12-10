@@ -4,14 +4,21 @@ import { useCallback, useMemo, memo } from "react";
 import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
-interface TimeButtonProps {
+interface TimeSlotBtnProps {
   time: string;
   isSelected: boolean;
   handleButtonClick: (time: string) => void;
-  setEventTime?: (event: boolean) => void;
+  setShowFinalizeAppointment: (show: boolean) => void;
+  setSelectedTime: (time: string) => void;
 }
   
-const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleButtonClick, setEventTime }) => {
+const TimeSlotBtn: React.FC<TimeSlotBtnProps> = memo(({ 
+  time, 
+  isSelected, 
+  handleButtonClick, 
+  setShowFinalizeAppointment,
+  setSelectedTime
+ }) => {
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         handleButtonClick(time);
@@ -19,7 +26,8 @@ const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleBu
 
     const handleNext: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
-        setEventTime && setEventTime(true);
+        setShowFinalizeAppointment(true);
+        setSelectedTime(time);
     }
 
     return (
@@ -34,7 +42,7 @@ const TimeButton: React.FC<TimeButtonProps> = memo(({ time, isSelected, handleBu
     );
 });
 
-TimeButton.displayName = 'TimeButton';
+TimeSlotBtn.displayName = 'TimeSlotBtn';
 
 function decimalToHoursAndMinutes(decimalHours: number, is24HourFormat: boolean) {
   let hours = Math.floor(decimalHours);
@@ -56,31 +64,37 @@ function decimalToHoursAndMinutes(decimalHours: number, is24HourFormat: boolean)
 }
 
 
-interface TimeButtonsProps {
+interface TimeSlotsProps {
     startHour: number;
     endHour: number;
     duration: number;
-    setEventTime?: (event: boolean) => void;
-    selectedTime: string | null;
-    setSelectedTime: (time: string | null) => void;
     date: Date | undefined;
     minimumBookingNotice: number;
 }
   
-const TimeButtons: React.FC<TimeButtonsProps> = memo(({
+const TimeSlots: React.FC<TimeSlotsProps> = memo(({
   startHour, 
   endHour, 
-  duration, 
-  setEventTime, 
-  selectedTime, 
-  setSelectedTime, 
+  duration,  
   date,
   minimumBookingNotice
 }) => {
-const { is24HourFormat, timeZone, unavailableTimes } = useCalendarStore(useShallow(state => ({
+const { 
+  is24HourFormat, 
+  timeZone, 
+  unavailableTimes, 
+  setShowFinalizeAppointment,
+  timeSlot,
+  setTime,
+  setSelectedTime
+ } = useCalendarStore(useShallow(state => ({
     is24HourFormat: state.is24HourFormat,
     timeZone: state.timeZone,
     unavailableTimes: state.unavailableTimes,
+    setShowFinalizeAppointment: state.setShowFinalizeAppointment,
+    timeSlot: state.time,
+    setTime: state.setTime,
+    setSelectedTime: state.setSelectedTime
 })));
 
 const convertTo24Hour = (time: string) => {
@@ -152,18 +166,19 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   }, [startHour, endHour, duration, is24HourFormat, date, timeZone, unavailableTimes, minimumBookingNotice, doesOverlapWithUnavailability, isWithinMinimumNotice])
 
   const handleButtonClick = useCallback((time: string) => {
-    setSelectedTime(time);
-  }, [setSelectedTime]);
+    setTime(time);
+  }, [setTime]);
   
   return (
     <div>
       {times.map((time, index) => (
-        <TimeButton 
+        <TimeSlotBtn 
           key={index} // Using index as key because time strings might not be unique
           time={time} 
-          isSelected={time === selectedTime}
+          isSelected={time === timeSlot}
           handleButtonClick={handleButtonClick} 
-          setEventTime={setEventTime}
+          setShowFinalizeAppointment={setShowFinalizeAppointment}
+          setSelectedTime={setSelectedTime}
         />
       ))}
       {
@@ -174,7 +189,7 @@ const doesOverlapWithUnavailability = (timeSlot: string) => {
   );
 });
 
-TimeButtons.displayName = 'TimeButtons';
+TimeSlots.displayName = 'TimeSlots';
   
-export default TimeButtons;
+export default TimeSlots;
   

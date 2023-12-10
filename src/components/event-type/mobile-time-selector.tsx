@@ -2,10 +2,7 @@
 import BackArrowIcon from "@/components/ui/back-arrow-icon";
 import TimezoneSelect from '@/components/event-type/timezone-select';
 import { ScrollArea } from '@/components/ui/scroll-area'
-import TimeButtons from '@/components/event-type/time-buttons';
-
-// types
-import { PickTimeProps } from '@/lib/types/event-type';
+import TimeSlots from '@/components/event-type/time-slots';
 
 // utils
 import { formatSimpleDate, getDay } from '@/lib/utils/calendar-utils';
@@ -15,11 +12,7 @@ import { convertDateToIntegerHours } from '@/lib/utils/timezone-utils';
 import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
 
-const MobilePickTime: React.FC<PickTimeProps> = ({
-    setEventTime, 
-    selectedTime, 
-    setSelectedTime
-    }) => {
+const MobileTimeSelector: React.FC = () => {
     const { timeZone, event, day, setDay } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
@@ -60,13 +53,10 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
                             <h2 className="w-full text-center text-gray-800 my-2 text-sm">{`${event.duration} min`}</h2>
                         </header>
                         <div className="p-4">
-                            <TimeButtons 
+                            <TimeSlots 
                             startHour={startTime} 
                             endHour={endTime} 
                             duration={duration}
-                            setEventTime={setEventTime}
-                            selectedTime={selectedTime}
-                            setSelectedTime={setSelectedTime}
                             date={day}
                             minimumBookingNotice={event.minimumBookingNotice}
                             />
@@ -83,4 +73,4 @@ const MobilePickTime: React.FC<PickTimeProps> = ({
     )
 }
 
-export default MobilePickTime;
+export default MobileTimeSelector;

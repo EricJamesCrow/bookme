@@ -2,10 +2,7 @@
 import { Calendar } from "@/components/event-type/calendar"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import TimezoneSelect from "./timezone-select";
-import TimeButtons from "./time-buttons";
-
-// types
-import { PickTimeProps } from "@/lib/types/event-type";
+import TimeSlots from "./time-slots";
 
 // utils
 import { formatFullDate } from "@/lib/utils/calendar-utils";
@@ -37,11 +34,7 @@ function generateDisabledWeekdays(
     return disabledDates;
   }
 
-const SelectDateTime: React.FC<PickTimeProps> = ({ 
-    setEventTime,
-    selectedTime, 
-    setSelectedTime
-    }) => {
+const ScheduleSelector: React.FC = () => {
     const { timeZone, event, day, setDay } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
@@ -94,13 +87,10 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
                             <h3 className="ml-4 text-sm text-gray-calendar-900 lg:min-w-[175px]">{`${formatFullDate(day)}`}</h3>
                         </header>
                         <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
-                            <TimeButtons 
+                            <TimeSlots 
                                 startHour={startTime} 
                                 endHour={endTime} 
                                 duration={duration}
-                                setEventTime={setEventTime}
-                                selectedTime={selectedTime}
-                                setSelectedTime={setSelectedTime}
                                 date={day}
                                 minimumBookingNotice={event.minimumBookingNotice}
                                 />
@@ -112,4 +102,4 @@ const SelectDateTime: React.FC<PickTimeProps> = ({
     )
 }
 
-export default SelectDateTime;
+export default ScheduleSelector;

@@ -74,7 +74,7 @@ export const convertToDateTime = (
 };
 
 
-const EventDetails: React.FC = () => {
+const FinalizeAppointment: React.FC = () => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
@@ -229,4 +229,4 @@ const EventDetails: React.FC = () => {
     );
 };
 
-export default EventDetails;
+export default FinalizeAppointment;
