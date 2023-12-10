@@ -85,7 +85,6 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     name={name} 
                     eventDetails={showEventDetails} 
                     goBack={handleGoBack}
-                    selectedTime={selectedTime}
                     />
 
                 {!showEventDetails && 
@@ -95,7 +94,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
                     setSelectedTime={setTime}
                     />}
 
-                {showEventDetails && <EventDetails selectedTime={selectedTime}/>}
+                {showEventDetails && <EventDetails />}
             </div>
             
             {!showEventDetails && 

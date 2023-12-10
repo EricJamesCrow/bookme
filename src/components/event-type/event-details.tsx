@@ -63,18 +63,16 @@ export const convertToDateTime = (
 
     return { startTime: startTimeUTC, endTime: endTimeUTC };
 };
-interface Props {
-    selectedTime: string | null;
-}
 
-const EventDetails: React.FC<Props> = ({ selectedTime }) => {
+const EventDetails: React.FC = () => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
-    const { event, timeZone, day } = useCalendarStore(useShallow((state) => ({
+    const { event, timeZone, day, selectedTime } = useCalendarStore(useShallow((state) => ({
         event: state.event,
         timeZone: state.timeZone,
         day: state.day,
+        selectedTime: state.selectedTime,
     })));
 
 

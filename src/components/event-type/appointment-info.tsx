@@ -43,20 +43,20 @@ interface Props {
     name: string | null;
     eventDetails: boolean;
     goBack: () => void;
-    selectedTime: string | null;
 }
 
-const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack, selectedTime }) => {
+const AppointmentInfo: React.FC<Props> = ({ name, eventDetails, goBack }) => {
     const router = useRouter();
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         if(!eventDetails) return router.back();
         goBack();
     }
-    const { timeZone, event, day } = useCalendarStore(useShallow((state) => ({
+    const { timeZone, event, day, selectedTime } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
         day: state.day,
+        selectedTime: state.selectedTime,
     })));
     if(!event) return null;
     const { startTime, endTime } = convertToDateTime(day, selectedTime, event.duration as number, timeZone);
