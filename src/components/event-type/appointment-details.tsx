@@ -87,7 +87,7 @@ const AppointmentDetails: React.FC<Props> = ({ name }) => {
             </button>}
             <div className="flex flex-col h-full justify-between lg:ml-1">
                 <section>
-                    <header className="flex flex-col items-center gap-1 lg:items-start">
+                    <header className="flex flex-col items-center gap-1 mt-4 lg:mt-0 lg:items-start">
                         <h2 className="text-gray-calendar-500 font-semibold">{name}</h2>
                         <h3 className="font-bold text-2xl text-gray-calendar-800 text-center lg:text-start">{event.title}</h3>
                     </header>
