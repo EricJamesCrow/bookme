@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch" 
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Button } from "@/components/ui/button"
 
 // radix ui
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area"
@@ -48,10 +49,10 @@ function findTimeZone(timeZoneToFind: string) {
 }
 
 interface Props {
-    topView?: boolean;
+    mobileSelect?: boolean;
 }
 
-const TimezoneSelect: React.FC<Props> = memo(({ topView = false }) => {
+const TimezoneSelect: React.FC<Props> = memo(({ mobileSelect = false }) => {
     const ref = useRef<React.ElementRef<typeof ScrollAreaPrimitive.Root> | null>(null);
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
@@ -152,7 +153,7 @@ const TimezoneSelect: React.FC<Props> = memo(({ topView = false }) => {
                     height={9}
                     />
                 </PopoverTrigger>
-                <PopoverContent className={`w-[100vw] ${topView ? 'h-[60.5vh] sm:hidden' : 'h-[66vh]'} sm:w-[340px] sm:h-auto`} onOpenAutoFocus={(e) => e.preventDefault()}>
+                <PopoverContent className={`w-[100vw] ${mobileSelect ? 'sm:hidden' : ''} h-[82vh] sm:w-[340px] sm:h-auto`} onOpenAutoFocus={(e) => e.preventDefault()}>
                     <Input
                     className="h-10 text-base sm:text-xs text-black"
                     placeholder="Search..."
@@ -170,7 +171,7 @@ const TimezoneSelect: React.FC<Props> = memo(({ topView = false }) => {
                             <label>24h</label>
                         </div>
                     </div>
-                    <ScrollArea className="h-5/6 sm:h-56 -mx-4" ref={ref}>
+                    <ScrollArea className="h-4/5 sm:h-56 -mx-4 pb-4 sm:pb-0" ref={ref}>
                         {Object.entries(zonesToDisplay).map(([area, zones]) => (
                         <div key={area}>
                             <h4 className="ml-4 my-2 text-sm font-bold text-gray-calendar-900">{area}</h4>
@@ -188,6 +189,7 @@ const TimezoneSelect: React.FC<Props> = memo(({ topView = false }) => {
                         </div>
                         ))}
                     </ScrollArea>
+                    <Button onClick={() => setOpen(false)} className="sm:hidden w-full h-10 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Close</Button>
                 </PopoverContent>
             </div>
         </Popover>
