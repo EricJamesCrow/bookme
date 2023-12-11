@@ -11,6 +11,7 @@ import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
 // store
 import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
+import { set } from "cypress/types/lodash";
 
 function generateDisabledWeekdays(
     fromDate: Date,
@@ -35,11 +36,13 @@ function generateDisabledWeekdays(
   }
 
 const ScheduleSelector: React.FC = () => {
-    const { timeZone, event, day, setDay } = useCalendarStore(useShallow((state) => ({
+    const { timeZone, event, day, setDay, setSelectedTime, setTime } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
         day: state.day,
         setDay: state.setDay,
+        setSelectedTime: state.setSelectedTime,
+        setTime: state.setTime
     })));
     if (!event) return null;
     const fromDate = event.periodStartDate as Date;
@@ -54,6 +57,12 @@ const ScheduleSelector: React.FC = () => {
 
     if (endTime < startTime) {
         endTime += 24;
+    }
+
+    const handleDayChange = (day: Date | undefined) => {
+        setDay(day);
+        setSelectedTime(null);
+        setTime(null);
     }
 
     return (
@@ -72,7 +81,7 @@ const ScheduleSelector: React.FC = () => {
                                 fromDate={fromDate}
                                 toDate={toDate}
                                 selected={day}
-                                onSelect={setDay}
+                                onSelect={handleDayChange}
                                 />
                         </div>
                         <div className="ml-3 mt-8">
