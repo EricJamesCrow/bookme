@@ -82,3 +82,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* CSS for the Shadcn/ui Popover (mobile) */
+@media (max-width: 639px) {
+  [data-radix-popper-content-wrapper] {
+    transform: none !important;
+    bottom: 0px !important;
+    top: unset !important;
+  }
+}

@@ -37,7 +37,7 @@ export default function RootLayout({
       <body className={`${manrope.className} text-sm`}>
         {/* <AxiomWebVitals /> */}
         <Providers>
-          <Header />
+          {/* <Header /> */}
           {children}
         </Providers>
       </body>
