@@ -42,7 +42,7 @@ const MobileTimeSelector: React.FC = () => {
                         <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(day)}</h3>
                         <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(day)}</h2>
                     </header>
-                    <TimezoneSelect topView={true} />
+                    <TimezoneSelect mobileSelect={true} />
                 </section>
             </aside>
             <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''}`}>

@@ -48,10 +48,10 @@ function findTimeZone(timeZoneToFind: string) {
 }
 
 interface Props {
-    topView?: boolean;
+    mobileSelect?: boolean;
 }
 
-const TimezoneSelect: React.FC<Props> = memo(({ topView = false }) => {
+const TimezoneSelect: React.FC<Props> = memo(({ mobileSelect = false }) => {
     const ref = useRef<React.ElementRef<typeof ScrollAreaPrimitive.Root> | null>(null);
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [open, setOpen] = useState<boolean>(false);
@@ -152,7 +152,7 @@ const TimezoneSelect: React.FC<Props> = memo(({ topView = false }) => {
                     height={9}
                     />
                 </PopoverTrigger>
-                <PopoverContent className={`w-[100vw] ${topView ? 'h-[60.5vh] sm:hidden' : 'h-[66vh]'} sm:w-[340px] sm:h-auto`} onOpenAutoFocus={(e) => e.preventDefault()}>
+                <PopoverContent className={`w-[100vw] ${mobileSelect ? 'h-[60.5vh] sm:hidden' : 'h-[66vh]'} sm:w-[340px] sm:h-auto`} onOpenAutoFocus={(e) => e.preventDefault()}>
                     <Input
                     className="h-10 text-base sm:text-xs text-black"
                     placeholder="Search..."
