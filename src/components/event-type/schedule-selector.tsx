@@ -36,7 +36,14 @@ function generateDisabledWeekdays(
   }
 
 const ScheduleSelector: React.FC = () => {
-    const { timeZone, event, day, setDay, setSelectedTime, setTime } = useCalendarStore(useShallow((state) => ({
+    const { 
+        timeZone, 
+        event, 
+        day, 
+        setDay, 
+        setSelectedTime, 
+        setTime 
+    } = useCalendarStore(useShallow((state) => ({
         timeZone: state.timeZone,
         event: state.event,
         day: state.day,
