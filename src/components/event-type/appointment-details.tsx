@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 // components
 import BackArrowIcon from "@/components/ui/back-arrow-icon";
@@ -45,6 +45,8 @@ interface Props {
 
 const AppointmentDetails: React.FC<Props> = ({ name }) => {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const backBtn = searchParams.get('back');
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         if(!showFinalizeAppointment) return router.back();
@@ -78,14 +80,14 @@ const AppointmentDetails: React.FC<Props> = ({ name }) => {
 
     return (
         <aside className="relative lg:w-45/100 sm:min-w-[390px] lg:max-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
-            <button aria-label="Go back" onClick={handleClick} className='absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center'>
+            {(backBtn === "1" || showFinalizeAppointment) && <button aria-label="Go back" onClick={handleClick} className='absolute lg:static border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center mb-6'>
                 <BackArrowIcon 
                 color={event.color}
                 />
-            </button>
+            </button>}
             <div className="flex flex-col h-full justify-between lg:ml-1">
                 <section>
-                    <header className="flex flex-col items-center gap-1 lg:items-start mt-6">
+                    <header className="flex flex-col items-center gap-1 lg:items-start">
                         <h2 className="text-gray-calendar-500 font-semibold">{name}</h2>
                         <h3 className="font-bold text-2xl text-gray-calendar-800 text-center lg:text-start">{event.title}</h3>
                     </header>
@@ -137,8 +139,8 @@ const AppointmentDetails: React.FC<Props> = ({ name }) => {
                         <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">{event.description}</p>
                     </div>
                 </section>
-                <footer className="mb-8 -ml-1 hidden lg:block">
-                    <button className='text-primary font-medium text-xs mt-20 hover:underline'>Cookie Settings</button>
+                <footer className={`${(backBtn === "1" || showFinalizeAppointment) ? 'mb-16' : ''} -ml-1 hidden lg:block`}>
+                    <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
                 </footer>
             </div>
         </aside>
