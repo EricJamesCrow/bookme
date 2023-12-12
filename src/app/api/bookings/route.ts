@@ -202,7 +202,7 @@ export async function POST(request: Request) {
         }
         return NextResponse.json({ 
             errors: { 
-                general: 'Unknown Internal Server Error.' 
+                message: 'Unknown Internal Server Error.' 
             }
         }, { status: 500 });
     }

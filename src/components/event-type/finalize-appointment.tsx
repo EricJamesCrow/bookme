@@ -78,6 +78,7 @@ const FinalizeAppointment: React.FC = () => {
     const pathname = usePathname();
     const router = useRouter();
     const [guestEmails, setGuestEmails] = useState(false);
+    const [error, setError] = useState<string | null>(null);
     const { event, timeZone, day, selectedTime } = useCalendarStore(useShallow((state) => ({
         event: state.event,
         timeZone: state.timeZone,
@@ -125,8 +126,9 @@ const FinalizeAppointment: React.FC = () => {
             body: JSON.stringify(payload),
         })
         const data = await res.json();
-        if (data.error) {
-            console.error(data.error);
+        if (data.errors) {
+            const { message } = data.errors;
+            setError(message);
         } else {
             const { booking } = data;
             router.push(`${pathname}/booking/${booking.uuid}`);
@@ -216,6 +218,7 @@ const FinalizeAppointment: React.FC = () => {
                                 </FormItem>)}
                             />
                         </div>
+                        <FormMessage>{error}</FormMessage>
                         <Button disabled={form.formState.isSubmitting} type="submit" className="sm:max-w-[136px] h-[44px] rounded-3xl">Schedule Event</Button>
                     </form>
                 </Form>
