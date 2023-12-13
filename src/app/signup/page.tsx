@@ -19,7 +19,6 @@ const Signup: NextPage = () => {
                 src="/onboarding-vectors.svg"
                 alt="Decorative background"
                 layout="fill"
-                objectFit="cover"
                 priority
             />
             </div>
@@ -35,6 +34,41 @@ const Signup: NextPage = () => {
                 <div className="mt-[84px] max-w-[306px]">
                     <h3 className="text-3xl text-white font-bold">Sign Up & Come on in</h3>
                     <p className="mt-4 text-base font-normal text-[#b4aacd]">Sign up is simple, free and fast. One place to manage everything, and everyone.</p>
+                </div>
+                <div className="mt-[57px]">
+                    <Image
+                    alt="Emoji"
+                    src="/onboarding-emoji-1.svg"
+                    width={48}
+                    height={48}
+                    priority={true}
+                    className="ml-1 z-10"
+                    />
+                    <div className="-mt-2 flex gap-[22.47px]">
+                        <div className="w-[250px] h-[80px] bg-white rounded-2xl flex gap-x-2 justify-center">
+                            <Image
+                            alt="Google Calendar"
+                            src="/google-calendar.svg"
+                            width={24}
+                            height={24}
+                            priority={true}
+                            />
+
+                        </div>
+                        <div className="">
+                            <Image
+                            alt="calendar-edit"
+                            src="/calendar-edit.svg"
+                            width={16}
+                            height={16}
+                            priority={true}
+                            />
+                            <div className="text-[10px] mt-3.5 leading-[15px] max-w-[140px]">
+                                <h4 className="text-white font-bold">Connect your calendar</h4>
+                                <p className="mt-1 text-[#b4aacd]">Link with your favorite calendar on the go</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
