@@ -59,7 +59,7 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
                         <div className="flex justify-center items-center rounded-full w-12 h-12" style={{ backgroundColor: "rgba(21, 129, 216, 0.20)" }}>
                             <Image
                             alt="Outlook"
-                            src="/outlook.svg"
+                            src="/Outlook.svg"
                             width={24}
                             height={24}
                             priority={true}
