@@ -15,17 +15,19 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
             priority={true}
         />
         </figure>
-        <header className="mx-[41px]">
-            <Link href="/" className='cursor-pointer'>
-                <Image 
-                src="/book-me-logo-v2.svg"
-                alt="Book Me Logo"
-                width={70}
-                height={30}
-                priority={true}
-                className='mt-[52px]'
-                />
-            </Link>
+        <div className="mx-[41px]">
+            <header className="max-w-[70px]">
+                <Link href="/" className='cursor-pointer'>
+                    <Image 
+                    src="/book-me-logo-v2.svg"
+                    alt="Book Me Logo"
+                    width={70}
+                    height={30}
+                    priority={true}
+                    className='mt-[52px]'
+                    />
+                </Link>
+            </header>
             <div className="mt-[84px] max-w-[306px]">
                 <h1 className="text-3xl text-white font-bold">Sign Up & Come on in</h1>
                 <p className="mt-4 text-base font-normal text-[#b4aacd]">Sign up is simple, free and fast. One place to manage everything, and everyone.</p>
@@ -147,7 +149,7 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
                     </div>
                 </div>
             </aside>
-        </header>
+        </div>
     </section>
     )
 }
