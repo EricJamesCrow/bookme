@@ -11,7 +11,7 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
             src="/onboarding-vectors.svg"
             alt="Decorative background"
             layout="fill"
-            priority
+            priority={true}
         />
         </figure>
         <header className="mx-[41px]">
