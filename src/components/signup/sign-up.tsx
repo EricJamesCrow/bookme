@@ -13,7 +13,7 @@ const SignupPage: React.FC = () => {
   const paramsEmail = searchParams.get('email');
   
   return (
-    <div className="w-full flex flex-col items-center px-6 lg:px-0">
+    <div className="w-full flex flex-col items-center px-6">
       <Image 
       src="/book-me-logo.svg"
       alt="Book Me Logo"

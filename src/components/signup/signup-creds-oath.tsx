@@ -70,8 +70,10 @@ const SignupCredsOAuth: React.FC = () => {
             <hr className="flex-grow border-b border-gray-200"></hr>
           </div>
 
-          <GoogleOAuthButton>Sign up with Google</GoogleOAuthButton>
-          <MicrosoftOAuthButton>Sign up with Microsoft</MicrosoftOAuthButton>
+          <div className="flex flex-col gap-4 mt-8">
+            <GoogleOAuthButton>Sign up with Google</GoogleOAuthButton>
+            <MicrosoftOAuthButton>Sign up with Microsoft</MicrosoftOAuthButton>
+          </div>
 
           <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
               <p className="text-gray-600">Already have an account?</p>

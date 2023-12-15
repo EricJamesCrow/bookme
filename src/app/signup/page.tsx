@@ -7,9 +7,9 @@ import OnboardingSection from "@/components/signup/onboarding";
 
 const Signup: NextPage = () => {
     return (
-    <main className="flex min-h-[100vh] flex-col xl:flex-row">
-        <OnboardingSection className="hidden xl:block"/>
-        <article className="flex items-center mx-auto xl:-mt-8 w-full xl:max-w-[555px]">
+    <main className="flex min-h-[100vh] flex-col lg:flex-row">
+        <OnboardingSection className="hidden lg:block min-w-[496px]"/>
+        <article className="flex items-center mx-auto lg:-mt-8 w-full lg:max-w-[555px]">
             <SignupPage />
         </article>
     </main>
