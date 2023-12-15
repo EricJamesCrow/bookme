@@ -83,7 +83,7 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
                         height={16}
                         priority={true}
                         />
-                        <div className="text-[10px] mt-3.5 leading-[15px] max-w-[140px]">
+                        <div className="text-[10px] mt-3.5 leading-[15px] w-[140px]">
                             <h4 className="text-white font-bold">Connect your calendar</h4>
                             <p className="mt-1 text-[#b4aacd]">Link with your favorite calendar on the go</p>
                         </div>
