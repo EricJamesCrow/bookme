@@ -34,7 +34,7 @@ export default function RootLayout({
       <link rel="preload" href="/google-meet.svg" as="image"/>
       {/* <link rel="preload" href="/zoom-video.svg" as="image"/> */}
       <link rel="preload" href="/bold-arrow-right.svg" as="image"/>
-      <body className={`${manrope.className} text-sm`}>
+      <body className={`${manrope.className} text-sm max-w-[1800px] mx-auto`}>
         {/* <AxiomWebVitals /> */}
         <Providers>
           {/* <Header /> */}

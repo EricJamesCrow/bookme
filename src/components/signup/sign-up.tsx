@@ -1,5 +1,6 @@
 "use client";
 import Link from 'next/link';
+import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 
 // components
@@ -13,8 +14,16 @@ const SignupPage: React.FC = () => {
   
   return (
     <div className="w-full flex flex-col items-center px-6">
+      <Image 
+      src="/book-me-logo.svg"
+      alt="Book Me Logo"
+      width={70}
+      height={30}
+      priority={true}
+      className='mx-auto'
+      />
       {paramsEmail && <h2 className="text-gray-900 text-lg font-medium mt-6">Sign up with BookMe for free</h2>}
-      <div className={`${paramsEmail ? `mt-7` : `mt-20`} w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}>
+      <div className={`mt-9 w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}>
         {!paramsEmail ? <SignupCredsOAuth/> : 
         <SignupWithCreds email={paramsEmail} />
         }
