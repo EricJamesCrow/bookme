@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { cn } from "@/lib/utils"
 
 const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
@@ -15,14 +16,16 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
         />
         </figure>
         <header className="mx-[41px]">
-            <Image 
-            src="/book-me-logo-v2.svg"
-            alt="Book Me Logo"
-            width={70}
-            height={30}
-            priority={true}
-            className='mt-[52px]'
-            />
+            <Link href="/" className='cursor-pointer'>
+                <Image 
+                src="/book-me-logo-v2.svg"
+                alt="Book Me Logo"
+                width={70}
+                height={30}
+                priority={true}
+                className='mt-[52px]'
+                />
+            </Link>
             <div className="mt-[84px] max-w-[306px]">
                 <h1 className="text-3xl text-white font-bold">Sign Up & Come on in</h1>
                 <p className="mt-4 text-base font-normal text-[#b4aacd]">Sign up is simple, free and fast. One place to manage everything, and everyone.</p>
