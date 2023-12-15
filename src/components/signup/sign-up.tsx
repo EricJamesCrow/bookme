@@ -20,7 +20,7 @@ const SignupPage: React.FC = () => {
       width={70}
       height={30}
       priority={true}
-      className='mx-auto mt-8'
+      className='mx-auto'
       />
       {paramsEmail && <h2 className="text-gray-900 text-lg font-medium mt-6">Sign up with BookMe for free</h2>}
       <div className={`mt-9 w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}>

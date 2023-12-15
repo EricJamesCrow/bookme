@@ -150,7 +150,7 @@ const SignupWithCreds: React.FC<Props> = ( { email } ) => {
                 />
                 <Progress value={passwordStrength(password)} className={`h-1.5`}/>
                 {generalError && <p className="text-center text-red-500 text-base">{generalError}</p>}
-                <div className="flex justify-end">
+                <div className="flex justify-start">
                     <Button type="submit" className="rounded-3xl" disabled={form.formState.isSubmitting}>Continue</Button>
                 </div>
             </form>
