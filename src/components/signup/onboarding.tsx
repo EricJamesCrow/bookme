@@ -56,10 +56,10 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
                             priority={true}
                             />
                         </div>
-                        <div className="flex justify-center items-center rounded-full w-12 h-12" style={{ backgroundColor: "rgba(21, 129, 216, 0.20);" }}>
+                        <div className="flex justify-center items-center rounded-full w-12 h-12" style={{ backgroundColor: "rgba(21, 129, 216, 0.20)" }}>
                             <Image
-                            alt="Microsoft Outlook"
-                            src="/microsoft-outlook.svg"
+                            alt="Outlook"
+                            src="/outlook.svg"
                             width={24}
                             height={24}
                             priority={true}
@@ -67,8 +67,8 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
                         </div>
                         <div className="flex justify-center items-center rounded-full w-12 h-12 bg-primary-50">
                             <Image
-                            alt="Microsoft Teams"
-                            src="/microsoft-teams.svg"
+                            alt="Microsoft Outlook"
+                            src="/microsoft-outlook.svg"
                             width={24}
                             height={24}
                             priority={true}
