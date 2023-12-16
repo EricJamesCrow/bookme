@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import { Prisma } from '@prisma/client';
 import { NextResponse } from "next/server";
 // maybe change this to use uuidv5 instead
 import { v4 as uuidv4 } from 'uuid';
@@ -205,5 +206,44 @@ export async function POST(request: Request) {
                 message: 'Unknown Internal Server Error.' 
             }
         }, { status: 500 });
+    }
+}
+
+export async function DELETE(request: Request) {
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id'); 
+
+    try {
+        await prisma.booking.delete({
+            where: { id: Number(id) },
+        });
+
+        // TODO: delete from external calendars
+
+        return NextResponse.json({ message: 'Booking deleted' });
+    } catch (error: any) {
+        if (error.constructor.name === Prisma.PrismaClientKnownRequestError.name && error.code === 'P2025') {
+            return NextResponse.json({ errors: { message: 'Booking not found' }}, { status: 404 });
+        }
+        return NextResponse.json({ errors: { message: 'Internal Server Error.' }}, { status: 500 });
+    }
+}
+
+export async function GET(request: Request) {
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id'); 
+
+    try {
+        const booking = await prisma.booking.findUnique({
+            where: { id: Number(id) },
+        });
+
+        if (!booking) {
+            return NextResponse.json({ errors: { message: 'Booking not found' }}, { status: 404 });
+        }
+
+        return NextResponse.json(booking);
+    } catch (error) {
+        return NextResponse.json({ errors: { message: 'Internal Server Error.' }}, { status: 500 });
     }
 }
