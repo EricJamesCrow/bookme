@@ -217,9 +217,7 @@ export async function DELETE(request: Request) {
         await prisma.booking.delete({
             where: { id: Number(id) },
         });
-
         // TODO: delete from external calendars
-
         return NextResponse.json({ message: 'Booking deleted' });
     } catch (error: any) {
         if (error.constructor.name === Prisma.PrismaClientKnownRequestError.name && error.code === 'P2025') {
