@@ -10,6 +10,7 @@ import AppointmentDetails from "@/components/event-type/appointment-details";
 import ScheduleSelector from "@/components/event-type/schedule-selector";
 import MobileTimeSelector from "@/components/event-type/mobile-time-selector";
 import FinalizeAppointment from "@/components/event-type/finalize-appointment";
+import CalendarSkeleton from "@/components/event-type/calendar-skeleton";
 
 // utils
 import applyThemeColors, { ColorKey } from '@/lib/utils/theme-utils';
@@ -87,7 +88,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
         return resetTheme;
     }, [event.color])
 
-    if(!timeZoneUpdated) return null;
+    if(!timeZoneUpdated) return <CalendarSkeleton day={day} showFinalizeAppointment={showFinalizeAppointment}/>;
 
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               
