@@ -18,9 +18,9 @@ const CalendarSkeleton: React.FC<Props> = ({ day, showFinalizeAppointment }) => 
                 {/* AppointmentDetails Skeleton */}
                 <aside className="relative lg:w-45/100 sm:min-w-[390px] lg:max-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
                     {(backBtn === "1" || showFinalizeAppointment) &&
-                    <Skeleton className="w-10 h-10 rounded-full mb-6" />
+                    <Skeleton className="w-10 h-10 rounded-full lg:mb-6" />
                     }
-                    <div className="flex flex-col h-full justify-between lg:ml-1">
+                    <div className={`flex flex-col h-full justify-between lg:ml-1 ${backBtn === "1" ? "-mt-8 lg:mt-0" : ""}`}>
                         <section>
                             <header className="flex flex-col items-center gap-1.5 mt-4 lg:mt-0 lg:items-start">
                                 <Skeleton className="w-20 h-5" />
@@ -48,22 +48,34 @@ const CalendarSkeleton: React.FC<Props> = ({ day, showFinalizeAppointment }) => 
 
                 {/* Schedule Selector Skeleton */}
                 <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''} lg:items-start`}>
-                    <section className={`flex flex-col md:items-start ${day ? "sm:w-full" : ""}`}>
+                    <section className={`flex flex-col md:items-start lg:w-full`}>
                         <header>
                             <Skeleton className="hidden sm:block w-[201px] h-[30px] ml-4 mt-3"/>
                             <Skeleton className="sm:hidden w-[160px] h-[30px]  my-2"></Skeleton>
                         </header>
                         <div className="flex flex-row w-full">
-                            <div>
-                                <div className="sm:mt-4 flex justify-center w-full">
-                                    {/* <Calendar
-                                        mode="single"
-                                        disabled={disabledDays} 
-                                        fromDate={fromDate}
-                                        toDate={toDate}
-                                        selected={day}
-                                        onSelect={handleDayChange}
-                                        /> */}
+                            <div className="w-full">
+                                <div className="sm:mt-4 flex justify-center items-center w-full mx-auto">
+                                    <div className="space-y-4">
+                                        <div className="flex items-center p-4 justify-center gap-6">
+                                            {/* Left arrow button skeleton */}
+                                            <Skeleton className="w-8 h-8 rounded-full" />
+                                            {/* Month display skeleton */}
+                                            <Skeleton className="w-32 h-6 mx-2" />
+                                            {/* Right arrow button skeleton */}
+                                            <Skeleton className="w-8 h-8 rounded-full" />
+                                        </div>
+                                        <div className="grid grid-cols-7 gap-3.5">
+                                            {Array.from({ length: 7 }).map((_, index) => (
+                                                <Skeleton key={index} className="h-[18px] w-[36px] rounded-md mx-auto" />
+                                            ))}
+                                        </div>
+                                        <div className="grid grid-cols-7 gap-x-4 gap-y-2">
+                                            {Array.from({ length: 35 }).map((_, index) => (
+                                                <Skeleton key={index} className="h-11 w-11 sm:h-12 sm:w-12 rounded-full" />
+                                            ))}
+                                        </div>
+                                    </div>
                                 </div>
                                 <div className="ml-3 mt-8">
                                     <Skeleton className="w-[71px] h-5" />
