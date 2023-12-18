@@ -22,6 +22,7 @@ module.exports = {
       colors: {
         gray: {
           'calendar-50': '#F9FAFB',
+          'calendar-200': '#E4E7EC',
           'calendar-100': '#F2F4F7',
           'calendar-300': '#D0D5DD',
           'calendar-400': '#98A2B3',
