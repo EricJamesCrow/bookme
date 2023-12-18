@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { useState } from "react";
 import { usePathname } from 'next/navigation'
 
 // components
@@ -17,23 +18,29 @@ import ScheduledEvents from "@/components/icons/scheduled-events";
 import EventTypeIcon from "@/components/icons/event-type-icon";
 
 const SideNav: React.FC = () =>  {
+    const [isHovered, setIsHovered] = useState(false);
     const pathname = usePathname();
 
     return (
-        <aside className="w-full md:max-w-[65px] lg:max-w-[250px] hover:max-w-[250px] transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden">
-            <nav className="px-4">
+        <aside 
+        className="w-full md:max-w-[60px] lg:max-w-[250px] hover:max-w-[250px] transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        >
+            <nav className="px-2">
                 <Image 
                 src="/book-me-logo.svg"
                 alt="Book Me Logo"
                 width={70}
                 height={30}
                 priority={true}
-                className='pt-[29px]'
+                className='pt-[29px] min-h-[30px] min-w-[70px]'
                 />
                 <CreateBtn/>
                 <ul className="mt-7 flex flex-col gap-2">
                     <li>
                         <NavBtn
+                        isHovered={isHovered}
                         href="/hub/event-types"
                         pathname={pathname}
                         label="Event Types"
@@ -42,6 +49,7 @@ const SideNav: React.FC = () =>  {
                     </li>
                     <li>
                         <NavBtn
+                        isHovered={isHovered}
                         href="/hub/scheduled-events"
                         pathname={pathname}
                         label="Scheduled Events"
@@ -50,6 +58,7 @@ const SideNav: React.FC = () =>  {
                     </li>
                     <li>
                         <NavBtn
+                        isHovered={isHovered}
                         href="/hub/workflows"
                         pathname={pathname}
                         label="Workflows"
@@ -58,6 +67,7 @@ const SideNav: React.FC = () =>  {
                     </li>
                     <li>
                         <NavBtn
+                        isHovered={isHovered}
                         href="/hub/routing"
                         pathname={pathname}
                         label="Routing"
@@ -66,7 +76,7 @@ const SideNav: React.FC = () =>  {
                     </li>
                 </ul>
             </nav>
-            <nav className="px-4 mb-[35px]">
+            <nav className="px-2 mb-[35px]">
                 <div className="hidden lg:block border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4">
                     <div className="p-4 text-gray-calendar-900">
                         <Image
@@ -83,6 +93,7 @@ const SideNav: React.FC = () =>  {
                 <ul className="mt-7 flex flex-col gap-2">
                     <li>
                         <NavBtn
+                        isHovered={isHovered}
                         href="/hub/availability"
                         pathname={pathname}
                         label="Availability"
@@ -91,6 +102,7 @@ const SideNav: React.FC = () =>  {
                     </li>
                     <li>
                         <NavBtn
+                        isHovered={isHovered}
                         href="/hub/integrations"
                         pathname={pathname}
                         label="Integrations & Apps"
@@ -99,6 +111,7 @@ const SideNav: React.FC = () =>  {
                     </li>
                     <li>
                         <NavBtn
+                        isHovered={isHovered}
                         href="/hub/admin"
                         pathname={pathname}
                         label="Admin Center"
