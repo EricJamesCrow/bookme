@@ -1,19 +1,11 @@
 "use client";
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from 'next/navigation'
 
 // components
-import { Button } from "@/components/ui/button"
 import HelpBtn from "@/components/layout/sidenav/help-btn"
-
-// shadcn
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-  } from "@/components/ui/popover"
+import CreateBtn from "@/components/layout/sidenav/create-btn"
 
 // icons
 import Availability from "@/components/icons/availability";
@@ -25,7 +17,6 @@ import ScheduledEvents from "@/components/icons/scheduled-events";
 import EventTypeIcon from "@/components/icons/event-type-icon";
 
 const SideNav: React.FC = () =>  {
-    const [open, setOpen] = useState<boolean>(false);
     const pathname = usePathname();
 
     return (
@@ -39,16 +30,7 @@ const SideNav: React.FC = () =>  {
                 priority={true}
                 className='pt-[29px]'
                 />
-                <Button className="mt-[29px] w-full h-[34px] flex items-center justify-center bg-primary rounded-full gap-1.5">
-                    <Image 
-                    src="/add.svg"
-                    alt="Calendar Icon"
-                    width={16}
-                    height={16}
-                    priority={true}
-                    />
-                    <span className="font-medium text-sm text-white">Create</span>
-                </Button>
+                <CreateBtn/>
                 <ul className="mt-7 flex flex-col gap-2">
                     <li>
                         <Link href="/hub/event-types" className={`flex items-center gap-3 ${pathname === '/hub/event-types' ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
