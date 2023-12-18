@@ -20,7 +20,7 @@ const SideNav: React.FC = () =>  {
     const pathname = usePathname();
 
     return (
-        <aside className="w-[250px] h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between">
+        <aside className="w-full md:max-w-[65px] lg:max-w-[250px] hover:max-w-[250px] transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden">
             <nav className="px-4">
                 <Image 
                 src="/book-me-logo.svg"
@@ -67,7 +67,7 @@ const SideNav: React.FC = () =>  {
                 </ul>
             </nav>
             <nav className="px-4 mb-[35px]">
-                <div className="border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4">
+                <div className="hidden lg:block border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4">
                     <div className="p-4 text-gray-calendar-900">
                         <Image
                         src="/share-blue.svg"

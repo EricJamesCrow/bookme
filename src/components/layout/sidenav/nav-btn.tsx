@@ -11,11 +11,11 @@ const NavBtn: React.FC<Props> = ({ href, pathname, label, Icon }) => {
     const isActive = pathname === href;
 
     return (
-        <Link href="/hub/event-types" className={`flex items-center gap-3 ${isActive ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
+        <Link href={href} className={`flex items-center gap-3 ${isActive ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px] cursor-pointer`}>
             <Icon 
             color={isActive ? '#6938EF' : '#101828'}
             />
-            <label className="font-bold text-sm">{label}</label>
+            <span className="truncate font-bold text-sm">{label}</span>
         </Link>
     )
 }
