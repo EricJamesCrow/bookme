@@ -1,5 +1,5 @@
 // components
-import SideNav from '@/components/layout/sidenav'
+import SideNav from '@/components/layout/sidenav/page'
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
     return (
