@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from 'next/navigation'
 
 // components
+import NavBtn from "@/components/layout/sidenav/nav-btn"
 import HelpBtn from "@/components/layout/sidenav/help-btn"
 import CreateBtn from "@/components/layout/sidenav/create-btn"
 
@@ -33,36 +33,36 @@ const SideNav: React.FC = () =>  {
                 <CreateBtn/>
                 <ul className="mt-7 flex flex-col gap-2">
                     <li>
-                        <Link href="/hub/event-types" className={`flex items-center gap-3 ${pathname === '/hub/event-types' ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
-                            <EventTypeIcon 
-                            color={pathname === '/hub/event-types' ? '#6938EF' : '#101828'}
-                            />
-                            <span className="font-bold text-sm">Event Types</span>
-                        </Link>
+                        <NavBtn
+                        href="/hub/event-types"
+                        pathname={pathname}
+                        label="Event Types"
+                        Icon={EventTypeIcon}
+                        />
                     </li>
                     <li>
-                        <Link href="/hub/scheduled-events" className={`flex items-center gap-3 ${pathname === '/hub/scheduled-events' ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
-                            <ScheduledEvents
-                            color={pathname === '/hub/scheduled-events' ? '#6938EF' : '#101828'}
-                            />
-                            <span className="font-bold text-sm">Scheduled Events</span>
-                        </Link>
+                        <NavBtn
+                        href="/hub/scheduled-events"
+                        pathname={pathname}
+                        label="Scheduled Events"
+                        Icon={ScheduledEvents}
+                        />
                     </li>
                     <li>
-                        <Link href="/hub/workflows" className={`flex items-center gap-3 ${pathname === '/hub/workflows' ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
-                            <Workflows
-                            color={pathname === '/hub/workflows' ? '#6938EF' : '#101828'}
-                            />
-                            <span className="font-bold text-sm ">Workflows</span>
-                        </Link>
+                        <NavBtn
+                        href="/hub/workflows"
+                        pathname={pathname}
+                        label="Workflows"
+                        Icon={Workflows}
+                        />
                     </li>
                     <li>
-                        <Link href="/hub/routing" className={`flex items-center gap-3 ${pathname === '/hub/routing' ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
-                            <Routing
-                            color={pathname === '/hub/routing' ? '#6938EF' : '#101828'}
-                            />
-                            <span className="font-bold text-sm ">Routing</span>
-                        </Link>
+                        <NavBtn
+                        href="/hub/routing"
+                        pathname={pathname}
+                        label="Routing"
+                        Icon={Routing}
+                        />
                     </li>
                 </ul>
             </nav>
@@ -82,28 +82,28 @@ const SideNav: React.FC = () =>  {
                 </div>
                 <ul className="mt-7 flex flex-col gap-2">
                     <li>
-                        <Link href="/hub/availability" className={`flex items-center gap-3 ${pathname === '/hub/availability' ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
-                            <Availability
-                            color={pathname === '/hub/availability' ? '#6938EF' : '#101828'}
-                            />
-                            <span className="font-bold text-sm ">Availability</span>
-                        </Link>
+                        <NavBtn
+                        href="/hub/availability"
+                        pathname={pathname}
+                        label="Availability"
+                        Icon={Availability}
+                        />
                     </li>
                     <li>
-                        <Link href="/hub/integrations" className={`flex items-center gap-3 ${pathname === '/hub/integrations' ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
-                            <Integrations
-                            color={pathname === '/hub/integrations' ? '#6938EF' : '#101828'}
-                            />
-                            <span className="font-bold text-sm ">Integrations & Apps</span>
-                        </Link>
+                        <NavBtn
+                        href="/hub/integrations"
+                        pathname={pathname}
+                        label="Integrations & Apps"
+                        Icon={Integrations}
+                        />
                     </li>
                     <li>
-                        <Link href="/hub/admin" className={`flex items-center gap-3 ${pathname === '/hub/admin' ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg pl-[18px]`}>
-                            <Crown
-                            color={pathname === '/hub/admin' ? '#6938EF' : '#101828'}
-                            />
-                            <span className="font-bold text-sm ">Admin Center</span>
-                        </Link>
+                        <NavBtn
+                        href="/hub/admin"
+                        pathname={pathname}
+                        label="Admin Center"
+                        Icon={Crown}
+                        />
                     </li>
                     <li>
                     <HelpBtn/>
