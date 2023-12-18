@@ -77,7 +77,7 @@ const SideNav: React.FC = () =>  {
                 </ul>
             </nav>
             <nav className="px-2 mb-[35px]">
-                <div className="hidden lg:block border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4">
+                <div className={`${isHovered ? 'opacity-100' : 'md:opacity-0'} lg:opacity-100 transition w-[218px] border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4`}>
                     <div className="p-4 text-gray-calendar-900">
                         <Image
                         src="/share-blue.svg"
@@ -119,7 +119,9 @@ const SideNav: React.FC = () =>  {
                         />
                     </li>
                     <li>
-                    <HelpBtn/>
+                    <HelpBtn
+                    isHovered={isHovered}
+                    />
                     </li>
                 </ul>
             </nav>
