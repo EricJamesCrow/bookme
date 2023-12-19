@@ -18,7 +18,7 @@ const HelpBtn: React.FC<Props> = ({ isHovered }) => {
 
     return (
     <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger className="w-full flex items-center gap-3 bg-white py-[8px] rounded-lg px-[14px] hover:bg-primary-50">
+        <PopoverTrigger className="w-full flex items-center gap-3 bg-white py-[8px] rounded-lg px-[8.5px] hover:bg-primary-50">
             <Image
             src="/info-circle.svg"
             alt="Routing Icon"

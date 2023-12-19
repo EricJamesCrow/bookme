@@ -9,7 +9,11 @@ import {
     PopoverTrigger,
   } from "@/components/ui/popover"
 
-const CreateBtn: React.FC = () => {
+interface Props {
+    isHovered: boolean;
+}
+
+const CreateBtn: React.FC<Props> = ({ isHovered }) => {
     const [open, setOpen] = useState<boolean>(false);
 
     return (
@@ -22,7 +26,7 @@ const CreateBtn: React.FC = () => {
             height={16}
             priority={true}
             />
-            <span className="font-medium text-sm text-white">Create</span>
+            <span className={`truncate font-medium text-sm text-white sm:opacity-100 ${isHovered ? 'delay-200 opacity-100 md:block' : 'md:opacity-0 md:hidden'} lg:block lg:opacity-100 transition-opacity duration-300 ease-in-out`}>Create</span>
         </PopoverTrigger>
         <PopoverContent className="w-72 h-[270px] ml-4" onOpenAutoFocus={(e) => e.preventDefault()}>
             Create links go here

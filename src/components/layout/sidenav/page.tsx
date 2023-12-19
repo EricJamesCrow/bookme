@@ -23,7 +23,7 @@ const SideNav: React.FC = () =>  {
 
     return (
         <aside 
-        className="w-full md:max-w-[60px] lg:max-w-[250px] hover:max-w-[250px] transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden"
+        className="w-full md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         >
@@ -36,7 +36,9 @@ const SideNav: React.FC = () =>  {
                 priority={true}
                 className='pt-[29px] min-h-[30px] min-w-[70px]'
                 />
-                <CreateBtn/>
+                <CreateBtn
+                isHovered={isHovered}
+                />
                 <ul className="mt-7 flex flex-col gap-2">
                     <li>
                         <NavBtn
