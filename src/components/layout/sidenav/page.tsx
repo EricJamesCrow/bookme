@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from 'next/navigation'
 
@@ -17,28 +18,62 @@ import Workflows from "@/components/icons/workflows";
 import ScheduledEvents from "@/components/icons/scheduled-events";
 import EventTypeIcon from "@/components/icons/event-type-icon";
 
-const SideNav: React.FC = () =>  {
+interface Props {
+    isMobileOpen: boolean;
+    setIsMobileOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
     const [isHovered, setIsHovered] = useState(false);
     const pathname = usePathname();
 
+    const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        console.log('clicked')
+        setIsMobileOpen(!isMobileOpen);
+    }
+
     return (
         <aside 
-        className="fixed lg:static w-full hidden md:flex md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] duration-300 transition-all h-[100vh] border-r border-gray-calendar-200 bg-white flex-col justify-between overflow-x-hidden"
+        className={`fixed lg:static w-full ${isMobileOpen ? 'visible max-w-[250px]' : 'duration-0 invisible max-w-[50px]'} md:visible md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] md:duration-300 transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         >
             <nav className="px-2">
+                <div className="opacity-0 pt-[30px] md:hidden flex gap-1.5 items-center">
+                    {/* make this div see through and can click buttons*/}
+                    <Image
+                    src="/menu.svg"
+                    alt="Menu Icon"
+                    width={16}
+                    height={16}
+                    priority={true}
+                    className="cursor-pointer"
+                    onClick={handleClick}
+                    />
+                    <Link href="/">
+                        <Image
+                        src="/book-me-logo.svg"
+                        alt="Book Me Logo"
+                        width={70}
+                        height={30}
+                        priority={true}
+                        />
+                    </Link>
+                </div>
                 <Image 
                 src="/book-me-logo.svg"
                 alt="Book Me Logo"
                 width={70}
                 height={30}
                 priority={true}
-                className='pt-[29px] min-h-[30px] min-w-[70px]'
+                className='hidden md:block pt-[29px] min-h-[30px] min-w-[70px]'
                 />
-                <CreateBtn
-                isHovered={isHovered}
-                />
+                <div className="bg-white">
+                    <CreateBtn
+                    isHovered={isHovered}
+                    />
+                </div>
                 <ul className="mt-7 flex flex-col gap-2">
                     <li>
                         <NavBtn
@@ -79,7 +114,7 @@ const SideNav: React.FC = () =>  {
                 </ul>
             </nav>
             <nav className="px-2 mb-[35px]">
-                <div className={`${isHovered ? 'delay-200 duration-500 opacity-100' : 'md:opacity-0'} lg:opacity-100 transition w-[232px] border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4`}>
+                <div className={`invisible md:visible ${isHovered ? 'delay-200 duration-500 opacity-100' : 'md:opacity-0'} lg:opacity-100 transition w-[232px] border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4`}>
                     <div className="p-4 text-gray-calendar-900">
                         <Image
                         src="/share-blue.svg"

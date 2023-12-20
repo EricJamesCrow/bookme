@@ -1,23 +1,34 @@
-import Image from 'next/image'
-import Link from 'next/link'
+"use client";
+import { useState } from "react";
+import Image from 'next/image';
+import Link from 'next/link';
 
 // components
 import SideNav from '@/components/layout/sidenav/page'
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+    const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
+
+    const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        console.log('clicked')
+        setIsMobileOpen(!isMobileOpen);
+    }
+
     return (
         <div className="flex">
-            <SideNav />
+            <SideNav isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>
             <div className="w-full">
                 <header className="flex justify-between items-center my-7 mx-2 md:mx-7">
                     <div className="md:invisible flex gap-1.5 items-center">
                         <Image
-                        src="/menu.svg"
+                        src={isMobileOpen ? "/close.svg" : "/menu.svg"}
                         alt="Menu Icon"
                         width={16}
                         height={16}
                         priority={true}
                         className="cursor-pointer"
+                        onClick={handleClick}
                         />
                         <Link href="/">
                             <Image
