@@ -1,11 +1,73 @@
+import Image from 'next/image'
+import Link from 'next/link'
+
 // components
 import SideNav from '@/components/layout/sidenav/page'
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
     return (
-        <div className="flex gap-16">
+        <div className="flex">
             <SideNav />
-            {children}
+            <div className="w-full">
+                <header className="flex justify-between items-center my-7 mx-2 md:mx-7">
+                    <div className="md:invisible flex gap-1.5 items-center">
+                        <Image
+                        src="/menu.svg"
+                        alt="Menu Icon"
+                        width={16}
+                        height={16}
+                        priority={true}
+                        className="cursor-pointer"
+                        />
+                        <Link href="/">
+                            <Image
+                            src="/book-me-logo.svg"
+                            alt="Book Me Logo"
+                            width={70}
+                            height={30}
+                            priority={true}
+                            />
+                        </Link>
+                    </div>
+                    <div className="flex gap-5">
+                        <button className="flex items-center gap-1.5 invisible md:visible">
+                            <Image
+                            src="/magic-star.svg"
+                            alt="Magic Star"
+                            width={16}
+                            height={16}
+                            priority={true}
+                            />
+                            <span className="text-xs font-bold text-primary">Take a look around</span>
+                        </button>
+                        <button className="border border-primary bg-white hover:bg-primary-50 transition rounded-full flex gap-1.5 py-1.5 px-[18px]">
+                            <Image
+                            src="/link-2.svg"
+                            alt="Invite Users Icon"
+                            width={16}
+                            height={16}
+                            priority={true}
+                            />
+                            <span className="hidden md:block text-xs font-bold text-primary">Invite Users</span>
+                        </button>
+                        <button className="-ml-3 flex items-center gap-2">
+                            <div className="flex items-center justify-center h-[30px] w-[30px] bg-gray-calendar-200 rounded-full">
+                                <span className="text-gray-calendar-900 text-xs font-bold">A</span>
+                            </div>
+                            <Image
+                            src="/arrow-down-black.svg"
+                            alt="Chevron Down Icon"
+                            width={16}
+                            height={16}
+                            priority={true}
+                            />
+                        </button>
+                    </div>
+                </header>
+                <main className="mx-8 md:mx-16">
+                    {children}
+                </main>
+            </div>
         </div>
     )
 }
