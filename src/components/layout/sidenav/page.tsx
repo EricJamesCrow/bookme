@@ -35,7 +35,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
 
     return (
         <aside 
-        className={`fixed lg:static w-full ${isMobileOpen ? 'visible max-w-[250px]' : 'duration-0 invisible max-w-[50px]'} md:visible md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] md:duration-300 transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden`}
+        className={`fixed lg:static w-full ${isMobileOpen ? 'visible max-w-[250px]' : 'duration-0 invisible max-w-[90px]'} md:visible md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] md:duration-300 transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         >
