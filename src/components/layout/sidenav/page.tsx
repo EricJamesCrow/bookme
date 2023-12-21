@@ -40,7 +40,6 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
         >
             <nav className="px-2">
                 <div className="opacity-0 pt-[30px] md:hidden flex gap-1.5 items-center">
-                    {/* make this div see through and can click buttons*/}
                     <Image
                     src="/menu.svg"
                     alt="Menu Icon"
