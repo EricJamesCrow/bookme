@@ -62,16 +62,17 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                     </div>
                     <div className="bg-white flex-grow"></div>
                 </div>
-                
-                <Image 
-                src="/book-me-logo.svg"
-                alt="Book Me Logo"
-                width={70}
-                height={30}
-                priority={true}
-                className='hidden md:block ml-2 pt-[29px] min-h-[30px] min-w-[70px]'
-                />
-                <nav className="bg-white w-full px-2 pt-[0.02px]">
+                <div className="hidden md:block w-[70px] h-[30px] py-[29px] ml-2">
+                    <Image 
+                    src="/book-me-logo.svg"
+                    alt="Book Me Logo"
+                    width={70}
+                    height={30}
+                    priority={true}
+                    className="md:w-[40px] lg:w-[70px]"
+                    />
+                </div>
+                <nav className="bg-white w-full px-2 pt-[0.02px] ">
                         <CreateBtn
                         isHovered={isHovered}
                         />
