@@ -34,31 +34,35 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
 
     return (
         <aside 
-        className={`z-50 fixed w-full ${isMobileOpen ? 'visible max-w-[250px]' : 'duration-0 invisible max-w-[90px]'} md:visible md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] md:duration-300 transition-all max-h-screen h-full border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden`}
+        className={`z-50 fixed w-full ${isMobileOpen ? 'visible max-w-[250px]' : 'duration-0 invisible max-w-[150px]'} md:visible md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] md:duration-300 transition-all max-h-screen h-full border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         >
             <nav>
-                <div className="bg-transparent opacity-0 pt-[30px] md:hidden flex gap-1.5 items-center">
-                    <Image
-                    src="/menu.svg"
-                    alt="Menu Icon"
-                    width={16}
-                    height={16}
-                    priority={true}
-                    className="cursor-pointer"
-                    onClick={handleClick}
-                    />
-                    <Link href="/">
+                <div className="flex justify-between">
+                    <div className="pl-2 opacity-0 pt-[30px] md:hidden flex gap-1.5 items-center">
                         <Image
-                        src="/book-me-logo.svg"
-                        alt="Book Me Logo"
-                        width={70}
-                        height={30}
+                        src="/menu.svg"
+                        alt="Menu Icon"
+                        width={16}
+                        height={16}
                         priority={true}
+                        className="cursor-pointer"
+                        onClick={handleClick}
                         />
-                    </Link>
+                        <Link href="/">
+                            <Image
+                            src="/book-me-logo.svg"
+                            alt="Book Me Logo"
+                            width={70}
+                            height={30}
+                            priority={true}
+                            />
+                        </Link>
+                    </div>
+                    <div className="bg-white flex-grow"></div>
                 </div>
+                
                 <Image 
                 src="/book-me-logo.svg"
                 alt="Book Me Logo"
@@ -67,7 +71,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                 priority={true}
                 className='hidden md:block ml-2 pt-[29px] min-h-[30px] min-w-[70px]'
                 />
-                <nav className="bg-white w-full px-2">
+                <nav className="bg-white w-full px-2 pt-[0.02px]">
                         <CreateBtn
                         isHovered={isHovered}
                         />
