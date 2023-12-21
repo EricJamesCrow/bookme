@@ -34,12 +34,12 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
 
     return (
         <aside 
-        className={`z-50 fixed lg:static w-full ${isMobileOpen ? 'visible max-w-[250px]' : 'duration-0 invisible max-w-[90px]'} md:visible md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] md:duration-300 transition-all h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden`}
+        className={`z-50 fixed lg:static w-full ${isMobileOpen ? 'visible max-w-[250px]' : 'duration-0 invisible max-w-[90px]'} md:visible md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] md:duration-300 transition-all max-h-screen sm:h-[100vh] border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         >
-            <nav className="px-2">
-                <div className="opacity-0 pt-[30px] md:hidden flex gap-1.5 items-center">
+            <nav>
+                <div className="bg-transparent opacity-0 pt-[30px] md:hidden flex gap-1.5 items-center">
                     <Image
                     src="/menu.svg"
                     alt="Menu Icon"
@@ -67,51 +67,52 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                 priority={true}
                 className='hidden md:block pt-[29px] min-h-[30px] min-w-[70px]'
                 />
-                <div className="bg-white">
-                    <CreateBtn
-                    isHovered={isHovered}
-                    />
-                </div>
-                <ul className="mt-7 flex flex-col gap-2">
-                    <li>
-                        <NavBtn
+                <nav className="bg-white w-full px-2">
+                        <CreateBtn
                         isHovered={isHovered}
-                        href="/hub/event-types"
-                        pathname={pathname}
-                        label="Event Types"
-                        Icon={EventTypeIcon}
                         />
-                    </li>
-                    <li>
-                        <NavBtn
-                        isHovered={isHovered}
-                        href="/hub/scheduled-events"
-                        pathname={pathname}
-                        label="Scheduled Events"
-                        Icon={ScheduledEvents}
-                        />
-                    </li>
-                    <li>
-                        <NavBtn
-                        isHovered={isHovered}
-                        href="/hub/workflows"
-                        pathname={pathname}
-                        label="Workflows"
-                        Icon={Workflows}
-                        />
-                    </li>
-                    <li>
-                        <NavBtn
-                        isHovered={isHovered}
-                        href="/hub/routing"
-                        pathname={pathname}
-                        label="Routing"
-                        Icon={Routing}
-                        />
-                    </li>
-                </ul>
+                    <ul className="pt-7 flex flex-col gap-2 bg-white">
+                        <li>
+                            <NavBtn
+                            isHovered={isHovered}
+                            href="/hub/event-types"
+                            pathname={pathname}
+                            label="Event Types"
+                            Icon={EventTypeIcon}
+                            />
+                        </li>
+                        <li>
+                            <NavBtn
+                            isHovered={isHovered}
+                            href="/hub/scheduled-events"
+                            pathname={pathname}
+                            label="Scheduled Events"
+                            Icon={ScheduledEvents}
+                            />
+                        </li>
+                        <li>
+                            <NavBtn
+                            isHovered={isHovered}
+                            href="/hub/workflows"
+                            pathname={pathname}
+                            label="Workflows"
+                            Icon={Workflows}
+                            />
+                        </li>
+                        <li>
+                            <NavBtn
+                            isHovered={isHovered}
+                            href="/hub/routing"
+                            pathname={pathname}
+                            label="Routing"
+                            Icon={Routing}
+                            />
+                        </li>
+                    </ul>
+                </nav>
             </nav>
-            <nav className="px-2 mb-[35px]">
+            <div className="bg-white"></div>
+            <nav className="px-2 pb-[35px] bg-white">
                 <div className={`invisible md:visible ${isHovered ? 'delay-200 duration-500 opacity-100' : 'md:opacity-0'} lg:opacity-100 transition w-[232px] border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4`}>
                     <div className="p-4 text-gray-calendar-900">
                         <Image

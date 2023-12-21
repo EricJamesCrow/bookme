@@ -18,7 +18,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="flex">
             <SideNav isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>
             <div className="w-full">
-                <header className="flex justify-between items-center my-7 mx-2 md:mx-7">
+                <header className="sticky top-0 flex justify-between items-center bg-white py-7 px-2 md:px-7">
                     <div className="md:invisible flex gap-1.5 items-center">
                         <Image
                         src={isMobileOpen ? "/close.svg" : "/menu.svg"}
