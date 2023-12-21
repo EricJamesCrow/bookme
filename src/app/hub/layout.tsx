@@ -11,7 +11,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
     const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
         e.preventDefault();
-        console.log('clicked')
         setIsMobileOpen(!isMobileOpen);
     }
 
@@ -41,7 +40,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         </Link>
                     </div>
                     <div className="flex gap-5">
-                        <button className="flex items-center gap-1.5 invisible md:visible">
+                        <button className="items-center gap-1.5 hidden md:flex">
                             <Image
                             src="/magic-star.svg"
                             alt="Magic Star"
