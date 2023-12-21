@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from 'next/navigation'
 
 // components
@@ -31,6 +31,27 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
         e.preventDefault();
         setIsMobileOpen(!isMobileOpen);
     }
+
+    useEffect(() => {
+        const handleScrollbarVisibility = () => {
+          if (window.innerWidth <= 768) { // Adjust this value based on your mobile breakpoint
+            if (isMobileOpen) {
+              document.body.classList.add("no-scrollbar");
+              document.body.classList.add("overlay")
+            } else {
+              document.body.classList.remove("no-scrollbar");
+              document.body.classList.remove("overlay")
+            }
+          }
+        };
+    
+        handleScrollbarVisibility();
+    
+        // Cleanup function to remove the class when the component unmounts
+        return () => {
+          document.body.classList.remove("no-scrollbar");
+        };
+      }, [isMobileOpen]);
 
     return (
         <aside 
