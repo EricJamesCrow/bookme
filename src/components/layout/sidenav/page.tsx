@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo } from "react";
 import { usePathname } from 'next/navigation'
+import { motion, AnimatePresence } from 'framer-motion';
 
 // components
 import NavBtn from "@/components/layout/sidenav/nav-btn"
@@ -17,7 +18,25 @@ import Routing from "@/components/icons/routing";
 import Workflows from "@/components/icons/workflows";
 import ScheduledEvents from "@/components/icons/scheduled-events";
 import EventTypeIcon from "@/components/icons/event-type-icon";
-import { set } from "cypress/types/lodash";
+
+interface ModalOverlayProps {
+    setIsMobileOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const ModalOverlay: React.FC<ModalOverlayProps> = ({ setIsMobileOpen }) => {
+    return (
+      <AnimatePresence>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.5 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="flex md:hidden fixed inset-0 bg-black z-30"
+            onClick={() => setIsMobileOpen(false)}
+          />
+      </AnimatePresence>
+    );
+  };
 
 interface Props {
     isMobileOpen: boolean;
@@ -33,29 +52,6 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
         e.preventDefault();
         setIsMobileOpen(!isMobileOpen);
     }
-
-    const ModalOverlay: React.FC = () => {
-        // Define a state to control the visibility of the overlay
-        const [isVisible, setIsVisible] = useState(false);
-    
-        useEffect(() => {
-            // When the component mounts, change the state to make the overlay visible
-            setIsVisible(true);
-        }, []);
-    
-        return (
-            <div
-                className={`flex md:hidden fixed top-0 right-0 bottom-0 left-0 bg-black/50 z-30 ${
-                    isVisible ? 'opacity-100' : 'opacity-0'
-                }`}
-                onClick={() => {
-                    setIsMobileOpen(oldVal => !oldVal);
-                }}
-                style={{ transition: 'opacity 0.25s ease-in-out' }}
-            />
-        );
-    };
-    
 
     useEffect(() => {
         setIsMobileOpen(false);
@@ -216,7 +212,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                 </ul>
             </nav>
         </aside>
-        {isMobileOpen ? <ModalOverlay /> : <></>}
+        {isMobileOpen ? <ModalOverlay setIsMobileOpen={setIsMobileOpen} /> : <></>}
         </>
     );
 }
