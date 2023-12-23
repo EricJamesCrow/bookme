@@ -18,7 +18,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="flex">
             <SideNav isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>
             <div className="w-full">
-                <header className="sticky top-0 flex justify-between items-center bg-white py-7 px-2 md:px-7">
+                <header className="sticky top-0 flex justify-between items-center bg-white py-7 px-2 md:px-7 lg:px-[78px]">
                     <div className="md:invisible flex gap-1.5 items-center">
                         <Image
                         src={isMobileOpen ? "/close.svg" : "/menu.svg"}
@@ -62,7 +62,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         </button>
                         <button className="-ml-3 flex items-center gap-2">
                             <div className="flex items-center justify-center h-[30px] w-[30px] bg-gray-calendar-200 rounded-full">
-                                <span className="text-gray-calendar-900 text-xs font-bold">A</span>
+                                <span className="text-gray-calendar-900 text-xs font-bold">E</span>
                             </div>
                             <Image
                             src="/arrow-down-black.svg"
@@ -74,7 +74,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         </button>
                     </div>
                 </header>
-                <main className="mx-8 md:mx-16 lg:ml-72">
+                <main className="mx-8 md:mx-16 lg:ml-80">
                     {children}
                 </main>
             </div>

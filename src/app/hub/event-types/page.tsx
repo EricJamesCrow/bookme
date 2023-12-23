@@ -1,17 +1,43 @@
 import { type NextPage } from "next";
+import Link from "next/link";
+import Image from "next/image";
+
+// components
+import MeetingCard from "@/components/hub/event-types/meeting-card";
+
+// shadcn
+import { Combobox } from "@/components/ui/combobox";
+import { Command, CommandInput } from "@/components/ui/command";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const EventTypes: NextPage = () =>  {
     return (
         <div>
-            <h1 className="font-bold text-gray-calendar-900 text-2xl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor nisl nec sem sollicitudin fermentum. Mauris in efficitur nunc. Sed ac tincidunt dolor. Suspendisse potenti. Vivamus ac felis ut nunc efficitur vestibulum. Proin id urna quis nulla aliquet interdum. Aliquam erat volutpat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Fusce ac orci auctor, bibendum eros a, pellentesque nunc. Cras vitae convallis nisl. Curabitur vel lorem nec libero suscipit feugiat. Suspendisse nec justo ac mi suscipit gravida non eu lacus. Pellentesque sed risus ac augue cursus commodo.
-
-Nunc bibendum, est at pulvinar vehicula, ipsum purus aliquet velit, nec blandit nunc turpis ac leo. Integer feugiat tincidunt nisi, ac ullamcorper erat tempus a. Donec convallis, dolor ac volutpat consectetur, diam nisl lacinia dui, nec consequat enim urna in nisl. Curabitur euismod ultricies odio, a dapibus dui dapibus eget. Sed vitae magna justo. Suspendisse potenti. Vestibulum non nulla sit amet massa condimentum luctus. Mauris vel augue eget leo commodo consequat. Proin sed erat sed lorem mollis commodo. Quisque id lorem ut urna gravida efficitur. Fusce eget massa non ipsum dignissim fermentum. Sed nec mi in leo fermentum convallis. Quisque scelerisque, turpis quis molestie cursus, neque nunc venenatis mi, vel pharetra nisl lorem sed urna. Aliquam erat volutpat. Vivamus eget nulla sed orci mollis fringilla.
-
-Donec interdum, massa ut sollicitudin hendrerit, neque ipsum bibendum metus, a fringilla nulla tortor id lacus. Etiam auctor nec quam vel tempus. Vivamus luctus, nulla sit amet fermentum hendrerit, elit elit volutpat dui, et molestie eros libero sit amet nisi. In convallis nisl id nunc dignissim, a dictum libero consequat. Integer placerat augue in libero imperdiet, nec tempus mauris gravida. Suspendisse quis diam nec justo varius tempus. Sed ac neque vel sapien consequat tincidunt. Pellentesque convallis enim non nunc maximus, non congue libero vestibulum. Praesent eu nisl vitae quam hendrerit ullamcorper ac a dolor.
-
-Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Duis bibendum diam nec nunc commodo, at auctor nisl gravida. Curabitur non augue et purus sagittis tincidunt. Nulla facilisi. Integer dictum, lacus in viverra facilisis, ante leo molestie lacus, sed mollis dui nisl sed magna. Sed in lacinia erat, non congue orci. Nulla facilisi. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Cras mollis quam vitae orci porttitor, a vestibulum leo pretium. Vivamus in justo vitae nisl sollicitudin rhoncus a at libero. In ullamcorper nulla sit amet dolor efficitur, vel sodales purus blandit. Aenean fermentum risus ac mauris tempor, in facilisis justo sollicitudin.
-
-Phasellus lacinia, massa eu aliquam sagittis, justo odio commodo est, ut fermentum mauris dolor quis odio. Curabitur viverra, leo at bibendum condimentum, augue sapien ornare nisl, eget aliquet ante est sed diam. Nunc cursus dapibus elit vel finibus. Sed commodo, sem a venenatis auctor, diam magna ultricies tortor, non consequat dolor risus at mi. Nulla facilisi. Duis ultrices nisl non ex sagittis, a tristique justo tempor. Ut euismod arcu in turpis fermentum, eu commodo tortor blandit. Praesent aliquet, orci nec facilisis eleifend, orci massa scelerisque est, nec tincidunt nisl nunc eget mi. Mauris ut est vehicula, varius mi ut, gravida nibh. Integer imperdiet finibus nunc,</h1>
+            <h1 className="font-bold text-gray-calendar-900 text-2xl mb-10">Event types</h1>
+            <div className="mb-[27px] flex flex-col md:flex-row gap-4">
+                <Combobox />
+                <Command className="md:max-w-[289px] h-10 rounded-lg border justify-center">
+                    <CommandInput placeholder="Filter" className="focus:ring-0"/>
+                </Command>
+            </div>
+            <div className="mb-8 flex gap-2">
+                <div className="flex items-center justify-center h-10 w-10 bg-gray-calendar-200 rounded-full">
+                    <span className="text-gray-calendar-900 text-xs font-bold">E</span>
+                </div>
+                <div className="flex flex-col justify-between">
+                    <h2 className="text-gray-calendar-900 font-medium">Eric C</h2>
+                    <Link href="https://book-me-omega.vercel.app/ecrow5" className="text-primary font-medium">https://bookme.com/ecrow5</Link>
+                </div>
+            </div>
+            <hr className="bg-gray-calendar-300"></hr>
+            <section className="mt-4 grid gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+                <MeetingCard />
+                <MeetingCard />
+                <MeetingCard />
+                <MeetingCard />
+                <MeetingCard />
+                <MeetingCard />
+            </section>
         </div>
     )
 }
