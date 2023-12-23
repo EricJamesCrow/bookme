@@ -17,6 +17,7 @@ import Routing from "@/components/icons/routing";
 import Workflows from "@/components/icons/workflows";
 import ScheduledEvents from "@/components/icons/scheduled-events";
 import EventTypeIcon from "@/components/icons/event-type-icon";
+import { set } from "cypress/types/lodash";
 
 interface Props {
     isMobileOpen: boolean;
@@ -42,6 +43,10 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
         style={{ transition: 'opacity 1s ease-in-out' }}
         />
     )
+
+    useEffect(() => {
+        setIsMobileOpen(false);
+    }, [pathname])
 
     useEffect(() => {
         const handleScrollbarVisibility = () => {
