@@ -34,15 +34,28 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
         setIsMobileOpen(!isMobileOpen);
     }
 
-    const ModalOverlay = () => (
-        <div
-            className={`flex md:hidden fixed top-0 right-0 bottom-0 left-0 bg-black/50 z-30`}
-            onClick={() => {
-                setIsMobileOpen(oldVal => !oldVal);
-            }}
-        style={{ transition: 'opacity 1s ease-in-out' }}
-        />
-    )
+    const ModalOverlay: React.FC = () => {
+        // Define a state to control the visibility of the overlay
+        const [isVisible, setIsVisible] = useState(false);
+    
+        useEffect(() => {
+            // When the component mounts, change the state to make the overlay visible
+            setIsVisible(true);
+        }, []);
+    
+        return (
+            <div
+                className={`flex md:hidden fixed top-0 right-0 bottom-0 left-0 bg-black/50 z-30 ${
+                    isVisible ? 'opacity-100' : 'opacity-0'
+                }`}
+                onClick={() => {
+                    setIsMobileOpen(oldVal => !oldVal);
+                }}
+                style={{ transition: 'opacity 0.25s ease-in-out' }}
+            />
+        );
+    };
+    
 
     useEffect(() => {
         setIsMobileOpen(false);
