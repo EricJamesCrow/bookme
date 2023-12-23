@@ -2,7 +2,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+
+// icons
 import { Check } from "lucide-react";
+
+// components
+import SettingsBtn from "./settings-btn";
 
 // shadcn
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,13 +15,20 @@ import { Checkbox } from "@/components/ui/checkbox";
 interface Props {
     isOn?: boolean;
     bookingPageLink?: string;
+    meetingTitle?: string;
+    duration?: number;
+    meetingType?: string;
 }
 
 const MeetingCard: React.FC<Props> = ({ 
     isOn=true, 
-    bookingPageLink="https://book-me-omega.vercel.app/ecrow5/1-hour" 
+    bookingPageLink="https://book-me-omega.vercel.app/ecrow5/1-hour",
+    meetingTitle="30 Minute Meeting",
+    duration=30,
+    meetingType="One-on-One"
 }) => {
     const [isLinkCopied, setIsLinkCopied] = useState(false);
+    const [isChecked, setIsChecked] = useState(false);
 
     const copyToClipboard = async (text: string) => {
         try {
@@ -29,31 +41,23 @@ const MeetingCard: React.FC<Props> = ({
           console.error("Failed to copy text: ", err);
         }
       };
+
+    const handleCheck = () => {
+        setIsChecked(!isChecked);
+    }
+
     return (
-    <div className="rounded border border-t-0 border-gray-calendar-200 bg-white shadow-md cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg">
+    <div className={`rounded border ${isChecked ? '' : ''} border-t-0 border-gray-calendar-200 bg-white shadow-md cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg`}>
         <hr className={`h-1.5 ${isOn ? 'bg-[#FDB022]' : 'bg-gray-calendar-300'} rounded-tl rounded-tr`}/>
         <div className="mx-4 my-[18px]">
             <div className="flex justify-between">
-                <Checkbox className="w-4 h-4"/>
-                <button className="flex items-center gap-1 cursor-pointer">
-                    <Image
-                    src="/setting-2.svg"
-                    alt="Setting Icon"
-                    width={16}
-                    height={16}
-                    />
-                    <Image
-                    src="/arrow-down-gray.svg"
-                    alt="Arrow down icon"
-                    width={12}
-                    height={12}
-                    />
-                </button>
+                <Checkbox className="w-4 h-4" onCheckedChange={handleCheck}/>
+                <SettingsBtn/>
             </div>
             <div className="mt-4 flex flex-col gap-4">
                 <div className="gap-1">
-                    <h3 className={`font-bold ${isOn ? 'text-gray-calendar-900' : 'text-gray-calendar-500'}`}>1 Hour Meeting</h3>
-                    <span className={`text-xs ${isOn ? '' : 'text-gray-calendar-500'}`}>1hr, One-on-One</span>
+                    <h3 className={`font-bold ${isOn ? 'text-gray-calendar-900' : 'text-gray-calendar-500'}`}>{meetingTitle}</h3>
+                    <span className={`text-xs ${isOn ? '' : 'text-gray-calendar-500'}`}>{duration} mins, {meetingType}</span>
                 </div>
                 <Link 
                 href={bookingPageLink}

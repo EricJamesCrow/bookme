@@ -1,14 +1,12 @@
 import { type NextPage } from "next";
 import Link from "next/link";
-import Image from "next/image";
 
 // components
-import MeetingCard from "@/components/hub/event-types/meeting-card";
+import MeetingCard from "@/components/hub/event-types/meeting-card/page";
 
 // shadcn
 import { Combobox } from "@/components/ui/combobox";
 import { Command, CommandInput } from "@/components/ui/command";
-import { Checkbox } from "@/components/ui/checkbox";
 
 const EventTypes: NextPage = () =>  {
     return (
