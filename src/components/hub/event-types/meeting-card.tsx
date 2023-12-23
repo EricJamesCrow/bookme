@@ -1,16 +1,34 @@
+"use client";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Check } from "lucide-react";
 
 // shadcn
 import { Checkbox } from "@/components/ui/checkbox";
-import { Button } from "@/components/ui/button";
-import { is } from "cypress/types/bluebird";
 
 interface Props {
     isOn?: boolean;
+    bookingPageLink?: string;
 }
 
-const MeetingCard: React.FC<Props> = ({ isOn=true }) => {
+const MeetingCard: React.FC<Props> = ({ 
+    isOn=true, 
+    bookingPageLink="https://book-me-omega.vercel.app/ecrow5/1-hour" 
+}) => {
+    const [isLinkCopied, setIsLinkCopied] = useState(false);
+
+    const copyToClipboard = async (text: string) => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setIsLinkCopied(true);
+          setTimeout(() => {
+            setIsLinkCopied(false);
+          }, 2000); // Reset after 2 seconds
+        } catch (err) {
+          console.error("Failed to copy text: ", err);
+        }
+      };
     return (
     <div className="rounded border border-t-0 border-gray-calendar-200 bg-white shadow-md cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg">
         <hr className={`h-1.5 ${isOn ? 'bg-[#FDB022]' : 'bg-gray-calendar-300'} rounded-tl rounded-tr`}/>
@@ -38,20 +56,23 @@ const MeetingCard: React.FC<Props> = ({ isOn=true }) => {
                     <span className={`text-xs ${isOn ? '' : 'text-gray-calendar-500'}`}>1hr, One-on-One</span>
                 </div>
                 <Link 
-                href="https://book-me-omega.vercel.app/ecrow5/1-hour"
+                href={bookingPageLink}
                 className={`text-xs ${isOn ? 'text-primary hover:underline' : 'text-gray-calendar-500 pointer-events-none'} font-medium`}>View Booking Page</Link>
             </div>
         </div>
         <div className="border-t border-gray-calendar-200">
             <div className="my-3 mx-4 flex justify-between items-center">
-                <button className={`flex gap-1.5 ${!isOn && 'pointer-events-none cursor-none'} hover:underline`}>
-                    <Image
+                <button 
+                onClick={() => copyToClipboard(bookingPageLink)}
+                className={`flex gap-1.5 ${!isOn && 'pointer-events-none cursor-none'} hover:underline`}>
+                    {isLinkCopied ? <Check className="w-4 h-4 text-primary"/> 
+                    : <Image
                     src={isOn ? "/copy-purp.svg" : "/copy-gray.svg"}
                     alt="Copy Icon"
                     width={16}
                     height={16}
-                    />
-                    <span className={`font-medium ${isOn ? 'text-[#6938EF]' : 'text-gray-calendar-500'} text-xs`}>Copy Link</span>
+                    />}
+                    <span className={`font-medium ${isOn ? 'text-[#6938EF]' : 'text-gray-calendar-500'} text-xs`}>{isLinkCopied ? 'Copied' : 'Copy Link'}</span>
                 </button>
                 {isOn ? <button className="rounded-full py-1.5 px-3 border border-primary flex gap-1 hover:bg-primary-50">
                     <Image
