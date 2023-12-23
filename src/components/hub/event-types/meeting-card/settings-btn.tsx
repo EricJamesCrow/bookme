@@ -11,17 +11,15 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 
+// icons
+import SettingsIcon from "@/components/icons/settings";
+
 const SettingsBtn: React.FC = () => {
     const [open, setOpen] = useState(false)
     return (
     <Popover open={open} onOpenChange={setOpen} > 
         <PopoverTrigger className="flex items-center gap-1 cursor-pointer">
-            <Image
-            src="/setting-2.svg"
-            alt="Setting Icon"
-            width={16}
-            height={16}
-            />
+            <SettingsIcon color='#667085'/>
             <Image
             src="/arrow-down-gray.svg"
             alt="Arrow down icon"
@@ -71,11 +69,11 @@ const SettingsBtn: React.FC = () => {
             </div>
             <div className="border-t border-gray-calendar-200">
                 <div className="py-2 px-4 flex justify-between items-center rounded cursor-pointer hover:bg-primary-50">
-                    <div className="text-xs">On/Off</div>
+                    <div className="text-xs text-gray-calendar-500">On/Off</div>
                     <Switch/>
                 </div>
             </div>
-            <div className="mx-4 pt-2">
+            <div className="mx-4">
                 <Button onClick={() => setOpen(false)} className="sm:hidden w-full h-10 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Close</Button>
             </div>      
             </PopoverContent>
