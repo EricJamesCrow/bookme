@@ -31,7 +31,7 @@ const EventTypes: React.FC<Props> = ({
                 </div>
                 <div className="flex flex-col justify-between">
                     <h2 className="text-gray-calendar-900 font-medium">{name}</h2>
-                    <Link href={url} target="_blank" className="text-primary font-medium">{url}</Link>
+                    <Link href={url} target="_blank" className="text-primary font-medium">https://bookme.com/ecrow5</Link>
                 </div>
             </div>
             <hr className="bg-gray-calendar-300"></hr>

@@ -23,6 +23,7 @@ interface Props {
     setIsMobileOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+
 const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
     const [isHovered, setIsHovered] = useState(false);
     const pathname = usePathname();
@@ -32,15 +33,23 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
         setIsMobileOpen(!isMobileOpen);
     }
 
+    const ModalOverlay = () => (
+        <div
+            className={`flex md:hidden fixed top-0 right-0 bottom-0 left-0 bg-black/50 z-30`}
+            onClick={() => {
+                setIsMobileOpen(oldVal => !oldVal);
+            }}
+        style={{ transition: 'opacity 1s ease-in-out' }}
+        />
+    )
+
     useEffect(() => {
         const handleScrollbarVisibility = () => {
           if (window.innerWidth <= 768) { // Adjust this value based on your mobile breakpoint
             if (isMobileOpen) {
               document.body.classList.add("no-scrollbar");
-              document.body.classList.add("overlay")
             } else {
               document.body.classList.remove("no-scrollbar");
-              document.body.classList.remove("overlay")
             }
           }
         };
@@ -54,16 +63,17 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
       }, [isMobileOpen]);
 
     return (
+        <>
         <aside 
         className={`z-50 fixed w-full ${isMobileOpen ? 'visible max-w-[250px]' : 'duration-0 invisible max-w-[150px]'} md:visible md:max-w-[50px] lg:max-w-[250px] hover:max-w-[250px] md:duration-300 transition-all max-h-screen h-full border-r border-gray-calendar-200 flex flex-col justify-between overflow-x-hidden`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         >
             <nav>
-                <div className="flex justify-between">
-                    <div className="pl-2 opacity-0 pt-[30px] md:hidden flex gap-1.5 items-center">
+                <div className="flex justify-between bg-white">
+                    <div className="pl-[7.7px] pt-[30px] md:hidden flex gap-1.5 items-center">
                         <Image
-                        src="/menu.svg"
+                        src="/close.svg"
                         alt="Menu Icon"
                         width={16}
                         height={16}
@@ -188,6 +198,8 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                 </ul>
             </nav>
         </aside>
+        {isMobileOpen ? <ModalOverlay /> : <></>}
+        </>
     );
 }
 

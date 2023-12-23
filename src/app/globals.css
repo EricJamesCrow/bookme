@@ -104,5 +104,5 @@
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
-  z-index:100; /* Ensure this is less than the z-index of your sidebar */
+  z-index:49; /* Ensure this is less than the z-index of your sidebar */
 }
