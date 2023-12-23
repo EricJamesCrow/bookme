@@ -31,12 +31,8 @@ const EventTypes: NextPage = () =>  {
             </div>
             <hr className="bg-gray-calendar-300"></hr>
             <section className="mt-4 grid gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
-                <MeetingCard />
-                <MeetingCard />
-                <MeetingCard />
-                <MeetingCard />
-                <MeetingCard />
-                <MeetingCard />
+                <MeetingCard isOn={false}/>
+                <MeetingCard/>
             </section>
         </div>
     )
