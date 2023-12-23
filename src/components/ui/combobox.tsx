@@ -48,7 +48,7 @@ export function Combobox() {
           <ChevronDown className="ml-2 h-4 w-4 shrink-0 text-gray-calendar-700" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[100vw] sm:w-[200px] p-0 pb-4 sm:pb-0" align="start">
+      <PopoverContent className="w-[100vw] sm:w-[200px] p-0 pb-4 sm:pb-0" align="start" onOpenAutoFocus={(e) => e.preventDefault()}>
         <Command>
           <CommandInput placeholder="Filter" className="focus:ring-0"/>
           <CommandEmpty>No results found.</CommandEmpty>

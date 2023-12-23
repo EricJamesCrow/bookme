@@ -8,7 +8,15 @@ import MeetingCard from "@/components/hub/event-types/meeting-card/page";
 import { Combobox } from "@/components/ui/combobox";
 import { Command, CommandInput } from "@/components/ui/command";
 
-const EventTypes: NextPage = () =>  {
+interface Props {
+    name: string;
+    url: string;
+}
+
+const EventTypes: NextPage<Props> = ({ 
+    name="Eric C", 
+    url="https://book-me-omega.vercel.app/ecrow5"
+}) =>  {
     return (
         <div>
             <h1 className="font-bold text-gray-calendar-900 text-2xl mb-10">Event types</h1>
@@ -20,11 +28,11 @@ const EventTypes: NextPage = () =>  {
             </div>
             <div className="mb-8 flex gap-2">
                 <div className="flex items-center justify-center h-10 w-10 bg-gray-calendar-200 rounded-full">
-                    <span className="text-gray-calendar-900 text-xs font-bold">E</span>
+                    <span className="text-gray-calendar-900 text-xs font-bold">{name[0]}</span>
                 </div>
                 <div className="flex flex-col justify-between">
-                    <h2 className="text-gray-calendar-900 font-medium">Eric C</h2>
-                    <Link href="https://book-me-omega.vercel.app/ecrow5" target="_blank" className="text-primary font-medium">https://book-me-omega.vercel.app/ecrow5</Link>
+                    <h2 className="text-gray-calendar-900 font-medium">{name}</h2>
+                    <Link href={url} target="_blank" className="text-primary font-medium">{url}</Link>
                 </div>
             </div>
             <hr className="bg-gray-calendar-300"></hr>
