@@ -6,8 +6,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 const MeetingCard: React.FC = () => {
     return (
-        <div className="rounded border border-gray-calendar-200 bg-white shadow-md cursor-pointer transition-all hover:-translate-y-1 hover:shadow-lg">
-        <hr className="h-1.5 bg-[#FDB022] rounded"/>
+    <div className="rounded border border-t-0 border-gray-calendar-200 bg-white shadow-md cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg">
+        <hr className="h-1.5 bg-[#FDB022] rounded-tl rounded-tr "/>
         <div className="mx-4 my-[18px]">
             <div className="flex justify-between">
                 <Checkbox className="w-4 h-4"/>
@@ -33,7 +33,7 @@ const MeetingCard: React.FC = () => {
                 </div>
                 <Link 
                 href="https://book-me-omega.vercel.app/ecrow5/1-hour"
-                className="text-xs text-primary font-medium">View Booking Page</Link>
+                className="text-xs text-primary font-medium hover:underline">View Booking Page</Link>
             </div>
         </div>
         <div className="border-t border-gray-calendar-200">
