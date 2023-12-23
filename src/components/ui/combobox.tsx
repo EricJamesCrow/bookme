@@ -73,7 +73,7 @@ export function Combobox() {
             )) : null}
           </CommandGroup>
         </Command>
-        <div className="felx items-center mx-4">
+        <div className="mx-4">
             <Button onClick={() => setOpen(false)} className="sm:hidden w-full h-10 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Close</Button>
         </div>           
       </PopoverContent>

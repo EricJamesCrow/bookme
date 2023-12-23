@@ -9,6 +9,7 @@ import {
     PopoverTrigger,
   } from "@/components/ui/popover"
 import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
 
 const SettingsBtn: React.FC = () => {
     const [open, setOpen] = useState(false)
@@ -29,8 +30,8 @@ const SettingsBtn: React.FC = () => {
             className={`transform ${open ? 'rotate-180' : 'rotate-0'} transition`}
             />
         </PopoverTrigger>
-        <PopoverContent className="w-[100vw] sm:w-40 p-0" onOpenAutoFocus={(e) => e.preventDefault()} align="end">
-            <div className="text-gray-calendar-500">
+        <PopoverContent className="w-[100vw] sm:w-40 p-0 pb-4 sm:pb-0" onOpenAutoFocus={(e) => e.preventDefault()} align="end">
+            <div className="text-gray-calendar-500 my-2 md:my-0">
                 <button className="p-2 px-4 w-full flex gap-2 text-xs items-center hover:bg-primary-50">
                     <Image
                     src="/edit-2-gray.svg"
@@ -74,7 +75,10 @@ const SettingsBtn: React.FC = () => {
                     <Switch/>
                 </div>
             </div>
-        </PopoverContent>
+            <div className="mx-4 pt-2">
+                <Button onClick={() => setOpen(false)} className="sm:hidden w-full h-10 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Close</Button>
+            </div>      
+            </PopoverContent>
     </Popover>
     )
 }
