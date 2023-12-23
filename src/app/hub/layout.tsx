@@ -74,7 +74,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         </button>
                     </div>
                 </header>
-                <main className="mx-8 md:mx-16 lg:ml-80">
+                <main className="mx-8 md:ml-20 lg:ml-80 lg:mr-16">
                     {children}
                 </main>
             </div>
