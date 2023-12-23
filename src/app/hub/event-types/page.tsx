@@ -26,7 +26,7 @@ const EventTypes: NextPage = () =>  {
                 </div>
                 <div className="flex flex-col justify-between">
                     <h2 className="text-gray-calendar-900 font-medium">Eric C</h2>
-                    <Link href="https://book-me-omega.vercel.app/ecrow5" className="text-primary font-medium">https://bookme.com/ecrow5</Link>
+                    <Link href="https://book-me-omega.vercel.app/ecrow5" target="_blank" className="text-primary font-medium">https://book-me-omega.vercel.app/ecrow5</Link>
                 </div>
             </div>
             <hr className="bg-gray-calendar-300"></hr>
