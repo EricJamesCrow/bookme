@@ -35,7 +35,7 @@ const EventTypes: React.FC<Props> = ({
                 </div>
             </div>
             <hr className="bg-gray-calendar-300"></hr>
-            <section className="mt-4 grid gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+            <section className="my-4 grid gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 <MeetingCard isOn={false}/>
                 <MeetingCard/>
             </section>
