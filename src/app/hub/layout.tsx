@@ -15,7 +15,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }
 
     return (
-        <div className="flex">
+        <div className="flex mb-2">
             <SideNav isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>
             <div className="w-full">
                 <header className="sticky top-0 flex justify-between items-center bg-white py-7 px-2 md:px-7 lg:px-[78px]">
