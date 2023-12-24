@@ -32,8 +32,6 @@ const EventTypesPage = async () =>  {
 
     const { name, username, eventTypes } = data;
 
-    console.log(data)
-
     return (
         <EventTypes 
         name={name as string}

@@ -42,7 +42,7 @@ const EventTypes: React.FC<Props> = ({
             <hr className="bg-gray-calendar-300"></hr>
             <section className="my-4 grid gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 {events.map((event) => (
-                    <MeetingCard username={username} event={event}/>
+                    <MeetingCard key={event.id} username={username} event={event}/>
                 ))}
             </section>
         </div>
