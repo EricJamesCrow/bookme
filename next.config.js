@@ -4,6 +4,15 @@ const nextConfig = {
     env: {
         NEXTAUTH_URL: process.env.NEXTAUTH_URL,
       },
+    async redirects() {
+      return [
+        {
+          source: '/hub',
+          destination: '/hub/event-types',
+          permanent: true,
+        },
+      ]
+    },
 }
 
 // module.exports = withAxiom({

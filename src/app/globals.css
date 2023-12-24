@@ -91,3 +91,18 @@
     top: unset !important;
   }
 }
+
+.no-scrollbar {
+  overflow: hidden; /* Hide scrollbar */
+}
+
+.overlay {
+  transition: 0.75s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
+  z-index:49; /* Ensure this is less than the z-index of your sidebar */
+}
