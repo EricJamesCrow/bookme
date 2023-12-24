@@ -11,15 +11,13 @@ import { Command, CommandInput } from "@/components/ui/command";
 interface Props {
     name: string;
     username: string;
-    url?: string;
     events: EventType[];
 }
 
 const EventTypes: React.FC<Props> = ({ 
     username,
     name,
-    url="https://book-me-omega.vercel.app/ecrow5",
-    events,
+    events
 }) =>  {
     return (
         <div>

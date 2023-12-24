@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from 'next/image';
+import { useSession } from "next-auth/react";
 import Link from 'next/link';
 
 // components
@@ -8,6 +9,10 @@ import SideNav from '@/components/layout/sidenav/page'
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
     const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
+    const { data: session } = useSession();
+    if (!session) {
+        throw new Response("Unauthorized", { status: 401 });
+      }
 
     const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
         e.preventDefault();
@@ -62,7 +67,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         </button>
                         <button className="-ml-3 flex items-center gap-2">
                             <div className="flex items-center justify-center h-[30px] w-[30px] bg-gray-calendar-200 rounded-full">
-                                <span className="text-gray-calendar-900 text-xs font-bold">E</span>
+                                <span className="text-gray-calendar-900 text-xs font-bold">{session.user.name[0]}</span>
                             </div>
                             <Image
                             src="/arrow-down-black.svg"
