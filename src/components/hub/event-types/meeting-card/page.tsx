@@ -3,6 +3,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+// types
+import { EventType } from "@prisma/client";
+
 // icons
 import { Check } from "lucide-react";
 
@@ -13,22 +16,29 @@ import SettingsBtn from "./settings-btn";
 import { Checkbox } from "@/components/ui/checkbox";
 
 interface Props {
-    isOn?: boolean;
-    bookingPageLink?: string;
-    meetingTitle?: string;
-    duration?: number;
-    meetingType?: string;
+    username: string;
+    event: EventType;
 }
 
 const MeetingCard: React.FC<Props> = ({ 
-    isOn=true, 
-    bookingPageLink="https://book-me-omega.vercel.app/ecrow5/1-hour",
-    meetingTitle="30 Minute Meeting",
-    duration=30,
-    meetingType="One-on-One"
+    username,
+    event: {
+        title,
+        duration,
+        schedulingType,
+        slug,
+    },
 }) => {
     const [isLinkCopied, setIsLinkCopied] = useState(false);
     const [isChecked, setIsChecked] = useState(false);
+    const url = `${process.env.NEXTAUTH_URL}/${username}/${slug}`;
+    const isOn = true;
+    let meetingType;
+    if(!meetingType) {
+        meetingType = 'One-on-One';
+    } else {
+        meetingType = schedulingType;
+    }
 
     const copyToClipboard = async (text: string) => {
         try {
@@ -56,18 +66,18 @@ const MeetingCard: React.FC<Props> = ({
             </div>
             <div className="mt-4 flex flex-col gap-4">
                 <div className="gap-1">
-                    <h3 className={`font-bold ${isOn ? 'text-gray-calendar-900' : 'text-gray-calendar-500'}`}>{meetingTitle}</h3>
+                    <h3 className={`font-bold ${isOn ? 'text-gray-calendar-900' : 'text-gray-calendar-500'}`}>{title}</h3>
                     <span className={`text-xs ${isOn ? '' : 'text-gray-calendar-500'}`}>{duration} mins, {meetingType}</span>
                 </div>
                 <Link 
-                href={bookingPageLink}
+                href={url}
                 className={`text-xs ${isOn ? 'text-primary hover:underline' : 'text-gray-calendar-500 pointer-events-none'} font-medium`}>View Booking Page</Link>
             </div>
         </div>
         <div className="border-t border-gray-calendar-200">
             <div className="my-3 mx-4 flex justify-between items-center">
                 <button 
-                onClick={() => copyToClipboard(bookingPageLink)}
+                onClick={() => copyToClipboard(url)}
                 className={`flex gap-1.5 ${!isOn && 'pointer-events-none cursor-none'} hover:underline`}>
                     {isLinkCopied ? <Check className="w-4 h-4 text-primary"/> 
                     : <Image
