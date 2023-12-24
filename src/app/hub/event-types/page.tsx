@@ -11,7 +11,7 @@ export const revalidate = 0;
 const EventTypesPage = async () =>  {
     const session = await getServerSession(authConfig);
     if (!session) {
-        throw new Response("Unauthorized", { status: 401 });
+        return notFound();
       }
     const { user } = session;
 
