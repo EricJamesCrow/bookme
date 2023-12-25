@@ -12,7 +12,7 @@ const EditEventTypePage = async ({ params: { id } }: { params: { id: number } })
     const isOn = true;
     return (
         <div className="flex h-screen">
-            <aside className="h-full w-full min-w-[365px] max-w-[365px] border-r border-gray-calendar-200">
+            <aside className="bg-white h-full w-full min-w-[365px] max-w-[365px] border-r border-gray-calendar-200">
                 <div className="flex flex-col gap-4 p-4 border-b border-gray-calendar-200">
                     <div className="flex justify-between">
                         <button className="flex items-center gap-1.5 cursor-pointer">

@@ -68,7 +68,7 @@ const EventTypes: React.FC<Props> = ({
             {filteredEvents.length === 0 && (
                 <div className="flex flex-col items-center justify-center">
                     <h2 className="text-gray-calendar-900 font-medium">No event types found</h2>
-                    <p className="text-gray-calendar-500 text-sm">Try adjusting your search to find what you're looking for.</p>
+                    <p className="text-gray-calendar-500 text-sm">Try adjusting your search to find what you&apos;re looking for.</p>
                 </div>)}
         </div>
     )
