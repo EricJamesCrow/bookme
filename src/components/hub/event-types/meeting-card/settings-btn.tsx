@@ -16,9 +16,21 @@ import SettingsIcon from "@/components/icons/settings";
 
 const SettingsBtn: React.FC = () => {
     const [open, setOpen] = useState(false)
+
+    // Event handler to stop propagation and toggle popover
+    const handleTriggerClick = (e: React.MouseEvent) => {
+        e.stopPropagation(); // Stop event from propagating up
+        setOpen(!open);
+    };
+    
+
+    const handleActionClick = (e: React.MouseEvent) => {
+        e.stopPropagation(); // Stop event from propagating up
+        // Additional action logic here...
+    };
     return (
     <Popover open={open} onOpenChange={setOpen} > 
-        <PopoverTrigger className="flex items-center gap-1 cursor-pointer">
+        <PopoverTrigger className="flex items-center gap-1 cursor-pointer" onClick={handleTriggerClick}>
             <SettingsIcon color='#667085'/>
             <Image
             src="/arrow-down-gray.svg"

@@ -43,8 +43,10 @@ const EventTypes: React.FC<Props> = ({
                 <Combobox />
                 <Command className="md:max-w-[289px] h-10 rounded-lg border justify-center">
                     <CommandInput 
+                    name="search-command-input-event-types"
                     onValueChange={handleSearchChange}
                     placeholder="Filter" 
+                    autoComplete="off"
                     className="focus:ring-0"/>
                 </Command>
             </div>
@@ -57,7 +59,7 @@ const EventTypes: React.FC<Props> = ({
                     <Link href={`${process.env.NEXTAUTH_URL}/${username}`} target="_blank" className="text-primary font-medium">{`https://bookme.com/${username}`}</Link>
                 </div>
             </div>
-            <hr className="bg-gray-calendar-300"></hr>
+            <hr className="bg-gray-calendar-300"/>
             <section className="my-4 grid gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 {filteredEvents.map((event) => (
                     <MeetingCard key={event.id} username={username} event={event}/>
