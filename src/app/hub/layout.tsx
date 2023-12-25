@@ -26,10 +26,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }
 
     return (
-        <div className={`flex ${!isEventTypesPage && 'mb-2'}`}>
+        <div className='flex min-h-screen'>
             {!isEventTypesPage && <SideNav isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>}
-            <div className="w-full bg-[#F9FAFB]">
-                {!isEventTypesPage && <header className="sticky top-0 flex justify-between items-center bg-[#F9FAFB] py-7 px-2 md:px-7 lg:px-[78px]">
+            <div className="w-full bg-gray-calendar-50">
+                {!isEventTypesPage && <header className="sticky top-0 flex justify-between items-center bg-gray-calendar-50 py-7 px-2 md:px-7 lg:px-[78px]">
                     <div className="md:invisible flex gap-1.5 items-center">
                         <Image
                         src={isMobileOpen ? "/close.svg" : "/menu.svg"}
@@ -85,7 +85,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         </button>
                     </div>
                 </header>}
-                <main className={!isEventTypesPage ? 'mx-8 md:ml-20 lg:ml-80 lg:mr-16' : ''}>
+                <main className={!isEventTypesPage ? 'mx-8 md:ml-20 lg:ml-80 lg:mr-16 bg-gray-calendar-50' : 'bg-gray-calendar-50'}>
                     {children}
                 </main>
             </div>
