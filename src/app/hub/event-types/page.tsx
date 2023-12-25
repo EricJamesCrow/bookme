@@ -1,6 +1,7 @@
 import { getServerSession } from "next-auth/next"
 import { authConfig } from "@/lib/auth"
 import { notFound } from "next/navigation";
+import { NextPage } from "next";
 import prisma from "@/lib/prisma";
 
 // components
@@ -8,10 +9,10 @@ import EventTypes from "./event-types"
 
 export const revalidate = 0;
 
-const EventTypesPage = async () =>  {
+const EventTypesPage: NextPage = async () =>  {
     const session = await getServerSession(authConfig);
     if (!session) {
-        throw new Response("Unauthorized", { status: 401 });
+        return notFound();
       }
     const { user } = session;
 

@@ -83,7 +83,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         >
-            <nav>
+            <nav className="bg-white">
                 <div className="flex justify-between bg-white">
                     <div className="pl-[7.7px] pt-[30px] md:hidden flex gap-1.5 items-center">
                         <Image
