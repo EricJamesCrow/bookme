@@ -75,19 +75,26 @@ const MeetingCard: React.FC<Props> = ({
     <div className={`rounded border ${isChecked ? '' : ''} border-t-0 border-gray-calendar-200 bg-white shadow-md transition-all hover:-translate-y-1 hover:shadow-lg`}>
         <hr className={`h-1.5 ${isOn ? 'bg-[#FDB022]' : 'bg-gray-calendar-300'} rounded-tl rounded-tr`}/>
         <Link href={editEventUrl} id="edit-event-type-link">
-            <div className="mx-4 my-[18px]">
-                <div className="flex justify-between" onClick={handleClickPropagation}>
-                    <Checkbox className="w-4 h-4" checked={isChecked} onCheckedChange={handleCheck}/>
-                    <SettingsBtn/>
+            <div className="mx-4 py-[18px]">
+                <div className="flex justify-between">
+                    <div className="w-4 h-4 cursor-default" onClick={handleClickPropagation}>
+                        <Checkbox className="w-full h-full cursor-default" checked={isChecked} onCheckedChange={handleCheck}/>
+                    </div>
+                    <div onClick={handleClickPropagation}>
+                        <SettingsBtn/>
+                    </div>
                 </div>
                 <div className="mt-4 flex flex-col gap-4">
                     <div className="gap-1">
                         <h3 className={`font-bold ${isOn ? 'text-gray-calendar-900' : 'text-gray-calendar-500'}`}>{title}</h3>
                         <span className={`text-xs ${isOn ? '' : 'text-gray-calendar-500'}`}>{duration} mins, {meetingType}</span>
                     </div>
-                    <div 
-                    onClick={handleViewBookingPage}
-                    className={`text-xs ${isOn ? 'text-primary hover:underline' : 'text-gray-calendar-500 pointer-events-none'} font-medium`}>View Booking Page</div>
+                    <div>
+                        <div 
+                        onClick={handleViewBookingPage}
+                        className={`max-w-[105px] text-xs ${isOn ? 'text-primary hover:underline' : 'text-gray-calendar-500 pointer-events-none'} font-medium`}>View Booking Page</div>
+                        <div/>
+                    </div>
                 </div>
             </div>
         </Link>
