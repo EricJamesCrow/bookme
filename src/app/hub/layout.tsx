@@ -29,7 +29,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className='flex min-h-screen'>
             {!isEventTypesPage && <SideNav isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>}
             <div className="w-full bg-gray-calendar-50">
-                {!isEventTypesPage && <header className="sticky top-0 flex justify-between items-center bg-gray-calendar-50 py-7 px-2 md:px-7 lg:px-[78px]">
+                {!isEventTypesPage && <header className="z-10 sticky top-0 flex justify-between items-center bg-gray-calendar-50 py-7 px-2 md:px-7 lg:px-[78px]">
                     <div className="md:invisible flex gap-1.5 items-center">
                         <Image
                         src={isMobileOpen ? "/close.svg" : "/menu.svg"}
