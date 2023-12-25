@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 // shadcn
 import { ScrollArea } from '@components/ui/scroll-area';
@@ -78,8 +79,19 @@ const EditEventTypePage = async ({ params: { id } }: { params: { id: number } })
                 </ScrollArea>
             </aside>
             <section className="h-full w-full bg-gray-calendar-50 hidden md:flex items-center justify-center">
-                <div className="w-full h-full max-w-[685px] max-h-[493px] border border-black ">
-
+                <div className="w-full h-full max-w-[876px] max-h-[693px] rounded-xl border border-gray-200 shadow-md">
+                    <div className='p-4 flex justify-between items-center h-[42px] text-xs bg-black text-white rounded-tl-xl rounded-tr-xl'>
+                        <p className="font-medium">This is a preview. To book an event, share the link with your invitees.</p>
+                        <Link className="flex gap-2 hover:underline" href={`${process.env.NEXTAUTH_URL}/ecrow5/30-minutes`}>
+                            <Image
+                            src="/export.svg"
+                            alt="Export Icon"
+                            width={12}
+                            height={12}
+                            />
+                            <span className="font-semibold">View Live Page</span>
+                        </Link>
+                    </div>
                 </div>
             </section>
         </div>
