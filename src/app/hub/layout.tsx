@@ -26,7 +26,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }
 
     return (
-        <div className="flex mb-2">
+        <div className={`flex ${!isEventTypesPage && 'mb-2'}`}>
             {!isEventTypesPage && <SideNav isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>}
             <div className="w-full bg-[#F9FAFB]">
                 {!isEventTypesPage && <header className="sticky top-0 flex justify-between items-center bg-[#F9FAFB] py-7 px-2 md:px-7 lg:px-[78px]">

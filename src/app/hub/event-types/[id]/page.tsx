@@ -3,6 +3,9 @@ import Image from 'next/image';
 // shadcn
 import { ScrollArea } from '@components/ui/scroll-area';
 
+// components
+import EditEventMenuItem from '@/components/hub/event-types/edit/edit-event-menu-item';
+
 // icons
 import ForwardSquareIcon from '@/components/icons/forward-square';
 import LinkIcon from '@components/icons/link';
@@ -43,41 +46,42 @@ const EditEventTypePage = async ({ params: { id } }: { params: { id: number } })
                     <h3 className="font-bold text-lg">1 Hour Meeting</h3>
                 </div>
                 <ScrollArea>
-                    <button className="w-full bg-white hover:bg-muted transition">
-                        <div className="p-5 border-b border-gray-calendar-200">
-                            <div className="flex justify-between">
-                                <div className="flex gap-3.5 items-start">
-                                    <Image
-                                    src="/sort.svg"
-                                    alt="Sort"
-                                    width={16}
-                                    height={16}
-                                    priority={true}
-                                    />
-                                    <div className="flex flex-col items-start gap-4">
-                                        <h4 className="font-bold text-gray-calendar-900">Event Details</h4>
-                                        <span className="text-gray-calendar-700 font-medium">60 min</span>
-                                        <span className="text-gray-calendar-700 font-medium">Google Meet</span>
-                                    </div>
-                                </div>
-                                <div className="min-h-full flex items-center">
-                                    <Image
-                                    src="/arrow-right.svg"
-                                    alt="Click to view"
-                                    width={20}
-                                    height={20}
-                                    priority={true}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </button>
+                    <EditEventMenuItem 
+                    icon="/sort.svg"
+                    title="Event Details"
+                    subheading="60 min"
+                    description="Google Meet"
+                    />
+                    <EditEventMenuItem
+                    icon="/profile-2user.svg"
+                    title="Host and invitees"
+                    subheading="Eric C (you)"
+                    description="One-on-one event"
+                    />
+                    <EditEventMenuItem
+                    icon="/calendar.svg"
+                    title="Scheduling settings"
+                    subheading="60 rolling calendar days"
+                    description="Mon, Tue , Wed , Thur , Fri , Sat , Sun"
+                    />
+                    <EditEventMenuItem
+                    icon="/card.svg"
+                    title="Booking page options"
+                    subheading="Asking for name, email , +1 question"
+                    description="Bookme confirmation page"
+                    />
+                    <EditEventMenuItem
+                    icon="/messages.svg"
+                    title="Communications"
+                    subheading="BookMe invitations"
+                    description="No reminders or workflows"
+                    />
                 </ScrollArea>
             </aside>
             <section className="h-full w-full bg-[#F9FAFB]">
-                <div className="w-[685px] h-[493px]">
+                {/* <div className="w-[685px] h-[493px]">
 
-                </div>
+                </div> */}
             </section>
         </div>
     );

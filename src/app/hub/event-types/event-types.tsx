@@ -31,7 +31,6 @@ const EventTypes: React.FC<Props> = ({
         if (!searchTerm) return events;
         const lowerCaseSearchTerm = searchTerm.toLowerCase();
         return events.filter(event => {
-            // Replace `yourSearchableField` with the property you want to search by
             return event.title.toLowerCase().includes(lowerCaseSearchTerm);
         });
     }, [searchTerm, events]);
