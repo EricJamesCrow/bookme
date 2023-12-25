@@ -37,7 +37,7 @@ const EventTypes: React.FC<Props> = ({
     }, [searchTerm, events]);
 
     return (
-        <div>
+        <div className="bg-[#F9FAFB]">
             <h1 className="font-bold text-gray-calendar-900 text-2xl mb-10">Event types</h1>
             <div className="mb-[27px] flex flex-col md:flex-row gap-4">
                 <Combobox />

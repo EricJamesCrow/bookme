@@ -28,8 +28,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     return (
         <div className="flex mb-2">
             {!isEventTypesPage && <SideNav isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>}
-            <div className="w-full">
-                {!isEventTypesPage && <header className="sticky top-0 flex justify-between items-center bg-white py-7 px-2 md:px-7 lg:px-[78px]">
+            <div className="w-full bg-[#F9FAFB]">
+                {!isEventTypesPage && <header className="sticky top-0 flex justify-between items-center bg-[#F9FAFB] py-7 px-2 md:px-7 lg:px-[78px]">
                     <div className="md:invisible flex gap-1.5 items-center">
                         <Image
                         src={isMobileOpen ? "/close.svg" : "/menu.svg"}
@@ -61,7 +61,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                             />
                             <span className="text-xs font-bold text-primary">Take a look around</span>
                         </button>
-                        <button className="border border-primary bg-white hover:bg-primary-50 transition rounded-full flex gap-1.5 py-1.5 px-[18px]">
+                        <button className="border border-primary hover:bg-primary-50 transition rounded-full flex gap-1.5 py-1.5 px-[18px]">
                             <Image
                             src="/link-2.svg"
                             alt="Invite Users Icon"
