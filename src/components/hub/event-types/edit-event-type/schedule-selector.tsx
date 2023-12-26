@@ -79,7 +79,7 @@ const ScheduleSelector: React.FC<Props> = ({ event, day, setDay }) => {
                     <header className="mt-8">
                         <h3 className="ml-4 text-sm text-gray-calendar-900 lg:min-w-[175px]">{`${formatFullDate(day)}`}</h3>
                     </header>
-                    <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
+                    <ScrollArea className="mt-4 p-4 w-full sm:h-[400px]">
                         <TimeSlots 
                             startHour={startTime} 
                             endHour={endTime} 
