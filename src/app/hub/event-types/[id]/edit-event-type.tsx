@@ -23,7 +23,7 @@ const EditEventType: React.FC<Props> = ({ event, user }) => {
         <main className="flex h-screen">
             <SideNav event={event} user={user}/>
             <section className="h-full w-full bg-gray-calendar-50 hidden md:flex items-center justify-center">
-                <div className={`w-full lg:overflow-clip transition-all ${day ? 'xl:max-w-[1121px]' : 'xl:max-w-[876px]'} min-h-[580px] rounded-xl border border-gray-200 shadow-md`}>
+                <div className={`w-full lg:overflow-clip transition-all max-w-[680px] ${day ? 'xl:max-w-[1121px]' : 'xl:max-w-[876px]'} min-h-[580px] rounded-xl border border-gray-200 shadow-md bg-white`}>
                     <div className='p-4 flex justify-between items-center h-[42px] text-xs bg-black text-white rounded-tl-xl rounded-tr-xl'>
                         <p className="font-medium">This is a preview. To book an event, share the link with your invitees.</p>
                         <Link className="flex gap-2 hover:underline" target="_blank" href={`${process.env.NEXTAUTH_URL}/${user.username}/${event.slug}`}>
