@@ -66,7 +66,7 @@ const SideNav: React.FC<Props> = ({ event, user }) => {
             description="One-on-one event"
             />
             <EditEventMenuItem
-            icon="/calendar.svg"
+            icon="/calendar-black.svg"
             title="Scheduling settings"
             subheading="60 rolling calendar days"
             description="Mon, Tue , Wed , Thur , Fri , Sat , Sun"
