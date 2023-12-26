@@ -11,15 +11,15 @@ interface Props {
 
 const AppointmentDetails: React.FC<Props> = ({ event, user }) => {
     return (
-    <aside className="relative lg:w-45/100 sm:min-w-[390px] lg:max-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
-        <div className="flex flex-col h-full justify-between lg:ml-1">
+    <aside className="relative xl:w-45/100 sm:min-w-[390px] xl:max-w-[390px] pb-4 px-4 sm:pt-4 xl:p-8">
+        <div className="flex flex-col h-full justify-between xl:ml-1">
             <section>
-                <header className="flex flex-col items-center gap-1 mt-4 lg:mt-0 lg:items-start">
+                <header className="flex flex-col items-center gap-1 mt-4 xl:mt-0 xl:items-start">
                     <h2 className="text-gray-calendar-500 font-semibold">{user.name}</h2>
-                    <h3 className="font-bold text-2xl text-gray-calendar-800 text-center lg:text-start">{event.title}</h3>
+                    <h3 className="font-bold text-2xl text-gray-calendar-800 text-center xl:text-start">{event.title}</h3>
                 </header>
-                <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
-                    <div className="flex flex-wrap justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-3 mt-4 lg:mt-8">
+                <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center xl:items-start">
+                    <div className="flex flex-wrap justify-center flex-col sm:items-start sm:flex-row xl:flex-col gap-3 mt-4 xl:mt-8">
                         <div className="flex gap-2">
                             <Image
                                 src="/clock.svg"
@@ -41,7 +41,7 @@ const AppointmentDetails: React.FC<Props> = ({ event, user }) => {
                             </div>
                         ))}
                     </div>
-                    <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">{event.description}</p>
+                    <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm xl:text-start">{event.description}</p>
                 </div>
             </section>
         </div>

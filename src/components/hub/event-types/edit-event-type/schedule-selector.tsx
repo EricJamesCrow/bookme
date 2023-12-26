@@ -50,7 +50,7 @@ const ScheduleSelector: React.FC<Props> = ({ event, day, setDay }) => {
         setDay(day);
     }
     return (
-        <div className={`w-full border-t lg:border-t-0 lg:border-l border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''} lg:items-start`}>
+        <div className={`w-full border-t xl:border-t-0 xl:border-l border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''} xl:items-start`}>
         <section className={`flex flex-col md:items-start ${day ? "sm:w-full" : ""}`}>
             <header>
                 <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
