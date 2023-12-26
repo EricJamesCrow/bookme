@@ -51,14 +51,14 @@ const ScheduleSelector: React.FC<Props> = ({ event, day, setDay }) => {
     }
     return (
         <div className={`w-full border-t xl:border-t-0 xl:border-l border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''} xl:items-start`}>
-        <section className={`flex flex-col md:items-start ${day ? "sm:w-full" : ""}`}>
+        <section className={`flex flex-col lg:items-start ${day ? "sm:w-full" : ""}`}>
             <header>
-                <h2 className="hidden sm:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
-                <h2 className="sm:hidden w-full text-center font-bold text-gray-800 my-2 text-xl">Select a Day</h2>
+                <h2 className="hidden lg:block  font-bold text-gray-800 text-xl ml-4 mt-3">Select a Date & Time</h2>
+                <h2 className="lg:hidden w-full text-center font-bold text-gray-800 my-2 text-xl">Select a Day</h2>
             </header>
             <div className="flex flex-row w-full">
                 <div>
-                    <div className="sm:mt-4 flex justify-center w-full">
+                    <div className="lg:mt-4 flex justify-center w-full">
                         <Calendar
                             mode="single"
                             disabled={disabledDays} 
@@ -70,9 +70,9 @@ const ScheduleSelector: React.FC<Props> = ({ event, day, setDay }) => {
                     </div>
                     <div className="ml-3 mt-8">
                         <TimezoneSelect/>
-                        <footer className="my-4 block lg:hidden">
+                        {/* <footer className="my-4 block lg:hidden">
                             <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
-                        </footer>
+                        </footer> */}
                     </div>
                 </div>
                 <section className={`${day ? 'hidden sm:block' : 'hidden'} w-full`}>
