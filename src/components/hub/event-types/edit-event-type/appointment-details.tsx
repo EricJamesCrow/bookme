@@ -1,0 +1,52 @@
+import Image from 'next/image';
+
+// types
+import { EventType } from "@/lib/types/event-type";
+import { User } from '@prisma/client';
+
+interface Props {
+    event: EventType;
+    user: User;
+}
+
+const AppointmentDetails: React.FC<Props> = ({ event, user }) => {
+    return (
+    <aside className="relative lg:w-45/100 sm:min-w-[390px] lg:max-w-[390px] pb-4 px-4 sm:pt-4 lg:p-8">
+        <div className="flex flex-col h-full justify-between lg:ml-1">
+            <section>
+                <header className="flex flex-col items-center gap-1 mt-4 lg:mt-0 lg:items-start">
+                    <h2 className="text-gray-calendar-500 font-semibold">{user.name}</h2>
+                    <h3 className="font-bold text-2xl text-gray-calendar-800 text-center lg:text-start">{event.title}</h3>
+                </header>
+                <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center lg:items-start">
+                    <div className="flex flex-wrap justify-center flex-col sm:items-start sm:flex-row lg:flex-col gap-3 mt-4 lg:mt-8">
+                        <div className="flex gap-2">
+                            <Image
+                                src="/clock.svg"
+                                alt="Clock image"
+                                width={20}
+                                height={20}
+                            />
+                            <span className="text-gray-calendar-500 font-semibold">{event.duration} min</span>
+                        </div>
+                        {event.locations && event.locations.map((location, index) => (
+                            <div key={index} className="flex gap-2">
+                                <Image
+                                    src={location.details.src}
+                                    alt={`${location.details.name} image`}
+                                    width={20}
+                                    height={20}
+                                />
+                                <span className="text-gray-calendar-500 font-semibold">{location.details.name}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm lg:text-start">{event.description}</p>
+                </div>
+            </section>
+        </div>
+    </aside>
+    )
+}
+
+export default AppointmentDetails;

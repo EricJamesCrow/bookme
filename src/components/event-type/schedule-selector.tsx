@@ -11,9 +11,8 @@ import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
 // store
 import useCalendarStore from "@store/useCalendarStore";
 import { useShallow } from 'zustand/react/shallow'
-import { set } from "cypress/types/lodash";
 
-function generateDisabledWeekdays(
+export function generateDisabledWeekdays(
     fromDate: Date,
     toDate: Date,
     weekdays: number[]

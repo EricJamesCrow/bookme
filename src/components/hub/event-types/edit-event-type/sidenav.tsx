@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 // components
-import EditEventMenuItem from '@/components/hub/event-types/edit/edit-event-menu-item';
+import EditEventMenuItem from '@/components/hub/event-types/edit-event-type/edit-event-menu-item';
 
 // shadcn
 import { ScrollArea } from '@components/ui/scroll-area';
@@ -11,7 +11,16 @@ import ForwardSquareIcon from '@/components/icons/forward-square';
 import LinkIcon from '@components/icons/link';
 import SettingsIcon from '@components/icons/settings';
 
-const SideNav: React.FC = () => {
+// types
+import { EventType } from "@/lib/types/event-type";
+import { User } from '@prisma/client';
+
+interface Props {
+    event: EventType;
+    user: User;
+}
+
+const SideNav: React.FC<Props> = ({ event, user }) => {
     const isOn = true;
     return (
     <aside className="bg-white h-full w-full md:min-w-[365px] md:max-w-[365px] border-r border-gray-calendar-200">
@@ -41,19 +50,19 @@ const SideNav: React.FC = () => {
                     </button>
                 </div>
             </div>
-            <h3 className="font-bold text-lg">1 Hour Meeting</h3>
+            <h3 className="font-bold text-lg">{event.title}</h3>
         </div>
         <ScrollArea>
             <EditEventMenuItem 
             icon="/sort.svg"
             title="Event Details"
-            subheading="60 min"
+            subheading={`${event.duration} min`}
             description="Google Meet"
             />
             <EditEventMenuItem
             icon="/profile-2user.svg"
             title="Host and invitees"
-            subheading="Eric C (you)"
+            subheading={`${user.name} (you)`}
             description="One-on-one event"
             />
             <EditEventMenuItem
