@@ -27,7 +27,7 @@ interface Props {
 }
 
 const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {      
-    const [timeZoneUpdated, setTimeZoneUpdated] = useState(false);
+    const [themeApplied, setThemeApplied] = useState(false);
 
     const { 
         setEvent, 
@@ -83,12 +83,12 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) =>  {
     // set the theme colors
     useEffect(() => {
         const resetTheme = applyThemeColors(event.color as ColorKey);
-        setTimeZoneUpdated(true);
+        setThemeApplied(true);
         
         return resetTheme;
     }, [event.color])
 
-    if(!timeZoneUpdated) return <CalendarSkeleton day={day} showFinalizeAppointment={showFinalizeAppointment}/>;
+    if(!themeApplied) return <CalendarSkeleton day={day} showFinalizeAppointment={showFinalizeAppointment}/>;
 
     return (
         <main className="my-4 w-full flex flex-col items-center sm:px-6">                                                                               

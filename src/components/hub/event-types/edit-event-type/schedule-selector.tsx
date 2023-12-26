@@ -15,12 +15,22 @@ import { formatFullDate } from "@/lib/utils/calendar-utils";
 import { convertDateToDecimalHours } from "@/lib/utils/timezone-utils";
 import { generateDisabledWeekdays } from "@/components/event-type/schedule-selector";
 
+// store
+import useCalendarStore from "@store/useCalendarStore";
+import { useShallow } from 'zustand/react/shallow'
+
 interface Props {
     event: EventType;
+    day: Date | undefined;
+    setDay: (day: Date | undefined) => void;
 }
 
-const ScheduleSelector: React.FC<Props> = ({ event }) => {
-    const [day, setDay] = useState<Date | undefined>(undefined);
+const ScheduleSelector: React.FC<Props> = ({ event, day, setDay }) => {
+    const { 
+        timeZone
+    } = useCalendarStore(useShallow((state) => ({
+        timeZone: state.timeZone,
+    })));
     if (!event) return null;
     const fromDate = event.periodStartDate as Date;
     const toDate = event.periodEndDate as Date;
@@ -29,12 +39,12 @@ const ScheduleSelector: React.FC<Props> = ({ event }) => {
 
     const duration = event.duration as number;
 
-    // const startTime = convertDateToDecimalHours(event.availability?.startTime as Date, timeZone);
-    // let endTime = convertDateToDecimalHours(event.availability?.endTime as Date, timeZone);
+    const startTime = convertDateToDecimalHours(event.availability?.startTime as Date, timeZone);
+    let endTime = convertDateToDecimalHours(event.availability?.endTime as Date, timeZone);
 
-    // if (endTime < startTime) {
-    //     endTime += 24;
-    // }
+    if (endTime < startTime) {
+        endTime += 24;
+    }
 
     const handleDayChange = (day: Date | undefined) => {
         setDay(day);
@@ -69,7 +79,7 @@ const ScheduleSelector: React.FC<Props> = ({ event }) => {
                     <header className="mt-8">
                         <h3 className="ml-4 text-sm text-gray-calendar-900 lg:min-w-[175px]">{`${formatFullDate(day)}`}</h3>
                     </header>
-                    {/* <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
+                    <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">
                         <TimeSlots 
                             startHour={startTime} 
                             endHour={endTime} 
@@ -77,7 +87,7 @@ const ScheduleSelector: React.FC<Props> = ({ event }) => {
                             date={day}
                             minimumBookingNotice={event.minimumBookingNotice}
                             />
-                    </ScrollArea> */}
+                    </ScrollArea>
                 </section>
             </div>
         </section>
