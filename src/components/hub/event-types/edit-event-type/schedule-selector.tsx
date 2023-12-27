@@ -1,8 +1,5 @@
-"use client";
-import { useState } from "react";
-
 // components
-import { Calendar } from "@/components/event-type/calendar"
+import { Calendar } from "@/components/hub/event-types/edit-event-type/calendar";
 import { ScrollArea } from "@/components/ui/scroll-area"
 import TimezoneSelect from "@/components/event-type/timezone-select"
 import TimeSlots from "@/components/event-type/time-slots"
@@ -60,19 +57,16 @@ const ScheduleSelector: React.FC<Props> = ({ event, day, setDay }) => {
                 <div>
                     <div className="lg:mt-4 flex justify-center w-full">
                         <Calendar
-                            mode="single"
-                            disabled={disabledDays} 
-                            fromDate={fromDate}
-                            toDate={toDate}
-                            selected={day}
-                            onSelect={handleDayChange}
-                            />
+                        mode="single"
+                        disabled={disabledDays} 
+                        fromDate={fromDate}
+                        toDate={toDate}
+                        selected={day}
+                        onSelect={handleDayChange}
+                        />
                     </div>
                     <div className="ml-3 mt-8">
                         <TimezoneSelect/>
-                        {/* <footer className="my-4 block lg:hidden">
-                            <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
-                        </footer> */}
                     </div>
                 </div>
                 <section className={`${day ? 'hidden sm:block' : 'hidden'} w-full`}>
