@@ -39,7 +39,7 @@ const MobileTimeSelector: React.FC<Props> = ( {event, day, setDay }) => {
     }
 
     return (
-        <div className={`mt-4 transition-all duration-200 ease-in-out w-full ${day ? 'block lg:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
+        <div className={`mt-4 transition-all duration-200 ease-in-out w-full ${day ? 'block lg:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white rounded-xl`}>
             <aside className="relative w-full pb-4 px-4">
                 <button aria-label="Go back" onClick={handleClick} className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
                     <BackArrowIcon 
@@ -71,11 +71,6 @@ const MobileTimeSelector: React.FC<Props> = ( {event, day, setDay }) => {
                             />
                         </div>
                     </ScrollArea>
-                    <div className="ml-3">
-                            <footer className="mt-6">
-                                <button className='text-primary font-medium text-xs hover:underline'>Cookie Settings</button>
-                            </footer>
-                        </div>
                 </section>
             </div>
         </div>
