@@ -39,11 +39,11 @@ const MobileTimeSelector: React.FC<Props> = ( {event, day, setDay }) => {
     }
 
     return (
-        <div className={`transition-all duration-200 ease-in-out w-full ${day ? 'block sm:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
+        <div className={`mt-4 transition-all duration-200 ease-in-out w-full ${day ? 'block lg:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white`}>
             <aside className="relative w-full pb-4 px-4">
                 <button aria-label="Go back" onClick={handleClick} className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
                     <BackArrowIcon 
-                    color={event.color}
+                    color={"#4B5563"}
                     />
                 </button>
                 <section className="w-full flex flex-col items-center mt-2 gap-2">
@@ -51,7 +51,7 @@ const MobileTimeSelector: React.FC<Props> = ( {event, day, setDay }) => {
                         <h3 className="mt-1 font-bold text-xl  text-gray-calendar-800">{getDay(day)}</h3>
                         <h2 className="mt-1 text-gray-calendar-500 font-semibold">{formatSimpleDate(day)}</h2>
                     </header>
-                    <TimezoneSelect mobileSelect={true} />
+                    <TimezoneSelect/>
                 </section>
             </aside>
             <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''}`}>

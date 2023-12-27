@@ -37,10 +37,11 @@ const EditEventType: React.FC<Props> = ({ event, user }) => {
                             <span className="font-semibold">View Live Page</span>
                         </Link>
                     </div>
-                    <div className="flex flex-col xl:flex-row">
+                    <div className={`flex flex-col xl:flex-row ${day ? "hidden lg:flex" : ""}`}>
                         <AppointmentDetails event={event} user={user}/>
                         <ScheduleSelector event={event} day={day} setDay={setDay}/>
                     </div>
+                    <MobileTimeSelector event={event} day={day} setDay={setDay}/>
                 </div>
             </section>
         </main>
