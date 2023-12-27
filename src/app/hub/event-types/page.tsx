@@ -7,8 +7,6 @@ import prisma from "@/lib/prisma";
 // components
 import EventTypes from "./event-types"
 
-export const revalidate = 0;
-
 const EventTypesPage: NextPage = async () =>  {
     const session = await getServerSession(authConfig);
     if (!session) {
