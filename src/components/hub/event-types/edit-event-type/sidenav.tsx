@@ -1,3 +1,5 @@
+"use client";
+import { useState } from 'react';
 import Image from 'next/image';
 
 // components
@@ -22,9 +24,10 @@ interface Props {
 
 const SideNav: React.FC<Props> = ({ event, user }) => {
     const isOn = true;
+    const [showPreview, setShowPreview] = useState(false);
     return (
     <aside className="bg-white h-full w-full md:min-w-[330px] md:max-w-[365px] border-r border-gray-calendar-200">
-        <div className="flex flex-col gap-4 p-4 border-b border-gray-calendar-200">
+        <div className="flex flex-col gap-4 p-4 pb-0 md:pb-4 border-b border-gray-calendar-200">
             <div className="flex justify-between">
                 <button className="flex items-center gap-1.5 cursor-pointer">
                     <Image
@@ -51,8 +54,16 @@ const SideNav: React.FC<Props> = ({ event, user }) => {
                 </div>
             </div>
             <h3 className="font-bold text-lg">{event.title}</h3>
+            <div className="flex md:hidden gap-4">
+                <button 
+                onClick={() => setShowPreview(false)} 
+                className={`h-7 pb-2 hover:border-b-2  ${!showPreview ? 'border-b-2 cursor-default border-primary text-gray-calendar-900' : 'border-gray-calendar-400 text-gray-calendar-400 hover:text-gray-calendar-900'}`}>Edit</button>
+                <button 
+                onClick={() => setShowPreview(true)}
+                className={`h-7 pb-2 hover:border-b-2 ${showPreview ? 'border-b-2 cursor-default border-primary text-gray-calendar-900' : 'border-gray-calendar-400 text-gray-calendar-400 hover:text-gray-calendar-900'}`}>Preview</button>
+            </div>
         </div>
-        <ScrollArea>
+        <ScrollArea className={`${showPreview ? 'hidden md:block' : ''}`}>
             <EditEventMenuItem 
             icon="/sort.svg"
             title="Event Details"
