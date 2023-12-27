@@ -5,6 +5,8 @@ import { NextResponse } from "next/server";
 import { renewWebhook } from "@/lib/utils/google-calendar-utils";
 
 export async function GET() {
+    return NextResponse.json({ message: 'Skipping during build' });
+
     const expirationThreshold = new Date();
     expirationThreshold.setDate(expirationThreshold.getDate() + 2); // 2 days from now
 
