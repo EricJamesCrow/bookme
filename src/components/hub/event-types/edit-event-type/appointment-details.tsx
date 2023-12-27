@@ -18,8 +18,8 @@ const AppointmentDetails: React.FC<Props> = ({ event, user }) => {
                     <h2 className="text-gray-calendar-500 font-semibold">{user.name}</h2>
                     <h3 className="font-bold text-2xl text-gray-calendar-800 text-center xl:text-start">{event.title}</h3>
                 </header>
-                <div className="w-[80%] mx-auto sm:w-full flex flex-col items-start sm:items-center xl:items-start">
-                    <div className="flex flex-wrap justify-center flex-col sm:items-start sm:flex-row xl:flex-col gap-3 mt-4 xl:mt-8">
+                <div className="w-[80%] mx-auto lg:w-full flex flex-col items-start lg:items-center xl:items-start">
+                    <div className="flex flex-wrap justify-center flex-col lg:items-start lg:flex-row xl:flex-col gap-3 mt-4 xl:mt-8">
                         <div className="flex gap-2">
                             <Image
                                 src="/clock.svg"
@@ -41,7 +41,7 @@ const AppointmentDetails: React.FC<Props> = ({ event, user }) => {
                             </div>
                         ))}
                     </div>
-                    <p className="sm:text-center mt-4 lg:mt-8 text-gray-calendar-600 text-sm xl:text-start">{event.description}</p>
+                    <p className="lg:text-center mt-4 xl:mt-8 text-gray-calendar-600 text-sm xl:text-start">{event.description}</p>
                 </div>
             </section>
         </div>

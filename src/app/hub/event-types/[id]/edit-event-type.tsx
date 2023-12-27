@@ -11,6 +11,7 @@ import { User } from '@prisma/client';
 import SideNav from '@/components/hub/event-types/edit-event-type/sidenav';
 import AppointmentDetails from '@/components/hub/event-types/edit-event-type/appointment-details';
 import ScheduleSelector from '@/components/hub/event-types/edit-event-type/schedule-selector';
+import MobileTimeSelector from "@/components/hub/event-types/edit-event-type/mobile-time-selector";
 
 interface Props {
     event: EventType;
