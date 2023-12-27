@@ -39,7 +39,7 @@ const MobileTimeSelector: React.FC<Props> = ( {event, day, setDay }) => {
     }
 
     return (
-        <div className={`mt-4 transition-all duration-200 ease-in-out w-full ${day ? 'block lg:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white rounded-xl`}>
+        <div className={`h-[90vh] mt-4 transition-all duration-200 ease-in-out w-full ${day ? 'block lg:hidden' : 'hidden'} flex flex-col border-gray-200 bg-white rounded-xl`}>
             <aside className="relative w-full pb-4 px-4">
                 <button aria-label="Go back" onClick={handleClick} className="absolute border border-gray-calendar-300 transition hover:bg-primary-50 rounded-full h-10 w-10 flex items-center justify-center">
                     <BackArrowIcon 
@@ -56,7 +56,7 @@ const MobileTimeSelector: React.FC<Props> = ( {event, day, setDay }) => {
             </aside>
             <div className={`w-full border-t border-gray-200 p-4 flex flex-col items-center ${day ? 'sm:pr-0' : ''}`}>
                 <section className={`flex flex-col ${day? "w-full" : ""}`}>
-                    <ScrollArea className="h-[50vh]">
+                    <ScrollArea className="h-[70vh]">
                         <header className="text-center">
                             <h2 className="font-bold text-gray-800 text-xl mt-3">Select a Time</h2>
                             <h2 className="w-full text-center text-gray-800 my-2 text-sm">{`${event.duration} min`}</h2>
