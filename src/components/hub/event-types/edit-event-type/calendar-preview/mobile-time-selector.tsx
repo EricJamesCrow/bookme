@@ -2,7 +2,7 @@
 import BackArrowIcon from "@/components/ui/back-arrow-icon";
 import TimezoneSelect from '@/components/event-type/timezone-select';
 import { ScrollArea } from '@/components/ui/scroll-area'
-import TimeSlots from '@/components/hub/event-types/edit-event-type/time-slots';
+import TimeSlots from '@/components/hub/event-types/edit-event-type/calendar-preview/time-slots';
 
 // types
 import { EventType } from "@/lib/types/event-type";

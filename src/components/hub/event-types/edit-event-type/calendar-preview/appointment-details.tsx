@@ -11,7 +11,7 @@ interface Props {
 
 const AppointmentDetails: React.FC<Props> = ({ event, user }) => {
     return (
-    <aside className="relative w-full xl:w-45/100 sm:min-w-[390px] xl:min-w-[320px] xl:max-w-[390px] pb-4 px-4 sm:pt-4 xl:p-8 transition-all">
+    <aside className="relative w-full xl:w-45/100 sm:min-w-[390px] xl:min-w-[320px] xl:max-w-[390px] pb-4 px-4 lg:pt-4 xl:p-8 transition-all">
         <div className="flex flex-col h-full justify-between xl:ml-1">
             <section>
                 <header className="flex flex-col items-center gap-1 mt-4 xl:mt-0 xl:items-start">

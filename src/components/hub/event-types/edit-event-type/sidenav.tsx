@@ -4,6 +4,7 @@ import Image from 'next/image';
 
 // components
 import EditEventMenuItem from '@/components/hub/event-types/edit-event-type/edit-event-menu-item';
+import CalendarPreview from '@/components/hub/event-types/edit-event-type/calendar-preview'
 
 // shadcn
 import { ScrollArea } from '@components/ui/scroll-area';
@@ -20,9 +21,11 @@ import { User } from '@prisma/client';
 interface Props {
     event: EventType;
     user: User;
+    day: Date | undefined;
+    setDay: React.Dispatch<React.SetStateAction<Date | undefined>>;
 }
 
-const SideNav: React.FC<Props> = ({ event, user }) => {
+const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
     const isOn = true;
     const [showPreview, setShowPreview] = useState(false);
     return (
@@ -95,6 +98,15 @@ const SideNav: React.FC<Props> = ({ event, user }) => {
             description="No reminders or workflows"
             />
         </ScrollArea>
+        {showPreview && 
+            <section className="py-4 flex justify-center md:hidden">
+                <CalendarPreview 
+                className="max-w-[390px]"
+                event={event} 
+                user={user} 
+                day={day} 
+                setDay={setDay}/>
+            </section>}
     </aside>
     )
 }
