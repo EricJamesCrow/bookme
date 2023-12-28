@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 // components
 import EditEventMenuItem from '@/components/hub/event-types/edit-event-type/edit-event-menu-item';
@@ -26,6 +27,7 @@ interface Props {
 }
 
 const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
+    const router = useRouter();
     const isOn = true;
     const [showPreview, setShowPreview] = useState(false);
     return (
@@ -41,6 +43,7 @@ const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
                     priority={true}
                     />
                     <span 
+                    onClick={() => router.back()}
                     className="underline text-[10px] text-gray-calendar-900">Done</span>
                 </button>
                 <div className="flex items-center gap-4">
