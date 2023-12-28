@@ -53,7 +53,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
             />
             <span className={`truncate font-medium text-sm text-white sm:opacity-100 ${isHovered ? 'delay-200 opacity-100 md:block' : 'md:opacity-0 md:hidden'} lg:block lg:opacity-100 transition-opacity duration-300 ease-in-out`}>Create</span>
         </PopoverTrigger>
-        <PopoverContent className="w-[100vw] sm:w-[311px] sm:h-[256px] p-0 overflow-y-none sm:ml-2" onOpenAutoFocus={(e) => e.preventDefault()}>
+        <PopoverContent className="w-[100vw] sm:w-[311px] sm:h-[256px] p-0 overflow-clip sm:ml-2" onOpenAutoFocus={(e) => e.preventDefault()}>
             <CreateBtnLink 
             image="/document-text.svg"
             title="Event type"

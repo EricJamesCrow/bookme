@@ -58,7 +58,7 @@ const HelpBtn: React.FC<Props> = ({ isHovered }) => {
             className={`transform ${open ? 'rotate-180' : 'rotate-0'} sm:opacity-100 ${isHovered ? 'opacity-100' : 'md:opacity-0'} lg:opacity-100 transition`}
             />
         </PopoverTrigger>
-        <PopoverContent className="w-[100vw] sm:w-[209px] p-0 overflow-y-none" onOpenAutoFocus={(e) => e.preventDefault()} align="start">
+        <PopoverContent className="w-[100vw] sm:w-[209px] p-0 overflow-clip" onOpenAutoFocus={(e) => e.preventDefault()} align="start">
             <HelpBtnLink image={"/external-link-gray-900.svg"} title={"Help Center"}/>
             <HelpBtnLink image={"/external-link-gray-900.svg"} title={"BookMe Community"}/>
             <HelpBtnLink image={"/messages-gray-900.svg"} title={"Chat with us"}/>
