@@ -8,10 +8,35 @@ import {
     PopoverContent,
     PopoverTrigger,
   } from "@/components/ui/popover"
+import { Button } from "@/components/ui/button";
 
 interface Props {
     isHovered: boolean;
 }
+
+interface CreateBtnLinkProps {
+    image: string;
+    title: string;
+    description: string;
+}
+
+const CreateBtnLink: React.FC<CreateBtnLinkProps> = ({ image, title, description }) => {
+    return (
+    <button className="w-full p-4 flex items-start gap-2 hover:bg-primary-50">
+        <Image
+        src={image}
+        alt={`${title} Icon`}
+        width={20}
+        height={20}
+        priority={true}
+        />
+        <div className="text-gray-calendar-900 flex flex-col items-start gap-1">
+            <span className="font-extrabold text-xs">{title}</span>
+            <p className="font-semibold text-[11px] text-start">{description}</p>
+        </div>
+    </button>
+    )
+};
 
 const CreateBtn: React.FC<Props> = ({ isHovered }) => {
     const [open, setOpen] = useState<boolean>(false);
@@ -28,8 +53,25 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
             />
             <span className={`truncate font-medium text-sm text-white sm:opacity-100 ${isHovered ? 'delay-200 opacity-100 md:block' : 'md:opacity-0 md:hidden'} lg:block lg:opacity-100 transition-opacity duration-300 ease-in-out`}>Create</span>
         </PopoverTrigger>
-        <PopoverContent className="w-72 h-[270px] ml-2" onOpenAutoFocus={(e) => e.preventDefault()}>
-            Create links go here
+        <PopoverContent className="w-[100vw] sm:w-[311px] sm:h-[256px] p-0 overflow-y-none sm:ml-2" onOpenAutoFocus={(e) => e.preventDefault()}>
+            <CreateBtnLink 
+            image="/document-text.svg"
+            title="Event type"
+            description="Create a new template for your regularly scheduled events."
+            />
+            <CreateBtnLink 
+            image="/clock-gray-900.svg"
+            title="One-off meeting"
+            description="Invite someone to pick a time to meet with you."
+            />
+            <CreateBtnLink 
+            image="/note-add-gray-900.svg"
+            title="Meeting poll"
+            description="Schedule a group meeting after offering times for a vote."
+            />
+            <div className="mx-4 py-4">
+                <Button onClick={() => setOpen(false)} className="sm:hidden w-full h-10 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Close</Button>
+            </div>  
         </PopoverContent>
     </Popover>
     )
