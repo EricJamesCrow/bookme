@@ -1,5 +1,14 @@
 import Image from 'next/image';
 
+// components
+import { Combobox } from './combobox';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+  } from "@/components/ui/select"
 
 interface Props {
     showPreview: boolean;
@@ -39,8 +48,8 @@ const EventDetails: React.FC<Props> = ({
                 className={`h-7 pb-2 hover:border-b-2 ${showPreview ? 'border-b-2 cursor-default border-primary text-gray-calendar-900' : 'border-gray-calendar-400 text-gray-calendar-400 hover:text-gray-calendar-900'}`}>Preview</button>
             </div>
         </div>
-        <div className="my-6 mx-4">
-            <div>
+        <div className="my-6 mx-4 flex flex-col gap-6">
+            <div className="flex flex-col gap-2.5">
                 <div className="flex gap-2">
                     <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Event Name</h3>
                     <Image
@@ -51,7 +60,44 @@ const EventDetails: React.FC<Props> = ({
                     priority={true}
                     />
                 </div>
-
+                <Combobox />
+            </div>
+            <div className="flex flex-col gap-2.5">
+                <div className="flex gap-2">
+                    <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Duration</h3>
+                    <Image
+                    src="/info-circle-gray-400.svg"
+                    alt="Info"
+                    width={16}
+                    height={16}
+                    priority={true}
+                    />
+                </div>
+                <Select>
+                    <SelectTrigger className="w-full">
+                        <SelectValue placeholder="30 min" className="font-semibold text-gray-calendar-900"/>
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="15">15 min</SelectItem>
+                        <SelectItem value="30">30 min</SelectItem>
+                        <SelectItem value="45">45 min</SelectItem>
+                        <SelectItem value="60">60 min</SelectItem>
+                        <SelectItem value="custom">Custom</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+            <div className="flex flex-col gap-2.5">
+                <div className="flex gap-2">
+                    <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Location</h3>
+                    <Image
+                    src="/info-circle-gray-400.svg"
+                    alt="Info"
+                    width={16}
+                    height={16}
+                    priority={true}
+                    />
+                </div>
+                {/* <Combobox /> */}
             </div>
         </div>
         </>
