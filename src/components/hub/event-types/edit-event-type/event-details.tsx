@@ -10,6 +10,7 @@ import {
     SelectValue,
   } from "@/components/ui/select"
 import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface Props {
     showPreview: boolean;
@@ -50,101 +51,102 @@ const EventDetails: React.FC<Props> = ({
                         className={`h-7 pb-2 hover:border-b-2 ${showPreview ? 'border-b-2 cursor-default border-primary text-gray-calendar-900' : 'border-gray-calendar-400 text-gray-calendar-400 hover:text-gray-calendar-900'}`}>Preview</button>
                     </div>
                 </div>
-                <div className="my-6 mx-4 flex flex-col gap-6">
-                    <div className="flex flex-col gap-2.5">
-                        <div className="flex gap-2">
-                            <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Event Name</h3>
-                            <Image
-                            src="/info-circle-gray-400.svg"
-                            alt="Info"
-                            width={16}
-                            height={16}
-                            priority={true}
-                            />
+                <ScrollArea>
+                    <div className="my-6 mx-4 flex flex-col gap-6">
+                        <div className="flex flex-col gap-2.5">
+                            <div className="flex gap-2">
+                                <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Event Name</h3>
+                                <Image
+                                src="/info-circle-gray-400.svg"
+                                alt="Info"
+                                width={16}
+                                height={16}
+                                priority={true}
+                                />
+                            </div>
+                            <Combobox />
                         </div>
-                        <Combobox />
-                    </div>
-                    <div className="flex flex-col gap-2.5">
-                        <div className="flex gap-2">
-                            <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Duration</h3>
-                            <Image
-                            src="/info-circle-gray-400.svg"
-                            alt="Info"
-                            width={16}
-                            height={16}
-                            priority={true}
-                            />
+                        <div className="flex flex-col gap-2.5">
+                            <div className="flex gap-2">
+                                <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Duration</h3>
+                                <Image
+                                src="/info-circle-gray-400.svg"
+                                alt="Info"
+                                width={16}
+                                height={16}
+                                priority={true}
+                                />
+                            </div>
+                            <Select>
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="30 min" className="font-medium text-gray-calendar-900"/>
+                                </SelectTrigger>
+                                <SelectContent className="font-medium">
+                                    <SelectItem value="15">15 min</SelectItem>
+                                    <SelectItem value="30">30 min</SelectItem>
+                                    <SelectItem value="45">45 min</SelectItem>
+                                    <SelectItem value="60">60 min</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
-                        <Select>
-                            <SelectTrigger className="w-full">
-                                <SelectValue placeholder="30 min" className="font-medium text-gray-calendar-900"/>
-                            </SelectTrigger>
-                            <SelectContent className="font-medium">
-                                <SelectItem value="15">15 min</SelectItem>
-                                <SelectItem value="30">30 min</SelectItem>
-                                <SelectItem value="45">45 min</SelectItem>
-                                <SelectItem value="60">60 min</SelectItem>
-                                <SelectItem value="custom">Custom</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                    <div className="flex flex-col gap-2.5">
-                        <div className="flex gap-2">
-                            <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Location</h3>
-                            <Image
-                            src="/info-circle-gray-400.svg"
-                            alt="Info"
-                            width={16}
-                            height={16}
-                            priority={true}
-                            />
+                        <div className="flex flex-col gap-2.5">
+                            <div className="flex gap-2">
+                                <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">Location</h3>
+                                <Image
+                                src="/info-circle-gray-400.svg"
+                                alt="Info"
+                                width={16}
+                                height={16}
+                                priority={true}
+                                />
+                            </div>
+                            <Select>
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="Add a location" className="font-semibold placeholder-text-gray-500">
+                                    </SelectValue>
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="google-meet" className="px-2">
+                                        <div className="flex gap-2 font-medium">
+                                            <Image
+                                            src="/google-meet.svg"
+                                            alt="Google Meet"
+                                            width={16}
+                                            height={16}
+                                            priority={true}
+                                            />
+                                            <span>Google Meet</span>
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="zoom" className="px-2">
+                                        <div className="flex gap-2 font-medium">
+                                            <Image
+                                            src="/zoom-video.svg"
+                                            alt="Zoom Video"
+                                            width={16}
+                                            height={16}
+                                            priority={true}
+                                            />
+                                            <span>Zoom</span>
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="teams" className="px-2">
+                                        <div className="flex gap-2 font-medium">
+                                            <Image
+                                            src="/microsoft-teams.svg"
+                                            alt="Microsoft Teams"
+                                            width={16}
+                                            height={16}
+                                            priority={true}
+                                            />
+                                            <span>Microsoft Teams</span>
+                                        </div>
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
-                        <Select>
-                            <SelectTrigger className="w-full">
-                                <SelectValue placeholder="Google Meet" className="font-semibold text-gray-calendar-900">
-                                </SelectValue>
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="google-meet" className="px-2">
-                                    <div className="flex gap-2 font-medium">
-                                        <Image
-                                        src="/google-meet.svg"
-                                        alt="Google Meet"
-                                        width={16}
-                                        height={16}
-                                        priority={true}
-                                        />
-                                        <span>Google Meet</span>
-                                    </div>
-                                </SelectItem>
-                                <SelectItem value="zoom" className="px-2">
-                                    <div className="flex gap-2 font-medium">
-                                        <Image
-                                        src="/zoom-video.svg"
-                                        alt="Zoom Video"
-                                        width={16}
-                                        height={16}
-                                        priority={true}
-                                        />
-                                        <span>Zoom</span>
-                                    </div>
-                                </SelectItem>
-                                <SelectItem value="teams" className="px-2">
-                                    <div className="flex gap-2 font-medium">
-                                        <Image
-                                        src="/microsoft-teams.svg"
-                                        alt="Microsoft Teams"
-                                        width={16}
-                                        height={16}
-                                        priority={true}
-                                        />
-                                        <span>Microsoft Teams</span>
-                                    </div>
-                                </SelectItem>
-                            </SelectContent>
-                        </Select>
                     </div>
-                </div>
+                </ScrollArea>
             </div>
             <div className="border-t border-gray-calendar-200">
                 <div className="flex justify-end mx-4 my-[26px] gap-[18px]">

@@ -138,6 +138,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                             pathname={pathname}
                             label="Scheduled Events"
                             Icon={ScheduledEvents}
+                            disabled={true}
                             />
                         </li>
                         <li>
@@ -147,6 +148,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                             pathname={pathname}
                             label="Workflows"
                             Icon={Workflows}
+                            disabled={true}
                             />
                         </li>
                         <li>
@@ -156,6 +158,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                             pathname={pathname}
                             label="Routing"
                             Icon={Routing}
+                            disabled={true}
                             />
                         </li>
                     </ul>
@@ -193,6 +196,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                         pathname={pathname}
                         label="Integrations & Apps"
                         Icon={Integrations}
+                        disabled={true}
                         />
                     </li>
                     <li>
@@ -202,6 +206,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                         pathname={pathname}
                         label="Admin Center"
                         Icon={Crown}
+                        disabled={true}
                         />
                     </li>
                     <li>

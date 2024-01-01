@@ -18,7 +18,12 @@ interface Props {
     setDay: React.Dispatch<React.SetStateAction<Date | undefined>>;
 }
 
-const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
+const SideNav: React.FC<Props> = ({ 
+    event, 
+    user, 
+    day, 
+    setDay
+ }) => {
     const [showPreview, setShowPreview] = useState(false);
     const [showEventDetails, setShowEventDetails] = useState(false);
 
