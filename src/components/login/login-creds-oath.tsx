@@ -73,8 +73,8 @@ const LoginCredsOrOAuth: React.FC<Props> = ({ email, error }) => {
           </div>
 
           <div className="flex flex-col gap-4 mt-8">
-            <GoogleOAuthButton>Sign up with Google</GoogleOAuthButton>
-            <MicrosoftOAuthButton>Sign up with Microsoft</MicrosoftOAuthButton>
+            <GoogleOAuthButton>Log in with Google</GoogleOAuthButton>
+            <MicrosoftOAuthButton>Log in with Microsoft</MicrosoftOAuthButton>
           </div>
 
           <div className="flex mt-10 mb-2 gap-1 font-normal text-xs">
