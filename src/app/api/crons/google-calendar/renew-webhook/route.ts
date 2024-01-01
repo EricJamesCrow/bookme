@@ -14,6 +14,7 @@ export async function GET() {
                 expiration: {
                     lte: expirationThreshold,
                 },
+                renewed: false,
             },
         });
     

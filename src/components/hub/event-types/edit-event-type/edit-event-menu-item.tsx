@@ -5,11 +5,12 @@ interface Props {
     title: string;
     subheading: string;
     description: string;
+    onClick?: () => void;
 }
 
-const EditEventMenuItem: React.FC<Props> = ({ icon, title, subheading, description }) => {
+const EditEventMenuItem: React.FC<Props> = ({ icon, title, subheading, description, onClick }) => {
     return (
-    <button className="w-full bg-white hover:bg-muted transition">
+    <button className="w-full bg-white hover:bg-muted transition" onClick={onClick}>
         <div className="p-5 border-b border-gray-calendar-200">
             <div className="flex justify-between">
                 <div className="flex gap-3.5 items-start">
