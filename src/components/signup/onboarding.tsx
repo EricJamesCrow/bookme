@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { cn } from "@/lib/utils"
 
-const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
+const OnboardingSection: React.FC<{ className?: string }> = ({ className }) => {
     return (
     <section className={cn("relative bg-[#402680] w-1/3 overflow-hidden", className)}>
         <figure 
@@ -28,7 +28,7 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
                     />
                 </Link>
             </header>
-            <div className="mt-[84px] max-w-[306px]">
+            <div className="mt-[84px] max-w-[320px]">
                 <h1 className="text-3xl text-white font-bold">Sign Up & Come on in</h1>
                 <p className="mt-4 text-base font-normal text-[#b4aacd]">Sign up is simple, free and fast. One place to manage everything, and everyone.</p>
             </div>
@@ -131,6 +131,7 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
                                         alt="Clock image"
                                         width={12}
                                         height={12}
+                                        priority={true}
                                     />
                                     <span className="text-gray-calendar-500 font-semibold text-[8px]">30 min</span>
                                 </div>
@@ -140,6 +141,7 @@ const OnboardingSection: React.FC<{ className?: string }> = ({ className} ) => {
                                         alt="Video image"
                                         width={12}
                                         height={12}
+                                        priority={true}
                                     />
                                     <span className="text-gray-calendar-500 font-semibold text-[8px] leading-[12px]">Web Conferencing details provided upon Confirmation</span>
                                 </div>
