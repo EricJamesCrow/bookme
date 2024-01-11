@@ -27,18 +27,18 @@ export default function RootLayout({
     <html lang="en">
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="preload" href="/book-me-logo.svg" as="image" />
-      {/* <link rel="preload" href="/clock.svg" as="image" />
-      <link rel="preload" href="/video.svg" as="image" /> */}
+      <link rel="preload" href="/clock.svg" as="image" />
+      <link rel="preload" href="/video.svg" as="image" />
       <link rel="preload" href="/calendar.svg" as="image" />
       <link rel="preload" href="/global.svg" as="image" />
-      {/* <link rel="preload" href="/calendar-2.svg" as="image" /> */}
-      {/* <link rel="preload" href="/onboarding-emoji-2.svg" as="image" />
+      <link rel="preload" href="/calendar-2.svg" as="image" />
+      <link rel="preload" href="/onboarding-emoji-2.svg" as="image" />
       <link rel="preload" href="/onboarding-emoji-1.svg" as="image" />
       <link rel="preload" href="/Outlook.svg" as="image" />
       <link rel="preload" href="/microsoft-outlook.svg" as="image" />
       <link rel="preload" href="/microsoft-office.svg" as="image" />
-      <link rel="preload" href="/google-calendar.svg" as="image" /> */}
-      {/* <link rel="preload" href="/calendar-edit.svg" as="image" /> */}
+      <link rel="preload" href="/google-calendar.svg" as="image" />
+      <link rel="preload" href="/calendar-edit.svg" as="image" />
       <link rel="preload" href="/microsoft-teams.svg" as="image"/>
       <link rel="preload" href="/google-meet.svg" as="image"/>
       <link rel="preload" href="/zoom-video.svg" as="image"/>
