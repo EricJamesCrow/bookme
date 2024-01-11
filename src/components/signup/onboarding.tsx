@@ -5,17 +5,6 @@ import { cn } from "@/lib/utils"
 const OnboardingSection: React.FC<{ className?: string }> = ({ className }) => {
     return (
     <section className={cn("relative bg-[#402680] w-1/3 overflow-hidden", className)}>
-        <link rel="preload" href="/onboarding-emoji-2.svg" as="image" />
-        <link rel="preload" href="/onboarding-emoji-1.svg" as="image" />
-        <link rel="preload" href="/Outlook.svg" as="image" />
-        <link rel="preload" href="/microsoft-outlook.svg" as="image" />
-        <link rel="preload" href="/microsoft-office.svg" as="image" />
-        <link rel="preload" href="/google-calendar.svg" as="image" />
-        <link rel="preload" href="/clock.svg" as="image" />
-        <link rel="preload" href="/video.svg" as="image" />
-        <link rel="preload" href="/calendar-edit.svg" as="image" />
-        <link rel="preload" href="/calendar-2.svg" as="image" />
-        <link rel="preload" href="/book-me-logo-v2.svg" as="image" />
         <figure 
         className="absolute lg:w-[575px] lg:h-[50vh] bottom-0"
         >
