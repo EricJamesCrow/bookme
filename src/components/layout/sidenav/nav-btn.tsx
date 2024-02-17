@@ -20,7 +20,7 @@ const NavBtn: React.FC<Props> = ({
     const isActive = pathname === href;
 
     return (
-        <Link href={!disabled ? href : {}} className={`flex items-center gap-3 ${isActive ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg px-[8.5px] ${disabled ? 'text-gray-calendar-300 cursor-default' : 'hover:bg-primary-50 cursor-pointer'}`}>
+        <Link href={!disabled ? href : {}} className={`flex items-center gap-3 ${isActive ? 'bg-primary-50 text-[#6938EF]' : 'bg-white text-black'} py-[8px] rounded-lg px-[8.5px] ${disabled ? 'text-gray-calendar-300 cursor-not-allowed' : 'hover:bg-primary-50 cursor-pointer'}`}>
             <div className="min-w-[16px]">
                 <Icon 
                 color={isActive ? '#6938EF' : disabled ? '#D0D5DD' : '#101828'}

@@ -138,7 +138,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                             pathname={pathname}
                             label="Scheduled Events"
                             Icon={ScheduledEvents}
-                            disabled={true}
+                            disabled
                             />
                         </li>
                         <li>
@@ -148,7 +148,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                             pathname={pathname}
                             label="Workflows"
                             Icon={Workflows}
-                            disabled={true}
+                            disabled
                             />
                         </li>
                         <li>
@@ -158,7 +158,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                             pathname={pathname}
                             label="Routing"
                             Icon={Routing}
-                            disabled={true}
+                            disabled
                             />
                         </li>
                     </ul>
@@ -187,6 +187,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                         pathname={pathname}
                         label="Availability"
                         Icon={Availability}
+                        disabled
                         />
                     </li>
                     <li>
@@ -196,7 +197,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                         pathname={pathname}
                         label="Integrations & Apps"
                         Icon={Integrations}
-                        disabled={true}
+                        disabled
                         />
                     </li>
                     <li>
@@ -206,7 +207,7 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) =>  {
                         pathname={pathname}
                         label="Admin Center"
                         Icon={Crown}
-                        disabled={true}
+                        disabled
                         />
                     </li>
                     <li>

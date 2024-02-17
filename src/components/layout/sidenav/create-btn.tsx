@@ -18,19 +18,21 @@ interface CreateBtnLinkProps {
     image: string;
     title: string;
     description: string;
+    disabled?: boolean;
 }
 
-const CreateBtnLink: React.FC<CreateBtnLinkProps> = ({ image, title, description }) => {
+const CreateBtnLink: React.FC<CreateBtnLinkProps> = ({ image, title, description, disabled }) => {
     return (
-    <button className="w-full p-4 flex items-start gap-2 hover:bg-primary-50">
+    <button className={`w-full p-4 flex items-start gap-2 ${disabled ? 'cursor-not-allowed' : 'hover:bg-primary-50'}`}>
         <Image
         src={image}
         alt={`${title} Icon`}
         width={20}
         height={20}
         priority={true}
+        className={`${disabled ? 'text-[#D0D5DD]' : 'text-gray-calendar-900'}'`}
         />
-        <div className="text-gray-calendar-900 flex flex-col items-start gap-1">
+        <div className={`${disabled ? 'text-[#D0D5DD]' : 'text-gray-calendar-900'} flex flex-col items-start gap-1`}>
             <span className="font-extrabold text-xs">{title}</span>
             <p className="font-semibold text-[11px] text-start">{description}</p>
         </div>
@@ -60,14 +62,16 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
             description="Create a new template for your regularly scheduled events."
             />
             <CreateBtnLink 
-            image="/clock-gray-900.svg"
+            image="/clock-disabled.svg"
             title="One-off meeting"
             description="Invite someone to pick a time to meet with you."
+            disabled
             />
             <CreateBtnLink 
-            image="/note-add-gray-900.svg"
+            image="/note-add-disabled.svg"
             title="Meeting poll"
             description="Schedule a group meeting after offering times for a vote."
+            disabled
             />
             <div className="mx-4 py-4">
                 <Button onClick={() => setOpen(false)} className="sm:hidden w-full h-10 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Close</Button>
