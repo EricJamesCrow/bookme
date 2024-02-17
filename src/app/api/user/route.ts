@@ -43,6 +43,20 @@ export async function POST(request: Request) {
             }
         });
 
+        const userId = user.id;
+        const days = [0, 6];
+        const startTime = "1970-01-01T17:00:00.000Z";
+        const endTime = "1970-01-01T07:30:00.000Z";
+
+        await prisma.availability.create({
+            data: {
+                userId,
+                days,
+                startTime,
+                endTime,
+            }
+        })
+
         const {password: _, ...userWithoutPass} = user;
         return NextResponse.json(userWithoutPass, { status: 201 });
     } catch (error) {

@@ -164,6 +164,7 @@ async function loginWithGoogle(account: GoogleAccount, token: UserToken) {
       }
 
     try {
+        // TODO: Clean this up
         let user;
         user = await prisma.user.findUnique({
             where: {
@@ -204,6 +205,20 @@ async function loginWithGoogle(account: GoogleAccount, token: UserToken) {
                 userId: user.id,
                 },
             });
+
+            const userId = user.id;
+            const days = [0, 6];
+            const startTime = "1970-01-01T17:00:00.000Z";
+            const endTime = "1970-01-01T07:30:00.000Z";
+
+            await prisma.availability.create({
+                data: {
+                    userId,
+                    days,
+                    startTime,
+                    endTime,
+                }
+            })
 
             token.id = user.id;
             token.email = user.email;
