@@ -17,6 +17,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
+    DialogClose,
   } from "@/components/ui/dialog"
 import {
 Form,
@@ -68,6 +69,8 @@ const CreateBtnLink: React.FC<CreateBtnLinkProps> = ({ image, title, description
 };
 
 const CreateBtn: React.FC<Props> = ({ isHovered }) => {
+    const [generalError, setGeneralError] = useState<string | null>(null);
+    const [generalSuccess, setGeneralSuccess] = useState<string | null>(null);
     const [open, setOpen] = useState<boolean>(false);
     const form = useForm<TEventTypesSchema>({
         resolver: zodResolver(EventTypesSchema),
@@ -103,6 +106,11 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
         })
         const data = await res.json()
         console.log(data)
+        if(!res.ok) {
+            setGeneralError("Internal Server Error.");
+        } else {
+            setGeneralSuccess("Event Type Created Successfully.");
+        }
     }
 
     return (
@@ -293,6 +301,8 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                             </FormItem>)}
                         />
                         <Button disabled={form.formState.isSubmitting} type="submit" className="w-full h-[48px] rounded-3xl my-5">Create Event Type</Button>
+                        {generalError && <p className="text-center text-red-500 text-base">{generalError}</p>}
+                        {generalSuccess && <p className="text-center text-green-500 text-base">{generalSuccess}</p>}
                     </form>
                 </Form>
 
