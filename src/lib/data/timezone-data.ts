@@ -54,10 +54,10 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
         };
     }),
     'AFRICA': [
-            { label: "Cairo Time", timeZone: "Africa/Cairo" }, // Doesn't work
-            { label: "Central Africa Time", timeZone: "Africa/Harare" }, // Doesn't work
-            { label: "West Africa Time", timeZone: "Africa/Lagos" }, // Doesn't work
-            { label: "Windhoek Time", timeZone: "Africa/Windhoek" }, // Doesn't work
+            { label: "Cairo Time", timeZone: "Africa/Cairo" }, 
+            { label: "Central Africa Time", timeZone: "Africa/Harare" },
+            { label: "West Africa Time", timeZone: "Africa/Lagos" }, 
+            { label: "Windhoek Time", timeZone: "Africa/Windhoek" }, 
         ].map(zone => {
             const times = getTimeForTimeZone(zone.timeZone);
             return {
@@ -79,18 +79,19 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
             { label: "Indochina Time", timeZone: "Asia/Bangkok" }, 
             { label: "Israel Time", timeZone: "Asia/Jerusalem" },
             { label: "Kabul Time", timeZone: "Asia/Kabul" },
-            { label: "Majuro Time", timeZone: "Pacific/Majuro" }, // Doesn't work
+            { label: "Majuro Time", timeZone: "Pacific/Majuro" }, 
             { label: "Pakistan, Maldives Time", timeZone: "Asia/Karachi" }, 
             { label: "Kathmandu Time", timeZone: "Asia/Kathmandu" },
             { label: "India, Sri Lanka Time", timeZone: "Asia/Kolkata" }, 
             { label: "Krasnoyarsk Time", timeZone: "Asia/Krasnoyarsk" },
+            { label: "Philippine Standard Time", timeZone: "Asia/Manila" },
             { label: "Omsk Time", timeZone: "Asia/Omsk" },
             { label: "Rangoon Time", timeZone: "Asia/Yangon" },
             { label: "China, Singapore, Perth Time", timeZone: "Asia/Shanghai" }, 
             { label: "Tehran Time", timeZone: "Asia/Tehran" },
-            { label: "Japan, Korea Time", timeZone: "Asia/Tokyo" }, // Doesn't work
-            { label: "Vladivostok Time", timeZone: "Asia/Vladivostok" }, // Doesn't work
-            { label: "Yakutsk Time", timeZone: "Asia/Yakutsk" }, // Doesn't work
+            { label: "Japan, Korea Time", timeZone: "Asia/Tokyo" }, 
+            { label: "Vladivostok Time", timeZone: "Asia/Vladivostok" }, 
+            { label: "Yakutsk Time", timeZone: "Asia/Yakutsk" }, 
             { label: "Yekaterinburg Time", timeZone: "Asia/Yekaterinburg" },
             { label: "Yerevan Time", timeZone: "Asia/Yerevan" },
         ].map(zone => {

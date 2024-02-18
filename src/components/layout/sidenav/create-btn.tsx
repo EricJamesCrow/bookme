@@ -85,7 +85,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                 }
             ],
             duration: 30,
-            timeZone: "America/Los_Angeles",
+            timeZone: "Asia/Manila",
             availabilityId: 5,
             periodStartDate: "2024-03-18T07:00:00.000Z",
             periodEndDate: "2024-12-31T23:59:59.999Z",
