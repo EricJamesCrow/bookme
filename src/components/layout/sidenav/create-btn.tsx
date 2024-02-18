@@ -9,6 +9,32 @@ import {
     PopoverTrigger,
   } from "@/components/ui/popover"
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+  } from "@/components/ui/dialog"
+import {
+Form,
+FormControl,
+FormField,
+FormItem,
+FormLabel,
+FormMessage,
+} from "@/components/ui/form"
+
+// react-hook-form
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+
+// validators and types
+import { TEventTypesSchema, EventTypesSchema } from "@/lib/validators/event-types";
+
+import { useToast } from "@/components/ui/use-toast"
 
 interface Props {
     isHovered: boolean;
@@ -19,6 +45,7 @@ interface CreateBtnLinkProps {
     title: string;
     description: string;
     disabled?: boolean;
+    onClick?: () => void;
 }
 
 const CreateBtnLink: React.FC<CreateBtnLinkProps> = ({ image, title, description, disabled }) => {
@@ -42,10 +69,79 @@ const CreateBtnLink: React.FC<CreateBtnLinkProps> = ({ image, title, description
 
 const CreateBtn: React.FC<Props> = ({ isHovered }) => {
     const [open, setOpen] = useState<boolean>(false);
+    const form = useForm<TEventTypesSchema>({
+        resolver: zodResolver(EventTypesSchema),
+        defaultValues: {
+            title: 'test meeting',
+            slug: 'test-meeting',
+            color: 'VIOLET',
+            locations: [
+                {
+                    "type": "CONFERENCING",
+                    "details": {
+                        "name": "Google Meet",
+                        "src": "/google-meet.svg"
+                    }
+                }
+            ],
+            duration: 30,
+            timeZone: "America/Los_Angeles",
+            availabilityId: 5,
+            periodStartDate: "2024-03-18T07:00:00.000Z",
+            periodEndDate: "2024-12-31T23:59:59.999Z",
+            userId: 7,
+        }
+    })
+
+    const onSubmit = async (values: TEventTypesSchema) => {
+        const res = await fetch('/api/event-types', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(values)
+        })
+        const data = await res.json()
+        console.log(data)
+    }
 
     return (
-    <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger className="mt-[29px] w-full h-[34px] flex items-center justify-center bg-primary rounded-full gap-1.5 hover:opacity-90 transition-opacity">
+    // <Popover open={open} onOpenChange={setOpen}>
+    //     <PopoverTrigger className="mt-[29px] w-full h-[34px] flex items-center justify-center bg-primary rounded-full gap-1.5 hover:opacity-90 transition-opacity">
+    //         <Image 
+    //         src="/add.svg"
+    //         alt="Calendar Icon"
+    //         width={16}
+    //         height={16}
+    //         priority={true}
+    //         />
+    //         <span className={`truncate font-medium text-sm text-white sm:opacity-100 ${isHovered ? 'delay-200 opacity-100 md:block' : 'md:opacity-0 md:hidden'} lg:block lg:opacity-100 transition-opacity duration-300 ease-in-out`}>Create</span>
+    //     </PopoverTrigger>
+    //     <PopoverContent className="w-[100vw] sm:w-[311px] sm:h-[256px] p-0 overflow-clip sm:ml-2" onOpenAutoFocus={(e) => e.preventDefault()}>
+    //         <CreateBtnLink 
+    //         image="/document-text.svg"
+    //         title="Event type"
+    //         description="Create a new template for your regularly scheduled events."
+    //         />
+    //         <CreateBtnLink 
+    //         image="/clock-disabled.svg"
+    //         title="One-off meeting"
+    //         description="Invite someone to pick a time to meet with you."
+    //         disabled
+    //         />
+    //         <CreateBtnLink 
+    //         image="/note-add-disabled.svg"
+    //         title="Meeting poll"
+    //         description="Schedule a group meeting after offering times for a vote."
+    //         disabled
+    //         />
+    //         <div className="mx-4 py-4">
+    //             <Button onClick={() => setOpen(false)} className="sm:hidden w-full h-10 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Close</Button>
+    //         </div>  
+    //     </PopoverContent>
+    // </Popover>
+    <Dialog>
+        <DialogTrigger className="mt-[29px] w-full h-[34px] flex items-center justify-center bg-primary rounded-full gap-1.5 hover:opacity-90 transition-opacity">
             <Image 
             src="/add.svg"
             alt="Calendar Icon"
@@ -54,30 +150,157 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
             priority={true}
             />
             <span className={`truncate font-medium text-sm text-white sm:opacity-100 ${isHovered ? 'delay-200 opacity-100 md:block' : 'md:opacity-0 md:hidden'} lg:block lg:opacity-100 transition-opacity duration-300 ease-in-out`}>Create</span>
-        </PopoverTrigger>
-        <PopoverContent className="w-[100vw] sm:w-[311px] sm:h-[256px] p-0 overflow-clip sm:ml-2" onOpenAutoFocus={(e) => e.preventDefault()}>
-            <CreateBtnLink 
-            image="/document-text.svg"
-            title="Event type"
-            description="Create a new template for your regularly scheduled events."
-            />
-            <CreateBtnLink 
-            image="/clock-disabled.svg"
-            title="One-off meeting"
-            description="Invite someone to pick a time to meet with you."
-            disabled
-            />
-            <CreateBtnLink 
-            image="/note-add-disabled.svg"
-            title="Meeting poll"
-            description="Schedule a group meeting after offering times for a vote."
-            disabled
-            />
-            <div className="mx-4 py-4">
-                <Button onClick={() => setOpen(false)} className="sm:hidden w-full h-10 text-xs bg-white border text-primary border-primary rounded-3xl hover:bg-primary-50">Close</Button>
-            </div>  
-        </PopoverContent>
-    </Popover>
+        </DialogTrigger>
+        <DialogContent>
+            <DialogHeader>
+            <DialogTitle>Create Event Type</DialogTitle>
+            <DialogDescription>
+                <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="mt-2 grid grid-cols-2 gap-3">
+                        <FormField
+                        control={form.control}
+                        name="title"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">Title</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="slug"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">Slug</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="color"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">Color</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="duration"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">Duration</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="timeZone"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">Time Zone</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="availabilityId"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">Availability ID</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="periodStartDate"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">Period Start Date</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="periodEndDate"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">Period End Date</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="userId"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="font-semibold text-sm">User ID</FormLabel>
+                            <FormControl>
+                                <Input 
+                                {...field}
+                                disabled={form.formState.isSubmitting}
+                                className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"/>
+                            </FormControl>
+                            <FormMessage/>
+                            </FormItem>)}
+                        />
+                        <Button disabled={form.formState.isSubmitting} type="submit" className="w-full h-[48px] rounded-3xl my-5">Create Event Type</Button>
+                    </form>
+                </Form>
+
+            </DialogDescription>
+            </DialogHeader>
+        </DialogContent>
+    </Dialog>
+
     )
 };
 

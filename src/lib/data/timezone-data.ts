@@ -154,21 +154,21 @@ export const TimeZoneData: { [area: string]: TimeZone[] } = {
             };
         }),
     'PACIFIC': [
-            { label: "Pacific/Apia", timeZone: "Pacific/Apia" }, // doesn't work
-            { label: "Auckland Time", timeZone: "Pacific/Auckland" }, // doesn't work
-            { label: "Pacific/Chatham", timeZone: "Pacific/Chatham" }, // doesn't work
+            { label: "Pacific/Apia", timeZone: "Pacific/Apia" },
+            { label: "Auckland Time", timeZone: "Pacific/Auckland" }, 
+            { label: "Pacific/Chatham", timeZone: "Pacific/Chatham" }, 
             { label: "Pacific/Easter", timeZone: "Pacific/Easter" },
-            { label: "Pacific/Fiji", timeZone: "Pacific/Fiji" }, // doesn't work
+            { label: "Pacific/Fiji", timeZone: "Pacific/Fiji" }, 
             { label: "Pacific/Gambier", timeZone: "Pacific/Gambier" },
-            { label: "Pacific/Kiritimati", timeZone: "Pacific/Kiritimati" }, // doesn't work
-            { label: "Pacific/Majuro", timeZone: "Pacific/Majuro" }, // doesn't work
+            { label: "Pacific/Kiritimati", timeZone: "Pacific/Kiritimati" }, 
+            { label: "Pacific/Majuro", timeZone: "Pacific/Majuro" }, 
             { label: "Pacific/Marquesas", timeZone: "Pacific/Marquesas" },
-            { label: "Pacific/Norfolk", timeZone: "Pacific/Norfolk" }, // doesn't work
-            { label: "Pacific/Noumea", timeZone: "Pacific/Noumea" }, // doesn't work
-            { label: "Pacific/Pago Pago", timeZone: "Pacific/Pago_Pago" }, // doesn't work
+            { label: "Pacific/Norfolk", timeZone: "Pacific/Norfolk" }, 
+            { label: "Pacific/Noumea", timeZone: "Pacific/Noumea" }, 
+            { label: "Pacific/Pago Pago", timeZone: "Pacific/Pago_Pago" }, 
             { label: "Pacific/Pitcairn", timeZone: "Pacific/Pitcairn" },
-            { label: "Pacific/Tarawa", timeZone: "Pacific/Tarawa" }, // doesn't work
-            { label: "Pacific/Tongatapu", timeZone: "Pacific/Tongatapu" } // doesn't work
+            { label: "Pacific/Tarawa", timeZone: "Pacific/Tarawa" }, 
+            { label: "Pacific/Tongatapu", timeZone: "Pacific/Tongatapu" } 
         ].map(zone => {
             const times = getTimeForTimeZone(zone.timeZone);
             return {

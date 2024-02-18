@@ -46,3 +46,5 @@ export const EventTypesSchema = z.object({
     customInputs: z.array(EventTypeCustomInputSchema).optional(),
     userId: z.number().min(1, "Please enter a user id."),
 });
+
+export type TEventTypesSchema = z.infer<typeof EventTypesSchema>
