@@ -11,6 +11,7 @@ import EventDetails from "./event-details";
 import { EventType } from "@/lib/types/event-type";
 import { User } from "@prisma/client";
 import SchedulingSettings from "./SchedulingSettings";
+import ActiveEventType from "./ActiveEventType";
 
 interface Props {
   event: EventType;
@@ -27,13 +28,15 @@ export enum EditEventTypes {
   communication = "COMMUNICATIONS",
 }
 
+type ActiveType = { type: EditEventTypes; title: string };
+
 const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
   const [showPreview, setShowPreview] = useState(false);
   const [showEventDetails, setShowEventDetails] = useState(false);
 
-  const [editType, setEditType] = useState<EditEventTypes>();
+  const [activeType, setActiveType] = useState<ActiveType>();
 
-  const ActiveEventType = ({ e }: { e: EditEventTypes | undefined }) => {
+  const ActiveEventChild = ({ e }: { e: EditEventTypes | undefined }) => {
     switch (e) {
       case EditEventTypes.eventDetails:
         return (
@@ -71,14 +74,24 @@ const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
           setShowPreview={setShowPreview}
           showEventDetails={showEventDetails}
           setShowEventDetails={setShowEventDetails}
-          onChangeEditType={(e: EditEventTypes) => setEditType(e)}
+          onChangeEditType={(e: ActiveType) => setActiveType(e)}
         />
       )}
 
-      {showEventDetails && <ActiveEventType e={editType} />}
+      {showEventDetails && (
+        <ActiveEventType
+          showPreview={showPreview}
+          setShowPreview={setShowPreview}
+          showEventDetails={showEventDetails}
+          setShowEventDetails={setShowEventDetails}
+          name={activeType?.title ?? ""}
+        >
+          <ActiveEventChild e={activeType?.type} />
+        </ActiveEventType>
+      )}
 
       {showPreview && (
-        <section className="py-4 flex justify-center md:hidden">
+        <section className="py-4 flex justify-center md:hidden relative">
           <CalendarPreview
             className="max-w-[390px]"
             event={event}

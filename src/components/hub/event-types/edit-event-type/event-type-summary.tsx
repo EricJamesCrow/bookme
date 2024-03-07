@@ -145,7 +145,7 @@ const EventTypeSummary: React.FC<Props> = ({
             description={i.description}
             onClick={() => {
               setShowEventDetails(!showEventDetails);
-              onChangeEditType(i.type);
+              onChangeEditType({ title: i.title, type: i.type });
             }}
           />
         ))}
