@@ -2,11 +2,11 @@
 module.exports = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
-	],
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
   theme: {
     container: {
       center: true,
@@ -17,20 +17,20 @@ module.exports = {
     },
     extend: {
       screens: {
-        "xs": "375px",
+        xs: "375px",
       },
       colors: {
         gray: {
-          'calendar-50': '#F9FAFB',
-          'calendar-200': '#E4E7EC',
-          'calendar-100': '#F2F4F7',
-          'calendar-300': '#D0D5DD',
-          'calendar-400': '#98A2B3',
-          'calendar-500': '#667085',
-          'calendar-600': '#475467',
-          'calendar-700': '#344054',
-          'calendar-800': '#1D2939',
-          'calendar-900': '#101828',
+          "calendar-50": "#F9FAFB",
+          "calendar-200": "#E4E7EC",
+          "calendar-100": "#F2F4F7",
+          "calendar-300": "#D0D5DD",
+          "calendar-400": "#98A2B3",
+          "calendar-500": "#667085",
+          "calendar-600": "#475467",
+          "calendar-700": "#344054",
+          "calendar-800": "#1D2939",
+          "calendar-900": "#101828",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -39,9 +39,9 @@ module.exports = {
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "var(--theme-primary)",
-          '200': 'var(--theme-primary-200)',
-          '100': 'var(--theme-primary-100)',
-          '50': "var(--theme-primary-50)",
+          200: "var(--theme-primary-200)",
+          100: "var(--theme-primary-100)",
+          50: "var(--theme-primary-50)",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
@@ -83,15 +83,23 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: 0 },
         },
+        slideDown: {
+          from: { height: "0px" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        slideUp: {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0px" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "animate-pulse-fast": 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        "animate-pulse-fast": "pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        slideDown: "slideDown 300ms cubic-bezier(0.87, 0, 0.13, 1)",
+        slideUp: "slideUp 300ms cubic-bezier(0.87, 0, 0.13, 1)",
       },
     },
   },
-  plugins: [
-    require("tailwindcss-animate"),
-  ],
-}
+  plugins: [require("tailwindcss-animate")],
+};

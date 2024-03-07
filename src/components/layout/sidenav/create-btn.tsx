@@ -91,10 +91,10 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
             ],
             duration: 30,
             timeZone: "Asia/Manila",
-            availabilityId: 8,
+            availabilityId: 3,
             periodStartDate: "2024-03-18T07:00:00.000Z",
             periodEndDate: "2024-12-31T23:59:59.999Z",
-            userId: 10,
+            userId: 3,
         }
     })
 
