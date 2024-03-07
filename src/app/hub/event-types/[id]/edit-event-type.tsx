@@ -17,7 +17,7 @@ interface Props {
 const EditEventType: React.FC<Props> = ({ event, user }) => {
   const [day, setDay] = useState<Date | undefined>(undefined);
   return (
-    <main className="flex h-screen">
+    <main className="flex h-screen bg-green-400">
       <SideNav event={event} user={user} day={day} setDay={setDay} />
       <section className="p-4 h-full w-full bg-gray-calendar-50 hidden md:flex items-center justify-center">
         <CalendarPreview event={event} user={user} day={day} setDay={setDay} />

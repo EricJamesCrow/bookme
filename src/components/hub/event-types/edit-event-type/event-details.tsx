@@ -10,7 +10,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Props {
   showPreview: boolean;
@@ -26,7 +25,7 @@ const EventDetails: React.FC<Props> = ({
   setShowEventDetails,
 }) => {
   return (
-    <>
+    <form>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2.5">
           <div className="flex gap-2">
@@ -132,6 +131,7 @@ const EventDetails: React.FC<Props> = ({
           </Select>
         </div>
       </div>
+      {/* footer */}
       <div className="border-t border-gray-calendar-200 absolute bg-white w-full left-0 bottom-0">
         <div className="flex justify-end mx-4 my-[26px] gap-[18px]">
           <button className="font-semibold text-xs text-gray-calendar-700">
@@ -142,7 +142,7 @@ const EventDetails: React.FC<Props> = ({
           </Button>
         </div>
       </div>
-    </>
+    </form>
   );
 };
 
