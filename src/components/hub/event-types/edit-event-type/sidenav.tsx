@@ -12,6 +12,8 @@ import { EventType } from "@/lib/types/event-type";
 import { User } from "@prisma/client";
 import SchedulingSettings from "./SchedulingSettings";
 import ActiveEventType from "./ActiveEventType";
+import BookingPage from "./BookingPage";
+import Communication from "./Communication";
 
 interface Props {
   event: EventType;
@@ -54,10 +56,10 @@ const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
         return <SchedulingSettings />;
 
       case EditEventTypes.bookingPage:
-        return null;
+        return <BookingPage />;
 
       case EditEventTypes.communication:
-        return null;
+        return <Communication />;
 
       default:
         return null;
