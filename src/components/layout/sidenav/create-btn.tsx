@@ -75,8 +75,8 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
     const form = useForm<TEventTypesSchema>({
         resolver: zodResolver(EventTypesSchema),
         defaultValues: {
-            title: 'test meeting',
-            slug: 'test-meeting',
+            title: 'new test meeting 2',
+            slug: 'new-test-meeting',
             color: 'VIOLET',
             locations: [
                 {
@@ -89,7 +89,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
             ],
             duration: 30,
             timeZone: "Asia/Manila",
-            availabilityId: 3,
+            availabilityId: 2,
             periodStartDate: "2024-03-18T07:00:00.000Z",
             periodEndDate: "2024-12-31T23:59:59.999Z",
             userId: 3,
@@ -105,7 +105,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
             body: JSON.stringify(values)
         })
         const data = await res.json()
-        console.log(data)
+        // console.log(data)
         if(!res.ok) {
             setGeneralError("Internal Server Error.");
         } else {

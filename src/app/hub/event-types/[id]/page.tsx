@@ -18,6 +18,7 @@ const EditEventTypePage = async ({ params: { id } }: { params: { id: number } })
     });
 
     if(!event) return notFound();
+    console.log(event)
 
     return (
         <EditEventType event={event} user={event.user}/>
