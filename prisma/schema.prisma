@@ -137,7 +137,7 @@ model EventType {
   timeZone                        String?
   lock_timezone                   Boolean?                @default(false)
   availability                    Availability?           @relation(fields: [availabilityId], references: [id])
-  availabilityId                  Int                    
+  availabilityId                  Int?                    
   periodStartDate                 DateTime?
   periodEndDate                   DateTime?
   spot_step                       Int                     @default(30)  // calc in minutes

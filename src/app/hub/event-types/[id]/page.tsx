@@ -2,27 +2,29 @@ import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 
 // components
-import EditEventType from './edit-event-type';
+import EditEventType from "./edit-event-type";
 
-const EditEventTypePage = async ({ params: { id } }: { params: { id: number } }) => {
-    const event = await prisma.eventType.findUnique({
-        where: {
-            id: Number(id)
-        },
-        include: {
-            availability: true,
-            locations: true,
-            customInputs: true,
-            user: true
-        }
-    });
+const EditEventTypePage = async ({
+  params: { id },
+}: {
+  params: { id: number };
+}) => {
+  const event = await prisma.eventType.findUnique({
+    where: {
+      id: Number(id),
+    },
+    include: {
+      availability: true,
+      locations: true,
+      customInputs: true,
+      user: true,
+    },
+  });
 
-    if(!event) return notFound();
-    console.log(event)
+  if (!event) return notFound();
+  console.log("e", event);
 
-    return (
-        <EditEventType event={event} user={event.user}/>
-    );
-}
+  return <EditEventType event={event} user={event.user} />;
+};
 
 export default EditEventTypePage;

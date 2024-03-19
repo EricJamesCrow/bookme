@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { EventType } from "@prisma/client";
 
@@ -9,14 +9,24 @@ import MeetingCard from "@/components/hub/event-types/meeting-card/page";
 // shadcn
 import { Combobox } from "@/components/ui/combobox";
 import { Command, CommandInput } from "@/components/ui/command";
+import { useShallow } from "zustand/react/shallow";
+import useStore from "@store/useStore";
+import { User } from "@/lib/types/user";
 
 interface Props {
   name: string;
   username: string;
   events: EventType[];
+  user: User;
 }
 
-const EventTypes: React.FC<Props> = ({ username, name, events }) => {
+const EventTypes: React.FC<Props> = ({ username, name, events, user }) => {
+  const { setUser } = useStore(useShallow((state) => state));
+
+  useEffect(() => {
+    if (user) setUser(user as any as User);
+  }, [user]);
+  
   const [searchTerm, setSearchTerm] = useState<string>("");
 
   const handleSearchChange = (e: string) => {

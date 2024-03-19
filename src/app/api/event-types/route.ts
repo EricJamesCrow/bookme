@@ -55,7 +55,7 @@ export async function POST(request: Request) {
         description,
         hidden,
         timeZone,
-        availabilityId: 4728,
+        availabilityId,
         periodStartDate,
         periodEndDate,
         minimumBookingNotice,
