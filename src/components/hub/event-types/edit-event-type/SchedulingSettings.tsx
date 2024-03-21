@@ -9,16 +9,116 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  EventTypesSchema,
+  TEventTypesSchema,
+} from "@/lib/validators/event-types";
+import { Form, FormField } from "@/components/ui/form";
+import { PeriodType } from "@prisma/client";
+import { useShallow } from "zustand/react/shallow";
+import useStore from "@store/useStore";
+
+export const convertMinsToDays = (val: number) => {
+  return val / (24 * 60);
+};
+
+export const convertDaysToMins = (val: number) => {
+  return val * (24 * 60);
+};
 
 const SchedulingSettings = () => {
+  const { event, setEvent } = useStore(useShallow((state) => state));
+  // console.log("ev", event);
+
+  const { handleSubmit, formState, getValues, watch, register, setValue } =
+    useForm<TEventTypesSchema>({
+      // resolver: zodResolver(EventTypesSchema),
+      defaultValues: {
+        period_type: event?.period_type as PeriodType,
+        maximumBookingNotice: convertMinsToDays(
+          event?.maximumBookingNotice ?? 0
+        ),
+        periodEndDate: new Date(
+          event?.periodEndDate ?? ""
+        ) as unknown as string,
+        periodStartDate: new Date(
+          event?.periodStartDate ?? ""
+        ) as unknown as string,
+        afterEventBuffer: event?.afterEventBuffer,
+        beforeEventBuffer: event?.beforeEventBuffer,
+        minimumBookingNotice: event?.minimumBookingNotice,
+        daily_events_limit: event?.daily_events_limit || 0,
+        lock_timezone: event?.lock_timezone || false,
+        timeZone: event?.timeZone || "",
+        spot_step: event?.spot_step,
+      },
+    });
+
+  const [movingType, setMovingType] = useState(
+    event?.period_type === "available_moving" ? "available_moving" : "moving"
+  );
+  useEffect(() => {
+    setValue(
+      "period_type",
+      (event?.period_type === "moving" ||
+      event?.period_type === "available_moving"
+        ? "moving"
+        : event?.period_type) ?? "moving"
+    );
+    setMovingType(
+      event?.period_type === "available_moving" ? "available_moving" : "moving"
+    );
+  }, [event?.period_type]);
+
+  const defaultValues = {
+    title: event?.title,
+    slug: event?.slug,
+    // locations: event?.locations,
+    duration: event?.duration,
+    availabilityId: event?.availabilityId,
+    userId: event?.userId,
+  };
+
+  const onSubmit: SubmitHandler<TEventTypesSchema> = async (dt) => {
+    const values = {
+      ...defaultValues,
+      ...dt,
+      maximumBookingNotice: convertDaysToMins(dt.maximumBookingNotice ?? 0),
+      period_type:
+        dt.period_type === "fixed" || dt.period_type === "unlimited"
+          ? dt.period_type
+          : movingType,
+    };
+
+    const res = await fetch(`/api/event-types?id=${event?.id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(values),
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      console.error("Internal Server Error.");
+    } else {
+      setEvent(data);
+      console.log("Event Type Updated Successfully.");
+    }
+  };
+  console.log(watch());
+
   return (
-    <>
+    // <Form {...form}>
+    <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
       <h3 className="text-gray-calendar-900 text-[15px] leading-5 font-extrabold">
         Event Name
       </h3>
@@ -27,14 +127,23 @@ const SchedulingSettings = () => {
       </p>
       <div className="mt-3 flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <Radio id="name" name="1" />
+          <Radio {...register("period_type")} value="moving" id="moving" />
           <Input
-            // {...field}
-            // disabled={form.formState.isSubmitting}
-            value={20}
+            {...register("maximumBookingNotice", {
+              onChange: (e) => {
+                setValue("maximumBookingNotice", e.target.value);
+              },
+            })}
             className="text-center h-[40px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent max-w-[50px]"
           />
-          <Select>
+          <Select
+            onValueChange={(e: PeriodType) => {
+              setMovingType(e);
+              setValue("period_type", "moving");
+            }}
+            defaultValue={movingType}
+            // value={movingType}
+          >
             <SelectTrigger className="w-[140px]">
               <SelectValue
                 placeholder="calendar day"
@@ -42,14 +151,14 @@ const SchedulingSettings = () => {
               />
             </SelectTrigger>
             <SelectContent className="font-[400] w-[140px]">
-              <SelectItem value="calendar day" className="!p-1">
+              <SelectItem value="moving" className="!p-1">
                 <p>calendar day</p>
                 <p className="text-xs mt-2 font-thin text-gray-calendar-500 leading-[170%]">
                   Counts every day on the calendar including days you are
                   unavailable
                 </p>
               </SelectItem>
-              <SelectItem value="weekdays" className="!p-1">
+              <SelectItem value="available_moving" className="!p-1">
                 <p>weekdays</p>
                 <p className="text-xs mt-2 font-thin text-gray-calendar-500 leading-[170%]">
                   Counts every day on the calendar including days you are
@@ -60,8 +169,34 @@ const SchedulingSettings = () => {
           </Select>
           <p className="text-xs">into the future</p>
         </div>
-        <Radio id="name1" name="1" label="Within a date range" />
-        <Radio id="name2" name="1" label="Indefinitely into the future" />
+        <div
+          className={`flex items-center pr-2 gap-4 ${
+            watch("period_type") === "fixed" && "mt-2"
+          }`}
+        >
+          <Radio
+            {...register("period_type")}
+            value="fixed"
+            id="fixed"
+            label="Within a date range"
+          />
+          {watch("period_type") === "fixed" && (
+            <Input
+              {...register("maximumBookingNotice", {
+                onChange: (e) => {
+                  setValue("maximumBookingNotice", e.target.value);
+                },
+              })}
+              className="text-center h-[40px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent w-max"
+            />
+          )}
+        </div>
+        <Radio
+          {...register("period_type")}
+          value="unlimited"
+          id="unlimited"
+          label="Indefinitely into the future"
+        />
       </div>
 
       <h3 className="mt-3 text-gray-calendar-900 text-[15px] leading-5 font-extrabold">
@@ -300,7 +435,8 @@ const SchedulingSettings = () => {
           </Button>
         </div>
       </div>
-    </>
+    </form>
+    // </Form>
   );
 };
 

@@ -11,7 +11,7 @@ import { Combobox } from "@/components/ui/combobox";
 import { Command, CommandInput } from "@/components/ui/command";
 import { useShallow } from "zustand/react/shallow";
 import useStore from "@store/useStore";
-import { User } from "@/lib/types/user";
+import { User } from "@prisma/client";
 
 interface Props {
   name: string;
@@ -21,12 +21,13 @@ interface Props {
 }
 
 const EventTypes: React.FC<Props> = ({ username, name, events, user }) => {
-  const { setUser } = useStore(useShallow((state) => state));
+  const { setUser, setEvent } = useStore(useShallow((state) => state));
 
   useEffect(() => {
-    if (user) setUser(user as any as User);
+    if (user) setUser(user as User);
+    setEvent(null);
   }, [user]);
-  
+
   const [searchTerm, setSearchTerm] = useState<string>("");
 
   const handleSearchChange = (e: string) => {

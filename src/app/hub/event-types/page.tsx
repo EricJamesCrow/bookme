@@ -6,7 +6,7 @@ import prisma from "@/lib/prisma";
 
 // components
 import EventTypes from "./event-types";
-import { User } from "@/lib/types/user";
+import { User } from "@prisma/client";
 
 const EventTypesPage: NextPage = async () => {
   const session = await getServerSession(authConfig);

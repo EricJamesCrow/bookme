@@ -21,13 +21,13 @@ export function generateDisabledWeekdays(
   let currentDate = new Date(fromDate);
 
   while (currentDate <= toDate) {
-    if (weekdays.includes(currentDate.getDay())) {
+    if (weekdays?.includes(currentDate.getDay())) {
       disabledDates.push(new Date(currentDate));
     }
     currentDate.setDate(currentDate.getDate() + 1);
   }
 
-  if (weekdays.includes(toDate.getDay())) {
+  if (weekdays?.includes(new Date(toDate).getDay())) {
     disabledDates.push(new Date(toDate));
   }
 

@@ -108,39 +108,62 @@ export async function PATCH(request: Request) {
     disableGuests,
     schedulingType,
     customInputs,
-    userId
+    userId,
+    period_type,
+    maximumBookingNotice,
+    daily_events_limit,
+    spot_step
   } = validatedBody.data;
 
   try {
+    // await prisma.location.deleteMany({
+    //   where: {
+    //     eventTypeId: 46
+    //   }
+    // })
     const eventType = await prisma.eventType.update({
       where: { id: Number(id) },
       data: {
-        title,
-        slug,
-        color,
-        locations: {
-          create: locations.map(location => ({
-            type: location.type,
-            details: location.details,
-          })),
-        },
-        duration,
-        description,
-        hidden,
-        timeZone,
-        availabilityId,
-        periodStartDate,
-        periodEndDate,
-        minimumBookingNotice,
-        beforeEventBuffer,
-        afterEventBuffer,
-        disableGuests,
-        schedulingType,
-        userId,
+        ...(title && { title }),
+        ...(slug && { slug }),
+        ...(color && { color }),
+        // ...(locations && {
+        //   locations: {
+        //     create: locations.map(location => ({
+        //       type: location.type,
+        //       details: location.details,
+        //     })),
+        //   }
+        // }),
+        ...(duration && { duration }),
+        ...(description && { description }),
+        ...(hidden && { hidden }),
+        ...(timeZone && { timeZone }),
+        ...(availabilityId && { availabilityId }),
+        ...(periodStartDate && { periodStartDate }),
+        ...(periodEndDate && { periodEndDate }),
+        ...(minimumBookingNotice && { minimumBookingNotice }),
+        ...(beforeEventBuffer && { beforeEventBuffer }),
+        ...(afterEventBuffer && { afterEventBuffer }),
+        ...(disableGuests && { disableGuests }),
+        ...(schedulingType && { schedulingType }),
+        ...(userId && { userId }),
+        ...(period_type && { period_type }),
+        ...(daily_events_limit && { daily_events_limit }),
+        ...(spot_step && { spot_step }),
+        ...(maximumBookingNotice && { maximumBookingNotice })
       },
     });
 
-    return NextResponse.json(eventType);
+    const newEventType = await prisma.eventType.findUnique({
+      where: { id: Number(id) }, include: {
+        availability: true,
+        locations: true,
+        customInputs: true,
+        user: true,
+      }
+    });
+    return NextResponse.json(newEventType);
   } catch (error) {
     console.error(error);
     return NextResponse.json({ errors: { message: 'Internal Server Error.' } }, { status: 500 });

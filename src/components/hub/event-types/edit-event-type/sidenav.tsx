@@ -8,8 +8,8 @@ import EventTypeSummary from "./event-type-summary";
 import EventDetails from "./event-details";
 
 // types
-import { EventType } from "@/lib/types/event-type";
-import { User } from "@prisma/client";
+// import { EventType } from "@/lib/types/event-type";
+import { EventType } from "@prisma/client";
 import SchedulingSettings from "./SchedulingSettings";
 import ActiveEventType from "./ActiveEventType";
 import BookingPage from "./BookingPage";
@@ -17,7 +17,6 @@ import Communication from "./Communication";
 
 interface Props {
   event: EventType;
-  user: User;
   day: Date | undefined;
   setDay: React.Dispatch<React.SetStateAction<Date | undefined>>;
 }
@@ -32,7 +31,7 @@ export enum EditEventTypes {
 
 type ActiveType = { type: EditEventTypes; title: string };
 
-const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
+const SideNav: React.FC<Props> = ({ event, day, setDay }) => {
   const [showPreview, setShowPreview] = useState(false);
   const [showEventDetails, setShowEventDetails] = useState(false);
 
@@ -70,8 +69,8 @@ const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
     <aside className="bg-white h-full w-full md:min-w-[330px] md:max-w-[365px] border-r border-gray-calendar-200">
       {!showEventDetails && (
         <EventTypeSummary
-          event={event}
-          user={user}
+          // event={event}
+          // user={user}
           showPreview={showPreview}
           setShowPreview={setShowPreview}
           showEventDetails={showEventDetails}
@@ -96,8 +95,8 @@ const SideNav: React.FC<Props> = ({ event, user, day, setDay }) => {
         <section className="py-4 flex justify-center md:hidden relative">
           <CalendarPreview
             className="max-w-[390px]"
-            event={event}
-            user={user}
+            // event={event}
+            // user={user}
             day={day}
             setDay={setDay}
           />

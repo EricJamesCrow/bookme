@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware'
 
 // slices
 import createCalendarGeneralSlice from './slices/calendarGeneralSlice';
@@ -14,11 +15,14 @@ import iUserSlice from './types/iUserSlice';
 
 type StoreState = iCalendarGeneralSlice & iCalendarParamsSlice & iCalendarCookiesSlice & iUserSlice;
 
-const useStore = create<StoreState>()((...a) => ({
+const useStore = create<StoreState>()(persist((...a) => ({
   ...createCalendarGeneralSlice(...a),
   ...createParamsSlice(...a),
   ...createCalendarCookiesSlice(...a),
   ...createUserSlice(...a)
+}), {
+  name: 'bookme',
+  storage: createJSONStorage(() => localStorage), // 
 }));
 
 export default useStore;

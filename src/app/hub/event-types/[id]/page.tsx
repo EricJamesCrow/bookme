@@ -22,9 +22,9 @@ const EditEventTypePage = async ({
   });
 
   if (!event) return notFound();
-  console.log("e", event);
+  // console.log("e", event);
 
-  return <EditEventType event={event} user={event.user} />;
+  return <EditEventType event={event} />;
 };
 
 export default EditEventTypePage;

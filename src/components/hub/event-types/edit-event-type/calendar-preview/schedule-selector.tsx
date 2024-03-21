@@ -17,12 +17,13 @@ import useStore from "@store/useStore";
 import { useShallow } from "zustand/react/shallow";
 
 interface Props {
-  event: EventType;
+  // event: EventType;
   day: Date | undefined;
   setDay: (day: Date | undefined) => void;
 }
 
-const ScheduleSelector: React.FC<Props> = ({ event, day, setDay }) => {
+const ScheduleSelector: React.FC<Props> = ({ day, setDay }) => {
+  const { event } = useStore(useShallow((state) => state));
   const { timeZone } = useStore(
     useShallow((state) => ({
       timeZone: state.timeZone,

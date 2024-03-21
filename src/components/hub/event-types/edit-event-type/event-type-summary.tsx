@@ -13,13 +13,17 @@ import SettingsIcon from "@components/icons/settings";
 import { ScrollArea } from "@components/ui/scroll-area";
 
 // types
-import { EventType } from "@/lib/types/event-type";
-import { User } from "@prisma/client";
+// import { EventType } from "@/lib/types/event-type";
+import { User, EventType } from "@prisma/client";
 import { EditEventTypes } from "./sidenav";
+import useStore from "@store/useStore";
+import { useShallow } from "zustand/react/shallow";
+import { useMemo } from "react";
+import { convertMinsToDays } from "./SchedulingSettings";
 
 interface Props {
-  event: EventType;
-  user: User;
+  // event: EventType;
+  // user: User;
   showPreview: boolean;
   setShowPreview: React.Dispatch<React.SetStateAction<boolean>>;
   showEventDetails: boolean;
@@ -28,8 +32,8 @@ interface Props {
 }
 
 const EventTypeSummary: React.FC<Props> = ({
-  event,
-  user,
+  // event,
+  // user,
   showPreview,
   setShowPreview,
   showEventDetails,
@@ -38,44 +42,57 @@ const EventTypeSummary: React.FC<Props> = ({
 }) => {
   const router = useRouter();
   const isOn = true;
+  const { user, event } = useStore(useShallow((state) => state));
 
-  const menuItems = [
-    {
-      icon: "/sort.svg",
-      title: "Event Details",
-      subheading: `${event.duration} min`,
-      description: "Google Meet",
-      type: EditEventTypes.eventDetails,
-    },
-    {
-      icon: "/profile-2user.svg",
-      title: "Host and invitees",
-      subheading: `${user.name} (you)`,
-      description: "One-on-one event",
-      type: EditEventTypes.hostAndInvitees,
-    },
-    {
-      icon: "/calendar-black.svg",
-      title: "Scheduling settings",
-      subheading: "60 rolling calendar days",
-      description: "Mon, Tue , Wed , Thur , Fri , Sat , Sun",
-      type: EditEventTypes.schedulingSettings,
-    },
-    {
-      icon: "/card.svg",
-      title: "Booking page options",
-      subheading: "Asking for name, email , +1 question",
-      description: "Bookme confirmation page",
-      type: EditEventTypes.bookingPage,
-    },
-    {
-      icon: "/messages.svg",
-      title: "Communications",
-      subheading: "BookMe invitations",
-      description: "No reminders or workflows",
-      type: EditEventTypes.communication,
-    },
-  ];
+  const menuItems = useMemo(
+    () => [
+      {
+        icon: "/sort.svg",
+        title: "Event Details",
+        subheading: `${event?.duration} min`,
+        description: "Google Meet",
+        type: EditEventTypes.eventDetails,
+      },
+      {
+        icon: "/profile-2user.svg",
+        title: "Host and invitees",
+        subheading: `${user?.name} (you)`,
+        description: "One-on-one event",
+        type: EditEventTypes.hostAndInvitees,
+      },
+      {
+        icon: "/calendar-black.svg",
+        title: "Scheduling settings",
+        subheading:
+          event?.period_type === "unlimited"
+            ? "Indefinitely"
+            : `${convertMinsToDays(event?.maximumBookingNotice ?? 0)} rolling ${
+                event?.period_type === "moving"
+                  ? "calendar days"
+                  : event?.period_type === "available_moving"
+                  ? "weekdays"
+                  : ""
+              }`,
+        description: "Mon, Tue , Wed , Thur , Fri , Sat , Sun",
+        type: EditEventTypes.schedulingSettings,
+      },
+      {
+        icon: "/card.svg",
+        title: "Booking page options",
+        subheading: "Asking for name, email , +1 question",
+        description: "Bookme confirmation page",
+        type: EditEventTypes.bookingPage,
+      },
+      {
+        icon: "/messages.svg",
+        title: "Communications",
+        subheading: "BookMe invitations",
+        description: "No reminders or workflows",
+        type: EditEventTypes.communication,
+      },
+    ],
+    [event]
+  );
   return (
     <>
       <div className="flex flex-col gap-4 p-4 pb-0 md:pb-4 border-b border-gray-calendar-200">
@@ -111,7 +128,7 @@ const EventTypeSummary: React.FC<Props> = ({
             </button>
           </div>
         </div>
-        <h3 className="font-bold text-lg">{event.title}</h3>
+        <h3 className="font-bold text-lg">{event?.title}</h3>
         <div className="flex md:hidden gap-4">
           <button
             onClick={() => setShowPreview(false)}

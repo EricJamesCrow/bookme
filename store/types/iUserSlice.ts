@@ -1,8 +1,9 @@
-import { User } from "@/lib/types/user";
+
+import { User, Availability } from "@prisma/client";
 import { Unavailability } from "@/lib/types/unavailability";
 
 interface iUserSlice {
-  user: User | null;
+  user: User & { availability: Availability[] };
   setUser: (user: User | null) => void;
 
 }
