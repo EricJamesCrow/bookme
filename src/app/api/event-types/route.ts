@@ -112,7 +112,8 @@ export async function PATCH(request: Request) {
     period_type,
     maximumBookingNotice,
     daily_events_limit,
-    spot_step
+    spot_step,
+    lock_timezone
   } = validatedBody.data;
 
   try {
@@ -143,15 +144,16 @@ export async function PATCH(request: Request) {
         ...(periodStartDate && { periodStartDate }),
         ...(periodEndDate && { periodEndDate }),
         ...(minimumBookingNotice && { minimumBookingNotice }),
-        ...(beforeEventBuffer && { beforeEventBuffer }),
-        ...(afterEventBuffer && { afterEventBuffer }),
+        ...(Number(beforeEventBuffer) >= 0 && { beforeEventBuffer }),
+        ...(Number(afterEventBuffer) >= 0 && { afterEventBuffer }),
         ...(disableGuests && { disableGuests }),
         ...(schedulingType && { schedulingType }),
         ...(userId && { userId }),
         ...(period_type && { period_type }),
         ...(daily_events_limit && { daily_events_limit }),
         ...(spot_step && { spot_step }),
-        ...(maximumBookingNotice && { maximumBookingNotice })
+        ...(maximumBookingNotice && { maximumBookingNotice }),
+        ...(lock_timezone && { lock_timezone }),
       },
     });
 

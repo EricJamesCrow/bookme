@@ -5,7 +5,7 @@ const Radio = forwardRef<HTMLInputElement, InputProps & { label?: string }>(
   ({ label, id, ...props }, ref) => {
     return (
       <label
-        className="relative leading-[170%] flex items-center p-3 text-xs rounded-full cursor-pointer gap-3 -left-2 -mr-4 whitespace-nowrap"
+        className="relative leading-[170%] flex items-center p-3 text-xs rounded-full cursor-pointer gap-3 -left-2 -mr-4"
         htmlFor={id}
       >
         <input

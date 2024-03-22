@@ -2,6 +2,7 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Radio from "@/components/ui/radio";
+import { DayPicker, DateRange } from "react-day-picker";
 import {
   Select,
   SelectContent,
@@ -25,13 +26,59 @@ import { Form, FormField } from "@/components/ui/form";
 import { PeriodType } from "@prisma/client";
 import { useShallow } from "zustand/react/shallow";
 import useStore from "@store/useStore";
+import { addDays, format } from "date-fns";
+import "react-day-picker/src/style.css";
 
+const minsArr = [0, 5, 10, 15, 30, 45, 60, 90, 120, 150, 180];
 export const convertMinsToDays = (val: number) => {
   return val / (24 * 60);
 };
 
+export const convertSecsToDays = (val: number) => {
+  return val / (24 * 60 * 60);
+};
+
 export const convertDaysToMins = (val: number) => {
   return val * (24 * 60);
+};
+
+export const convertDaysToSecs = (val: number) => {
+  return val * (24 * 60 * 60);
+};
+
+export const formatMinsToString = (val: number) => {
+  const hours = Math.floor(val / 60);
+  const mins = val - hours * 60;
+  return val === 0
+    ? "0 min"
+    : `${hours > 0 ? `${hours} hr${hours > 1 ? "s" : ""}` : ""} ${
+        mins > 0 ? `${mins} min` : ""
+      }`;
+};
+
+const formatMinBooking = (val: number) => {
+  if (val < 3600) {
+    return { value: val / 60, type: "minutes" };
+  } else if (val < 86400) {
+    if (val % 3600 === 0) {
+      return { value: val / 3600, type: "hours" };
+    } else {
+      return { value: val / 60, type: "minutes" };
+    }
+  } else {
+    if (val % 86400 === 0) {
+      return { value: val / (3600 * 24), type: "days" };
+    } else {
+      return { value: val / 3600, type: "hours" };
+    }
+  }
+};
+
+const convertMinBookingToSecs = (obj: { type: string; value: number }) => {
+  const { value, type } = obj;
+  if (type === "minutes") return value * 60;
+  else if (type === "hours") return value * 3600;
+  else if (type === "days") return value * 86400;
 };
 
 const SchedulingSettings = () => {
@@ -56,7 +103,8 @@ const SchedulingSettings = () => {
         beforeEventBuffer: event?.beforeEventBuffer,
         minimumBookingNotice: event?.minimumBookingNotice,
         daily_events_limit: event?.daily_events_limit || 0,
-        lock_timezone: event?.lock_timezone || false,
+        // @ts-ignore
+        lock_timezone: event?.lock_timezone ? "locked" : "unlocked",
         timeZone: event?.timeZone || "",
         spot_step: event?.spot_step,
       },
@@ -65,7 +113,19 @@ const SchedulingSettings = () => {
   const [movingType, setMovingType] = useState(
     event?.period_type === "available_moving" ? "available_moving" : "moving"
   );
+
+  const pastMonth = new Date(2024, 2, 19);
+  const defaultSelected: DateRange = {
+    from: event?.periodStartDate ?? pastMonth,
+    to: event?.periodEndDate ?? addDays(pastMonth, 4),
+  };
+  const [range, setRange] = useState<DateRange | undefined>(defaultSelected);
+  const [show, setShow] = useState(false);
+
+  const [minBooking, setMinBooking] = useState({ value: 0, type: "days" });
+
   useEffect(() => {
+    setMinBooking(formatMinBooking(event?.minimumBookingNotice ?? 0));
     setValue(
       "period_type",
       (event?.period_type === "moving" ||
@@ -76,7 +136,11 @@ const SchedulingSettings = () => {
     setMovingType(
       event?.period_type === "available_moving" ? "available_moving" : "moving"
     );
-  }, [event?.period_type]);
+    setRange({
+      from: event?.periodStartDate ?? pastMonth,
+      to: event?.periodEndDate ?? addDays(pastMonth, 4),
+    });
+  }, [event]);
 
   const defaultValues = {
     title: event?.title,
@@ -87,17 +151,24 @@ const SchedulingSettings = () => {
     userId: event?.userId,
   };
 
+  const [loading, setLoading] = useState(false);
   const onSubmit: SubmitHandler<TEventTypesSchema> = async (dt) => {
     const values = {
       ...defaultValues,
       ...dt,
       maximumBookingNotice: convertDaysToMins(dt.maximumBookingNotice ?? 0),
+      minimumBookingNotice: convertMinBookingToSecs(minBooking),
       period_type:
         dt.period_type === "fixed" || dt.period_type === "unlimited"
           ? dt.period_type
           : movingType,
+      periodStartDate: range?.from,
+      periodEndDate: range?.to,
+      daily_events_limit: Number(dt.daily_events_limit),
+      // @ts-ignore
+      lock_timezone: dt.lock_timezone === "locked",
     };
-
+    setLoading(true);
     const res = await fetch(`/api/event-types?id=${event?.id}`, {
       method: "PATCH",
       headers: {
@@ -106,7 +177,7 @@ const SchedulingSettings = () => {
       body: JSON.stringify(values),
     });
     const data = await res.json();
-
+    setLoading(false);
     if (!res.ok) {
       console.error("Internal Server Error.");
     } else {
@@ -114,11 +185,36 @@ const SchedulingSettings = () => {
       console.log("Event Type Updated Successfully.");
     }
   };
-  console.log(watch());
+  // console.log(watch());
 
   return (
-    // <Form {...form}>
-    <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
+    <form
+      onClick={() => setShow(false)}
+      onSubmit={handleSubmit(onSubmit)}
+      autoComplete="off"
+    >
+      <style>{`
+  .Selectable .DayPicker-Day--selected:not(.DayPicker-Day--start):not(.DayPicker-Day--end):not(.DayPicker-Day--outside) {
+    background-color: #f0f8ff !important;
+    color: red !important;
+  }
+  .Selectable .DayPicker-Day {
+    border-radius: 0 !important;
+  }
+  .Selectable .DayPicker-Day--start {
+    border-top-left-radius: 50% !important;
+    border-bottom-left-radius: 50% !important;
+  }
+  .Selectable .DayPicker-Day--end {
+    border-top-right-radius: 50% !important;
+    border-bottom-right-radius: 50% !important;
+  }
+  .rdp {
+    border: 1px solid #E4E7EC !important;
+    border-radius: 10px !important;
+    box-shadow: 2px 2px 6px #E4E7EC !important;
+  }
+`}</style>
       <h3 className="text-gray-calendar-900 text-[15px] leading-5 font-extrabold">
         Event Name
       </h3>
@@ -170,25 +266,54 @@ const SchedulingSettings = () => {
           <p className="text-xs">into the future</p>
         </div>
         <div
-          className={`flex items-center pr-2 gap-4 ${
+          className={`flex items-center pr-2 gap-2 ${
             watch("period_type") === "fixed" && "mt-2"
           }`}
         >
-          <Radio
-            {...register("period_type")}
-            value="fixed"
-            id="fixed"
-            label="Within a date range"
-          />
-          {watch("period_type") === "fixed" && (
-            <Input
-              {...register("maximumBookingNotice", {
-                onChange: (e) => {
-                  setValue("maximumBookingNotice", e.target.value);
-                },
-              })}
-              className="text-center h-[40px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent w-max"
+          <div className="w-[160px]">
+            <Radio
+              {...register("period_type")}
+              value="fixed"
+              id="fixed"
+              label="Within a date range"
             />
+          </div>
+          {watch("period_type") === "fixed" && (
+            <div className="relative" onClick={(e) => e.stopPropagation()}>
+              <div
+                onClick={() => setShow(!show)}
+                className="flex items-center justify-center cursor-pointer h-[40px] rounded-md border transition duration-200 ease-in-out  border-calendar-gray-400 w-[170px]"
+              >
+                {/* @ts-ignore */}
+                {format(
+                  typeof range?.from === "string"
+                    ? new Date(range?.from)
+                    : range?.from,
+                  "d MMM"
+                )}{" "}
+                - {/* @ts-ignore */}
+                {format(
+                  typeof range?.to === "string"
+                    ? new Date(range?.to)
+                    : range?.to,
+                  "d MMM"
+                )}
+              </div>
+              {show && (
+                <div className="absolute z-[99999] top-[40px] -right-1 bg-white">
+                  <DayPicker
+                    id="test"
+                    mode="range"
+                    defaultMonth={pastMonth}
+                    selected={range}
+                    onSelect={(e) => {
+                      setRange(e);
+                    }}
+                    // numberOfMonths={2}
+                  />
+                </div>
+              )}
+            </div>
           )}
         </div>
         <Radio
@@ -208,7 +333,7 @@ const SchedulingSettings = () => {
       </p>
       <hr className="my-3" />
       <div className="mt-3 flex flex-col gap-1">
-        <div className="flex items-center gap-2">
+        {/* <div className="flex items-center gap-2">
           <Radio id="name" name="1" />
           <Input
             // {...field}
@@ -243,8 +368,8 @@ const SchedulingSettings = () => {
           <p className="text-xs">into the future</p>
         </div>
         <Radio id="name1" name="1" label="Within a date range" />
-        <Radio id="name2" name="1" label="Indefinitely into the future" />
-        <hr className="my-3" />
+        <Radio id="name2" name="1" label="Indefinitely into the future" /> 
+        <hr className="my-3" /> */}
         <p className="font-extrabold mb-2">Event limits</p>
         <Accordion.Root
           className="w-full rounded-md"
@@ -255,26 +380,49 @@ const SchedulingSettings = () => {
           <AccordionItem className="" value="buffer">
             <AccordionTrigger className="">
               <p className="font-extrabold">Buffer time</p>
-              <p className="text-[#7A5AF8]">None</p>
+              <p className="text-[#7A5AF8]">
+                {watch("beforeEventBuffer") || watch("afterEventBuffer")
+                  ? `${
+                      (watch("beforeEventBuffer") ?? 0) > 0
+                        ? `${formatMinsToString(
+                            watch("beforeEventBuffer") ?? 0
+                          )} before, `
+                        : ``
+                    } ${
+                      (watch("afterEventBuffer") ?? 0) > 0
+                        ? `${formatMinsToString(
+                            watch("afterEventBuffer") ?? 0
+                          )} after`
+                        : ``
+                    }`
+                  : "None"}
+              </p>
             </AccordionTrigger>
             <AccordionContent>
               <div className="flex items-center gap-2">
                 <p className="w-[100px]">Before event:</p>
-                <Select>
+                <Select
+                  // @ts-ignore
+                  onValueChange={(e: Number) => {
+                    setValue("beforeEventBuffer", Number(e));
+                  }}
+                  // @ts-ignore
+                  defaultValue={getValues("beforeEventBuffer")?.toString() ?? 0}
+                >
                   <SelectTrigger className="w-[140px]">
                     <SelectValue
-                      placeholder=""
+                      // placeholder={formatMinsToString(15)}
                       className="font-medium text-gray-calendar-900"
                     />
                   </SelectTrigger>
                   <SelectContent className="font-[400] w-[140px]">
-                    {Array.from({ length: 12 }).map((i, idx) => (
+                    {minsArr.map((i, idx) => (
                       <SelectItem
                         key={idx}
-                        value={`${idx * 5} mins`}
+                        value={i.toString()}
                         className="!p-1"
                       >
-                        {idx * 5} mins
+                        {formatMinsToString(i)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -282,21 +430,28 @@ const SchedulingSettings = () => {
               </div>
               <div className="flex items-center gap-2 mt-2">
                 <p className="w-[100px]">After event:</p>
-                <Select>
+                <Select
+                  // @ts-ignore
+                  onValueChange={(e: Number) => {
+                    setValue("afterEventBuffer", Number(e));
+                  }}
+                  // @ts-ignore
+                  defaultValue={getValues("afterEventBuffer")?.toString() ?? 0}
+                >
                   <SelectTrigger className="w-[140px]">
                     <SelectValue
-                      placeholder=""
+                      // placeholder={formatMinsToString(0)}
                       className="font-medium text-gray-calendar-900"
                     />
                   </SelectTrigger>
                   <SelectContent className="font-[400] w-[140px]">
-                    {Array.from({ length: 12 }).map((i, idx) => (
+                    {minsArr.map((i, idx) => (
                       <SelectItem
                         key={idx}
-                        value={`${idx * 5} mins`}
+                        value={i.toString()}
                         className="!p-1"
                       >
-                        {idx * 5} mins
+                        {formatMinsToString(i)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -310,18 +465,34 @@ const SchedulingSettings = () => {
           <AccordionItem className="!mt-4" value="minimum">
             <AccordionTrigger className="">
               <p className="font-extrabold">Minimum notice</p>
-              <p className="text-[#7A5AF8]">4 hours</p>
+              <p className="text-[#7A5AF8]">
+                {(watch("minimumBookingNotice") ?? 0) > 0
+                  ? `${minBooking?.value} ${minBooking?.type}`
+                  : "Not Set"}
+              </p>
             </AccordionTrigger>
             <AccordionContent>
               <p className="text-xs">Invitees can&apos;t schedule within...</p>
               <div className="flex items-center gap-2 mt-2">
                 <Input
-                  // {...field}
-                  // disabled={form.formState.isSubmitting}
-                  value={4}
+                  onChange={(e) =>
+                    setMinBooking({
+                      value: Number(e.target.value),
+                      type: minBooking.type,
+                    })
+                  }
+                  value={minBooking?.value}
                   className="text-center h-[40px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent max-w-[70px]"
                 />
-                <Select>
+                <Select
+                  value={minBooking.type}
+                  onValueChange={(e) =>
+                    setMinBooking({
+                      value: minBooking.value,
+                      type: e,
+                    })
+                  }
+                >
                   <SelectTrigger className="w-[140px]">
                     <SelectValue
                       placeholder="hours"
@@ -346,15 +517,21 @@ const SchedulingSettings = () => {
           <AccordionItem className="!mt-4" value="daily">
             <AccordionTrigger className="">
               <p className="font-extrabold">Daily limit</p>
-              <p className="text-[#7A5AF8]">Not set</p>
+              <p className="text-[#7A5AF8]">
+                {watch("daily_events_limit") ?? 0 > 0
+                  ? `${watch("daily_events_limit")} events`
+                  : "Not set"}
+              </p>
             </AccordionTrigger>
             <AccordionContent>
               <p className="text-xs">Invitees can&apos;t schedule within...</p>
               <div className="flex items-center gap-2 mt-2">
                 <Input
-                  // {...field}
-                  // disabled={form.formState.isSubmitting}
-                  value={""}
+                  {...register("daily_events_limit", {
+                    onChange: (e) => {
+                      setValue("daily_events_limit", e.target.value);
+                    },
+                  })}
                   className="text-center h-[40px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent max-w-[70px]"
                 />
 
@@ -369,17 +546,24 @@ const SchedulingSettings = () => {
           <AccordionItem className="!mt-4" value="timezone">
             <AccordionTrigger className="">
               <p className="font-extrabold">Time zone display</p>
-              <p className="text-[#7A5AF8]">Use invitee&apos;s</p>
+              <p className="text-[#7A5AF8]">
+                {/* @ts-ignore */}
+                {watch("lock_timezone") === "locked"
+                  ? "Locked"
+                  : "Use Invitee's"}
+              </p>
             </AccordionTrigger>
             <AccordionContent className="!gap-2 !pt-1">
               <Radio
-                id="time_1"
-                name="timezone"
+                {...register("lock_timezone")}
+                value="unlocked"
+                id="unlocked"
                 label="Automatically detect and show the times in my invitee's time zone"
               />
               <Radio
-                id="time_2"
-                name="timezone"
+                {...register("lock_timezone")}
+                value="locked"
+                id="locked"
                 label="Lock the timezone (best for in-person events)"
               />
             </AccordionContent>
@@ -390,17 +574,28 @@ const SchedulingSettings = () => {
           <AccordionItem className="!mt-4" value="time_increment">
             <AccordionTrigger className="">
               <p className="font-extrabold">Start time increments</p>
-              <p className="text-[#7A5AF8]">30 mins</p>
+              <p className="text-[#7A5AF8]">
+                {getValues("spot_step") ?? 0 > 0
+                  ? `${getValues("spot_step")} mins`
+                  : "None"}
+              </p>
             </AccordionTrigger>
             <AccordionContent>
               <p className="text-xs">
                 Show available start times in increments of...
               </p>
               <div className="gap-2 mt-2">
-                <Select>
+                <Select
+                  // @ts-ignore
+                  onValueChange={(e: Number) => {
+                    setValue("spot_step", Number(e));
+                  }}
+                  // @ts-ignore
+                  defaultValue={getValues("spot_step")?.toString() ?? 0}
+                >
                   <SelectTrigger className="w-[80%]">
                     <SelectValue
-                      placeholder="hours"
+                      // placeholder="hours"
                       className="font-medium text-gray-calendar-900"
                     />
                   </SelectTrigger>
@@ -408,7 +603,7 @@ const SchedulingSettings = () => {
                     {Array.from({ length: 12 }).map((i, idx) => (
                       <SelectItem
                         key={idx}
-                        value={`${idx * 5} mins`}
+                        value={(idx * 5).toString()}
                         className="!p-1"
                       >
                         {idx * 5} mins
@@ -430,13 +625,15 @@ const SchedulingSettings = () => {
           <button className="font-semibold text-xs text-gray-calendar-700">
             Cancel
           </button>
-          <Button className="rounded-full text-xs font-semibold">
+          <Button
+            isLoading={loading}
+            className="rounded-full text-xs font-semibold"
+          >
             Save & Close
           </Button>
         </div>
       </div>
     </form>
-    // </Form>
   );
 };
 

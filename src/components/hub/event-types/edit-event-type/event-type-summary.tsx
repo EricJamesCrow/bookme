@@ -20,6 +20,7 @@ import useStore from "@store/useStore";
 import { useShallow } from "zustand/react/shallow";
 import { useMemo } from "react";
 import { convertMinsToDays } from "./SchedulingSettings";
+import { format } from "date-fns";
 
 interface Props {
   // event: EventType;
@@ -66,6 +67,14 @@ const EventTypeSummary: React.FC<Props> = ({
         subheading:
           event?.period_type === "unlimited"
             ? "Indefinitely"
+            : event?.period_type === "fixed"
+            ? `${format(
+                new Date(event?.periodStartDate ?? ""),
+                "d MMM"
+              )} - ${format(
+                new Date(event?.periodEndDate ?? "") ?? new Date(),
+                "d MMM yyyy"
+              )}`
             : `${convertMinsToDays(event?.maximumBookingNotice ?? 0)} rolling ${
                 event?.period_type === "moving"
                   ? "calendar days"

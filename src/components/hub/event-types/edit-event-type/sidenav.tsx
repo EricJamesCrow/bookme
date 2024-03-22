@@ -66,7 +66,7 @@ const SideNav: React.FC<Props> = ({ event, day, setDay }) => {
   };
 
   return (
-    <aside className="bg-white h-full w-full md:min-w-[330px] md:max-w-[365px] border-r border-gray-calendar-200">
+    <aside className="bg-white h-full w-full md:min-w-[330px] md:max-w-[395px] border-r border-gray-calendar-200">
       {!showEventDetails && (
         <EventTypeSummary
           // event={event}
