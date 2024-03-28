@@ -5,6 +5,7 @@ import iCalendarGeneralSlice from "../types/iCalendarGeneralSlice";
 
 const createCalendarGeneralSlice: StateCreator<iCalendarGeneralSlice> = (set) => ({
   event: null,
+  // @ts-ignore
   setEvent: (event) => set({ event }),
   unavailableTimes: [],
   setUnavailableTimes: (times) => set({ unavailableTimes: times }),

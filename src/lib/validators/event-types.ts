@@ -28,7 +28,8 @@ const EventTypeCustomInputSchema = z.object({
 
 export const EventTypesSchema = z.object({
   title: z.string().min(1, "Please enter a title."),
-  slug: z.string().min(1, "Please enter a slug."),
+  // slug: z.string().min(1, "Please enter a slug."),
+  slug: z.string(),
   color: ZodEventTypeColor,
   locations: z.array(LocationSchema).optional(),
   duration: z.number().min(1, "Please enter a duration."),

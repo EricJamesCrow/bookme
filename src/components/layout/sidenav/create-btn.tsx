@@ -41,6 +41,7 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 import { useShallow } from "zustand/react/shallow";
 import useStore from "@store/useStore";
+import { useRouter } from "next/navigation";
 
 interface Props {
   isHovered: boolean;
@@ -88,15 +89,15 @@ const CreateBtnLink: React.FC<CreateBtnLinkProps> = ({
 
 const CreateBtn: React.FC<Props> = ({ isHovered }) => {
   const { user } = useStore(useShallow((state) => state));
-
+  const router = useRouter();
   const [generalError, setGeneralError] = useState<string | null>(null);
   const [generalSuccess, setGeneralSuccess] = useState<string | null>(null);
   const [open, setOpen] = useState<boolean>(false);
   const form = useForm<TEventTypesSchema>({
     resolver: zodResolver(EventTypesSchema),
     defaultValues: {
-      title: "new test meeting 2",
-      slug: "new-test-meeting",
+      title: "",
+      slug: "",
       color: "VIOLET",
       locations: [
         {
@@ -127,13 +128,17 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(values),
+      body: JSON.stringify({
+        ...values,
+        slug: values.title.split(" ").join("-"),
+      }),
     });
     const data = await res.json();
-    // console.log(data)
+
     if (!res.ok) {
       setGeneralError("Internal Server Error.");
     } else {
+      router.push(`/hub/event-types/${data.id}`);
       setGeneralSuccess("Event Type Created Successfully.");
     }
   };
@@ -220,7 +225,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                     </FormItem>
                   )}
                 />
-                <FormField
+                {/* <FormField
                   control={form.control}
                   name="slug"
                   render={({ field }) => (
@@ -238,7 +243,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                       <FormMessage />
                     </FormItem>
                   )}
-                />
+                /> */}
                 <FormField
                   control={form.control}
                   name="color"
@@ -296,7 +301,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                     </FormItem>
                   )}
                 />
-                <FormField
+                {/* <FormField
                   control={form.control}
                   name="availabilityId"
                   render={({ field }) => (
@@ -314,7 +319,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                       <FormMessage />
                     </FormItem>
                   )}
-                />
+                /> */}
                 <FormField
                   control={form.control}
                   name="periodStartDate"
@@ -353,7 +358,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                     </FormItem>
                   )}
                 />
-                <FormField
+                {/* <FormField
                   control={form.control}
                   name="userId"
                   render={({ field }) => (
@@ -371,7 +376,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                       <FormMessage />
                     </FormItem>
                   )}
-                />
+                /> */}
                 <Button
                   disabled={form.formState.isSubmitting}
                   type="submit"

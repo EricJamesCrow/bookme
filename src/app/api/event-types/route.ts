@@ -45,12 +45,15 @@ export async function POST(request: Request) {
         title,
         slug,
         color,
-        locations: {
-          create: locations.map(location => ({
-            type: location.type,
-            details: location.details,
-          })),
-        },
+        ...(locations && {
+          locations: {
+            create: locations.map(location => ({
+              type: location.type,
+              details: location.details,
+            })),
+          }
+        })
+        ,
         duration,
         description,
         hidden,

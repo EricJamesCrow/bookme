@@ -21,7 +21,8 @@ import {
 } from "@/lib/utils/params-utils";
 
 // types
-import { EventType } from "@/lib/types/event-type";
+
+import { EventType } from "@prisma/client";
 import { Unavailability } from "@/lib/types/unavailability";
 
 interface Props {
@@ -64,7 +65,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) => {
   );
 
   useEffect(() => {
-    setEvent(event);
+    setEvent(event as EventType);
     setUnavailableTimes(unavailableTimes);
     setMonth(getMonthFromURL());
     setDay(getDayFromURL());

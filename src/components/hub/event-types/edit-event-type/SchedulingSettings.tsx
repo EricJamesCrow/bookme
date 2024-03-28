@@ -284,15 +284,16 @@ const SchedulingSettings = () => {
                 onClick={() => setShow(!show)}
                 className="flex items-center justify-center cursor-pointer h-[40px] rounded-md border transition duration-200 ease-in-out  border-calendar-gray-400 w-[170px]"
               >
-                {/* @ts-ignore */}
                 {format(
+                  // @ts-ignore
                   typeof range?.from === "string"
                     ? new Date(range?.from)
                     : range?.from,
                   "d MMM"
                 )}{" "}
-                - {/* @ts-ignore */}
+                -
                 {format(
+                  //  @ts-ignore
                   typeof range?.to === "string"
                     ? new Date(range?.to)
                     : range?.to,
