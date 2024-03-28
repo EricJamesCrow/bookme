@@ -118,6 +118,13 @@ model EventTypeCustomInput {
   @@index([eventTypeId])
 }
 
+enum PeriodType { 
+  available_moving
+  moving
+  fixed
+  unlimited 
+}
+
 model EventType {
   id                              Int                     @id @default(autoincrement())
   title                           String
@@ -128,11 +135,14 @@ model EventType {
   description                     String?
   hidden                          Boolean?                @default(false)
   timeZone                        String?
-  availabilityId                  Int?        
+  lock_timezone                   Boolean?                @default(false)
   availability                    Availability?           @relation(fields: [availabilityId], references: [id])
+  availabilityId                  Int?                    
   periodStartDate                 DateTime?
   periodEndDate                   DateTime?
-  minimumBookingNotice            Int                     @default(120)
+  spot_step                       Int                     @default(30)  // calc in minutes
+  minimumBookingNotice            Int                     @default(14400) // calc in seconds
+  maximumBookingNotice            Int                     @default(216000) // calc in minutes
   beforeEventBuffer               Int                     @default(0)
   afterEventBuffer                Int                     @default(0)
   disableGuests                   Boolean                 @default(false)
@@ -143,7 +153,8 @@ model EventType {
   user                            User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-
+  period_type                     PeriodType?             @default(moving)
+  daily_events_limit              Int?
   @@unique([userId, slug])
   @@index([id])
   @@index([userId])

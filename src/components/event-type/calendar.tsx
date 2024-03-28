@@ -1,14 +1,14 @@
-import { ChevronLeft, ChevronRight } from "lucide-react"
-import { DayPicker } from "react-day-picker"
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { DayPicker } from "react-day-picker";
 
-import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 
 // store
-import useCalendarStore from "@store/useCalendarStore"
-import { useShallow } from "zustand/react/shallow"
+import useStore from "@store/useStore";
+import { useShallow } from "zustand/react/shallow";
 
-export type CalendarProps = React.ComponentProps<typeof DayPicker>
+export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 
 function Calendar({
   className,
@@ -19,12 +19,12 @@ function Calendar({
   disabled,
   ...props
 }: CalendarProps) {
-  const { month, setMonth } = useCalendarStore(
+  const { month, setMonth } = useStore(
     useShallow((state) => ({
       month: state.month,
       setMonth: state.setMonth,
     }))
-  )
+  );
   /**
    * Functions for setting the current month upon initial load
    */
@@ -49,9 +49,9 @@ function Calendar({
       className={cn("p-3", className)}
       formatters={{
         formatWeekdayName: (name) => {
-            return name.toString().slice(0, 3).toUpperCase();
-        }
-    }}
+          return name.toString().slice(0, 3).toUpperCase();
+        },
+      }}
       classNames={{
         months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
         month: "space-y-7",
@@ -62,20 +62,27 @@ function Calendar({
           buttonVariants({ variant: "ghost" }),
           "h-8 w-8 p-0 bg-primary-50 hover:bg-primary-100 rounded-full disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         ),
-        nav_button_previous: `absolute left-12 ${isSelected ? 'sm:left-16' : 'sm:left-24'}`,
-        nav_button_next: `absolute right-12 ${isSelected ? 'sm:right-16' : 'sm:right-24'}`,
+        nav_button_previous: `absolute left-12 ${
+          isSelected ? "sm:left-16" : "sm:left-24"
+        }`,
+        nav_button_next: `absolute right-12 ${
+          isSelected ? "sm:right-16" : "sm:right-24"
+        }`,
         table: "w-full border-collapse",
-        head_row: `flex space-x-0.5 xs:space-x-1 ${isSelected ? 'sm:space-x-1' : 'sm:space-x-4'}`,
+        head_row: `flex space-x-0.5 xs:space-x-1 ${
+          isSelected ? "sm:space-x-1" : "sm:space-x-4"
+        }`,
         head_cell:
           "text-muted-foreground rounded-md w-11 sm:w-12 font-normal text-xs text-gray-calendar-900",
-        row: `flex w-full mt-2 space-x-0.5 xs:space-x-1 ${isSelected ? 'sm:space-x-1' : 'sm:space-x-4'}`, 
+        row: `flex w-full mt-2 space-x-0.5 xs:space-x-1 ${
+          isSelected ? "sm:space-x-1" : "sm:space-x-4"
+        }`,
         cell: "w-11 h-11 sm:h-12 sm:w-12 text-center text-sm p-0 relative first:[&:has([aria-selected])]:rounded-full last:[&:has([aria-selected])]:rounded-full focus-within:relative focus-within:z-20",
         day: cn(
           buttonVariants({ variant: "ghost" }),
           "mt-2 bg-primary-50 h-11 w-11 sm:h-12 sm:w-12 p-0 font-bold rounded-full aria-selected:bg-primary aria-selected:text-white text-primary hover:text-primary hover:bg-primary-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         ),
-        day_selected:
-          "bg-primary text-white focus:bg-primary focus:text-white",
+        day_selected: "bg-primary text-white focus:bg-primary focus:text-white",
         day_today: "text-primary",
         day_outside: "text-gray-calendar-400",
         day_disabled: "text-gray-calendar-400 bg-transparent",
@@ -85,13 +92,17 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        IconLeft: ({ ...props }) => <ChevronLeft className="h-4 w-4 text-primary" />,
-        IconRight: ({ ...props }) => <ChevronRight  className="h-4 w-4 text-primary" />,
+        IconLeft: ({ ...props }) => (
+          <ChevronLeft className="h-4 w-4 text-primary" />
+        ),
+        IconRight: ({ ...props }) => (
+          <ChevronRight className="h-4 w-4 text-primary" />
+        ),
       }}
       {...props}
     />
-  )
+  );
 }
-Calendar.displayName = "Calendar"
+Calendar.displayName = "Calendar";
 
-export { Calendar }
+export { Calendar };

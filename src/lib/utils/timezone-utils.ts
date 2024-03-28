@@ -6,14 +6,14 @@ import { utcToZonedTime } from 'date-fns-tz';
 import { ZonesData } from "@/lib/types/timezone-types";
 
 const convertDateToIntegerHours = (date: Date, timeZone: string) => {
-  const timeString = date.toLocaleTimeString('en-US', { timeZone, hour12: false, hour: '2-digit', minute: '2-digit' });
+  const timeString = new Date(date).toLocaleTimeString('en-US', { timeZone, hour12: false, hour: '2-digit', minute: '2-digit' });
   const [hours, minutes] = timeString.split(':').map(Number);
   const decimalHours = hours + minutes / 60;
   return Math.floor(decimalHours);
 };
 
 const convertDateToDecimalHours = (date: Date, timeZone: string): number => {
-  const timeString = date.toLocaleTimeString('en-US', { timeZone, hour12: false, hour: '2-digit', minute: '2-digit' });
+  const timeString = new Date(date).toLocaleTimeString('en-US', { timeZone, hour12: false, hour: '2-digit', minute: '2-digit' });
   const [hours, minutes] = timeString.split(':').map(Number);
   return hours + minutes / 60;
 };

@@ -74,7 +74,7 @@ const ActiveEventType: React.FC<Props> = ({
         </div>
       </div>
       <ScrollArea
-        className={`h-full relative py-6 px-4 pb-[120px]  ${
+        className={`h-full relative py-6 px-4 pb-[90px] ${
           showPreview ? "hidden" : "visible"
         }`}
       >
