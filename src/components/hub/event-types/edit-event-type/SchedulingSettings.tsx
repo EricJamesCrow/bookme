@@ -70,7 +70,7 @@ const SchedulingSettings = () => {
     event?.period_type === "available_moving" ? "available_moving" : "moving",
   );
 
-  const pastMonth = new Date(2024, 2, 19);
+  const pastMonth = new Date();
   const defaultSelected: DateRange = {
     from: event?.periodStartDate ?? pastMonth,
     to: event?.periodEndDate ?? addDays(pastMonth, 4),
@@ -117,7 +117,7 @@ const SchedulingSettings = () => {
       },
     });
   };
-
+  // console.log("rg", range);
   return (
     <form
       onClick={() => setShow(false)}
@@ -215,21 +215,8 @@ const SchedulingSettings = () => {
                 onClick={() => setShow(!show)}
                 className="flex items-center justify-center cursor-pointer h-[40px] rounded-md border transition duration-200 ease-in-out  border-calendar-gray-400 w-[170px]"
               >
-                {format(
-                  // @ts-ignore
-                  typeof range?.from === "string"
-                    ? new Date(range?.from)
-                    : range?.from,
-                  "d MMM",
-                )}{" "}
-                -
-                {format(
-                  //  @ts-ignore
-                  typeof range?.to === "string"
-                    ? new Date(range?.to)
-                    : range?.to,
-                  "d MMM",
-                )}
+                {format(range?.from ? range?.from : new Date(), "d MMM")} -
+                {format(range?.to ? range?.to : new Date(), "d MMM")}
               </div>
               {show && (
                 <div className="absolute z-[99999] top-[40px] -right-1 bg-white">
@@ -238,10 +225,7 @@ const SchedulingSettings = () => {
                     mode="range"
                     defaultMonth={pastMonth}
                     selected={range}
-                    onSelect={(e) => {
-                      setRange(e);
-                    }}
-                    // numberOfMonths={2}
+                    onSelect={setRange}
                   />
                 </div>
               )}
