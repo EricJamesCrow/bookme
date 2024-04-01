@@ -1,8 +1,6 @@
-/**
- * eslint-disable react/display-name
- *
- * @format
- */
+/** @format */
+
+/* eslint-disable react/display-name */
 
 import React, { ReactNode } from "react";
 import * as Accordion from "@radix-ui/react-accordion";
