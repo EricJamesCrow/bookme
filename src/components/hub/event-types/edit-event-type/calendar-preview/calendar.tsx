@@ -47,13 +47,13 @@ function Calendar({
         month: "space-y-7",
         caption: "flex justify-center pt-1 relative items-center",
         caption_label: "text-base font-normal text-gray-calendar-700",
-        nav: "space-x-1 flex items-center",
+        nav: "space-x-1 flex items-center justify-between w-full absolute",
         nav_button: cn(
           buttonVariants({ variant: "ghost" }),
           "h-8 w-8 p-0 bg-primary-50 hover:bg-primary-100 rounded-full disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
         ),
-        nav_button_previous: `absolute left-12 ${isSelected ? "lg:left-16" : "lg:left-24"}`,
-        nav_button_next: `absolute right-12 ${isSelected ? "lg:right-16" : "lg:right-24"}`,
+        // nav_button_previous: `absolute left-12 ${isSelected ? "lg:left-16" : "lg:left-24"}`,
+        // nav_button_next: `absolute right-12 ${isSelected ? "lg:right-16" : "lg:right-24"}`,
         table: "w-full border-collapse",
         head_row: `flex space-x-0.5 xs:space-x-1 ${isSelected ? "lg:space-x-1" : "lg:space-x-4"}`,
         head_cell:

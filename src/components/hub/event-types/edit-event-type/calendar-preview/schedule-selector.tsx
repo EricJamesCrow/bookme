@@ -17,6 +17,8 @@ import { generateDisabledWeekdays } from "@/components/event-type/schedule-selec
 // store
 import useStore from "@store/useStore";
 import { useShallow } from "zustand/react/shallow";
+import { addBusinessDays, addDays } from "date-fns";
+import { convertMinsToDays } from "@/lib/utils/event-details-formats";
 
 interface Props {
   // event: EventType;
@@ -32,8 +34,21 @@ const ScheduleSelector: React.FC<Props> = ({ day, setDay }) => {
     })),
   );
   if (!event) return null;
-  const fromDate = event.periodStartDate as Date;
-  const toDate = event.periodEndDate as Date;
+  const fromDate =
+    event.period_type === "fixed"
+      ? new Date(event.periodStartDate as Date)
+      : new Date();
+  const toDate =
+    event.period_type === "unlimited"
+      ? addDays(fromDate, 10000)
+      : event.period_type === "fixed"
+        ? new Date(event.periodEndDate as Date)
+        : event.period_type === "available_moving"
+          ? addBusinessDays(
+              fromDate,
+              convertMinsToDays(event.maximumBookingNotice),
+            )
+          : addDays(fromDate, convertMinsToDays(event.maximumBookingNotice));
   const days = event.availability?.days as number[];
   const disabledDays = generateDisabledWeekdays(fromDate, toDate, days);
 
@@ -51,7 +66,7 @@ const ScheduleSelector: React.FC<Props> = ({ day, setDay }) => {
   if (endTime < startTime) {
     endTime += 24;
   }
-
+  // console.log(event.availability,startTime, endTime, duration, day);
   const handleDayChange = (day: Date | undefined) => {
     setDay(day);
   };
