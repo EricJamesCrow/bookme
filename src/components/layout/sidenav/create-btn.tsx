@@ -98,7 +98,7 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
     defaultValues: {
       title: "",
       slug: "",
-      color: "VIOLET",
+      color: "#7A5AF8",
       locations: [
         {
           type: "CONFERENCING",

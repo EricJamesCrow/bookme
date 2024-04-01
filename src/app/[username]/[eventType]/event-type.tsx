@@ -22,7 +22,7 @@ import {
 
 // types
 
-import { EventType } from "@prisma/client";
+import { EventType } from "@store/types/iCalendarGeneralSlice";
 import { Unavailability } from "@/lib/types/unavailability";
 
 interface Props {

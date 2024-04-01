@@ -17,77 +17,31 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  EventTypesSchema,
-  TEventTypesSchema,
-} from "@/lib/validators/event-types";
-import { Form, FormField } from "@/components/ui/form";
+import { TEventTypesSchema } from "@/lib/validators/event-types";
+
 import { PeriodType } from "@prisma/client";
 import { useShallow } from "zustand/react/shallow";
 import useStore from "@store/useStore";
 import { addDays, format } from "date-fns";
 import "react-day-picker/src/style.css";
+import { EventType } from "@store/types/iCalendarGeneralSlice";
+import FooterButton from "./FooterButton";
+import { useEditEventDetails } from "@/lib/eventApiCalls";
+import {
+  convertDaysToMins,
+  formatMinsToString,
+  convertMinBookingToSecs,
+  convertMinsToDays,
+  formatMinBooking,
+} from "@/lib/utils/event-details-formats";
 
 const minsArr = [0, 5, 10, 15, 30, 45, 60, 90, 120, 150, 180];
-export const convertMinsToDays = (val: number) => {
-  return val / (24 * 60);
-};
-
-export const convertSecsToDays = (val: number) => {
-  return val / (24 * 60 * 60);
-};
-
-export const convertDaysToMins = (val: number) => {
-  return val * (24 * 60);
-};
-
-export const convertDaysToSecs = (val: number) => {
-  return val * (24 * 60 * 60);
-};
-
-export const formatMinsToString = (val: number) => {
-  const hours = Math.floor(val / 60);
-  const mins = val - hours * 60;
-  return val === 0
-    ? "0 min"
-    : `${hours > 0 ? `${hours} hr${hours > 1 ? "s" : ""}` : ""} ${
-        mins > 0 ? `${mins} min` : ""
-      }`;
-};
-
-const formatMinBooking = (val: number) => {
-  if (val < 3600) {
-    return { value: val / 60, type: "minutes" };
-  } else if (val < 86400) {
-    if (val % 3600 === 0) {
-      return { value: val / 3600, type: "hours" };
-    } else {
-      return { value: val / 60, type: "minutes" };
-    }
-  } else {
-    if (val % 86400 === 0) {
-      return { value: val / (3600 * 24), type: "days" };
-    } else {
-      return { value: val / 3600, type: "hours" };
-    }
-  }
-};
-
-const convertMinBookingToSecs = (obj: { type: string; value: number }) => {
-  const { value, type } = obj;
-  if (type === "minutes") return value * 60;
-  else if (type === "hours") return value * 3600;
-  else if (type === "days") return value * 86400;
-};
 
 const SchedulingSettings = () => {
-  const { event, setEvent } = useStore(useShallow((state) => state));
-  // console.log("ev", event);
+  const { event } = useStore(useShallow((state) => state));
 
-  const { handleSubmit, formState, getValues, watch, register, setValue } =
+  const { handleSubmit, getValues, watch, register, setValue } =
     useForm<TEventTypesSchema>({
-      // resolver: zodResolver(EventTypesSchema),
       defaultValues: {
         period_type: event?.period_type as PeriodType,
         maximumBookingNotice: convertMinsToDays(
@@ -142,50 +96,25 @@ const SchedulingSettings = () => {
     });
   }, [event]);
 
-  const defaultValues = {
-    title: event?.title,
-    slug: event?.slug,
-    // locations: event?.locations,
-    duration: event?.duration,
-    availabilityId: event?.availabilityId,
-    userId: event?.userId,
-  };
-
-  const [loading, setLoading] = useState(false);
+  const { loading, mutate: editEventDetails } = useEditEventDetails();
   const onSubmit: SubmitHandler<TEventTypesSchema> = async (dt) => {
-    const values = {
-      ...defaultValues,
-      ...dt,
-      maximumBookingNotice: convertDaysToMins(dt.maximumBookingNotice ?? 0),
-      minimumBookingNotice: convertMinBookingToSecs(minBooking),
-      period_type:
-        dt.period_type === "fixed" || dt.period_type === "unlimited"
-          ? dt.period_type
-          : movingType,
-      periodStartDate: range?.from,
-      periodEndDate: range?.to,
-      daily_events_limit: Number(dt.daily_events_limit),
-      // @ts-ignore
-      lock_timezone: dt.lock_timezone === "locked",
-    };
-    setLoading(true);
-    const res = await fetch(`/api/event-types?id=${event?.id}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
+    editEventDetails({
+      dt: {
+        ...dt,
+        maximumBookingNotice: convertDaysToMins(dt.maximumBookingNotice ?? 0),
+        minimumBookingNotice: convertMinBookingToSecs(minBooking),
+        period_type:
+          dt.period_type === "fixed" || dt.period_type === "unlimited"
+            ? dt.period_type
+            : movingType,
+        periodStartDate: range?.from,
+        periodEndDate: range?.to,
+        daily_events_limit: Number(dt.daily_events_limit),
+        // @ts-ignore
+        lock_timezone: dt.lock_timezone === "locked",
       },
-      body: JSON.stringify(values),
     });
-    const data = await res.json();
-    setLoading(false);
-    if (!res.ok) {
-      console.error("Internal Server Error.");
-    } else {
-      setEvent(data);
-      console.log("Event Type Updated Successfully.");
-    }
   };
-  // console.log(watch());
 
   return (
     <form
@@ -620,20 +549,7 @@ const SchedulingSettings = () => {
           </p>
         </Accordion.Root>
       </div>
-      {/* footer */}
-      <div className="border-t border-gray-calendar-200 absolute bg-white w-full left-0 bottom-0">
-        <div className="flex justify-end mx-4 my-[20px] gap-[18px]">
-          <button className="font-semibold text-xs text-gray-calendar-700">
-            Cancel
-          </button>
-          <Button
-            isLoading={loading}
-            className="rounded-full text-xs font-semibold"
-          >
-            Save & Close
-          </Button>
-        </div>
-      </div>
+      <FooterButton loading={loading} />
     </form>
   );
 };

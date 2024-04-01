@@ -94,29 +94,7 @@ export async function PATCH(request: Request) {
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
   const {
-    title,
-    slug,
-    color,
-    locations,
-    duration,
-    description,
-    hidden,
-    timeZone,
-    availabilityId,
-    periodStartDate,
-    periodEndDate,
-    minimumBookingNotice,
-    beforeEventBuffer,
-    afterEventBuffer,
-    disableGuests,
-    schedulingType,
-    customInputs,
-    userId,
-    period_type,
-    maximumBookingNotice,
-    daily_events_limit,
-    spot_step,
-    lock_timezone
+    locations, ...props
   } = validatedBody.data;
 
   try {
@@ -125,12 +103,11 @@ export async function PATCH(request: Request) {
     //     eventTypeId: 46
     //   }
     // })
-    const eventType = await prisma.eventType.update({
+    await prisma.eventType.update({
       where: { id: Number(id) },
+      // @ts-ignore
       data: {
-        ...(title && { title }),
-        ...(slug && { slug }),
-        ...(color && { color }),
+        ...props,
         // ...(locations && {
         //   locations: {
         //     create: locations.map(location => ({
@@ -139,24 +116,6 @@ export async function PATCH(request: Request) {
         //     })),
         //   }
         // }),
-        ...(duration && { duration }),
-        ...(description && { description }),
-        ...(hidden && { hidden }),
-        ...(timeZone && { timeZone }),
-        ...(availabilityId && { availabilityId }),
-        ...(periodStartDate && { periodStartDate }),
-        ...(periodEndDate && { periodEndDate }),
-        ...(minimumBookingNotice && { minimumBookingNotice }),
-        ...(Number(beforeEventBuffer) >= 0 && { beforeEventBuffer }),
-        ...(Number(afterEventBuffer) >= 0 && { afterEventBuffer }),
-        ...(disableGuests && { disableGuests }),
-        ...(schedulingType && { schedulingType }),
-        ...(userId && { userId }),
-        ...(period_type && { period_type }),
-        ...(daily_events_limit && { daily_events_limit }),
-        ...(spot_step && { spot_step }),
-        ...(maximumBookingNotice && { maximumBookingNotice }),
-        ...(lock_timezone && { lock_timezone }),
       },
     });
 

@@ -1,17 +1,18 @@
 // import { EventType } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
-import { Availability, EventType, Location } from "@prisma/client";
+import { Availability, EventType as ET, Location } from "@prisma/client";
 
+export interface EventType extends ET {
+  locations: Locations[];
+  availability: Availability;
+  periodStartDate: Date | null;
+  periodEndDate: Date | null;
+}
 interface Locations extends Location {
   details: { src: string, name: string }
 }
 interface iCalendarGeneralSlice {
-  event: EventType & {
-    locations: Locations[];
-    availability: Availability;
-    periodStartDate: Date | null;
-    periodEndDate: Date | null;
-  } | null;
+  event: EventType;
   setEvent: (event: EventType | null) => void;
   unavailableTimes: Unavailability[];
   setUnavailableTimes: (times: Unavailability[]) => void;

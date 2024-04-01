@@ -1,7 +1,6 @@
 import * as z from "zod"
-import { EventTypeColor, PeriodType, EventTypeCustomInputType, SchedulingType, LocationType } from "@prisma/client";
+import { PeriodType, EventTypeCustomInputType, SchedulingType, LocationType } from "@prisma/client";
 
-const ZodEventTypeColor = z.nativeEnum(EventTypeColor).transform(val => val as EventTypeColor).optional();
 
 const ZodPeriodTypeColor = z.nativeEnum(PeriodType).transform(val => val as PeriodType).optional();
 
@@ -30,7 +29,7 @@ export const EventTypesSchema = z.object({
   title: z.string().min(1, "Please enter a title."),
   // slug: z.string().min(1, "Please enter a slug."),
   slug: z.string(),
-  color: ZodEventTypeColor,
+  color: z.string(),
   locations: z.array(LocationSchema).optional(),
   duration: z.number().min(1, "Please enter a duration."),
   description: z.string()
@@ -52,7 +51,9 @@ export const EventTypesSchema = z.object({
   userId: z.number().min(1, "Please enter a user id."),
   period_type: ZodPeriodTypeColor,
   daily_events_limit: z.number().optional(),
-  spot_step: z.number().optional()
+  spot_step: z.number().optional(),
+  guests_allowed: z.boolean().optional(),
+  invitees_limit: z.number().optional()
 });
 
 export type TEventTypesSchema = z.infer<typeof EventTypesSchema>

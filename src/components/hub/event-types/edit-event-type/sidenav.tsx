@@ -14,6 +14,8 @@ import SchedulingSettings from "./SchedulingSettings";
 import ActiveEventType from "./ActiveEventType";
 import BookingPage from "./BookingPage";
 import Communication from "./Communication";
+import HostAndInvitees from "./HostAndInvitees";
+import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
 
 interface Props {
   event: EventType;
@@ -33,23 +35,15 @@ type ActiveType = { type: EditEventTypes; title: string };
 
 const SideNav: React.FC<Props> = ({ event, day, setDay }) => {
   const [showPreview, setShowPreview] = useState(false);
-  const [showEventDetails, setShowEventDetails] = useState(false);
 
   const [activeType, setActiveType] = useState<ActiveType>();
 
   const ActiveEventChild = ({ e }: { e: EditEventTypes | undefined }) => {
     switch (e) {
       case EditEventTypes.eventDetails:
-        return (
-          <EventDetails
-            showPreview={showPreview}
-            setShowPreview={setShowPreview}
-            showEventDetails={showEventDetails}
-            setShowEventDetails={setShowEventDetails}
-          />
-        );
+        return <EventDetails />;
       case EditEventTypes.hostAndInvitees:
-        return null;
+        return <HostAndInvitees />;
 
       case EditEventTypes.schedulingSettings:
         return <SchedulingSettings />;
@@ -64,39 +58,30 @@ const SideNav: React.FC<Props> = ({ event, day, setDay }) => {
         return null;
     }
   };
+  const { isActiveDetails } = useActiveEventDetails();
 
   return (
     <aside className="bg-white h-full w-full md:min-w-[330px] md:max-w-[395px] border-r border-gray-calendar-200">
-      {!showEventDetails && (
-        <EventTypeSummary
-          // event={event}
-          // user={user}
-          showPreview={showPreview}
-          setShowPreview={setShowPreview}
-          showEventDetails={showEventDetails}
-          setShowEventDetails={setShowEventDetails}
-          onChangeEditType={(e: ActiveType) => setActiveType(e)}
-        />
-      )}
-
-      {showEventDetails && (
+      {isActiveDetails ? (
         <ActiveEventType
           showPreview={showPreview}
           setShowPreview={setShowPreview}
-          showEventDetails={showEventDetails}
-          setShowEventDetails={setShowEventDetails}
           name={activeType?.title ?? ""}
         >
           <ActiveEventChild e={activeType?.type} />
         </ActiveEventType>
+      ) : (
+        <EventTypeSummary
+          showPreview={showPreview}
+          setShowPreview={setShowPreview}
+          onChangeEditType={(e: ActiveType) => setActiveType(e)}
+        />
       )}
 
       {showPreview && (
         <section className="py-4 flex justify-center md:hidden relative">
           <CalendarPreview
             className="max-w-[390px]"
-            // event={event}
-            // user={user}
             day={day}
             setDay={setDay}
           />

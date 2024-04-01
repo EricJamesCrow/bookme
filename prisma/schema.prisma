@@ -9,6 +9,7 @@ datasource db {
 
 generator client {
   provider = "prisma-client-js"
+  output = "../node_modules/.prisma/client"
 }
 
 model Attendee {
@@ -95,14 +96,6 @@ enum EventTypeCustomInputType {
   PHONE    
 }
 
-enum EventTypeColor {
-  RED 
-  PINK   
-  VIOLET           
-  BLUE        
-  GREEN 
-}
-
 model EventTypeCustomInput {
   id          Int                      @id @default(autoincrement())
   eventTypeId Int
@@ -129,7 +122,9 @@ model EventType {
   id                              Int                     @id @default(autoincrement())
   title                           String
   slug                            String
-  color                           EventTypeColor          @default(VIOLET)
+  guests_allowed                  Boolean                 @default(true)
+  invitees_limit                  Int                     @default(1)
+  color                           String                  @default("#7A5AF8")
   locations                       Location[]
   duration                        Int       
   description                     String?

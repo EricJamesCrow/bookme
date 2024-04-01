@@ -24,6 +24,7 @@ const EditEventTypePage = async ({
   if (!event) return notFound();
   // console.log("e", event);
 
+  // @ts-ignore
   return <EditEventType event={event} />;
 };
 
