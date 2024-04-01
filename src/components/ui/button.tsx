@@ -1,3 +1,5 @@
+/** @format */
+
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -31,7 +33,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 export interface ButtonProps
@@ -52,7 +54,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...(isLoading && { children: <div className="w-[70px]"></div> })}
       />
     );
-  }
+  },
 );
 Button.displayName = "Button";
 

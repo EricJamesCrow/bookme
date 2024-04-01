@@ -1,3 +1,5 @@
+/** @format */
+
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 
@@ -24,6 +26,7 @@ const EditEventTypePage = async ({
   if (!event) return notFound();
   // console.log("e", event);
 
+  // @ts-ignore
   return <EditEventType event={event} />;
 };
 

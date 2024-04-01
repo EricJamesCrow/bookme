@@ -1,3 +1,5 @@
+/** @format */
+
 interface iCalendarCookiesSlice {
   is24HourFormat: boolean;
   setIs24HourFormat: (format: boolean) => void;

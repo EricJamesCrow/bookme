@@ -1,3 +1,5 @@
+/** @format */
+
 import Image from "next/image";
 
 // components
@@ -9,23 +11,34 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
+import useStore from "@store/useStore";
+import { useShallow } from "zustand/react/shallow";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { TEventTypesSchema } from "@/lib/validators/event-types";
+import FooterButton from "./FooterButton";
+import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
+import { useEditEventDetails } from "@/lib/eventApiCalls";
 
-interface Props {
-  showPreview: boolean;
-  setShowPreview: React.Dispatch<React.SetStateAction<boolean>>;
-  showEventDetails: boolean;
-  setShowEventDetails: React.Dispatch<React.SetStateAction<boolean>>;
-}
+const EventDetails = () => {
+  const { event } = useStore(useShallow((state) => state));
 
-const EventDetails: React.FC<Props> = ({
-  showPreview,
-  setShowPreview,
-  showEventDetails,
-  setShowEventDetails,
-}) => {
+  const { handleSubmit, getValues, watch, register, setValue } =
+    useForm<TEventTypesSchema>({
+      defaultValues: {
+        title: event?.title,
+        duration: event?.duration,
+        locations: event?.locations,
+        color: event?.color,
+      },
+    });
+
+  const { loading, mutate: editEventDetails } = useEditEventDetails();
+  const onSubmit: SubmitHandler<TEventTypesSchema> = async (dt) => {
+    editEventDetails({ dt });
+  };
+
   return (
-    <form>
+    <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2.5">
           <div className="flex gap-2">
@@ -40,7 +53,17 @@ const EventDetails: React.FC<Props> = ({
               priority={true}
             />
           </div>
-          <Combobox />
+          <Combobox
+            inputProps={{
+              ...register("title", {
+                onChange: (e) => {
+                  setValue("title", e.target.value);
+                },
+              }),
+            }}
+            color={watch("color")}
+            onChangeColor={(e) => setValue("color", e)}
+          />
         </div>
         <div className="flex flex-col gap-2.5">
           <div className="flex gap-2">
@@ -55,18 +78,25 @@ const EventDetails: React.FC<Props> = ({
               priority={true}
             />
           </div>
-          <Select>
+          <Select // @ts-ignore
+            onValueChange={(e: Number) => {
+              setValue("duration", Number(e));
+            }}
+            // @ts-ignore
+            defaultValue={getValues("duration")?.toString() ?? 0}
+          >
             <SelectTrigger className="w-full">
               <SelectValue
-                placeholder="30 min"
+                placeholder="30 mins"
                 className="font-medium text-gray-calendar-900"
               />
             </SelectTrigger>
             <SelectContent className="font-medium">
-              <SelectItem value="15">15 min</SelectItem>
-              <SelectItem value="30">30 min</SelectItem>
-              <SelectItem value="45">45 min</SelectItem>
-              <SelectItem value="60">60 min</SelectItem>
+              {[15, 30, 45, 60].map((i, idx) => (
+                <SelectItem key={idx} value={i.toString()}>
+                  {i} mins
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>
@@ -127,21 +157,12 @@ const EventDetails: React.FC<Props> = ({
                   <span>Microsoft Teams</span>
                 </div>
               </SelectItem>
+              @
             </SelectContent>
           </Select>
         </div>
       </div>
-      {/* footer */}
-      <div className="border-t border-gray-calendar-200 absolute bg-white w-full left-0 bottom-0">
-        <div className="flex justify-end mx-4 my-[26px] gap-[18px]">
-          <button className="font-semibold text-xs text-gray-calendar-700">
-            Cancel
-          </button>
-          <Button className="rounded-full text-xs font-semibold">
-            Save & Close
-          </Button>
-        </div>
-      </div>
+      <FooterButton loading={loading} />
     </form>
   );
 };

@@ -1,3 +1,5 @@
+/** @format */
+
 import { StateCreator } from "zustand";
 
 // types

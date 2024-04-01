@@ -1,13 +1,14 @@
+/** @format */
+
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ReactNode } from "react";
+import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
 
 interface Props {
   showPreview: boolean;
   setShowPreview: React.Dispatch<React.SetStateAction<boolean>>;
-  showEventDetails: boolean;
-  setShowEventDetails: React.Dispatch<React.SetStateAction<boolean>>;
   children: ReactNode;
   name: string;
 }
@@ -15,11 +16,11 @@ interface Props {
 const ActiveEventType: React.FC<Props> = ({
   showPreview,
   setShowPreview,
-  showEventDetails,
-  setShowEventDetails,
+
   children,
   name,
 }) => {
+  const { onCloseActiveDetails } = useActiveEventDetails();
   return (
     <section
       className={`flex flex-col justify-between ${
@@ -37,7 +38,7 @@ const ActiveEventType: React.FC<Props> = ({
             priority={true}
           />
           <span
-            onClick={() => setShowEventDetails(!showEventDetails)}
+            onClick={onCloseActiveDetails}
             className="underline text-[10px] text-gray-calendar-900"
           >
             Event Type Summary

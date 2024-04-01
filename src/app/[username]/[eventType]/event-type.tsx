@@ -1,3 +1,5 @@
+/** @format */
+
 "use client";
 import { useEffect, useState } from "react";
 
@@ -22,7 +24,7 @@ import {
 
 // types
 
-import { EventType } from "@prisma/client";
+import { EventType } from "@store/types/iCalendarGeneralSlice";
 import { Unavailability } from "@/lib/types/unavailability";
 
 interface Props {
@@ -61,7 +63,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) => {
       clearMonth: state.clearMonth,
       clearTime: state.clearTime,
       clearSelectedTime: state.clearSelectedTime,
-    }))
+    })),
   );
 
   useEffect(() => {

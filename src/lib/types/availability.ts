@@ -1,3 +1,5 @@
+/** @format */
+
 export interface Availability {
   id: number;
   days: number[];

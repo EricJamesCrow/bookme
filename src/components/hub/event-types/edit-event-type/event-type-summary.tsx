@@ -1,3 +1,5 @@
+/** @format */
+
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -12,39 +14,29 @@ import SettingsIcon from "@components/icons/settings";
 // shadcn
 import { ScrollArea } from "@components/ui/scroll-area";
 
-// types
-// import { EventType } from "@/lib/types/event-type";
-import { User, EventType } from "@prisma/client";
 import { EditEventTypes } from "./sidenav";
 import useStore from "@store/useStore";
 import { useShallow } from "zustand/react/shallow";
 import { useMemo } from "react";
-import { convertMinsToDays } from "./SchedulingSettings";
 import { format } from "date-fns";
+import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
+import { convertMinsToDays } from "@/lib/utils/event-details-formats";
 
 interface Props {
-  // event: EventType;
-  // user: User;
   showPreview: boolean;
   setShowPreview: React.Dispatch<React.SetStateAction<boolean>>;
-  showEventDetails: boolean;
-  setShowEventDetails: React.Dispatch<React.SetStateAction<boolean>>;
   onChangeEditType: (e: any) => void;
 }
 
 const EventTypeSummary: React.FC<Props> = ({
-  // event,
-  // user,
   showPreview,
   setShowPreview,
-  showEventDetails,
-  setShowEventDetails,
   onChangeEditType,
 }) => {
   const router = useRouter();
   const isOn = true;
   const { user, event } = useStore(useShallow((state) => state));
-
+  const { onOpenActiveDetails } = useActiveEventDetails();
   const menuItems = useMemo(
     () => [
       {
@@ -68,20 +60,20 @@ const EventTypeSummary: React.FC<Props> = ({
           event?.period_type === "unlimited"
             ? "Indefinitely"
             : event?.period_type === "fixed"
-            ? `${format(
-                new Date(event?.periodStartDate ?? ""),
-                "d MMM"
-              )} - ${format(
-                new Date(event?.periodEndDate ?? "") ?? new Date(),
-                "d MMM yyyy"
-              )}`
-            : `${convertMinsToDays(event?.maximumBookingNotice ?? 0)} rolling ${
-                event?.period_type === "moving"
-                  ? "calendar days"
-                  : event?.period_type === "available_moving"
-                  ? "weekdays"
-                  : ""
-              }`,
+              ? `${format(
+                  new Date(event?.periodStartDate ?? ""),
+                  "d MMM",
+                )} - ${format(
+                  new Date(event?.periodEndDate ?? "") ?? new Date(),
+                  "d MMM yyyy",
+                )}`
+              : `${convertMinsToDays(event?.maximumBookingNotice ?? 0)} rolling ${
+                  event?.period_type === "moving"
+                    ? "calendar days"
+                    : event?.period_type === "available_moving"
+                      ? "weekdays"
+                      : ""
+                }`,
         description: "Mon, Tue , Wed , Thur , Fri , Sat , Sun",
         type: EditEventTypes.schedulingSettings,
       },
@@ -100,7 +92,7 @@ const EventTypeSummary: React.FC<Props> = ({
         type: EditEventTypes.communication,
       },
     ],
-    [event]
+    [event],
   );
   return (
     <>
@@ -170,7 +162,8 @@ const EventTypeSummary: React.FC<Props> = ({
             subheading={i.subheading}
             description={i.description}
             onClick={() => {
-              setShowEventDetails(!showEventDetails);
+              // setShowEventDetails(!showEventDetails);
+              onOpenActiveDetails();
               onChangeEditType({ title: i.title, type: i.type });
             }}
           />

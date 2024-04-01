@@ -1,5 +1,7 @@
-export interface Project{
-    id: number;
-    name: string;
-    description: string;
+/** @format */
+
+export interface Project {
+  id: number;
+  name: string;
+  description: string;
 }

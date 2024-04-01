@@ -26,9 +26,16 @@
       "@components/*": ["./src/components/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@lib/*": ["./src/lib/*"],
-      "@store/*": ["./store/*"],
+      "@store/*": ["./store/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/lib/prismaScript.ts",
+    "src/hooks/eventDetailsContext.tsx"
+  ],
   "exclude": ["node_modules"]
 }

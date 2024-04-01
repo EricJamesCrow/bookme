@@ -1,3 +1,5 @@
+/** @format */
+
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -45,7 +47,7 @@ const SignupCredsOAuth: React.FC = () => {
 
   const onSubmit = async (values: TInitialSignupSchema) => {
     return router.push(
-      `${process.env.NEXTAUTH_URL}/signup?email=${values.email}`
+      `${process.env.NEXTAUTH_URL}/signup?email=${values.email}`,
     );
   };
 

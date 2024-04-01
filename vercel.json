@@ -1,8 +1,8 @@
 {
-    "crons": [
-      {
-        "path": "/api/crons/google-calendar/renew-webhook",
-        "schedule": "0 1 * * *"
-      }
-    ]
-  }
+  "crons": [
+    {
+      "path": "/api/crons/google-calendar/renew-webhook",
+      "schedule": "0 1 * * *"
+    }
+  ]
+}

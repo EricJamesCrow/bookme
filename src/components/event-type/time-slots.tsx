@@ -1,3 +1,5 @@
+/** @format */
+
 import { useCallback, useMemo, memo } from "react";
 
 // store
@@ -53,14 +55,14 @@ const TimeSlotBtn: React.FC<TimeSlotBtnProps> = memo(
         </button>
       </div>
     );
-  }
+  },
 );
 
 TimeSlotBtn.displayName = "TimeSlotBtn";
 
 function decimalToHoursAndMinutes(
   decimalHours: number,
-  is24HourFormat: boolean
+  is24HourFormat: boolean,
 ) {
   let hours = Math.floor(decimalHours);
   const minutes = Math.round((decimalHours - hours) * 60);
@@ -111,7 +113,7 @@ const TimeSlots: React.FC<TimeSlotsProps> = memo(
         timeSlot: state.time,
         setTime: state.setTime,
         setSelectedTime: state.setSelectedTime,
-      }))
+      })),
     );
 
     const convertTo24Hour = (time: string | null) => {
@@ -135,11 +137,11 @@ const TimeSlots: React.FC<TimeSlotsProps> = memo(
 
       // Ensure both dates are in the same timezone
       const timeSlotDateTime = new Date(
-        `${date?.toISOString().split("T")[0]}T${timeSlot24Hour}`
+        `${date?.toISOString().split("T")[0]}T${timeSlot24Hour}`,
       );
 
       const nowInTimeZone = new Date(
-        new Date().toLocaleString("en-US", { timeZone: timeZone })
+        new Date().toLocaleString("en-US", { timeZone: timeZone }),
       );
 
       const minimumNotice = minimumBookingNotice * 60 * 1000;
@@ -158,7 +160,7 @@ const TimeSlots: React.FC<TimeSlotsProps> = memo(
 
       // Construct the Date object with the time slot
       const timeSlotDateTime = new Date(
-        `${date?.toISOString().split("T")[0]}T${timeSlot24Hour}`
+        `${date?.toISOString().split("T")[0]}T${timeSlot24Hour}`,
       );
       const timeSlotInUTC = timeSlotDateTime.getTime();
 
@@ -179,7 +181,7 @@ const TimeSlots: React.FC<TimeSlotsProps> = memo(
       while (currentTime <= endHour) {
         const formattedTime = decimalToHoursAndMinutes(
           currentTime,
-          is24HourFormat
+          is24HourFormat,
         );
 
         if (
@@ -215,7 +217,7 @@ const TimeSlots: React.FC<TimeSlotsProps> = memo(
       (time: string) => {
         setTime(time);
       },
-      [setTime]
+      [setTime],
     );
 
     return (
@@ -237,7 +239,7 @@ const TimeSlots: React.FC<TimeSlotsProps> = memo(
         )}
       </div>
     );
-  }
+  },
 );
 
 TimeSlots.displayName = "TimeSlots";

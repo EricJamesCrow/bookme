@@ -1,3 +1,5 @@
+/** @format */
+
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -43,7 +45,7 @@ export const convertToDateTime = (
   date: Date | undefined,
   timeStr: string | null,
   duration: number,
-  timeZone: string
+  timeZone: string,
 ): { startTime: Date | null; endTime: Date | null } => {
   if (!date || !timeStr) return { startTime: null, endTime: null };
 
@@ -88,7 +90,7 @@ const FinalizeAppointment: React.FC = () => {
       timeZone: state.timeZone,
       day: state.day,
       selectedTime: state.selectedTime,
-    }))
+    })),
   );
 
   const form = useForm<BookingForm>({
@@ -108,7 +110,7 @@ const FinalizeAppointment: React.FC = () => {
     day,
     selectedTime,
     event.duration as number,
-    timeZone
+    timeZone,
   );
   // TODO: Make it so changing the timezone updates the date variable to have its timezone changed as well.
   const onSubmit = async (values: BookingForm) => {

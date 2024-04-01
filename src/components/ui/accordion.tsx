@@ -1,8 +1,15 @@
+/** @format */
+
 /* eslint-disable react/display-name */
+
 import React, { ReactNode } from "react";
 import * as Accordion from "@radix-ui/react-accordion";
 
-type AccordionType = { children?: ReactNode; className?: string; value?: string };
+type AccordionType = {
+  children?: ReactNode;
+  className?: string;
+  value?: string;
+};
 
 export const AccordionItem = React.forwardRef(
   ({ children, className, ...props }: AccordionType, forwardedRef) => (
@@ -14,7 +21,7 @@ export const AccordionItem = React.forwardRef(
     >
       {children}
     </Accordion.Item>
-  )
+  ),
 );
 
 export const AccordionTrigger = React.forwardRef(
@@ -33,7 +40,7 @@ export const AccordionTrigger = React.forwardRef(
         /> */}
       </Accordion.Trigger>
     </Accordion.Header>
-  )
+  ),
 );
 
 export const AccordionContent = React.forwardRef(
@@ -46,7 +53,7 @@ export const AccordionContent = React.forwardRef(
     >
       <div className="py-2 !px-0 pb-4">{children}</div>
     </Accordion.Content>
-  )
+  ),
 );
 
 // const AccordionDemo = () => (
