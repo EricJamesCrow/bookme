@@ -1,3 +1,5 @@
+/** @format */
+
 import {
   Body,
   Button,
@@ -13,8 +15,8 @@ import {
   Section,
   Tailwind,
   Text,
-} from '@react-email/components';
-import * as React from 'react';
+} from "@react-email/components";
+import * as React from "react";
 
 interface ConfirmationEmailProps {
   attendee: string;
@@ -38,108 +40,127 @@ export const ConfirmationEmail = ({
   cancel = "https://book-me-omega.vercel.app/",
 }: ConfirmationEmailProps) => {
   return (
-      <Html lang="en">
-        <Tailwind>
-          <Head/>
-              <Body 
-              className="w-full bg-white text-black font-sans">
-                  <Container className="w-full h-full px-8">
-                      {/* Logo and Underline */}
-                      <Section>
-                          <Link href="https://book-me-omega.vercel.app/" className="cursor-pointer">
-                              <Img
-                                  className="w-24 mx-auto"
-                                  src="https://book-me-git-basic-booking-functionality-crow-development.vercel.app/book-me-logo.png"
-                                  alt="Book Me"
-                              />
-                          </Link>
-                      </Section>
+    <Html lang="en">
+      <Tailwind>
+        <Head />
+        <Body className="w-full bg-white text-black font-sans">
+          <Container className="w-full h-full px-8">
+            {/* Logo and Underline */}
+            <Section>
+              <Link
+                href="https://book-me-omega.vercel.app/"
+                className="cursor-pointer"
+              >
+                <Img
+                  className="w-24 mx-auto"
+                  src="https://book-me-git-basic-booking-functionality-crow-development.vercel.app/book-me-logo.png"
+                  alt="Book Me"
+                />
+              </Link>
+            </Section>
 
-                      <Section>
-                          <Text>Hi {attendee},</Text>
-                          <Text>Your {eventTypeTitle} with {eventTypeCreator} at {time} on {date} is scheduled.</Text>
-                          <Text className="font-bold">This event should automatically show up on your calendar. If needed you can still add it manually.</Text>
-                      </Section>
+            <Section>
+              <Text>Hi {attendee},</Text>
+              <Text>
+                Your {eventTypeTitle} with {eventTypeCreator} at {time} on{" "}
+                {date} is scheduled.
+              </Text>
+              <Text className="font-bold">
+                This event should automatically show up on your calendar. If
+                needed you can still add it manually.
+              </Text>
+            </Section>
 
-                      <Section className="text-center my-2">
-                            <Button 
-                            href={addToCalendar}
-                            className="bg-[#7A4AEC] rounded-md text-white no-underline text-center font-bold px-5 py-3 max-w-[165px]">
-                            Add to Calendar
-                            </Button>
-                      </Section>
+            <Section className="text-center my-2">
+              <Button
+                href={addToCalendar}
+                className="bg-[#7A4AEC] rounded-md text-white no-underline text-center font-bold px-5 py-3 max-w-[165px]"
+              >
+                Add to Calendar
+              </Button>
+            </Section>
 
+            <Section className="sm:hidden mt-8">
+              <Text className="font-bold mb-8 text-center">
+                Make changes to this event:
+              </Text>
+              <Section align="center" className="text-center">
+                <Button
+                  href={reschedule}
+                  style={global.button}
+                  className="mx-6 px-5 py-3 mb-4 w-[165px]"
+                >
+                  Reschedule
+                </Button>
+                <Button
+                  href={cancel}
+                  style={global.button}
+                  className="mx-6 px-5 py-3 w-[165px]"
+                >
+                  Cancel
+                </Button>
+              </Section>
+            </Section>
 
-                      <Section className="sm:hidden mt-8">
-                          <Text className="font-bold mb-8 text-center">Make changes to this event:</Text>
-                          <Section align="center" className="text-center">
-                                <Button 
-                                href={reschedule} 
-                                style={global.button}
-                                className="mx-6 px-5 py-3 mb-4 w-[165px]">
-                                Reschedule
-                                </Button>
-                                <Button 
-                                href={cancel}
-                                style={global.button}
-                                className="mx-6 px-5 py-3 w-[165px]">
-                                Cancel
-                                </Button>
-                          </Section>
-                      </Section>
+            <Section className="hidden sm:table text-center mt-4">
+              <Text className="font-bold mb-8">
+                Make changes to this event:
+              </Text>
+              <Row align="center" className="max-w-[450px]">
+                <Column align="left">
+                  <Button
+                    style={{
+                      ...global.button,
+                    }}
+                    href="https://book-me-omega.vercel.app/"
+                    className="px-5 py-3 w-[165px]"
+                  >
+                    Reschedule
+                  </Button>
+                </Column>
+                <Column align="right">
+                  <Button
+                    style={{
+                      ...global.button,
+                    }}
+                    href="https://book-me-omega.vercel.app/"
+                    className="px-5 py-3 w-[165px]"
+                  >
+                    Cancel
+                  </Button>
+                </Column>
+              </Row>
+            </Section>
 
-                      <Section className="hidden sm:table text-center mt-4">
-                          <Text className="font-bold mb-8">Make changes to this event:</Text>
-                          <Row align="center" className="max-w-[450px]">
-                              <Column align="left">
-                                    <Button 
-                                    style={{ 
-                                        ...global.button
-                                        }}
-                                    href="https://book-me-omega.vercel.app/" 
-                                    className="px-5 py-3 w-[165px]">
-                                    Reschedule
-                                    </Button>
-                              </Column>
-                              <Column align="right">
-                                    <Button 
-                                    style={{ 
-                                    ...global.button
-                                    }}
-                                    href="https://book-me-omega.vercel.app/" 
-                                    className="px-5 py-3 w-[165px]"
-                                    >
-                                    Cancel
-                                    </Button>
-                              </Column>
-                          </Row>
-                      </Section>
+            <Hr className="border-[#EBE9FE] my-10" />
 
-                      <Hr className="border-[#EBE9FE] my-10"/>
-
-                      <Section className="text-center text-sm">
-                          <Link className="underline" href="https://book-me-omega.vercel.app/signup">Sign up for your own BookMe page</Link>
-                      </Section>
-                      
-                  </Container>
-              </Body>
-            </Tailwind>
-      </Html>
+            <Section className="text-center text-sm">
+              <Link
+                className="underline"
+                href="https://book-me-omega.vercel.app/signup"
+              >
+                Sign up for your own BookMe page
+              </Link>
+            </Section>
+          </Container>
+        </Body>
+      </Tailwind>
+    </Html>
   );
 };
 
 const global = {
   button: {
-      border: '1px solid #EBE9FE',
-      borderRadius: '5px',
-      fontSize: '14px',
-      textDecoration: 'none',
-      display: 'block',
-      textAlign: 'center',
-      fontWeight: 400,
-      color: '#7A5AF8',
-      maxWidth: '165px',
+    border: "1px solid #EBE9FE",
+    borderRadius: "5px",
+    fontSize: "14px",
+    textDecoration: "none",
+    display: "block",
+    textAlign: "center",
+    fontWeight: 400,
+    color: "#7A5AF8",
+    maxWidth: "165px",
   } as React.CSSProperties,
-}
+};
 
 export default ConfirmationEmail;

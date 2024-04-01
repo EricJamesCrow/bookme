@@ -1,3 +1,5 @@
+/** @format */
+
 "use client";
 import { ReactElement, createElement, useEffect, useState } from "react";
 import Image from "next/image";

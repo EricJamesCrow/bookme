@@ -1,3 +1,5 @@
+/** @format */
+
 export const convertMinsToDays = (val: number) => {
   return val / (24 * 60);
 };
@@ -42,7 +44,10 @@ export const formatMinBooking = (val: number) => {
   }
 };
 
-export const convertMinBookingToSecs = (obj: { type: string; value: number }) => {
+export const convertMinBookingToSecs = (obj: {
+  type: string;
+  value: number;
+}) => {
   const { value, type } = obj;
   if (type === "minutes") return value * 60;
   else if (type === "hours") return value * 3600;

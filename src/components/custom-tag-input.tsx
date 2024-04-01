@@ -1,3 +1,5 @@
+/** @format */
+
 import { useState } from "react";
 
 // tag input

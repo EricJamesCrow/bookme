@@ -1,0 +1,6 @@
+/.github
+/.husky
+/.next
+/cypress
+/node_modules
+/prisma

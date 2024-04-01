@@ -1,3 +1,5 @@
+/** @format */
+
 interface iCalendarParamsSlice {
   day: Date | undefined;
   setDay: (day: Date | undefined) => void;

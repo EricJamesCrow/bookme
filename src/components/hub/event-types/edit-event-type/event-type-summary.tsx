@@ -1,3 +1,5 @@
+/** @format */
+
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -58,20 +60,20 @@ const EventTypeSummary: React.FC<Props> = ({
           event?.period_type === "unlimited"
             ? "Indefinitely"
             : event?.period_type === "fixed"
-            ? `${format(
-                new Date(event?.periodStartDate ?? ""),
-                "d MMM"
-              )} - ${format(
-                new Date(event?.periodEndDate ?? "") ?? new Date(),
-                "d MMM yyyy"
-              )}`
-            : `${convertMinsToDays(event?.maximumBookingNotice ?? 0)} rolling ${
-                event?.period_type === "moving"
-                  ? "calendar days"
-                  : event?.period_type === "available_moving"
-                  ? "weekdays"
-                  : ""
-              }`,
+              ? `${format(
+                  new Date(event?.periodStartDate ?? ""),
+                  "d MMM",
+                )} - ${format(
+                  new Date(event?.periodEndDate ?? "") ?? new Date(),
+                  "d MMM yyyy",
+                )}`
+              : `${convertMinsToDays(event?.maximumBookingNotice ?? 0)} rolling ${
+                  event?.period_type === "moving"
+                    ? "calendar days"
+                    : event?.period_type === "available_moving"
+                      ? "weekdays"
+                      : ""
+                }`,
         description: "Mon, Tue , Wed , Thur , Fri , Sat , Sun",
         type: EditEventTypes.schedulingSettings,
       },
@@ -90,7 +92,7 @@ const EventTypeSummary: React.FC<Props> = ({
         type: EditEventTypes.communication,
       },
     ],
-    [event]
+    [event],
   );
   return (
     <>

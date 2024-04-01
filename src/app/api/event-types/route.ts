@@ -1,8 +1,10 @@
+/** @format */
+
 import prisma from "@/lib/prisma";
-import { Prisma } from '@prisma/client';
+import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 
-// validators 
+// validators
 import { EventTypesSchema } from "@/lib/validators/event-types";
 
 export async function POST(request: Request) {
@@ -36,7 +38,7 @@ export async function POST(request: Request) {
     disableGuests,
     schedulingType,
     customInputs,
-    userId
+    userId,
   } = validatedBody.data;
 
   try {
@@ -47,13 +49,12 @@ export async function POST(request: Request) {
         color,
         ...(locations && {
           locations: {
-            create: locations.map(location => ({
+            create: locations.map((location) => ({
               type: location.type,
               details: location.details,
             })),
-          }
-        })
-        ,
+          },
+        }),
         duration,
         description,
         hidden,
@@ -67,15 +68,17 @@ export async function POST(request: Request) {
         disableGuests,
         schedulingType,
         userId,
-      }
-    })
+      },
+    });
 
     return NextResponse.json(eventType, { status: 201 });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ errors: { message: 'Internal Server Error.' } }, { status: 500 });
+    return NextResponse.json(
+      { errors: { message: "Internal Server Error." } },
+      { status: 500 },
+    );
   }
-
 }
 
 export async function PATCH(request: Request) {
@@ -92,10 +95,8 @@ export async function PATCH(request: Request) {
   }
 
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get('id');
-  const {
-    locations, ...props
-  } = validatedBody.data;
+  const id = searchParams.get("id");
+  const { locations, ...props } = validatedBody.data;
 
   try {
     // await prisma.location.deleteMany({
@@ -120,24 +121,27 @@ export async function PATCH(request: Request) {
     });
 
     const newEventType = await prisma.eventType.findUnique({
-      where: { id: Number(id) }, include: {
+      where: { id: Number(id) },
+      include: {
         availability: true,
         locations: true,
         customInputs: true,
         user: true,
-      }
+      },
     });
     return NextResponse.json(newEventType);
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ errors: { message: 'Internal Server Error.' } }, { status: 500 });
+    return NextResponse.json(
+      { errors: { message: "Internal Server Error." } },
+      { status: 500 },
+    );
   }
-
 }
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get('id');
+  const id = searchParams.get("id");
 
   try {
     const eventType = await prisma.eventType.findUnique({
@@ -145,31 +149,46 @@ export async function GET(request: Request) {
     });
 
     if (!eventType) {
-      return NextResponse.json({ errors: { message: 'Event Type not found' } }, { status: 404 });
+      return NextResponse.json(
+        { errors: { message: "Event Type not found" } },
+        { status: 404 },
+      );
     }
     // console.log(eventType)
     return NextResponse.json(eventType);
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ errors: { message: 'Internal Server Error.' } }, { status: 500 });
+    return NextResponse.json(
+      { errors: { message: "Internal Server Error." } },
+      { status: 500 },
+    );
   }
 }
 
 export async function DELETE(request: Request) {
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get('id');
+  const id = searchParams.get("id");
 
   try {
     await prisma.eventType.delete({
       where: { id: Number(id) },
     });
 
-    return NextResponse.json({ message: 'Event Type deleted' });
+    return NextResponse.json({ message: "Event Type deleted" });
   } catch (error: any) {
-    if (error.constructor.name === Prisma.PrismaClientKnownRequestError.name && error.code === 'P2025') {
-      return NextResponse.json({ errors: { message: 'Event Type not found' } }, { status: 404 });
+    if (
+      error.constructor.name === Prisma.PrismaClientKnownRequestError.name &&
+      error.code === "P2025"
+    ) {
+      return NextResponse.json(
+        { errors: { message: "Event Type not found" } },
+        { status: 404 },
+      );
     }
     console.error(error);
-    return NextResponse.json({ errors: { message: 'Internal Server Error.' } }, { status: 500 });
+    return NextResponse.json(
+      { errors: { message: "Internal Server Error." } },
+      { status: 500 },
+    );
   }
 }

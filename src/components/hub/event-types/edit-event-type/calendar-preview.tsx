@@ -1,3 +1,5 @@
+/** @format */
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -35,7 +37,7 @@ const CalendarPreview: React.FC<Props> = ({
         `w-full lg:overflow-clip transition-all max-w-[680px] ${
           day ? "xl:max-w-[1121px]" : "xl:max-w-[876px]"
         } min-h-[580px] rounded-xl border border-gray-200 shadow-md bg-white`,
-        className
+        className,
       )}
     >
       <div className="p-4 flex justify-between items-center h-[42px] text-xs bg-black text-white rounded-tl-xl rounded-tr-xl">

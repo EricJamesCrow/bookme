@@ -1,3 +1,5 @@
+/** @format */
+
 import React, { forwardRef } from "react";
 import { InputProps } from "./input";
 
@@ -18,7 +20,7 @@ const Radio = forwardRef<HTMLInputElement, InputProps & { label?: string }>(
         {label}
       </label>
     );
-  }
+  },
 );
 
 Radio.displayName = "Radio";

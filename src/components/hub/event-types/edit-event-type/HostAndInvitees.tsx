@@ -1,3 +1,5 @@
+/** @format */
+
 import { Checkbox } from "@/components/ui/checkbox";
 import { TEventTypesSchema } from "@/lib/validators/event-types";
 import useStore from "@store/useStore";
@@ -9,12 +11,11 @@ import { useEditEventDetails } from "@/lib/eventApiCalls";
 
 const HostAndInvitees = () => {
   const { user, event } = useStore(useShallow((s) => s));
-  const { handleSubmit, watch, setValue } =
-    useForm<TEventTypesSchema>({
-      defaultValues: {
-        guests_allowed: event.guests_allowed,
-      },
-    });
+  const { handleSubmit, watch, setValue } = useForm<TEventTypesSchema>({
+    defaultValues: {
+      guests_allowed: event.guests_allowed,
+    },
+  });
 
   const { loading, mutate: editEventDetails } = useEditEventDetails();
   const onSubmit: SubmitHandler<TEventTypesSchema> = async (dt) => {

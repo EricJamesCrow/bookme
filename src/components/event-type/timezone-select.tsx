@@ -1,3 +1,5 @@
+/** @format */
+
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
@@ -57,7 +59,7 @@ interface Props {
 
 const TimezoneSelect: React.FC<Props> = memo(({ mobileSelect = false }) => {
   const ref = useRef<React.ElementRef<typeof ScrollAreaPrimitive.Root> | null>(
-    null
+    null,
   );
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [open, setOpen] = useState<boolean>(false);
@@ -68,7 +70,7 @@ const TimezoneSelect: React.FC<Props> = memo(({ mobileSelect = false }) => {
       setIs24HourFormat: state.setIs24HourFormat,
       timeZone: state.timeZone,
       setTimeZone: state.setTimeZone,
-    }))
+    })),
   );
   const userTimeZone = timeZone;
   const matchingZone = findTimeZone(userTimeZone);
@@ -77,7 +79,7 @@ const TimezoneSelect: React.FC<Props> = memo(({ mobileSelect = false }) => {
 
   const zonesToDisplay: ZonesData = useMemo(
     () => searchTimeZones(zonesData, searchTerm),
-    [zonesData, searchTerm]
+    [zonesData, searchTerm],
   );
 
   const toggleFormat = () => {
@@ -91,7 +93,7 @@ const TimezoneSelect: React.FC<Props> = memo(({ mobileSelect = false }) => {
       const timer = setTimeout(() => {
         if (ref.current) {
           const selectedElement = ref.current.querySelector(
-            `#${CSS.escape(selectedTimeZone.timeZone.replace(/\//g, "-"))}`
+            `#${CSS.escape(selectedTimeZone.timeZone.replace(/\//g, "-"))}`,
           );
 
           if (selectedElement) {
@@ -270,7 +272,7 @@ const TimeZoneButton: React.FC<TimeZoneButtonProps> = memo(
         {is24HourFormat && <p>{zone.twentyFourHourTime}</p>}
       </button>
     );
-  }
+  },
 );
 
 TimeZoneButton.displayName = "TimeZoneButton";

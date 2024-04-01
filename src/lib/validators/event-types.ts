@@ -1,14 +1,26 @@
-import * as z from "zod"
-import { PeriodType, EventTypeCustomInputType, SchedulingType, LocationType } from "@prisma/client";
+/** @format */
 
+import * as z from "zod";
+import {
+  PeriodType,
+  EventTypeCustomInputType,
+  SchedulingType,
+  LocationType,
+} from "@prisma/client";
 
-const ZodPeriodTypeColor = z.nativeEnum(PeriodType).transform(val => val as PeriodType).optional();
+const ZodPeriodTypeColor = z
+  .nativeEnum(PeriodType)
+  .transform((val) => val as PeriodType)
+  .optional();
 
-const ZodSchedulingType = z.nativeEnum(SchedulingType).transform(val => val as SchedulingType).optional();
+const ZodSchedulingType = z
+  .nativeEnum(SchedulingType)
+  .transform((val) => val as SchedulingType)
+  .optional();
 
 const ZodEventTypeCustomInputType = z.nativeEnum(EventTypeCustomInputType);
 
-const ZodLocationType = z.nativeEnum(LocationType)
+const ZodLocationType = z.nativeEnum(LocationType);
 
 const LocationSchema = z.object({
   type: ZodLocationType,
@@ -32,15 +44,20 @@ export const EventTypesSchema = z.object({
   color: z.string(),
   locations: z.array(LocationSchema).optional(),
   duration: z.number().min(1, "Please enter a duration."),
-  description: z.string()
+  description: z
+    .string()
     .max(255, "Please enter a description that is less than 255 characters.")
     .optional(),
   hidden: z.boolean().optional(),
   timeZone: z.string().min(1, "Please enter a time zone."),
   lock_timezone: z.boolean().optional(),
   availabilityId: z.number().min(1, "Please enter an availability id."),
-  periodStartDate: z.string({ required_error: "Please enter a period start date." }),
-  periodEndDate: z.string({ required_error: "Please enter a period end date." }),
+  periodStartDate: z.string({
+    required_error: "Please enter a period start date.",
+  }),
+  periodEndDate: z.string({
+    required_error: "Please enter a period end date.",
+  }),
   minimumBookingNotice: z.number().optional(),
   maximumBookingNotice: z.number().optional(),
   beforeEventBuffer: z.number().optional(),
@@ -53,7 +70,7 @@ export const EventTypesSchema = z.object({
   daily_events_limit: z.number().optional(),
   spot_step: z.number().optional(),
   guests_allowed: z.boolean().optional(),
-  invitees_limit: z.number().optional()
+  invitees_limit: z.number().optional(),
 });
 
-export type TEventTypesSchema = z.infer<typeof EventTypesSchema>
+export type TEventTypesSchema = z.infer<typeof EventTypesSchema>;

@@ -1,3 +1,5 @@
+/** @format */
+
 // components
 import BackArrowIcon from "@/components/ui/back-arrow-icon";
 import TimezoneSelect from "@/components/event-type/timezone-select";
@@ -26,17 +28,17 @@ const MobileTimeSelector: React.FC<Props> = ({ day, setDay }) => {
   const { timeZone } = useStore(
     useShallow((state) => ({
       timeZone: state.timeZone,
-    }))
+    })),
   );
   if (!event) return null;
   const duration = event.duration as number;
   const startTime = convertDateToIntegerHours(
     event.availability?.startTime as Date,
-    timeZone
+    timeZone,
   );
   const endTime = convertDateToIntegerHours(
     event.availability?.endTime as Date,
-    timeZone
+    timeZone,
   );
 
   const handleClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {

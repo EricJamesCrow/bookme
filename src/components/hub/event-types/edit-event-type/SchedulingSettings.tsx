@@ -1,3 +1,5 @@
+/** @format */
+
 import * as Accordion from "@radix-ui/react-accordion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,13 +47,13 @@ const SchedulingSettings = () => {
       defaultValues: {
         period_type: event?.period_type as PeriodType,
         maximumBookingNotice: convertMinsToDays(
-          event?.maximumBookingNotice ?? 0
+          event?.maximumBookingNotice ?? 0,
         ),
         periodEndDate: new Date(
-          event?.periodEndDate ?? ""
+          event?.periodEndDate ?? "",
         ) as unknown as string,
         periodStartDate: new Date(
-          event?.periodStartDate ?? ""
+          event?.periodStartDate ?? "",
         ) as unknown as string,
         afterEventBuffer: event?.afterEventBuffer,
         beforeEventBuffer: event?.beforeEventBuffer,
@@ -65,7 +67,7 @@ const SchedulingSettings = () => {
     });
 
   const [movingType, setMovingType] = useState(
-    event?.period_type === "available_moving" ? "available_moving" : "moving"
+    event?.period_type === "available_moving" ? "available_moving" : "moving",
   );
 
   const pastMonth = new Date(2024, 2, 19);
@@ -85,10 +87,10 @@ const SchedulingSettings = () => {
       (event?.period_type === "moving" ||
       event?.period_type === "available_moving"
         ? "moving"
-        : event?.period_type) ?? "moving"
+        : event?.period_type) ?? "moving",
     );
     setMovingType(
-      event?.period_type === "available_moving" ? "available_moving" : "moving"
+      event?.period_type === "available_moving" ? "available_moving" : "moving",
     );
     setRange({
       from: event?.periodStartDate ?? pastMonth,
@@ -218,7 +220,7 @@ const SchedulingSettings = () => {
                   typeof range?.from === "string"
                     ? new Date(range?.from)
                     : range?.from,
-                  "d MMM"
+                  "d MMM",
                 )}{" "}
                 -
                 {format(
@@ -226,7 +228,7 @@ const SchedulingSettings = () => {
                   typeof range?.to === "string"
                     ? new Date(range?.to)
                     : range?.to,
-                  "d MMM"
+                  "d MMM",
                 )}
               </div>
               {show && (
@@ -315,13 +317,13 @@ const SchedulingSettings = () => {
                   ? `${
                       (watch("beforeEventBuffer") ?? 0) > 0
                         ? `${formatMinsToString(
-                            watch("beforeEventBuffer") ?? 0
+                            watch("beforeEventBuffer") ?? 0,
                           )} before, `
                         : ``
                     } ${
                       (watch("afterEventBuffer") ?? 0) > 0
                         ? `${formatMinsToString(
-                            watch("afterEventBuffer") ?? 0
+                            watch("afterEventBuffer") ?? 0,
                           )} after`
                         : ``
                     }`

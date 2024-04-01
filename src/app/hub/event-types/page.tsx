@@ -1,3 +1,5 @@
+/** @format */
+
 import { getServerSession } from "next-auth/next";
 import { authConfig } from "@/lib/auth";
 import { notFound } from "next/navigation";

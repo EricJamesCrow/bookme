@@ -1,3 +1,5 @@
+/** @format */
+
 // import { EventType } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
 import { Availability, EventType as ET, Location } from "@prisma/client";
@@ -9,7 +11,7 @@ export interface EventType extends ET {
   periodEndDate: Date | null;
 }
 interface Locations extends Location {
-  details: { src: string, name: string }
+  details: { src: string; name: string };
 }
 interface iCalendarGeneralSlice {
   event: EventType;

@@ -1,3 +1,5 @@
+/** @format */
+
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 
@@ -7,7 +9,7 @@ import EventType from "./event-type";
 // types
 import { EventType as Event } from "@/lib/types/event-type";
 import { Unavailability } from "@/lib/types/unavailability";
-import { EventType as EventTypeInterface } from "@prisma/client";
+import { EventType as EventTypeInterface } from "@store/types/iCalendarGeneralSlice";
 
 export const revalidate = 0;
 export const runtime = "edge";
@@ -24,7 +26,7 @@ export async function generateStaticParams() {
     user.eventTypes.map((eventType) => ({
       username: user.username,
       eventType: eventType.slug,
-    }))
+    })),
   );
 }
 
@@ -81,7 +83,7 @@ const EventTypePage = async ({
   if (!user) return notFound();
 
   const selectedEventType: Event | undefined = user.eventTypes.find(
-    (e) => e.slug === eventType
+    (e) => e.slug === eventType,
   );
 
   if (!selectedEventType) return notFound();

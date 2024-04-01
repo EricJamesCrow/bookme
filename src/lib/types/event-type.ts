@@ -1,23 +1,25 @@
-import { Availability } from './availability';
+/** @format */
+
+import { Availability } from "./availability";
 
 type Location = {
-    id: number;
-    type: string;
-    details: any;
-}
+  id: number;
+  type: string;
+  details: any;
+};
 
 export interface EventType {
-    id: number;
-    title: string;
-    slug: string;
-    color: string;
-    locations: Location[];
-    duration?: number | null;
-    timeZone?: string | null;
-    description?: string | null;
-    periodStartDate: Date | null;
-    periodEndDate: Date | null;
-    availability: Availability | null;
-    disableGuests: boolean;
-    minimumBookingNotice: number;
+  id: number;
+  title: string;
+  slug: string;
+  color: string;
+  locations: Location[];
+  duration?: number | null;
+  timeZone?: string | null;
+  description?: string | null;
+  periodStartDate: Date | null;
+  periodEndDate: Date | null;
+  availability: Availability | null;
+  disableGuests: boolean;
+  minimumBookingNotice: number;
 }

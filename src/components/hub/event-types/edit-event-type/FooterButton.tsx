@@ -1,3 +1,5 @@
+/** @format */
+
 import { Button } from "@/components/ui/button";
 import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
 import React from "react";

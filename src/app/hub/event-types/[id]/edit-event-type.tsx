@@ -1,3 +1,5 @@
+/** @format */
+
 "use client";
 import { useEffect, useState } from "react";
 import { EventType } from "@store/types/iCalendarGeneralSlice";

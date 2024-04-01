@@ -1,9 +1,15 @@
+/** @format */
+
 import { StateCreator } from "zustand";
 
 // types
-import iCalendarGeneralSlice, { EventType } from "../types/iCalendarGeneralSlice";
+import iCalendarGeneralSlice, {
+  EventType,
+} from "../types/iCalendarGeneralSlice";
 
-const createCalendarGeneralSlice: StateCreator<iCalendarGeneralSlice> = (set) => ({
+const createCalendarGeneralSlice: StateCreator<iCalendarGeneralSlice> = (
+  set,
+) => ({
   event: {} as EventType,
   // @ts-ignore
   setEvent: (event) => set({ event }),

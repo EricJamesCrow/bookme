@@ -1,3 +1,5 @@
+/** @format */
+
 import { signJwtAccessToken } from "@/lib/jwt";
 import prisma from "@/lib/prisma";
 import * as bcrypt from "bcrypt";
@@ -25,11 +27,14 @@ export async function POST(request: Request) {
     const user = await prisma.user.findFirst({
       where: {
         email: email.toLowerCase(),
-      }
-    })
+      },
+    });
 
     if (!user) {
-      return NextResponse.json({ errors: { email: 'User not found.' } }, { status: 404 });
+      return NextResponse.json(
+        { errors: { email: "User not found." } },
+        { status: 404 },
+      );
     }
 
     if (user && (await bcrypt.compare(password, user.password as string))) {
@@ -38,11 +43,17 @@ export async function POST(request: Request) {
       const result = {
         ...userWithoutPass,
         accessToken,
-      }
+      };
       return NextResponse.json(result, { status: 200 });
     }
-    return NextResponse.json({ errors: { password: 'Invalid password.' } }, { status: 401 });
+    return NextResponse.json(
+      { errors: { password: "Invalid password." } },
+      { status: 401 },
+    );
   } catch (error) {
-    return NextResponse.json({ errors: { general: 'Internal Server Error.' } }, { status: 500 });
+    return NextResponse.json(
+      { errors: { general: "Internal Server Error." } },
+      { status: 500 },
+    );
   }
 }

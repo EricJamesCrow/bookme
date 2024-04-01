@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "postinstall": "prisma generate --no-engine"
+    "postinstall": "prisma generate --no-engine && husky install",
+    "format": "prettier . -c --write",
+    "ts-error": "./node_modules/.bin/tsc"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.2",
@@ -37,8 +39,6 @@
     "date-fns": "^2.30.0",
     "date-fns-tz": "^2.0.0",
     "dayjs": "^1.11.10",
-    "eslint": "8.43.0",
-    "eslint-config-next": "^14.0.4",
     "evergreen-ui": "^7.1.9",
     "framer-motion": "^10.16.16",
     "googleapis": "^128.0.0",
@@ -72,6 +72,12 @@
     "@types/uuid": "^9.0.7",
     "cypress": "^13.6.0",
     "cypress-social-logins": "^1.14.1",
-    "prisma": "^5.11.0"
+    "prisma": "^5.11.0",
+    "@commitlint/cli": "^17.1.2",
+    "@commitlint/config-conventional": "^17.1.0",
+    "eslint": "8.43.0",
+    "eslint-config-next": "^14.0.4",
+    "prettier": "^3.0.0",
+    "husky": "^9.0.11"
   }
 }

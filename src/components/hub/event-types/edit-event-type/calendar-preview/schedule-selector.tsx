@@ -1,3 +1,5 @@
+/** @format */
+
 // components
 import { Calendar } from "@/components/hub/event-types/edit-event-type/calendar-preview/calendar";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -27,7 +29,7 @@ const ScheduleSelector: React.FC<Props> = ({ day, setDay }) => {
   const { timeZone } = useStore(
     useShallow((state) => ({
       timeZone: state.timeZone,
-    }))
+    })),
   );
   if (!event) return null;
   const fromDate = event.periodStartDate as Date;
@@ -39,11 +41,11 @@ const ScheduleSelector: React.FC<Props> = ({ day, setDay }) => {
 
   const startTime = convertDateToDecimalHours(
     event.availability?.startTime as Date,
-    timeZone
+    timeZone,
   );
   let endTime = convertDateToDecimalHours(
     event.availability?.endTime as Date,
-    timeZone
+    timeZone,
   );
 
   if (endTime < startTime) {
@@ -89,7 +91,7 @@ const ScheduleSelector: React.FC<Props> = ({ day, setDay }) => {
           <section className={`${day ? "hidden sm:block" : "hidden"} w-full`}>
             <header className="mt-8">
               <h3 className="ml-4 text-sm text-gray-calendar-900 lg:min-w-[175px]">{`${formatFullDate(
-                day
+                day,
               )}`}</h3>
             </header>
             <ScrollArea className="mt-4 p-4 w-full sm:h-[400px]">

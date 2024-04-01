@@ -1,3 +1,5 @@
+/** @format */
+
 "use client";
 import { useEffect, useState } from "react";
 
@@ -61,7 +63,7 @@ const EventType: React.FC<Props> = ({ name, event, unavailableTimes }) => {
       clearMonth: state.clearMonth,
       clearTime: state.clearTime,
       clearSelectedTime: state.clearSelectedTime,
-    }))
+    })),
   );
 
   useEffect(() => {

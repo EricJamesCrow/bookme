@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+pnpm run ts-error $1
+pnpm run format $1
+# pnpm run lint $1

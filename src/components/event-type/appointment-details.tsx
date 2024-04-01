@@ -1,3 +1,5 @@
+/** @format */
+
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -15,7 +17,7 @@ function formatDateRange(
   startDate: Date,
   endDate: Date,
   timeZone: string,
-  is24HourFormat: boolean
+  is24HourFormat: boolean,
 ): string {
   // Options for date formatting
   const dateOptions: Intl.DateTimeFormatOptions = {
@@ -37,15 +39,15 @@ function formatDateRange(
   // Format the start and end times
   const formattedStartTime = new Intl.DateTimeFormat(
     "en-US",
-    timeOptions
+    timeOptions,
   ).format(startDate);
   const formattedEndTime = new Intl.DateTimeFormat("en-US", timeOptions).format(
-    endDate
+    endDate,
   );
 
   // Assuming both dates are on the same day, format only one date
   const formattedDate = new Intl.DateTimeFormat("en-US", dateOptions).format(
-    startDate
+    startDate,
   );
 
   return `${formattedStartTime} - ${formattedEndTime}, ${formattedDate}`;
@@ -84,7 +86,7 @@ const AppointmentDetails: React.FC<Props> = ({ name }) => {
       is24HourFormat: state.is24HourFormat,
       showFinalizeAppointment: state.showFinalizeAppointment,
       setShowFinalizeAppointment: state.setShowFinalizeAppointment,
-    }))
+    })),
   );
   if (!event) return null;
 
@@ -92,14 +94,14 @@ const AppointmentDetails: React.FC<Props> = ({ name }) => {
     day,
     selectedTime,
     event.duration as number,
-    timeZone
+    timeZone,
   );
 
   const formattedDateRange = formatDateRange(
     startTime as Date,
     endTime as Date,
     timeZone,
-    is24HourFormat
+    is24HourFormat,
   );
 
   return (

@@ -1,3 +1,5 @@
+/** @format */
+
 // components
 import { Calendar } from "@/components/event-type/calendar";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -15,7 +17,7 @@ import { useShallow } from "zustand/react/shallow";
 export function generateDisabledWeekdays(
   fromDate: Date,
   toDate: Date,
-  weekdays: number[]
+  weekdays: number[],
 ): Date[] {
   const disabledDates: Date[] = [];
   let currentDate = new Date(fromDate);
@@ -43,7 +45,7 @@ const ScheduleSelector: React.FC = () => {
       setDay: state.setDay,
       setSelectedTime: state.setSelectedTime,
       setTime: state.setTime,
-    }))
+    })),
   );
   if (!event) return null;
   const fromDate = event.periodStartDate as Date;
@@ -55,11 +57,11 @@ const ScheduleSelector: React.FC = () => {
 
   const startTime = convertDateToDecimalHours(
     event.availability?.startTime as Date,
-    timeZone
+    timeZone,
   );
   let endTime = convertDateToDecimalHours(
     event.availability?.endTime as Date,
-    timeZone
+    timeZone,
   );
 
   if (endTime < startTime) {
@@ -113,7 +115,7 @@ const ScheduleSelector: React.FC = () => {
           <section className={`${day ? "hidden sm:block" : "hidden"} w-full`}>
             <header className="mt-8">
               <h3 className="ml-4 text-sm text-gray-calendar-900 lg:min-w-[175px]">{`${formatFullDate(
-                day
+                day,
               )}`}</h3>
             </header>
             <ScrollArea className="mt-4 p-4 w-full sm:h-[500px]">

@@ -1,10 +1,12 @@
+/** @format */
+
 import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
 import useStore from "@store/useStore";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 export const useEditEventDetails = () => {
-  const { event, setEvent } = useStore(useShallow(s => s))
+  const { event, setEvent } = useStore(useShallow((s) => s));
   const [loading, setLoading] = useState(false);
   const { onCloseActiveDetails } = useActiveEventDetails();
   const mutate = async ({ dt }: { dt: any }) => {
@@ -38,6 +40,6 @@ export const useEditEventDetails = () => {
       onCloseActiveDetails();
       console.log("Event Type Updated Successfully.");
     }
-  }
-  return { loading, mutate }
-}
+  };
+  return { loading, mutate };
+};

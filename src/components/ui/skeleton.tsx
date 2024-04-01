@@ -1,4 +1,6 @@
-import { cn } from "@/lib/utils"
+/** @format */
+
+import { cn } from "@/lib/utils";
 
 function Skeleton({
   className,
@@ -9,7 +11,7 @@ function Skeleton({
       className={cn("animate-pulse bg-gray-calendar-100 rounded-md", className)}
       {...props}
     />
-  )
+  );
 }
 
-export { Skeleton }
+export { Skeleton };
