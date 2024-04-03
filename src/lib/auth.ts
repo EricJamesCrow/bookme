@@ -92,7 +92,7 @@ export const authConfig: AuthOptions = {
     },
   },
   pages: {
-    signIn: "/app/login",
+    signIn: "/login",
     error: "/auth/error",
   },
 };
