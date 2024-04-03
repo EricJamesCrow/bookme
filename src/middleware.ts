@@ -5,10 +5,28 @@ import { NextResponse } from "next/server";
 
 export default withAuth(
   function middleware(req) {
+    const path = req.nextUrl.pathname;
+    console.log("tok", req.nextauth.token, path)
+
+    const publicPath = [
+      "/login",
+      "/signup",
+      "/hub",
+
+    ];
+    const isPublicPath = publicPath.includes(path);
+    
+    // if (isPublicPath && req.nextauth.token) {
+    //   return NextResponse.redirect(new URL("/hub/event-types", req.nextUrl));
+    // }
+
+    // if (isPublicPath && !req.nextauth.token) {
+    //   return NextResponse.redirect(new URL("/login", req.nextUrl));
+    // }
     if (req.nextUrl.pathname.startsWith("/hub") && !req.nextauth.token) {
       return NextResponse.rewrite(
         new URL(
-          "/login?message=You are not authorized to access this page",
+          "/login",
           req.url,
         ),
       );
@@ -22,5 +40,9 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ["/hub/:path*"],
+  matcher: [
+    // "/login",
+    // "/signup",
+    "/hub/:path*"
+  ],
 };

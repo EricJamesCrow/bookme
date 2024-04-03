@@ -12,7 +12,7 @@ import { User } from "@prisma/client";
 
 const EventTypesPage: NextPage = async () => {
   const session = await getServerSession(authConfig);
-
+  console.log("ses", session);
   if (!session) {
     return notFound();
   }
