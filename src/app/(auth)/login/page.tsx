@@ -4,12 +4,11 @@
 import React from "react";
 import { type NextPage } from "next";
 import { useSearchParams } from "next/navigation";
-
-// components
 import LanguageSelect from "@/components/language-select";
 import LoginWithGoogle from "@/components/login/login-with-google";
 import LoginWithPassword from "@/components/login/login-with-password";
 import LoginCredsOrOAuth from "@/components/login/login-creds-oath";
+import AuthLayout from "@/components/AuthLayout";
 
 const LoginPage: NextPage = () => {
   let isGoogleUser = false;
@@ -24,14 +23,14 @@ const LoginPage: NextPage = () => {
   }
 
   return (
-    <div className="w-full flex flex-col items-center px-6">
+    <AuthLayout>
       {isGoogleUser && (
         <h2 className="text-gray-900 text-lg font-medium mt-6">
           Welcome back, {email}!
         </h2>
       )}
       <div
-        className={`${isGoogleUser ? `mt-7` : `mt-20`} w-full ${!email ? "max-w-[592px]" : "max-w-[440px]"} flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}
+        className={`mt-9 w-full max-w-[592px] flex items-center justify-center rounded-xl border border-gray-200 bg-white shadow-md`}
       >
         {isGoogleUser ? (
           <LoginWithGoogle />
@@ -42,7 +41,7 @@ const LoginPage: NextPage = () => {
         )}
       </div>
       <LanguageSelect />
-    </div>
+    </AuthLayout>
   );
 };
 

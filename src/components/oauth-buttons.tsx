@@ -11,7 +11,7 @@ interface Props {
 
 export const GoogleOAuthButton: React.FC<Props> = ({ children }) => {
   const handleClick = () => {
-    signIn("google", { callbackUrl: process.env.NEXTAUTH_URL });
+    signIn("google", { callbackUrl: process.env.NEXTAUTH_URL + "/login" });
   };
 
   return (
@@ -34,7 +34,7 @@ export const GoogleOAuthButton: React.FC<Props> = ({ children }) => {
 
 export const MicrosoftOAuthButton: React.FC<Props> = ({ children }) => {
   const handleClick = () => {
-    signIn("microsoft", { callbackUrl: process.env.NEXTAUTH_URL });
+    signIn("microsoft", { callbackUrl: process.env.NEXTAUTH_URL + "/login" });
   };
 
   return (

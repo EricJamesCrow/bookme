@@ -8,6 +8,7 @@ import { Manrope } from "next/font/google";
 
 // layout
 import Header from "@/components/layout/header";
+import AppLayout from "@/components/AppLayout";
 
 const manrope = Manrope({
   weight: ["300", "400", "500", "600", "700"],
@@ -52,7 +53,7 @@ export default function RootLayout({
         {/* <AxiomWebVitals /> */}
         <Providers>
           {/* <Header /> */}
-          {children}
+          <AppLayout>{children}</AppLayout>
         </Providers>
       </body>
     </html>

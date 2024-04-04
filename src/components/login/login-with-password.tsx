@@ -58,7 +58,7 @@ const LoginWithPassword: React.FC<Props> = ({ email }) => {
       return;
     }
 
-    return router.push("/");
+    return router.push("/hub/event-types");
   };
 
   return (
@@ -73,7 +73,7 @@ const LoginWithPassword: React.FC<Props> = ({ email }) => {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="font-semibold text-sm">
+                <FormLabel className="font-semibold text-sm text-black">
                   Enter your password.
                 </FormLabel>
                 <FormControl>

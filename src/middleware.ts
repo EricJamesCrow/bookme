@@ -1,26 +1,26 @@
 /** @format */
 
 import { withAuth } from "next-auth/middleware";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export default withAuth(
-  function middleware(req) {
-    if (req.nextUrl.pathname.startsWith("/hub") && !req.nextauth.token) {
-      return NextResponse.rewrite(
-        new URL(
-          "/login?message=You are not authorized to access this page",
-          req.url,
-        ),
-      );
-    }
-  },
-  {
-    callbacks: {
-      authorized: ({ token }) => !!token,
-    },
-  },
-);
+export default function middleware(req: NextRequest) {
+  const path = req.nextUrl.pathname;
+
+  const publicPath = ["/login", "/signup"];
+  const isPublicPath = publicPath.includes(path);
+  const token = req.cookies
+    .getAll()
+    .find((i) => i.name === "next-auth.session-token")?.value;
+
+  if (isPublicPath && token) {
+    return NextResponse.redirect(new URL("/hub/event-types", req.nextUrl));
+  }
+
+  if (!isPublicPath && !token) {
+    return NextResponse.redirect(new URL("/login", req.nextUrl));
+  }
+}
 
 export const config = {
-  matcher: ["/hub/:path*"],
+  matcher: ["/signup", "/login", "/hub/:path*"],
 };

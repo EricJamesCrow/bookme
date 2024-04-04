@@ -2,10 +2,7 @@
 
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-
-// components
 import LanguageSelect from "@/components/language-select";
 import SignupWithCreds from "./signup-with-creds";
 import SignupCredsOAuth from "./signup-creds-oath";
@@ -15,15 +12,7 @@ const SignupPage: React.FC = () => {
   const paramsEmail = searchParams.get("email");
 
   return (
-    <div className="w-full flex flex-col items-center px-6">
-      <Image
-        src="/book-me-logo.svg"
-        alt="Book Me Logo"
-        width={70}
-        height={30}
-        priority={true}
-        className="mx-auto mt-8 lg:mt-0"
-      />
+    <>
       {paramsEmail && (
         <h2 className="text-gray-900 text-lg font-medium mt-6">
           Sign up with BookMe for free
@@ -52,7 +41,7 @@ const SignupPage: React.FC = () => {
           </Link>
         </p>
       )}
-    </div>
+    </>
   );
 };
 
