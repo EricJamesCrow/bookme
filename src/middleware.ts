@@ -1,48 +1,26 @@
 /** @format */
 
 import { withAuth } from "next-auth/middleware";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export default withAuth(
-  function middleware(req) {
-    const path = req.nextUrl.pathname;
-    console.log("tok", req.nextauth.token, path)
+export default function middleware(req: NextRequest) {
+  const path = req.nextUrl.pathname;
 
-    const publicPath = [
-      "/login",
-      "/signup",
-      "/hub",
+  const publicPath = ["/login", "/signup"];
+  const isPublicPath = publicPath.includes(path);
+  const token = req.cookies
+    .getAll()
+    .find((i) => i.name === "next-auth.session-token")?.value;
 
-    ];
-    const isPublicPath = publicPath.includes(path);
-    
-    // if (isPublicPath && req.nextauth.token) {
-    //   return NextResponse.redirect(new URL("/hub/event-types", req.nextUrl));
-    // }
+  if (isPublicPath && token) {
+    return NextResponse.redirect(new URL("/hub/event-types", req.nextUrl));
+  }
 
-    // if (isPublicPath && !req.nextauth.token) {
-    //   return NextResponse.redirect(new URL("/login", req.nextUrl));
-    // }
-    if (req.nextUrl.pathname.startsWith("/hub") && !req.nextauth.token) {
-      return NextResponse.rewrite(
-        new URL(
-          "/login",
-          req.url,
-        ),
-      );
-    }
-  },
-  {
-    callbacks: {
-      authorized: ({ token }) => !!token,
-    },
-  },
-);
+  if (!isPublicPath && !token) {
+    return NextResponse.redirect(new URL("/login", req.nextUrl));
+  }
+}
 
 export const config = {
-  matcher: [
-    // "/login",
-    // "/signup",
-    "/hub/:path*"
-  ],
+  matcher: ["/signup", "/login", "/hub/:path*"],
 };

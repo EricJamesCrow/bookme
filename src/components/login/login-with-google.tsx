@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const LoginWithGoogle: React.FC = () => {
   const handleClick = () => {
-    signIn("google", { callbackUrl: process.env.NEXTAUTH_URL });
+    signIn("google", { callbackUrl: process.env.NEXTAUTH_URL + "/login" });
   };
   return (
     <div className="flex flex-col my-8 items-center">

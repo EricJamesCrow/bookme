@@ -58,7 +58,7 @@ const LoginWithPassword: React.FC<Props> = ({ email }) => {
       return;
     }
 
-    return router.push("/");
+    return router.push("/hub/event-types");
   };
 
   return (

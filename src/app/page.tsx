@@ -19,32 +19,51 @@ const Home: NextPage = () => {
   }, []);
 
   const router = useRouter();
-  if (session?.user) {
-    router.push("/hub/event-types");
-    // return (
-    //   <div className="mt-20 flex justify-center items-center gap-3">
-    //     <p id="session-user-email">Signed in as: {session.user.email}</p>
-    //     <Button id="sign-out" className="rounded-3xl" onClick={() => signOut()}>Sign out</Button>
-    //   </div>
-    // )
-  }
+  // if (session?.user) {
+  // router.push("/hub/event-types");
+  // return (
+  //   <div className="mt-20 flex justify-center items-center gap-3">
+  //     <p id="session-user-email">Signed in as: {session.user.email}</p>
+  //     <Button id="sign-out" className="rounded-3xl" onClick={() => signOut()}>Sign out</Button>
+  //   </div>
+  // )
+  // }
 
   return (
     isClient && (
       <div className="mt-20 flex justify-center items-center gap-3">
-        <Link href="/login">
-          <Button
-            variant="ghost"
-            className="text-primary hover:bg-transparent hover:text-primary"
-          >
-            Log In
-          </Button>
-        </Link>
-        <Link href="/signup">
-          <Button className="w-full h-[48px] rounded-3xl my-5">
-            Get Started
-          </Button>
-        </Link>
+        {!session?.user ? (
+          <>
+            <Link href="/login">
+              <Button
+                variant="ghost"
+                className="text-primary hover:bg-transparent hover:text-primary"
+              >
+                Log In
+              </Button>
+            </Link>
+            <Link href="/signup">
+              <Button className="w-full h-[48px] rounded-3xl my-5">
+                Get Started
+              </Button>
+            </Link>
+          </>
+        ) : (
+          <>
+            <Link href="/hub/event-types">
+              <Button className="w-full h-[48px] rounded-3xl my-5">
+                Go to Dashboard
+              </Button>
+            </Link>
+            <Button
+              id="sign-out"
+              className="h-[48px] rounded-3xl my-5"
+              onClick={() => signOut()}
+            >
+              Sign out
+            </Button>
+          </>
+        )}
       </div>
     )
   );
