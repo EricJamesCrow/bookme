@@ -8,9 +8,9 @@ export default function middleware(req: NextRequest) {
 
   const publicPath = ["/login", "/signup"];
   const isPublicPath = publicPath.includes(path);
-  const token = req.cookies
-    .getAll()
-    .find((i) => i.name === "next-auth.session-token")?.value;
+  const token =
+    req.cookies.get("next-auth.session-token")?.value ??
+    req.cookies.get("__Secure-next-auth.session-token")?.value;
 
   if (isPublicPath && token) {
     return NextResponse.redirect(new URL("/hub/event-types", req.nextUrl));

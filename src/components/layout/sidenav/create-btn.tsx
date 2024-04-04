@@ -276,6 +276,9 @@ const CreateBtn: React.FC<Props> = ({ isHovered }) => {
                       <FormControl>
                         <Input
                           {...field}
+                          onChange={(e) =>
+                            form.setValue("duration", Number(e.target.value))
+                          }
                           disabled={form.formState.isSubmitting}
                           className="h-[44px] rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"
                         />

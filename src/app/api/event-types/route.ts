@@ -146,6 +146,12 @@ export async function GET(request: Request) {
   try {
     const eventType = await prisma.eventType.findUnique({
       where: { id: Number(id) },
+      include: {
+        availability: true,
+        locations: true,
+        customInputs: true,
+        user: true,
+      },
     });
 
     if (!eventType) {

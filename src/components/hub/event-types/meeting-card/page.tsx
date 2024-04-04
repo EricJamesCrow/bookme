@@ -74,7 +74,13 @@ const MeetingCard: React.FC<Props> = ({
       <hr
         className={`h-1.5 ${isOn ? "bg-[#FDB022]" : "bg-gray-calendar-300"} rounded-tl rounded-tr`}
       />
-      <Link href={editEventUrl} id="edit-event-type-link">
+      <Link
+        onClick={() => {
+          router.refresh();
+        }}
+        href={editEventUrl}
+        id="edit-event-type-link"
+      >
         <div className="mx-4 py-[18px]">
           <div className="flex justify-between">
             <div
