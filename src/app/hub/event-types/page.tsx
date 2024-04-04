@@ -46,3 +46,4 @@ const EventTypesPage: NextPage = async () => {
 };
 
 export default EventTypesPage;
+export const dynamic = "force-dynamic";

@@ -24,10 +24,10 @@ const EditEventTypePage = async ({
   });
 
   if (!event) return notFound();
-  // console.log("e", event);
 
   // @ts-ignore
-  return <EditEventType event={event} />;
+  return <EditEventType event={event} id={id} />;
 };
 
 export default EditEventTypePage;
+export const dynamic = "force-dynamic";

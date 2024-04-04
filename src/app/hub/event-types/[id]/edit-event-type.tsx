@@ -13,14 +13,17 @@ import { EventDetailsProvider } from "@/hooks/eventDetailsContext";
 
 interface Props {
   event: EventType;
+  id: number;
 }
 
 const EditEventType: React.FC<Props> = ({ event }) => {
   const [day, setDay] = useState<Date | undefined>(undefined);
   const { setEvent } = useStore(useShallow((state) => state));
+
   useEffect(() => {
     if (event) setEvent(event);
   }, [event]);
+
   return (
     <EventDetailsProvider>
       <main className="flex h-screen bg-green-400">
