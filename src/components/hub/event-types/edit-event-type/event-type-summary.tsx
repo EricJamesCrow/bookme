@@ -107,7 +107,7 @@ const EventTypeSummary: React.FC<Props> = ({
               priority={true}
             />
             <span
-              onClick={() => router.back()}
+              onClick={() => (window.location.href = "/hub/event-types")}
               className="underline text-[10px] text-gray-calendar-900"
             >
               Back

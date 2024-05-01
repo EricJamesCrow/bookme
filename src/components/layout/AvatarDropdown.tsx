@@ -39,42 +39,42 @@ const AvatarDropdown = ({ session }: { session: any }) => {
           <p className="text-sm p-4 font-bold">Account Settings</p>
           <div className="flex flex-col gap-4 p-4">
             <Link
-              href="/"
+              href="/hub/profile"
               className="flex text-xs items-center font-extrabold gap-2"
             >
               <img src="/profile.svg" alt="" />
               Profile
             </Link>
             <Link
-              href="/"
+              href="/hub/branding"
               className="flex text-xs items-center font-extrabold gap-2"
             >
               <img src="/branding.svg" alt="" />
               Branding
             </Link>
             <Link
-              href="/"
+              href="/hub/mylink"
               className="flex text-xs items-center font-extrabold gap-2"
             >
               <img src="/my-link.svg" alt="" />
               My Link
             </Link>
             <Link
-              href="/"
+              href="/hub/login-preference"
               className="flex text-xs items-center font-extrabold gap-2"
             >
               <img src="/login-p.svg" alt="" />
               Login preferences
             </Link>
             <Link
-              href="/"
+              href="/hub/cookie"
               className="flex text-xs items-center font-extrabold gap-2"
             >
               <img src="/cook-set.svg" alt="" />
               Cookie settings
             </Link>
             <Link
-              href="/"
+              href="/hub/calendar"
               className="flex text-xs items-center font-extrabold gap-2"
             >
               <img src="/calendar-p.svg" alt="" />
@@ -83,14 +83,14 @@ const AvatarDropdown = ({ session }: { session: any }) => {
           </div>
           <div className="flex flex-col gap-4 py-3 px-4">
             <Link
-              href="/"
+              href="/hub/new"
               className="flex text-xs items-center font-extrabold gap-2"
             >
               <img src="/verify.svg" alt="" />
               What’s new
             </Link>
             <Link
-              href="/"
+              href="/hub/apps"
               className="flex text-xs items-center font-extrabold gap-2"
             >
               <img src="/cpu.svg" alt="" />
