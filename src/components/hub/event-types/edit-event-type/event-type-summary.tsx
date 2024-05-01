@@ -110,7 +110,7 @@ const EventTypeSummary: React.FC<Props> = ({
               onClick={() => router.back()}
               className="underline text-[10px] text-gray-calendar-900"
             >
-              Done
+              Back
             </span>
           </button>
           <div className="flex items-center gap-4">

@@ -9,6 +9,7 @@ import Link from "next/link";
 
 // components
 import SideNav from "@/components/layout/sidenav/page";
+import AvatarDropdown from "@/components/layout/AvatarDropdown";
 
 export default function DashboardLayout({
   children,
@@ -89,20 +90,7 @@ export default function DashboardLayout({
                   Invite Users
                 </span>
               </button>
-              <button className="-ml-3 flex items-center gap-2">
-                <div className="flex items-center justify-center h-[30px] w-[30px] bg-gray-calendar-200 rounded-full">
-                  <span className="text-gray-calendar-900 text-xs font-bold">
-                    {session && session.user.name[0]}
-                  </span>
-                </div>
-                <Image
-                  src="/arrow-down-black.svg"
-                  alt="Chevron Down Icon"
-                  width={16}
-                  height={16}
-                  priority={true}
-                />
-              </button>
+              <AvatarDropdown session={session} />
             </div>
           </header>
         )}

@@ -21,6 +21,8 @@ import { useEditEventDetails } from "@/lib/eventApiCalls";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { addDays } from "date-fns";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 const EventDetails = () => {
   const router = useRouter();
@@ -35,6 +37,7 @@ const EventDetails = () => {
         duration: event?.duration,
         locations: event?.locations,
         color: event?.color,
+        description: event?.description ?? "",
       },
     });
 
@@ -157,7 +160,7 @@ const EventDetails = () => {
               priority={true}
             />
           </div>
-          <Select>
+          <Select defaultValue="Google Meet">
             <SelectTrigger className="w-full">
               <SelectValue
                 placeholder="Add a location"
@@ -204,6 +207,26 @@ const EventDetails = () => {
             </SelectContent>
           </Select>
         </div>
+        <div className="flex gap-2 -mb-3">
+          <h3 className="text-gray-calendar-900 text-[13px] font-extrabold">
+            Description
+          </h3>
+          <Image
+            src="/info-circle-gray-400.svg"
+            alt="Info"
+            width={16}
+            height={16}
+            priority={true}
+          />
+        </div>
+        <Textarea
+          {...register("description", {
+            onChange: (e) => {
+              setValue("description", e.target.value);
+            },
+          })}
+          className="rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"
+        />
       </div>
       <FooterButton loading={loading ?? isLoading} />
     </form>
