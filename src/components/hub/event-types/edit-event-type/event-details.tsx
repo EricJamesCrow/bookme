@@ -18,9 +18,15 @@ import { TEventTypesSchema } from "@/lib/validators/event-types";
 import FooterButton from "./FooterButton";
 import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
 import { useEditEventDetails } from "@/lib/eventApiCalls";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { addDays } from "date-fns";
 
 const EventDetails = () => {
-  const { event } = useStore(useShallow((state) => state));
+  const router = useRouter();
+  const pathname = usePathname();
+  const url = pathname.split("/");
+  const { event, user } = useStore(useShallow((state) => state));
 
   const { handleSubmit, getValues, watch, register, setValue } =
     useForm<TEventTypesSchema>({
@@ -33,8 +39,46 @@ const EventDetails = () => {
     });
 
   const { loading, mutate: editEventDetails } = useEditEventDetails();
+  const [isLoading, setIsLoading] = useState(false);
   const onSubmit: SubmitHandler<TEventTypesSchema> = async (dt) => {
-    editEventDetails({ dt });
+    if (url?.[3] === "create-new") {
+      const pastMonth = new Date();
+      setIsLoading(true);
+      const res = await fetch("/api/event-types", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...dt,
+          slug: dt.title.split(" ").join("-"),
+          locations: [
+            {
+              type: "CONFERENCING",
+              details: {
+                name: "Google Meet",
+                src: "/google-meet.svg",
+              },
+            },
+          ],
+          timeZone: "Asia/Manila",
+          availabilityId: user?.availability?.[0]?.id ?? 0,
+          periodStartDate: pastMonth,
+          periodEndDate: addDays(pastMonth, 4),
+          userId: user?.id ?? 0,
+        }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setIsLoading(false);
+        // setGeneralError("Internal Server Error.");
+      } else {
+        setIsLoading(false);
+        router.push(`/hub/event-types/${data.id}`);
+        // setGeneralSuccess("Event Type Created Successfully.");
+      }
+    } else editEventDetails({ dt });
   };
 
   return (
@@ -157,12 +201,11 @@ const EventDetails = () => {
                   <span>Microsoft Teams</span>
                 </div>
               </SelectItem>
-              @
             </SelectContent>
           </Select>
         </div>
       </div>
-      <FooterButton loading={loading} />
+      <FooterButton loading={loading ?? isLoading} />
     </form>
   );
 };

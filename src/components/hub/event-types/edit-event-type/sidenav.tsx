@@ -18,6 +18,7 @@ import BookingPage from "./BookingPage";
 import Communication from "./Communication";
 import HostAndInvitees from "./HostAndInvitees";
 import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
+import { usePathname } from "next/navigation";
 
 interface Props {
   event: EventType;
@@ -36,6 +37,9 @@ export enum EditEventTypes {
 type ActiveType = { type: EditEventTypes; title: string };
 
 const SideNav: React.FC<Props> = ({ event, day, setDay }) => {
+  const pathname = usePathname();
+  const url = pathname.split("/");
+
   const [showPreview, setShowPreview] = useState(false);
 
   const [activeType, setActiveType] = useState<ActiveType>();
@@ -60,7 +64,16 @@ const SideNav: React.FC<Props> = ({ event, day, setDay }) => {
         return null;
     }
   };
-  const { isActiveDetails } = useActiveEventDetails();
+  const { isActiveDetails, onOpenActiveDetails } = useActiveEventDetails();
+  useEffect(() => {
+    if (url?.[3] === "create-new") {
+      onOpenActiveDetails();
+      setActiveType({
+        type: EditEventTypes.eventDetails,
+        title: "New Event Type",
+      });
+    }
+  }, []);
 
   return (
     <aside className="bg-white h-full w-full md:min-w-[330px] md:max-w-[395px] border-r border-gray-calendar-200">

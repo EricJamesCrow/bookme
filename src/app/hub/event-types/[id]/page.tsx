@@ -2,6 +2,7 @@
 
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
+import { headers } from "next/headers";
 
 // components
 import EditEventType from "./edit-event-type";
@@ -30,18 +31,24 @@ const EditEventTypePage = async ({
 }: {
   params: { id: number };
 }) => {
-  // console.log(data)
-  const event = await prisma.eventType.findUnique({
-    where: {
-      id: Number(id),
-    },
-    include: {
-      availability: true,
-      locations: true,
-      customInputs: true,
-      user: true,
-    },
-  });
+  const headersList = headers();
+
+  const url = headersList.get("next-url");
+  const isNew = url?.split("/")?.[3] === "create-new";
+
+  const event = isNew
+    ? { title: "new event", duration: 30, color: "#7A5AF8" }
+    : await prisma.eventType.findUnique({
+        where: {
+          id: Number(id),
+        },
+        include: {
+          availability: true,
+          locations: true,
+          customInputs: true,
+          user: true,
+        },
+      });
 
   if (!event) return notFound();
 

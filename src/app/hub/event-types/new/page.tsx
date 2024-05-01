@@ -56,6 +56,7 @@ const NewEvent = () => {
             <button
               key={idx}
               className="text-left border border-[#F2F4F7] rounded-lg bg-white px-5 py-6 flex items-center"
+              onClick={() => router.push("/hub/event-types/create-new")}
             >
               <div className="w-[90px] flex-center">
                 <img alt="" src={i.icon} />
