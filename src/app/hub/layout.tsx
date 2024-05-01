@@ -23,6 +23,7 @@ export default function DashboardLayout({
 
   const isEventTypesPage =
     pathSegments.length === 4 &&
+    pathSegments[3] !== "new" &&
     pathSegments[1] === "hub" &&
     pathSegments[2] === "event-types" &&
     !!pathSegments[3];
@@ -40,7 +41,7 @@ export default function DashboardLayout({
           setIsMobileOpen={setIsMobileOpen}
         />
       )}
-      <div className="w-full bg-gray-calendar-50">
+      <div className="w-full bg-gray-calendar-50 pb-12">
         {!isEventTypesPage && (
           <header className="z-10 sticky top-0 flex justify-between items-center bg-gray-calendar-50 py-7 px-2 md:px-7 lg:px-[78px]">
             <div className="md:invisible flex gap-1.5 items-center">
