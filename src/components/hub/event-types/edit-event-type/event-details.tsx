@@ -225,7 +225,7 @@ const EventDetails = () => {
               setValue("description", e.target.value);
             },
           })}
-          className="rounded-md border transition duration-200 ease-in-out focus:border-primary border-calendar-gray-400 focus-visible:ring-transparent"
+          className="rounded-md"
         />
       </div>
       <FooterButton loading={loading ?? isLoading} />
