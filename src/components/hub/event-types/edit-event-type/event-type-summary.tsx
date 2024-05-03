@@ -107,10 +107,10 @@ const EventTypeSummary: React.FC<Props> = ({
               priority={true}
             />
             <span
-              onClick={() => router.back()}
+              onClick={() => (window.location.href = "/hub/event-types")}
               className="underline text-[10px] text-gray-calendar-900"
             >
-              Done
+              Back
             </span>
           </button>
           <div className="flex items-center gap-4">

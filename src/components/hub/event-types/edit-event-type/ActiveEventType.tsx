@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ReactNode } from "react";
 import { useActiveEventDetails } from "@/hooks/eventDetailsContext";
+import { usePathname } from "next/navigation";
 
 interface Props {
   showPreview: boolean;
@@ -21,6 +22,8 @@ const ActiveEventType: React.FC<Props> = ({
   name,
 }) => {
   const { onCloseActiveDetails } = useActiveEventDetails();
+  const pathname = usePathname();
+  const url = pathname.split("/");
   return (
     <section
       className={`flex flex-col justify-between ${
@@ -41,7 +44,7 @@ const ActiveEventType: React.FC<Props> = ({
             onClick={onCloseActiveDetails}
             className="underline text-[10px] text-gray-calendar-900"
           >
-            Event Type Summary
+            {url?.[3] === "create-new" ? "Cancel" : "Event Type Summary"}
           </span>
         </button>
         <h3 className="font-bold text-lg">{name}</h3>

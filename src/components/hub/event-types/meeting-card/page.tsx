@@ -74,11 +74,13 @@ const MeetingCard: React.FC<Props> = ({
       <hr
         className={`h-1.5 ${isOn ? "bg-[#FDB022]" : "bg-gray-calendar-300"} rounded-tl rounded-tr`}
       />
-      <Link
+      <div
         onClick={() => {
-          router.refresh();
+          // router.push(editEventUrl);
+          window.location.href = editEventUrl;
+          // setTimeout(() => window.location.reload(), 1000);
         }}
-        href={editEventUrl}
+        className="cursor-pointer"
         id="edit-event-type-link"
       >
         <div className="mx-4 py-[18px]">
@@ -121,7 +123,7 @@ const MeetingCard: React.FC<Props> = ({
             </div>
           </div>
         </div>
-      </Link>
+      </div>
       <div className="border-t border-gray-calendar-200">
         <div className="my-3 mx-4 flex justify-between items-center">
           <button

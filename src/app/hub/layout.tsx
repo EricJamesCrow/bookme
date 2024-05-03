@@ -9,6 +9,7 @@ import Link from "next/link";
 
 // components
 import SideNav from "@/components/layout/sidenav/page";
+import AvatarDropdown from "@/components/layout/AvatarDropdown";
 
 export default function DashboardLayout({
   children,
@@ -23,6 +24,7 @@ export default function DashboardLayout({
 
   const isEventTypesPage =
     pathSegments.length === 4 &&
+    pathSegments[3] !== "new" &&
     pathSegments[1] === "hub" &&
     pathSegments[2] === "event-types" &&
     !!pathSegments[3];
@@ -40,7 +42,7 @@ export default function DashboardLayout({
           setIsMobileOpen={setIsMobileOpen}
         />
       )}
-      <div className="w-full bg-gray-calendar-50">
+      <div className="w-full bg-gray-calendar-50 pb-12">
         {!isEventTypesPage && (
           <header className="z-10 sticky top-0 flex justify-between items-center bg-gray-calendar-50 py-7 px-2 md:px-7 lg:px-[78px]">
             <div className="md:invisible flex gap-1.5 items-center">
@@ -88,20 +90,7 @@ export default function DashboardLayout({
                   Invite Users
                 </span>
               </button>
-              <button className="-ml-3 flex items-center gap-2">
-                <div className="flex items-center justify-center h-[30px] w-[30px] bg-gray-calendar-200 rounded-full">
-                  <span className="text-gray-calendar-900 text-xs font-bold">
-                    {session && session.user.name[0]}
-                  </span>
-                </div>
-                <Image
-                  src="/arrow-down-black.svg"
-                  alt="Chevron Down Icon"
-                  width={16}
-                  height={16}
-                  priority={true}
-                />
-              </button>
+              <AvatarDropdown session={session} />
             </div>
           </header>
         )}

@@ -1,14 +1,22 @@
 /** @format */
 
+import { usePathname, useRouter } from "next/navigation";
 import React, { createContext, useContext, useState } from "react";
 
 const EventDetailsContext = createContext(null);
 
 export function EventDetailsProvider({ children }: { children: any }) {
   const [isActiveDetails, setShowActiveDetails] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
+  const url = pathname.split("/");
 
   const onOpenActiveDetails = () => setShowActiveDetails(true);
-  const onCloseActiveDetails = () => setShowActiveDetails(false);
+  const onCloseActiveDetails = () => {
+    if (url?.[3] === "create-new") {
+      router.push("/hub/event-types/new");
+    } else setShowActiveDetails(false);
+  };
   const value = { isActiveDetails, onOpenActiveDetails, onCloseActiveDetails };
 
   return (

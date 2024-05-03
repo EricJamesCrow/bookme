@@ -4,8 +4,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, memo } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { signOut } from "next-auth/react";
 
 // components
 import NavBtn from "@/components/layout/sidenav/nav-btn";
@@ -18,8 +19,15 @@ import Crown from "@/components/icons/crown";
 import Integrations from "@/components/icons/integrations";
 import Routing from "@/components/icons/routing";
 import Workflows from "@/components/icons/workflows";
+import Profile from "@/components/icons/profile";
+import Branding from "@/components/icons/branding";
+import Mylink from "@/components/icons/mylink";
+import Loginp from "@/components/icons/loginp";
+import Cookset from "@/components/icons/cookset";
+import Calendar from "@/components/icons/calendar";
 import ScheduledEvents from "@/components/icons/scheduled-events";
 import EventTypeIcon from "@/components/icons/event-type-icon";
+import { ChevronLeft } from "lucide-react";
 
 interface ModalOverlayProps {
   setIsMobileOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -48,6 +56,7 @@ interface Props {
 const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) => {
   const [isHovered, setIsHovered] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -78,10 +87,20 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) => {
     };
   }, [isMobileOpen]);
 
+  const url = pathname.split("/")?.[2];
+  const accountLinks = [
+    "profile",
+    "branding",
+    "mylink",
+    "login-preference",
+    "cookie",
+    "admin",
+  ];
+
   return (
     <>
       <aside
-        className={`z-50 fixed w-full ${
+        className={`z-50 fixed w-full h-full bg-white ${
           isMobileOpen
             ? "visible max-w-[250px]"
             : "duration-0 invisible max-w-[150px]"
@@ -123,110 +142,209 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) => {
               className="md:w-[40px] lg:w-[70px]"
             />
           </div>
-          <nav className="bg-white w-full px-2 pt-[0.02px] ">
-            <CreateBtn isHovered={isHovered} />
-            <ul className="pt-7 flex flex-col gap-2 bg-white">
-              <li>
-                <NavBtn
-                  isHovered={isHovered}
-                  href="/hub/event-types"
-                  pathname={pathname}
-                  label="Event Types"
-                  Icon={EventTypeIcon}
-                />
-              </li>
-              <li>
-                <NavBtn
-                  isHovered={isHovered}
-                  href="/hub/scheduled-events"
-                  pathname={pathname}
-                  label="Scheduled Events"
-                  Icon={ScheduledEvents}
-                  disabled
-                />
-              </li>
-              <li>
-                <NavBtn
-                  isHovered={isHovered}
-                  href="/hub/workflows"
-                  pathname={pathname}
-                  label="Workflows"
-                  Icon={Workflows}
-                  disabled
-                />
-              </li>
-              <li>
-                <NavBtn
-                  isHovered={isHovered}
-                  href="/hub/routing"
-                  pathname={pathname}
-                  label="Routing"
-                  Icon={Routing}
-                  disabled
-                />
-              </li>
-            </ul>
-          </nav>
-        </nav>
-        <div className="bg-white h-full" />
-        <nav className="px-2 pb-[35px] bg-white">
-          <div
-            className={`invisible md:visible ${
-              isHovered ? "delay-200 duration-500 opacity-100" : "md:opacity-0"
-            } lg:opacity-100 transition w-[232px] border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4`}
-          >
-            <div className="p-4 text-gray-calendar-900">
-              <Image
-                src="/share-blue.svg"
-                alt="Share Icon"
-                width={16}
-                height={16}
-                priority={true}
-              />
-              <h3 className="mt-2 text-sm font-bold">
-                Upgrade your subscription
-              </h3>
-              <p className="mt-1 text-[10px] leading-[15px]">
-                Get even more of the BookMe features you need
-              </p>
+          {!accountLinks.includes(url) ? (
+            <nav className="bg-white w-full px-2 pt-[0.02px] ">
+              <CreateBtn isHovered={isHovered} />
+              <ul className="pt-7 flex flex-col gap-2 bg-white">
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/event-types"
+                    pathname={pathname}
+                    label="Event Types"
+                    Icon={EventTypeIcon}
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/scheduled-events"
+                    pathname={pathname}
+                    label="Scheduled Events"
+                    Icon={ScheduledEvents}
+                    disabled
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/workflows"
+                    pathname={pathname}
+                    label="Workflows"
+                    Icon={Workflows}
+                    disabled
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/routing"
+                    pathname={pathname}
+                    label="Routing"
+                    Icon={Routing}
+                    disabled
+                  />
+                </li>
+              </ul>
+            </nav>
+          ) : (
+            <div className="p-3 mt-4">
+              <button
+                onClick={() => router.push("/hub/event-types")}
+                className="flex items-center gap-1.5 cursor-pointer text-primary text-sm font-semibold"
+              >
+                <ChevronLeft className="h-5 w-5 text-primary" />
+                <span className="text-[16px]">Back to home</span>
+              </button>
+              <p className="text-base mt-5 mb-4 font-bold">Account Settings</p>
+              <ul className=" flex flex-col gap-2 bg-white">
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/profile"
+                    pathname={pathname}
+                    label="Profile"
+                    Icon={Profile}
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/branding"
+                    pathname={pathname}
+                    label="Branding"
+                    Icon={Branding}
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/mylink"
+                    pathname={pathname}
+                    label="My Link"
+                    Icon={Mylink}
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/login-preference"
+                    pathname={pathname}
+                    label="Login Preference"
+                    Icon={Loginp}
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/cookie"
+                    pathname={pathname}
+                    label="Cookie Srrings"
+                    Icon={Cookset}
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/calendar-sync"
+                    pathname={pathname}
+                    label="Calendar Sync"
+                    Icon={Calendar}
+                  />
+                </li>
+              </ul>
             </div>
-          </div>
-          <ul className="mt-7 flex flex-col gap-2">
-            <li>
-              <NavBtn
-                isHovered={isHovered}
-                href="/hub/availability"
-                pathname={pathname}
-                label="Availability"
-                Icon={Availability}
-                disabled
-              />
-            </li>
-            <li>
-              <NavBtn
-                isHovered={isHovered}
-                href="/hub/integrations"
-                pathname={pathname}
-                label="Integrations & Apps"
-                Icon={Integrations}
-                disabled
-              />
-            </li>
-            <li>
-              <NavBtn
-                isHovered={isHovered}
-                href="/hub/admin"
-                pathname={pathname}
-                label="Admin Center"
-                Icon={Crown}
-                disabled
-              />
-            </li>
-            <li>
-              <HelpBtn isHovered={isHovered} />
-            </li>
-          </ul>
+          )}
         </nav>
+        {
+          <>
+            <div className="bg-white h-full" />
+            <nav className="px-2 pb-[35px] bg-white">
+              {!accountLinks.includes(url) && (
+                <div
+                  className={`invisible md:visible ${
+                    isHovered
+                      ? "delay-200 duration-500 opacity-100"
+                      : "md:opacity-0"
+                  } lg:opacity-100 transition w-[232px] border border-[#D5E1FD] bg-[#F1F5FE] rounded-lg mb-4`}
+                >
+                  <div className="p-4 text-gray-calendar-900">
+                    <Image
+                      src="/share-blue.svg"
+                      alt="Share Icon"
+                      width={16}
+                      height={16}
+                      priority={true}
+                    />
+                    <h3 className="mt-2 text-sm font-bold">
+                      Upgrade your subscription
+                    </h3>
+                    <p className="mt-1 text-[10px] leading-[15px]">
+                      Get even more of the BookMe features you need
+                    </p>
+                  </div>
+                </div>
+              )}
+              <ul className="mt-7 flex flex-col gap-2">
+                {!accountLinks.includes(url) && (
+                  <>
+                    <li>
+                      <NavBtn
+                        isHovered={isHovered}
+                        href="/hub/availability"
+                        pathname={pathname}
+                        label="Availability"
+                        Icon={Availability}
+                        disabled
+                      />
+                    </li>
+                    <li>
+                      <NavBtn
+                        isHovered={isHovered}
+                        href="/hub/integrations"
+                        pathname={pathname}
+                        label="Integrations & Apps"
+                        Icon={Integrations}
+                        disabled
+                      />
+                    </li>
+                    <li>
+                      <NavBtn
+                        isHovered={isHovered}
+                        href="/hub/admin"
+                        pathname={pathname}
+                        label="Admin Center"
+                        Icon={Crown}
+                        disabled
+                      />
+                    </li>
+                  </>
+                )}
+                <li>
+                  <HelpBtn isHovered={isHovered} />
+                </li>
+                <li>
+                  <button
+                    className={`w-full flex items-center gap-3 bg-white text-black py-[8px] rounded-lg px-[8.5px] hover:bg-primary-50 cursor-pointer`}
+                    onClick={() => {
+                      signOut();
+                    }}
+                  >
+                    <div className="min-w-[16px]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/logout.svg" alt="" />
+                    </div>
+                    <span
+                      className={`truncate font-bold text-sm sm:opacity-100 ${isHovered ? "opacity-100" : "md:opacity-0"} lg:opacity-100 transition-opacity `}
+                    >
+                      Logout
+                    </span>
+                  </button>
+                </li>
+              </ul>
+            </nav>
+          </>
+        }
       </aside>
       {isMobileOpen ? (
         <ModalOverlay setIsMobileOpen={setIsMobileOpen} />
