@@ -88,7 +88,14 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) => {
   }, [isMobileOpen]);
 
   const url = pathname.split("/")?.[2];
-  const accountLinks = ["profile", "branding", "mylink", "admin"];
+  const accountLinks = [
+    "profile",
+    "branding",
+    "mylink",
+    "login-preference",
+    "cookie",
+    "admin",
+  ];
 
   return (
     <>

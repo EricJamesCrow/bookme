@@ -148,7 +148,7 @@ const Profile = () => {
           <button className="border text-xs border-[#101828]  rounded-full flex-center h-[34px] px-3 text-[#101828]">
             Cancel
           </button>
-          
+
           <button className="ml-auto text-xs bg-[#D92D20] rounded-full flex-center h-[34px] px-3 text-white">
             Delete Account
           </button>
