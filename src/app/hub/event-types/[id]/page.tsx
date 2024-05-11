@@ -33,7 +33,7 @@ const EditEventTypePage = async ({
 }) => {
   const headersList = headers();
 
-  const url = headersList.get("next-url");
+  const url = headersList.get("next-url") ?? headersList.get("x-pathname");
   const isNew = url?.split("/")?.[3] === "create-new";
 
   const event = isNew
