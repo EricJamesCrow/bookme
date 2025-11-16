@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.2",
-    "@prisma/client": "^5.11.0",
+    "@prisma/client": "^6.19.0",
     "@prisma/extension-accelerate": "^0.6.2",
     "@radix-ui/react-accordion": "^1.1.2",
     "@radix-ui/react-checkbox": "^1.0.4",
@@ -28,6 +28,10 @@
     "@radix-ui/react-switch": "^1.0.3",
     "@radix-ui/react-toast": "^1.1.5",
     "@react-email/components": "^0.0.12",
+    "@tanstack/react-query": "^4.42.0",
+    "@trpc/client": "^10.45.2",
+    "@trpc/react-query": "^10.45.2",
+    "@trpc/server": "^10.45.2",
     "@types/node": "20.3.1",
     "@types/react": "^18.2.13",
     "@types/react-dom": "^18.2.6",
@@ -57,6 +61,7 @@
     "react-email": "^1.10.0",
     "react-hook-form": "^7.48.2",
     "resend": "^2.0.0",
+    "superjson": "^2.2.5",
     "tailwind-merge": "^1.14.0",
     "tailwindcss": "^3.3.3",
     "tailwindcss-animate": "^1.0.7",
@@ -79,6 +84,6 @@
     "eslint-config-next": "^14.0.4",
     "husky": "^9.0.11",
     "prettier": "^3.0.0",
-    "prisma": "^5.11.0"
+    "prisma": "^6.19.0"
   }
 }

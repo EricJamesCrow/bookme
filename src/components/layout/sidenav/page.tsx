@@ -19,6 +19,7 @@ import Crown from "@/components/icons/crown";
 import Integrations from "@/components/icons/integrations";
 import Routing from "@/components/icons/routing";
 import Workflows from "@/components/icons/workflows";
+import Webhook from "@/components/icons/webhook";
 import Profile from "@/components/icons/profile";
 import Branding from "@/components/icons/branding";
 import Mylink from "@/components/icons/mylink";
@@ -183,6 +184,15 @@ const SideNav: React.FC<Props> = ({ isMobileOpen, setIsMobileOpen }) => {
                     label="Routing"
                     Icon={Routing}
                     disabled
+                  />
+                </li>
+                <li>
+                  <NavBtn
+                    isHovered={isHovered}
+                    href="/hub/webhooks"
+                    pathname={pathname}
+                    label="Webhooks"
+                    Icon={Webhook}
                   />
                 </li>
               </ul>

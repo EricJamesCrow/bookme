@@ -2,42 +2,45 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 datasource db {
-  provider = "postgresql"
-  url = env("PRISMA_ACCELERATE_DATABASE_URL") // uses connection pooling
-  directUrl = env("POSTGRES_URL_NON_POOLING") 
+  provider  = "postgresql"
+  url       = env("PRISMA_ACCELERATE_DATABASE_URL") // uses connection pooling
+  directUrl = env("POSTGRES_URL_NON_POOLING")
 }
 
 generator client {
   provider = "prisma-client-js"
-  output = "../node_modules/.prisma/client"
+  output   = "../node_modules/.prisma/client"
 }
 
 model Attendee {
-  id             Int          @id @default(autoincrement())
-  email          String
-  name           String
-  timeZone       String
-  locale         String?     @default("en")
-  booking        Booking?    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
-  bookingId      Int?
-  createdAt      DateTime             @default(now())
-  updatedAt      DateTime             @updatedAt
+  id        Int      @id @default(autoincrement())
+  email     String
+  name      String
+  timeZone  String
+  locale    String?  @default("en")
+  booking   Booking? @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingId Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([bookingId])
 }
 
 model Availability {
-  id             Int          @id @default(autoincrement())
-  userId         Int?          
-  user           User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  days           Int[]
-  startTime      DateTime     @db.Time
-  endTime        DateTime     @db.Time
-  eventTypes     EventType[]
-  createdAt      DateTime             @default(now())
-  updatedAt      DateTime             @updatedAt
+  id         Int         @id @default(autoincrement())
+  userId     Int?
+  user       User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scheduleId Int?
+  schedule   Schedule?   @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  days       Int[]
+  startTime  DateTime    @db.Time
+  endTime    DateTime    @db.Time
+  eventTypes EventType[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
 
   @@index([userId])
+  @@index([scheduleId])
 }
 
 enum BookingStatus {
@@ -48,52 +51,57 @@ enum BookingStatus {
 }
 
 model Booking {
-  id             Int                  @id @default(autoincrement())
-  uuid           String               @unique
-  user           User?                @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId         Int?
-  name           String
-  email          String
-  message        String?
-  eventType      EventType            @relation(fields: [eventTypeId], references: [id])
-  eventTypeId    Int
-  startTime      DateTime
-  endTime        DateTime
-  attendees      Attendee[]
-  status         BookingStatus        @default(ACCEPTED)
-  paid           Boolean              @default(false)
-  createdAt      DateTime             @default(now())
-  updatedAt      DateTime             @updatedAt
+  id          Int                @id @default(autoincrement())
+  uuid        String             @unique
+  user        User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int?
+  name        String
+  email       String
+  message     String?
+  eventType   EventType          @relation(fields: [eventTypeId], references: [id])
+  eventTypeId Int
+  startTime   DateTime
+  endTime     DateTime
+  attendees   Attendee[]
+  status      BookingStatus      @default(ACCEPTED)
+  paid        Boolean            @default(false)
+  references  BookingReference[]
+  payment     Payment?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
 
   @@index([userId])
   @@index([eventTypeId])
 }
 
 model Credential {
-  id          Int      @id @default(autoincrement())
-  type        String
-  key         Json
-  userId      Int?         
-  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                   Int                   @id @default(autoincrement())
+  type                 String
+  key                  Json
+  userId               Int?
+  user                 User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  selectedCalendars    SelectedCalendar[]
+  destinationCalendars DestinationCalendar[]
+  calendarCache        CalendarCache[]
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
 
   @@index([userId])
 }
 
 enum SchedulingType {
   ROUND_ROBIN
-  COLLECTIVE  
-  MANAGED     
+  COLLECTIVE
+  MANAGED
 }
 
 enum EventTypeCustomInputType {
-  TEXT     
-  TEXTLONG 
-  NUMBER   
-  BOOL     
-  RADIO    
-  PHONE    
+  TEXT
+  TEXTLONG
+  NUMBER
+  BOOL
+  RADIO
+  PHONE
 }
 
 model EventTypeCustomInput {
@@ -105,54 +113,67 @@ model EventTypeCustomInput {
   options     Json?
   required    Boolean
   placeholder String                   @default("")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @updatedAt
 
   @@index([eventTypeId])
 }
 
-enum PeriodType { 
+enum PeriodType {
   available_moving
   moving
   fixed
-  unlimited 
+  unlimited
 }
 
 model EventType {
-  id                              Int                     @id @default(autoincrement())
-  title                           String
-  slug                            String
-  guests_allowed                  Boolean                 @default(true)
-  invitees_limit                  Int                     @default(1)
-  color                           String                  @default("#7A5AF8")
-  locations                       Location[]
-  duration                        Int       
-  description                     String?
-  hidden                          Boolean?                @default(false)
-  timeZone                        String?
-  lock_timezone                   Boolean?                @default(false)
-  availability                    Availability?           @relation(fields: [availabilityId], references: [id])
-  availabilityId                  Int?                    
-  periodStartDate                 DateTime?
-  periodEndDate                   DateTime?
-  spot_step                       Int                     @default(30)  // calc in minutes
-  minimumBookingNotice            Int                     @default(14400) // calc in seconds
-  maximumBookingNotice            Int                     @default(216000) // calc in minutes
-  beforeEventBuffer               Int                     @default(0)
-  afterEventBuffer                Int                     @default(0)
-  disableGuests                   Boolean                 @default(false)
-  schedulingType                  SchedulingType?
-  customInputs                    EventTypeCustomInput[]
-  bookings                        Booking[]
-  userId                          Int      
-  user                            User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  period_type                     PeriodType?             @default(moving)
-  daily_events_limit              Int?
+  id                   Int                    @id @default(autoincrement())
+  title                String
+  slug                 String
+  guests_allowed       Boolean                @default(true)
+  invitees_limit       Int                    @default(1)
+  color                String                 @default("#7A5AF8")
+  locations            Location[]
+  duration             Int
+  description          String?
+  hidden               Boolean?               @default(false)
+  timeZone             String?
+  lock_timezone        Boolean?               @default(false)
+  availability         Availability?          @relation(fields: [availabilityId], references: [id])
+  availabilityId       Int?
+  periodStartDate      DateTime?
+  periodEndDate        DateTime?
+  spot_step            Int                    @default(30) // calc in minutes
+  minimumBookingNotice Int                    @default(14400) // calc in seconds
+  maximumBookingNotice Int                    @default(216000) // calc in minutes
+  beforeEventBuffer    Int                    @default(0)
+  afterEventBuffer     Int                    @default(0)
+  disableGuests        Boolean                @default(false)
+  schedulingType       SchedulingType?
+  customInputs         EventTypeCustomInput[]
+  bookings             Booking[]
+  userId               Int
+  user                 User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teamId               Int?
+  team                 Team?                  @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  scheduleId           Int?
+  schedule             Schedule?              @relation(fields: [scheduleId], references: [id])
+  hosts                Host[]
+  requiresConfirmation Boolean                @default(false)
+  price                Int?                   @default(0)
+  currency             String                 @default("usd")
+  seatsPerTimeSlot     Int?
+  seatsShowAttendees   Boolean                @default(false)
+  successRedirectUrl   String?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  period_type          PeriodType?            @default(moving)
+  daily_events_limit   Int?
+
   @@unique([userId, slug])
   @@index([id])
   @@index([userId])
+  @@index([teamId])
   @@index([hidden])
   @@index([availabilityId])
 }
@@ -165,25 +186,25 @@ enum LocationType {
 }
 
 model Location {
-  id          Int       @id @default(autoincrement())
+  id          Int          @id @default(autoincrement())
   type        LocationType
-  details     Json 
-  eventType   EventType @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
+  details     Json
+  eventType   EventType    @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
   eventTypeId Int
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
 }
 
 model Unavailability {
-  id          Int      @id @default(autoincrement())
-  eventId     String   @unique
-  startTime   DateTime
-  endTime     DateTime
-  timeZone    String
-  userId      Int
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id        Int      @id @default(autoincrement())
+  eventId   String   @unique
+  startTime DateTime
+  endTime   DateTime
+  timeZone  String
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([userId])
 }
@@ -195,43 +216,264 @@ enum AuthProvider {
 }
 
 model User {
-  id             Int          @id @default(autoincrement())
-  authProvider   AuthProvider
-  providerId     String?      @unique  // This can be Google ID or Microsoft ID
-  name           String?       
-  email          String       @unique
-  password       String?      // Make this nullable since OAuth users might not have a password stored
-  username       String       @unique
-  eventTypes     EventType[]  @relation()
-  credentials    Credential[]
-  availability   Availability[]
-  unavailability Unavailability[]
-  bookings       Booking[]
-  webhooks       Webhook[]
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
+  id                Int                @id @default(autoincrement())
+  authProvider      AuthProvider
+  providerId        String?            @unique // This can be Google ID or Microsoft ID
+  name              String?
+  email             String             @unique
+  password          String? // Make this nullable since OAuth users might not have a password stored
+  username          String             @unique
+  eventTypes        EventType[]        @relation()
+  credentials       Credential[]
+  availability      Availability[]
+  unavailability    Unavailability[]
+  bookings          Booking[]
+  webhooks          Webhook[]
+  schedules         Schedule[]
+  selectedCalendars SelectedCalendar[]
+  dateOverrides     DateOverride[]
+  memberships       Membership[]
+  hosts             Host[]
+  apiKeys           ApiKey[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
 
   @@index([username])
 }
 
 model Webhook {
-  id             String       @id @unique
-  renewed        Boolean      @default(false)
-  newWebhookId   String?      
-  address        String
-  resourceId     String
-  expiration     DateTime
-  createdByCron  Boolean      @default(false)
-  syncToken      String?
-  userId         Int
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
+  id              String    @id @unique
+  renewed         Boolean   @default(false)
+  newWebhookId    String?
+  address         String
+  resourceId      String
+  expiration      DateTime
+  createdByCron   Boolean   @default(false)
+  syncToken       String?
+  userId          Int
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
   // Self-relations
-  newWebhook     Webhook?    @relation("Renewal", fields: [newWebhookId], references: [id])
-  previousWebhook Webhook[]  @relation("Renewal")
+  newWebhook      Webhook?  @relation("Renewal", fields: [newWebhookId], references: [id])
+  previousWebhook Webhook[] @relation("Renewal")
 
   @@index([userId])
   @@index([expiration])
   @@index([id])
+}
+
+// Multiple schedules per user
+model Schedule {
+  id           Int            @id @default(autoincrement())
+  userId       Int
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String // "Work Hours", "Weekend Availability"
+  timeZone     String
+  isDefault    Boolean        @default(false)
+  availability Availability[]
+  eventTypes   EventType[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([userId])
+}
+
+// Track external references (Google Calendar event IDs, Zoom meeting IDs, etc.)
+model BookingReference {
+  id                 Int      @id @default(autoincrement())
+  bookingId          Int
+  booking            Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  type               String // "google_calendar", "zoom", "stripe_payment"
+  uid                String // External ID (Google event ID, Zoom meeting ID, etc.)
+  meetingId          String?
+  meetingPassword    String?
+  meetingUrl         String?
+  externalCalendarId String?
+  credentialId       Int?
+  createdAt          DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([type, uid])
+}
+
+// Select which calendars to check for conflicts
+model SelectedCalendar {
+  id           Int        @id @default(autoincrement())
+  userId       Int
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  integration  String // "google_calendar", "office365_calendar"
+  externalId   String // Calendar ID from the provider
+  credentialId Int
+  credential   Credential @relation(fields: [credentialId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@unique([userId, integration, externalId])
+  @@index([userId])
+}
+
+// Choose where to create events
+model DestinationCalendar {
+  id           Int        @id @default(autoincrement())
+  userId       Int?
+  eventTypeId  Int?
+  integration  String // "google_calendar", "office365_calendar"
+  externalId   String // Calendar ID from the provider
+  credentialId Int
+  credential   Credential @relation(fields: [credentialId], references: [id], onDelete: Cascade)
+  primary      Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+
+  @@index([userId])
+  @@index([eventTypeId])
+}
+
+// Teams foundation
+model Team {
+  id           Int          @id @default(autoincrement())
+  name         String
+  slug         String       @unique
+  logo         String?
+  bio          String?
+  hideBranding Boolean      @default(false)
+  members      Membership[]
+  eventTypes   EventType[]
+  apiKeys      ApiKey[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([slug])
+}
+
+model Membership {
+  id        Int        @id @default(autoincrement())
+  teamId    Int
+  team      Team       @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userId    Int
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      MemberRole @default(MEMBER)
+  accepted  Boolean    @default(false)
+  createdAt DateTime   @default(now())
+
+  @@unique([teamId, userId])
+  @@index([teamId])
+  @@index([userId])
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+// Webhook system
+model WebhookTrigger {
+  id            Int      @id @default(autoincrement())
+  userId        Int?
+  teamId        Int?
+  eventTypeId   Int?
+  subscriberUrl String
+  eventType     String // "BOOKING_CREATED", "BOOKING_CANCELLED", etc.
+  active        Boolean  @default(true)
+  secret        String?
+  createdAt     DateTime @default(now())
+
+  @@index([userId])
+  @@index([teamId])
+}
+
+// Payment tracking
+model Payment {
+  id         Int           @id @default(autoincrement())
+  bookingId  Int           @unique
+  booking    Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  amount     Int // Amount in cents
+  currency   String        @default("usd")
+  provider   String // "stripe", "paypal"
+  externalId String // Stripe payment intent ID
+  status     PaymentStatus @default(PENDING)
+  refunded   Boolean       @default(false)
+  createdAt  DateTime      @default(now())
+
+  @@index([bookingId])
+  @@index([externalId])
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+// Date-specific availability overrides
+model DateOverride {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime  @db.Date
+  startTime DateTime? @db.Time
+  endTime   DateTime? @db.Time
+  available Boolean   @default(true) // false = mark as unavailable
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, date])
+  @@index([userId])
+}
+
+// Round-robin host assignments
+model Host {
+  id          Int       @id @default(autoincrement())
+  eventTypeId Int
+  eventType   EventType @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isFixed     Boolean   @default(false)
+  priority    Int?      @default(2)
+  weight      Int       @default(100)
+  createdAt   DateTime  @default(now())
+
+  @@unique([eventTypeId, userId])
+  @@index([eventTypeId])
+}
+
+// Calendar cache for Phase 1.2
+model CalendarCache {
+  id           Int        @id @default(autoincrement())
+  credentialId Int
+  credential   Credential @relation(fields: [credentialId], references: [id], onDelete: Cascade)
+  key          String // Unique cache key
+  externalId   String // Calendar ID from provider
+  eventId      String // Event ID from provider
+  startTime    DateTime
+  endTime      DateTime
+  status       String // "confirmed", "cancelled", "tentative"
+  syncToken    String? // For incremental sync
+  expiresAt    DateTime
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([credentialId, externalId, eventId])
+  @@index([credentialId, externalId, startTime, endTime])
+  @@index([expiresAt])
+}
+
+// API Key management for REST API v2
+model ApiKey {
+  id         String    @id @default(cuid())
+  name       String
+  hashedKey  String    @unique
+  userId     Int?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teamId     Int?
+  team       Team?     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  scopes     String[] // ["bookings:read", "bookings:write", etc.]
+  expiresAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([hashedKey])
+  @@index([userId])
+  @@index([teamId])
 }

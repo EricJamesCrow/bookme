@@ -114,20 +114,38 @@ export async function DELETE(request: Request) {
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
+  const userId = searchParams.get("userId");
 
   try {
-    const availability = await prisma.availability.findUnique({
-      where: { id: Number(id) },
-    });
+    let availability;
 
-    if (!availability) {
+    if (userId) {
+      // Find availability by userId (get first/primary availability for user)
+      availability = await prisma.availability.findFirst({
+        where: { userId: Number(userId) },
+      });
+
+      return NextResponse.json({ availability });
+    } else if (id) {
+      // Find availability by id
+      availability = await prisma.availability.findUnique({
+        where: { id: Number(id) },
+      });
+
+      if (!availability) {
+        return NextResponse.json(
+          { errors: { message: "Availability not found" } },
+          { status: 404 },
+        );
+      }
+
+      return NextResponse.json(availability);
+    } else {
       return NextResponse.json(
-        { errors: { message: "Availability not found" } },
-        { status: 404 },
+        { errors: { message: "Please provide either id or userId parameter" } },
+        { status: 400 },
       );
     }
-
-    return NextResponse.json(availability);
   } catch (error) {
     return NextResponse.json(
       { errors: { message: "Internal Server Error." } },

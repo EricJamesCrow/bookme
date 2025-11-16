@@ -38,14 +38,43 @@ export async function POST(request: Request) {
       );
     }
 
-    // TODO: this generates a username from the email, need to insure that the username is unique!
-    // just have it add digits to the end of the username until it is unique
+    // Generate unique username from email
+    const baseUsername = email.split("@")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+    let username = baseUsername;
+    let suffix = 1;
+
+    // Keep trying with numeric suffixes until we find a unique username
+    while (true) {
+      const existingUsername = await prisma.user.findUnique({
+        where: { username },
+      });
+
+      if (!existingUsername) {
+        break; // Username is unique
+      }
+
+      username = `${baseUsername}${suffix}`;
+      suffix++;
+
+      // Safety check to prevent infinite loop
+      if (suffix > 9999) {
+        return NextResponse.json(
+          {
+            errors: {
+              message: "Unable to generate unique username. Please contact support.",
+            },
+          },
+          { status: 500 },
+        );
+      }
+    }
+
     const user = await prisma.user.create({
       data: {
         email: email.toLowerCase(),
         password: await bcrypt.hash(password, 10),
         name: name,
-        username: email.split("@")[0].toLowerCase(),
+        username,
         authProvider: "CREDENTIALS",
       },
     });

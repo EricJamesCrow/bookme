@@ -215,6 +215,20 @@ npm run dev
 
 ---
 
+## Documentation
+
+**[SETUP.md](SETUP.md)** - Complete setup guide for getting BookMe running locally and in production
+
+**[ROADMAP.md](ROADMAP.md)** - Comprehensive feature roadmap to achieve competitive parity with Calendly and Cal.com
+- 8-phase, 21-month development plan
+- Feature dependency mapping
+- Competitive viability milestones
+- Resource requirements and cost estimates
+
+**[CLAUDE.md](CLAUDE.md)** - Developer guide for working with the codebase (for AI assistants)
+
+---
+
 ## Key Takeaways
 
 **Calendar applications are deceptively complex.** What seems simple (picking a time) involves timezone math, availability algorithms, conflict detection, and careful UX considerations.
