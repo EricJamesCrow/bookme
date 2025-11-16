@@ -105,11 +105,27 @@ export async function PATCH(
 
     const { locations, ...props } = validatedBody.data;
 
+    // Handle location updates
+    let locationUpdateData = {};
+    if (locations !== undefined) {
+      locationUpdateData = {
+        locations: {
+          // Delete all existing locations
+          deleteMany: {},
+          // Create new locations
+          create: locations.map((location) => ({
+            type: location.type,
+            details: location.details,
+          })),
+        },
+      };
+    }
+
     const updatedEventType = await prisma.eventType.update({
       where: { id: Number(params.id) },
       data: {
         ...props,
-        // TODO: Handle location updates properly
+        ...locationUpdateData,
       },
       include: {
         availability: true,

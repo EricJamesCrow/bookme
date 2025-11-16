@@ -113,13 +113,141 @@ export const publicRouter = router({
       })
     )
     .query(async ({ input }) => {
-      // This would implement the availability calculation logic
-      // For now, return a placeholder
-      // TODO: Implement full availability calculation
-      return {
-        slots: [],
-        message: 'Availability calculation not yet implemented in tRPC',
-      };
+      const { eventTypeId, startDate, endDate, timeZone } = input;
+
+      // Fetch event type with availability
+      const eventType = await prisma.eventType.findUnique({
+        where: { id: eventTypeId },
+        include: {
+          availability: true,
+          user: {
+            select: {
+              id: true,
+            },
+          },
+        },
+      });
+
+      if (!eventType) {
+        throw new TRPCError({
+          code: 'NOT_FOUND',
+          message: 'Event type not found',
+        });
+      }
+
+      const { duration, minimumBookingNotice, beforeEventBuffer, afterEventBuffer } = eventType;
+      const { days, startTime, endTime } = eventType.availability as Availability;
+
+      // Parse date range
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      const slots: { date: string; times: string[] }[] = [];
+
+      // Generate slots for each day in the range
+      let currentDate = new Date(start);
+      while (currentDate <= end) {
+        const dayOfWeek = currentDate.getDay();
+
+        // Check if this day is available
+        if (days.includes(dayOfWeek)) {
+          const dateString = currentDate.toISOString().split('T')[0];
+          const availableTimes: string[] = [];
+
+          // Get start and end hours from availability
+          const [startHours, startMinutes] = (startTime as any).split(':').map(Number);
+          const [endHours, endMinutes] = (endTime as any).split(':').map(Number);
+
+          const startDecimal = startHours + startMinutes / 60;
+          const endDecimal = endHours + endMinutes / 60;
+
+          // Generate time slots
+          const increment = duration / 60;
+          let currentTime = startDecimal;
+
+          while (currentTime + increment <= endDecimal) {
+            const hours = Math.floor(currentTime);
+            const minutes = Math.round((currentTime - hours) * 60);
+            const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+
+            // Create datetime for this slot
+            const slotDateTime = new Date(`${dateString}T${timeString}:00`);
+            const slotEndTime = new Date(slotDateTime.getTime() + duration * 60000);
+
+            // Check minimum booking notice
+            const now = new Date();
+            const timeDifference = slotDateTime.getTime() - now.getTime();
+            const minimumNoticeMs = minimumBookingNotice * 60 * 1000;
+
+            if (timeDifference >= minimumNoticeMs) {
+              // Check conflicts with Google Calendar
+              const busyTimes = await getBusyTimes(
+                eventType.user.id,
+                slotDateTime,
+                slotEndTime
+              );
+
+              const hasConflict = busyTimes.some((busyTime) => {
+                return (
+                  (slotDateTime >= busyTime.start && slotDateTime < busyTime.end) ||
+                  (slotEndTime > busyTime.start && slotEndTime <= busyTime.end) ||
+                  (slotDateTime <= busyTime.start && slotEndTime >= busyTime.end)
+                );
+              });
+
+              if (!hasConflict) {
+                // Check conflicts with existing bookings
+                const existingBookings = await prisma.booking.findMany({
+                  where: {
+                    userId: eventType.user.id,
+                    status: {
+                      in: ['ACCEPTED', 'PENDING'],
+                    },
+                    OR: [
+                      {
+                        AND: [
+                          { startTime: { lte: slotDateTime } },
+                          { endTime: { gt: slotDateTime } },
+                        ],
+                      },
+                      {
+                        AND: [
+                          { startTime: { lt: slotEndTime } },
+                          { endTime: { gte: slotEndTime } },
+                        ],
+                      },
+                      {
+                        AND: [
+                          { startTime: { gte: slotDateTime } },
+                          { endTime: { lte: slotEndTime } },
+                        ],
+                      },
+                    ],
+                  },
+                });
+
+                if (existingBookings.length === 0) {
+                  availableTimes.push(timeString);
+                }
+              }
+            }
+
+            currentTime += increment;
+            currentTime = parseFloat(currentTime.toFixed(2));
+          }
+
+          if (availableTimes.length > 0) {
+            slots.push({
+              date: dateString,
+              times: availableTimes,
+            });
+          }
+        }
+
+        // Move to next day
+        currentDate.setDate(currentDate.getDate() + 1);
+      }
+
+      return { slots };
     }),
 
   /**
