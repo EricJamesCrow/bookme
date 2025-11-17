@@ -146,6 +146,11 @@ export interface BookingWebhookData {
   };
   createdAt: string;
   updatedAt: string;
+  // Reschedule-specific fields (for BOOKING_RESCHEDULED events)
+  previousStartTime?: string;
+  previousEndTime?: string;
+  rescheduledBy?: 'HOST' | 'ATTENDEE';
+  rescheduledAt?: string;
 }
 
 /**

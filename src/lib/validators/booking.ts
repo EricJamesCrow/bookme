@@ -53,3 +53,24 @@ export const BackendBookingSchema = z
   );
 
 export type BookingForm = z.infer<typeof BookingFormSchema>;
+
+export const RescheduleBookingSchema = z
+  .object({
+    newStartTime: z.string().datetime("Please enter a valid ISO datetime."),
+    newEndTime: z.string().datetime("Please enter a valid ISO datetime."),
+    rescheduleReason: z
+      .string()
+      .max(255, "Reason must be less than 255 characters.")
+      .optional(),
+  })
+  .refine(
+    (data) => {
+      return new Date(data.newStartTime) < new Date(data.newEndTime);
+    },
+    {
+      message: "New start time must be before new end time.",
+      path: ["newEndTime"],
+    },
+  );
+
+export type RescheduleBooking = z.infer<typeof RescheduleBookingSchema>;
