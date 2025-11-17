@@ -66,6 +66,7 @@ model Booking {
   status      BookingStatus      @default(ACCEPTED)
   paid        Boolean            @default(false)
   references  BookingReference[]
+  history     BookingHistory[]
   payment     Payment?
   createdAt   DateTime           @default(now())
   updatedAt   DateTime           @updatedAt
@@ -295,6 +296,22 @@ model BookingReference {
 
   @@index([bookingId])
   @@index([type, uid])
+}
+
+// Track booking reschedule history for audit trail
+model BookingHistory {
+  id                Int      @id @default(autoincrement())
+  bookingId         Int
+  booking           Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  previousStartTime DateTime
+  previousEndTime   DateTime
+  newStartTime      DateTime
+  newEndTime        DateTime
+  rescheduledBy     String // "HOST" or "ATTENDEE"
+  rescheduledAt     DateTime @default(now())
+  reason            String?
+
+  @@index([bookingId])
 }
 
 // Select which calendars to check for conflicts
