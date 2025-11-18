@@ -5,6 +5,8 @@ import { createEvent } from "ics";
 // emails
 import { Resend } from "resend";
 import { ConfirmationEmail } from "@/components/email/confirmation-email";
+import { RescheduleConfirmationEmail } from "@/components/email/reschedule-confirmation-email";
+import { RescheduleNotificationEmail } from "@/components/email/reschedule-notification-email";
 
 // types
 import { Attendee, Booking } from "@prisma/client";
@@ -151,6 +153,144 @@ export async function sendConfirmationEmails(
       );
     } catch (error) {
       console.error("Error sending confirmation email:", error);
+    }
+  }
+}
+
+/**
+ * Send reschedule notification emails
+ *
+ * @param booking - Updated booking with new times
+ * @param previousStartTime - Previous start time
+ * @param previousEndTime - Previous end time
+ * @param rescheduledBy - Who initiated the reschedule
+ */
+export async function sendRescheduleEmails(
+  booking: Booking & {
+    attendees: Attendee[];
+    eventType: EventType;
+    user: {
+      name: string | null;
+      email: string;
+    } | null;
+  },
+  previousStartTime: Date,
+  previousEndTime: Date,
+  rescheduledBy: "HOST" | "ATTENDEE" = "ATTENDEE",
+) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const { attendees, eventType, startTime, endTime, user } = booking;
+  const eventTypeCreator = user?.name || "Event Host";
+  const formattedTitle = formatTitle(eventType.title);
+
+  for (const attendee of attendees) {
+    const { name, email, timeZone } = attendee;
+
+    // Format previous time
+    const { formattedDate: prevDate, formattedTime: prevTime } =
+      formatDateTime(previousStartTime, timeZone);
+
+    // Format new time
+    const { formattedDate: newDate, formattedTime: newTime } = formatDateTime(
+      startTime,
+      timeZone,
+    );
+
+    try {
+      // Generate updated ICS file
+      const event = {
+        start: formatICSDate(startTime),
+        end: formatICSDate(endTime),
+        title: `${formattedTitle} with ${eventTypeCreator}`,
+        method: "REQUEST",
+        sequence: 1, // Increment sequence for updates
+        organizer: {
+          name: eventTypeCreator,
+          email: "no-reply@crowdevelopment.io",
+        },
+        attendees: attendees.map((a) => ({
+          email: a.email,
+          name: a.name,
+        })),
+        description: `Event Name: ${formattedTitle}\nDate & Time: ${newDate} at ${newTime}\n\nThis booking has been rescheduled from ${prevDate} at ${prevTime}.\n`,
+      };
+
+      const { error, value: icsFile } = createEvent(event);
+
+      if (error || !icsFile) {
+        console.log("Error generating reschedule .ics file:", error);
+        continue;
+      }
+
+      const icsBuffer = Buffer.from(icsFile, "utf-8");
+
+      // Send reschedule confirmation to attendee
+      const subject = `Rescheduled: ${formattedTitle} with ${eventTypeCreator}`;
+
+      await resend.emails.send({
+        from: "bookme@crowdevelopment.io",
+        to: email,
+        subject: subject,
+        react: RescheduleConfirmationEmail({
+          attendee: name,
+          eventTypeTitle: formattedTitle,
+          eventTypeCreator,
+          previousDate: prevDate,
+          previousTime: prevTime,
+          newDate,
+          newTime,
+        }),
+        attachments: [
+          {
+            filename: "invite.ics",
+            content: icsBuffer,
+          },
+        ],
+      });
+
+      console.log(`Reschedule confirmation email sent to ${email}`);
+    } catch (error) {
+      console.error(
+        `Error sending reschedule confirmation email to ${email}:`,
+        error,
+      );
+    }
+  }
+
+  // Send notification to host if rescheduled by attendee
+  if (rescheduledBy === "ATTENDEE" && user?.email) {
+    const attendee = attendees[0];
+    const { formattedDate: prevDate, formattedTime: prevTime } =
+      formatDateTime(previousStartTime, "UTC");
+    const { formattedDate: newDate, formattedTime: newTime } = formatDateTime(
+      startTime,
+      "UTC",
+    );
+
+    try {
+      await resend.emails.send({
+        from: "bookme@crowdevelopment.io",
+        to: user.email,
+        subject: `Booking Rescheduled: ${formattedTitle} with ${attendee.name}`,
+        react: RescheduleNotificationEmail({
+          host: eventTypeCreator,
+          attendeeName: attendee.name,
+          attendeeEmail: attendee.email,
+          eventTypeTitle: formattedTitle,
+          previousDate: prevDate,
+          previousTime: prevTime,
+          newDate,
+          newTime,
+          rescheduledBy,
+        }),
+      });
+
+      console.log(`Reschedule notification email sent to host ${user.email}`);
+    } catch (error) {
+      console.error(
+        `Error sending reschedule notification email to host:`,
+        error,
+      );
     }
   }
 }

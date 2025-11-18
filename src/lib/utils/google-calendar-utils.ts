@@ -434,12 +434,98 @@ async function getBusyTimes(
   }
 }
 
+/**
+ * Update Google Calendar event when booking is rescheduled
+ * Uses PATCH to update existing event (not delete + recreate)
+ *
+ * @param booking - Booking with references
+ * @param newStartTime - New start time for the event
+ * @param newEndTime - New end time for the event
+ * @param timeZone - Timezone for the event
+ */
+async function updateGoogleCalendarEvent(
+  booking: Booking & {
+    references: { id: number; type: string; uid: string; externalCalendarId: string | null }[];
+    attendees: Attendee[];
+  },
+  newStartTime: Date,
+  newEndTime: Date,
+  timeZone: string = 'UTC'
+): Promise<void> {
+  try {
+    // Find Google Calendar event reference
+    const calendarRef = booking.references.find(
+      (ref) => ref.type === 'google_calendar'
+    );
+
+    if (!calendarRef) {
+      console.warn(
+        `[Google Calendar] No event reference found for booking ${booking.id}. Skipping update.`
+      );
+      return;
+    }
+
+    // Initialize Google Calendar API
+    const { calendar } = await initializeCalendarForUser(booking.userId!);
+
+    // Update event using PATCH (only updates specified fields)
+    await calendar.events.patch({
+      calendarId: calendarRef.externalCalendarId || 'primary',
+      eventId: calendarRef.uid,
+      requestBody: {
+        start: {
+          dateTime: formatDateTimeForGoogleCalendar(newStartTime),
+          timeZone: timeZone,
+        },
+        end: {
+          dateTime: formatDateTimeForGoogleCalendar(newEndTime),
+          timeZone: timeZone,
+        },
+        // Optionally update attendees if needed
+        attendees: booking.attendees.map((attendee) => ({
+          email: attendee.email,
+        })),
+      },
+    });
+
+    console.log(
+      `[Google Calendar] Updated event ${calendarRef.uid} for booking ${booking.id}`
+    );
+  } catch (error: any) {
+    // Handle specific Google Calendar errors
+    if (error.code === 404) {
+      console.warn(
+        `[Google Calendar] Event not found (may have been deleted externally). Booking ${booking.id}`
+      );
+      return; // Don't throw - allow reschedule to complete
+    }
+
+    if (error.code === 410) {
+      console.warn(
+        `[Google Calendar] Event has been deleted. Booking ${booking.id}`
+      );
+      return; // Don't throw - allow reschedule to complete
+    }
+
+    // Log error but don't fail the reschedule
+    console.error(
+      `[Google Calendar] Error updating event for booking ${booking.id}:`,
+      error.message || error
+    );
+
+    // Optionally throw if critical
+    // For now, we log and continue to allow reschedule to succeed
+    // even if Google Calendar update fails
+  }
+}
+
 export {
   createGoogleCalendar,
   createOrUpdateEvents,
   initializeCalendarForUser,
   renewWebhook,
   updateGoogleCalendar,
+  updateGoogleCalendarEvent,
   deleteGoogleCalendarEvent,
   getBusyTimes,
 };

@@ -10,7 +10,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { RescheduleBookingSchema } from '@/lib/validators/booking';
-import { getBusyTimes } from '@/lib/utils/google-calendar-utils';
+import { getBusyTimes, updateGoogleCalendarEvent } from '@/lib/utils/google-calendar-utils';
+import { sendRescheduleEmails } from '@/lib/utils/resend-utils';
 import { WebhookManager } from '@/lib/webhooks/webhook-manager';
 
 /**
@@ -253,12 +254,33 @@ export async function PATCH(
       }),
     ]);
 
-    // TODO: Update Google Calendar event
-    // This will be implemented in the next step
-    // await updateGoogleCalendarEvent(booking, new Date(newStartTime), new Date(newEndTime));
+    // Update Google Calendar event
+    try {
+      await updateGoogleCalendarEvent(
+        booking,
+        new Date(newStartTime),
+        new Date(newEndTime),
+        'UTC' // TODO: Get timezone from booking/event type
+      );
+    } catch (calendarError) {
+      console.error('Failed to update Google Calendar event:', calendarError);
+      // Don't fail the reschedule if Google Calendar update fails
+      // The booking is still rescheduled successfully
+    }
 
-    // TODO: Send reschedule notification emails
-    // await sendRescheduleEmails(updatedBooking, previousStartTime, previousEndTime);
+    // Send reschedule notification emails
+    try {
+      await sendRescheduleEmails(
+        updatedBooking,
+        previousStartTime,
+        previousEndTime,
+        'ATTENDEE' // This is a public endpoint, so always ATTENDEE-initiated
+      );
+    } catch (emailError) {
+      console.error('Failed to send reschedule emails:', emailError);
+      // Don't fail the reschedule if email sending fails
+      // The booking is still rescheduled successfully
+    }
 
     // Trigger BOOKING_RESCHEDULED webhook
     try {
