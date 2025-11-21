@@ -16,6 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { format } from "date-fns";
+import RescheduleModal from "@/components/hub/reschedule-modal";
 
 type Booking = {
   id: number;
@@ -26,10 +27,13 @@ type Booking = {
   startTime: string;
   endTime: string;
   status: string;
+  userId: number;
   eventType: {
+    id: number;
     title: string;
     duration: number;
     color: string;
+    slug: string;
   };
   attendees: Array<{
     name: string;
@@ -49,6 +53,7 @@ export default function ScheduledEvents() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [filter, setFilter] = useState<FilterType>("upcoming");
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
+  const [rescheduleDialogOpen, setRescheduleDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [cancelling, setCancelling] = useState(false);
 
@@ -309,6 +314,16 @@ export default function ScheduledEvents() {
                       size="sm"
                       onClick={() => {
                         setSelectedBooking(booking);
+                        setRescheduleDialogOpen(true);
+                      }}
+                    >
+                      Reschedule
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setSelectedBooking(booking);
                         setCancelDialogOpen(true);
                       }}
                     >
@@ -365,6 +380,19 @@ export default function ScheduledEvents() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Reschedule Modal */}
+      {selectedBooking && (
+        <RescheduleModal
+          open={rescheduleDialogOpen}
+          onOpenChange={setRescheduleDialogOpen}
+          booking={selectedBooking}
+          onSuccess={() => {
+            fetchBookings();
+            setSelectedBooking(null);
+          }}
+        />
+      )}
     </div>
   );
 }
