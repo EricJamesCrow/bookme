@@ -1,6 +1,7 @@
 /** @format */
 
 import { NextResponse } from "next/server";
+import { getCurrentUserId, notSignedIn } from "@/lib/current-user";
 
 // utils
 import { renewWebhook } from "@/lib/utils/google-calendar-utils";
@@ -8,14 +9,10 @@ import { renewWebhook } from "@/lib/utils/google-calendar-utils";
 // errors
 import { GoogleError } from "@/lib/errors/google";
 
-interface RequestBody {
-  userId: number;
-}
-
 // this is for the initial full sync
-export async function POST(request: Request) {
-  const body: RequestBody = await request.json();
-  const { userId } = body;
+export async function POST() {
+  const userId = await getCurrentUserId();
+  if (userId === null) return notSignedIn();
 
   try {
     await renewWebhook(userId);

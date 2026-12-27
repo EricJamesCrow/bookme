@@ -1,6 +1,7 @@
 /** @format */
 
 import prisma from "@/lib/prisma";
+import { getCurrentUserId, notSignedIn } from "@/lib/current-user";
 import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 
@@ -8,6 +9,9 @@ import { NextResponse } from "next/server";
 import { EventTypesSchema } from "@/lib/validators/event-types";
 
 export async function POST(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const body: unknown = await request.json();
 
   const validatedBody = EventTypesSchema.safeParse(body);
@@ -38,7 +42,6 @@ export async function POST(request: Request) {
     disableGuests,
     schedulingType,
     customInputs,
-    userId,
   } = validatedBody.data;
 
   try {
@@ -67,7 +70,7 @@ export async function POST(request: Request) {
         afterEventBuffer,
         disableGuests,
         schedulingType,
-        userId,
+        userId: currentUserId,
       },
     });
 
@@ -82,6 +85,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const body: unknown = await request.json();
 
   const validatedBody = EventTypesSchema.safeParse(body);
@@ -96,7 +102,7 @@ export async function PATCH(request: Request) {
 
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
-  const { locations, ...props } = validatedBody.data;
+  const { locations, userId: _, ...props } = validatedBody.data;
 
   try {
     // await prisma.location.deleteMany({
@@ -105,7 +111,7 @@ export async function PATCH(request: Request) {
     //   }
     // })
     await prisma.eventType.update({
-      where: { id: Number(id) },
+      where: { id: Number(id), userId: currentUserId },
       // @ts-ignore
       data: {
         ...props,
@@ -121,16 +127,24 @@ export async function PATCH(request: Request) {
     });
 
     const newEventType = await prisma.eventType.findUnique({
-      where: { id: Number(id) },
+      where: { id: Number(id), userId: currentUserId },
       include: {
         availability: true,
         locations: true,
         customInputs: true,
-        user: true,
+        user: {
+          select: { id: true, name: true, email: true, username: true },
+        },
       },
     });
     return NextResponse.json(newEventType);
-  } catch (error) {
+  } catch (error: any) {
+    if (error.code === "P2025") {
+      return NextResponse.json(
+        { errors: { message: "Event Type not found" } },
+        { status: 404 },
+      );
+    }
     console.error(error);
     return NextResponse.json(
       { errors: { message: "Internal Server Error." } },
@@ -140,17 +154,22 @@ export async function PATCH(request: Request) {
 }
 
 export async function GET(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
 
   try {
     const eventType = await prisma.eventType.findUnique({
-      where: { id: Number(id) },
+      where: { id: Number(id), userId: currentUserId },
       include: {
         availability: true,
         locations: true,
         customInputs: true,
-        user: true,
+        user: {
+          select: { id: true, name: true, email: true, username: true },
+        },
       },
     });
 
@@ -172,12 +191,15 @@ export async function GET(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
 
   try {
     await prisma.eventType.delete({
-      where: { id: Number(id) },
+      where: { id: Number(id), userId: currentUserId },
     });
 
     return NextResponse.json({ message: "Event Type deleted" });

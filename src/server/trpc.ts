@@ -56,7 +56,7 @@ export const publicProcedure = t.procedure;
  * Protected procedure - requires authentication
  */
 const enforceUserIsAuthed = t.middleware(({ ctx, next }) => {
-  if (!ctx.session || !ctx.user) {
+  if (!ctx.session || typeof ctx.user?.id !== 'number') {
     throw new TRPCError({ code: 'UNAUTHORIZED' });
   }
   return next({

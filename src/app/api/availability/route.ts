@@ -1,6 +1,7 @@
 /** @format */
 
 import prisma from "@/lib/prisma";
+import { getCurrentUserId, notSignedIn } from "@/lib/current-user";
 import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 
@@ -9,6 +10,9 @@ import { AvailabilitySchema } from "@/lib/validators/availability";
 import { PatchAvailabilitySchema } from "@/lib/validators/availability";
 
 export async function POST(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const body: unknown = await request.json();
 
   const validatedBody = AvailabilitySchema.safeParse(body);
@@ -21,12 +25,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ errors: errors }, { status: 422 });
   }
 
-  const { userId, days, startTime, endTime } = validatedBody.data;
+  const { days, startTime, endTime } = validatedBody.data;
 
   try {
     const availability = await prisma.availability.create({
       data: {
-        userId,
+        userId: currentUserId,
         days,
         startTime,
         endTime,
@@ -44,6 +48,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const body: unknown = await request.json();
 
   const validatedBody = PatchAvailabilitySchema.safeParse(body);
@@ -62,7 +69,7 @@ export async function PATCH(request: Request) {
 
   try {
     const availability = await prisma.availability.update({
-      where: { id: Number(id) },
+      where: { id: Number(id), userId: currentUserId },
       data,
     });
 
@@ -85,12 +92,15 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
 
   try {
     await prisma.availability.delete({
-      where: { id: Number(id) },
+      where: { id: Number(id), userId: currentUserId },
     });
 
     return NextResponse.json({ message: "Availability deleted" });
@@ -112,6 +122,9 @@ export async function DELETE(request: Request) {
 }
 
 export async function GET(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
   const userId = searchParams.get("userId");
@@ -122,14 +135,14 @@ export async function GET(request: Request) {
     if (userId) {
       // Find availability by userId (get first/primary availability for user)
       availability = await prisma.availability.findFirst({
-        where: { userId: Number(userId) },
+        where: { userId: currentUserId },
       });
 
       return NextResponse.json({ availability });
     } else if (id) {
       // Find availability by id
       availability = await prisma.availability.findUnique({
-        where: { id: Number(id) },
+        where: { id: Number(id), userId: currentUserId },
       });
 
       if (!availability) {
