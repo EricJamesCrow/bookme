@@ -58,7 +58,6 @@ export interface WebhookDeliveryAttempt {
   attempt: number;
   status: WebhookDeliveryStatus;
   responseCode?: number;
-  responseBody?: string;
   errorMessage?: string;
   deliveredAt?: Date;
   createdAt: Date;

@@ -1,6 +1,7 @@
 /** @format */
 
 import prisma from "@/lib/prisma";
+import { getCurrentUserId, notSignedIn } from "@/lib/current-user";
 import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 // maybe change this to use uuidv5 instead
@@ -323,13 +324,13 @@ export async function POST(request: Request) {
       error instanceof PrismaError ||
       error instanceof CredentialsError
     ) {
+      // The details can hold the access token of the host. Keep them here.
+      console.error(error.message, error.location);
       return NextResponse.json(
         {
           errors: {
             message: error.message,
             service: error.service,
-            location: error.location,
-            details: error.details,
           },
         },
         { status: error.status },
@@ -347,6 +348,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
 
@@ -354,7 +358,7 @@ export async function DELETE(request: Request) {
     // Instead of deleting, update status to CANCELLED
     // This preserves booking history and is better for record-keeping
     const booking = await prisma.booking.update({
-      where: { id: Number(id) },
+      where: { id: Number(id), eventType: { userId: currentUserId } },
       data: {
         status: "CANCELLED",
       },
@@ -446,6 +450,9 @@ export async function DELETE(request: Request) {
 }
 
 export async function GET(request: Request) {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notSignedIn();
+
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
   const userId = searchParams.get("userId");
@@ -455,7 +462,7 @@ export async function GET(request: Request) {
     // Get specific booking by ID
     if (id) {
       const booking = await prisma.booking.findUnique({
-        where: { id: Number(id) },
+        where: { id: Number(id), eventType: { userId: currentUserId } },
       });
 
       if (!booking) {
@@ -471,7 +478,8 @@ export async function GET(request: Request) {
     // Get all bookings for a user
     if (userId) {
       const now = new Date();
-      let whereClause: any = { userId: Number(userId) };
+      // Bookings have no userId of their own; the event type says who owns them.
+      let whereClause: any = { eventType: { userId: currentUserId } };
 
       // Filter by status
       if (status === "upcoming") {

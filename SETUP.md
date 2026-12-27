@@ -36,7 +36,7 @@ Choose one of these providers:
 
 You'll need two connection strings:
 1. **Direct connection** (`POSTGRES_URL_NON_POOLING`) - for migrations
-2. **Pooled connection** (`PRISMA_ACCELERATE_DATABASE_URL`) - for queries
+2. **Pooled connection** (`POSTGRES_PRISMA_URL`) - for queries
 
 ---
 
@@ -111,7 +111,7 @@ npm install
 ```env
 # Database
 POSTGRES_URL_NON_POOLING="your-direct-postgresql-url"
-PRISMA_ACCELERATE_DATABASE_URL="your-pooled-postgresql-url"
+POSTGRES_PRISMA_URL="your-pooled-postgresql-url"
 
 # NextAuth
 NEXTAUTH_URL="http://localhost:3000"
@@ -285,7 +285,7 @@ Make sure to:
 
 **Solution:**
 - Make sure you're using the correct connection string for each variable
-- `PRISMA_ACCELERATE_DATABASE_URL` should start with `prisma://`
+- `POSTGRES_PRISMA_URL` should start with `postgres://` or `postgresql://`
 - `POSTGRES_URL_NON_POOLING` should start with `postgresql://`
 
 ### Webhook Not Working

@@ -3,6 +3,7 @@
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 import { headers } from "next/headers";
+import { getCurrentUserId } from "@/lib/current-user";
 
 // components
 import EditEventType from "./edit-event-type";
@@ -31,6 +32,9 @@ const EditEventTypePage = async ({
 }: {
   params: { id: number };
 }) => {
+  const currentUserId = await getCurrentUserId();
+  if (currentUserId === null) return notFound();
+
   const headersList = headers();
 
   const url = headersList.get("next-url") ?? headersList.get("x-pathname");
@@ -41,12 +45,15 @@ const EditEventTypePage = async ({
     : await prisma.eventType.findUnique({
         where: {
           id: Number(id),
+          userId: currentUserId,
         },
         include: {
           availability: true,
           locations: true,
           customInputs: true,
-          user: true,
+          user: {
+            select: { id: true, name: true, email: true, username: true },
+          },
         },
       });
 

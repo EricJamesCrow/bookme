@@ -35,11 +35,11 @@ import {
  */
 
 export async function GET(request: Request) {
-  // Optional: Add authentication for cron job security
+  // Off until CRON_SECRET is set. Send it as a bearer token with each call.
   const authHeader = request.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
 
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json(
       { error: "Unauthorized" },
       { status: 401 }
@@ -237,7 +237,7 @@ async function refreshUserCalendarCache(
         credentialId,
         externalId,
         events: eventsToCache,
-        syncToken: newSyncToken,
+        syncToken: newSyncToken ?? undefined,
         ttlMs: 10 * 60 * 1000, // 10 minutes TTL
       });
 
@@ -254,54 +254,5 @@ async function refreshUserCalendarCache(
     } else {
       throw error;
     }
-  }
-}
-
-/**
- * POST endpoint for manual cache refresh (for testing or admin panel)
- */
-export async function POST(request: Request) {
-  const body = await request.json().catch(() => ({}));
-  const { userId } = body;
-
-  if (!userId) {
-    return NextResponse.json(
-      { error: "userId is required" },
-      { status: 400 }
-    );
-  }
-
-  try {
-    // Get user's Google Calendar credential
-    const credential = await prisma.credential.findFirst({
-      where: {
-        userId: Number(userId),
-        type: "google_calendar",
-      },
-    });
-
-    if (!credential) {
-      return NextResponse.json(
-        { error: "No Google Calendar credential found for user" },
-        { status: 404 }
-      );
-    }
-
-    // Refresh cache for this user
-    await refreshUserCalendarCache(Number(userId), credential.id);
-
-    return NextResponse.json({
-      success: true,
-      message: `Cache refreshed for user ${userId}`,
-    });
-  } catch (error: any) {
-    console.error(`[Cache Refresh] Error refreshing cache for user ${userId}:`, error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error?.message || "Internal Server Error",
-      },
-      { status: 500 }
-    );
   }
 }

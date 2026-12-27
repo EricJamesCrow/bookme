@@ -28,7 +28,6 @@ Successfully implemented a high-performance calendar cache system that achieves 
 2. **`/src/app/api/crons/refresh-calendar-cache/route.ts`** (291 lines)
    - Background refresh cron job endpoint
    - GET endpoint for scheduled refresh (all users)
-   - POST endpoint for manual refresh (specific user)
    - Incremental sync using Google Calendar sync tokens
    - Comprehensive error handling and logging
 
@@ -228,25 +227,16 @@ No additional migration needed - schema added in Phase 1.1
 
 ## Testing Guide
 
-### 1. Manual Cache Refresh (Single User)
+### 1. Full Cache Refresh (All Users)
 
 ```bash
-curl -X POST http://localhost:3000/api/crons/refresh-calendar-cache \
-  -H "Content-Type: application/json" \
-  -d '{"userId": 1}'
-```
-
-**Expected**: `{ "success": true, "message": "Cache refreshed for user 1" }`
-
-### 2. Full Cache Refresh (All Users)
-
-```bash
-curl -X GET http://localhost:3000/api/crons/refresh-calendar-cache
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/crons/refresh-calendar-cache
 ```
 
 **Expected**: Statistics with success/failure counts
 
-### 3. Performance Test
+### 2. Performance Test
 
 ```bash
 # First call (cache miss)
@@ -258,7 +248,7 @@ time curl http://localhost:3000/api/bookings?userId=1&date=2025-01-16
 # Expected: ~50ms (40x faster!)
 ```
 
-### 4. Verify Cache Population
+### 3. Verify Cache Population
 
 ```sql
 -- Count cached events

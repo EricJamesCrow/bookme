@@ -4,12 +4,21 @@ import { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 
+import prisma from "@/lib/prisma";
+
 // utils
 import { loginWithGoogle, refreshAccessToken } from "./utils/google-auth-utils";
 
 // types
 import { PrismaError } from "@lib/errors/prisma";
 import { GoogleAccount, UserToken } from "@/lib/types/google"; // maybe use next-auth types instead
+
+// The browser can read the session, so it must not hold any API tokens. The
+// server keeps them in the encrypted cookie and in the database.
+function withoutTokens(token: any) {
+  const { accessToken, accessTokenExpiration, refreshToken, ...user } = token;
+  return user;
+}
 
 const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/auth/login`;
 
@@ -59,6 +68,27 @@ export const authConfig: AuthOptions = {
     }),
   ],
   callbacks: {
+    // Signup does not verify the email address, so a stranger can hold an
+    // account with someone else's address. Do not add a Google calendar to it.
+    async signIn({ user, account }) {
+      if (account?.provider !== "google" || !user.email) return true;
+
+      const existing = await prisma.user.findUnique({
+        where: { email: user.email },
+        select: {
+          authProvider: true,
+          credentials: { where: { type: "GOOGLE" }, take: 1 },
+        },
+      });
+      if (
+        existing?.authProvider === "CREDENTIALS" &&
+        existing.credentials.length === 0
+      ) {
+        return `/login?email=${encodeURIComponent(user.email)}&provider=CREDENTIALS`;
+      }
+      return true;
+    },
+
     async jwt({ token, user, account }) {
       if (account && account.provider.toLowerCase() === "google") {
         try {
@@ -79,7 +109,7 @@ export const authConfig: AuthOptions = {
       if (token.authProvider === "GOOGLE") {
         try {
           const user = await refreshAccessToken(token as UserToken);
-          session.user = user;
+          session.user = withoutTokens(user);
           console.log("Refreshed access token");
           return session;
         } catch (error) {
@@ -87,7 +117,7 @@ export const authConfig: AuthOptions = {
           throw error;
         }
       }
-      session.user = token as any;
+      session.user = withoutTokens(token);
       return session;
     },
   },
@@ -96,3 +126,6 @@ export const authConfig: AuthOptions = {
     error: "/auth/error",
   },
 };
+
+// The API routes and the tRPC server import the same config under this name.
+export const authOptions = authConfig;

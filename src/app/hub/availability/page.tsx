@@ -212,7 +212,7 @@ export default function Availability() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2">Availability</h1>
         <p className="text-gray-600">
-          Set your weekly schedule to let others know when you're available for bookings.
+          Set your weekly schedule to let others know when you&apos;re available for bookings.
         </p>
       </div>
 
@@ -220,7 +220,7 @@ export default function Availability() {
         <div>
           <h2 className="text-lg font-semibold mb-4">Working Hours</h2>
           <p className="text-sm text-gray-600 mb-4">
-            Select the days you're available and set your working hours.
+            Select the days you&apos;re available and set your working hours.
           </p>
 
           <div className="space-y-4">

@@ -1,6 +1,7 @@
 /** @format */
 
 import { NextResponse } from "next/server";
+import { getCurrentUserId, notSignedIn } from "@/lib/current-user";
 
 // utils
 import { renewWebhook } from "@/lib/utils/google-calendar-utils";
@@ -8,14 +9,10 @@ import { renewWebhook } from "@/lib/utils/google-calendar-utils";
 // errors
 import { GoogleError } from "@/lib/errors/google";
 
-interface RequestBody {
-  userId: number;
-}
-
 // this is for the initial full sync
-export async function POST(request: Request) {
-  const body: RequestBody = await request.json();
-  const { userId } = body;
+export async function POST() {
+  const userId = await getCurrentUserId();
+  if (userId === null) return notSignedIn();
 
   try {
     await renewWebhook(userId);
@@ -23,13 +20,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
     if (error instanceof GoogleError) {
+      // The details can hold the access token of the host. Keep them here.
+      console.error(error.message, error.location);
       return NextResponse.json(
         {
           errors: {
             message: error.message,
             service: error.service,
-            location: error.location,
-            details: error.details,
           },
         },
         { status: error.status },

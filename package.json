@@ -2,19 +2,21 @@
   "name": "nextjs13-starter",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "postinstall": "prisma generate --no-engine && husky install",
+    "postinstall": "prisma generate && husky install",
     "format": "prettier . -c --write",
     "ts-error": "./node_modules/.bin/tsc"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.2",
     "@prisma/client": "^6.19.0",
-    "@prisma/extension-accelerate": "^0.6.2",
     "@radix-ui/react-accordion": "^1.1.2",
     "@radix-ui/react-checkbox": "^1.0.4",
     "@radix-ui/react-dialog": "^1.0.5",

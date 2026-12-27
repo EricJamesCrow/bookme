@@ -29,7 +29,7 @@ export const bookingsRouter = router({
         .optional()
     )
     .query(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
       const status = input?.status;
       const now = new Date();
 
@@ -84,7 +84,7 @@ export const bookingsRouter = router({
   get: protectedProcedure
     .input(z.object({ id: z.number() }))
     .query(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       const booking = await prisma.booking.findFirst({
         where: {
@@ -140,7 +140,7 @@ export const bookingsRouter = router({
   cancel: protectedProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       // Verify ownership
       const existingBooking = await prisma.booking.findFirst({
@@ -257,7 +257,7 @@ export const bookingsRouter = router({
    * Get booking statistics for the authenticated user
    */
   stats: protectedProcedure.query(async ({ ctx }) => {
-    const userId = parseInt(ctx.user.id as string);
+    const userId = ctx.user.id;
     const now = new Date();
 
     const [upcomingCount, pastCount, cancelledCount, totalCount] = await Promise.all([

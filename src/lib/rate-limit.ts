@@ -137,7 +137,7 @@ export function rateLimitMiddleware(
 } {
   const result = checkRateLimit(identifier, config);
 
-  const headers = {
+  const headers: Record<string, string> = {
     'X-RateLimit-Limit': result.limit.toString(),
     'X-RateLimit-Remaining': result.remaining.toString(),
     'X-RateLimit-Reset': new Date(result.resetAt).toISOString(),

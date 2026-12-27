@@ -106,16 +106,3 @@ export async function POST(request: Request) {
     );
   }
 }
-
-export async function GET() {
-  const users = await prisma.user.findMany({
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      username: true,
-    },
-  });
-
-  return new Response(JSON.stringify(users));
-}

@@ -12,23 +12,6 @@ import { Unavailability } from "@/lib/types/unavailability";
 import { EventType as EventTypeInterface } from "@store/types/iCalendarGeneralSlice";
 
 export const revalidate = 0;
-export const runtime = "edge";
-
-export async function generateStaticParams() {
-  const users = await prisma.user.findMany({
-    include: {
-      eventTypes: true,
-    },
-    cacheStrategy: { ttl: 60, swr: 10 },
-  });
-
-  return users.flatMap((user) =>
-    user.eventTypes.map((eventType) => ({
-      username: user.username,
-      eventType: eventType.slug,
-    })),
-  );
-}
 
 const EventTypePage = async ({
   params: { username, eventType },
@@ -71,7 +54,6 @@ const EventTypePage = async ({
       unavailability: {
         select: {
           id: true,
-          eventId: true,
           startTime: true,
           endTime: true,
           timeZone: true,
@@ -94,7 +76,6 @@ const EventTypePage = async ({
   const epochStart = new Date(0);
   unavailableTimes.push({
     id: -1,
-    eventId: "",
     startTime: epochStart,
     endTime: now,
     timeZone: "UTC",

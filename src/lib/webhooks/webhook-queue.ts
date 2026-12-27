@@ -226,14 +226,11 @@ export class WebhookQueue {
 
         clearTimeout(timeout);
 
-        const responseBody = await response.text().catch(() => "");
-
         // Update delivery attempt
         if (response.ok) {
           // Success
           deliveryAttempt.status = WebhookDeliveryStatus.SUCCESS;
           deliveryAttempt.responseCode = response.status;
-          deliveryAttempt.responseBody = responseBody.substring(0, 1000); // Limit size
           deliveryAttempt.deliveredAt = new Date();
 
           this.updateDeliveryAttempt(job.webhookTriggerId, attemptId, deliveryAttempt);
@@ -244,9 +241,8 @@ export class WebhookQueue {
           console.log(`Webhook ${jobId} delivered successfully`);
         } else {
           // HTTP error
-          throw new Error(
-            `HTTP ${response.status}: ${responseBody.substring(0, 200)}`,
-          );
+          // Do not keep the reply: the address can be an internal one.
+          throw new Error(`HTTP ${response.status}`);
         }
       } catch (fetchError: any) {
         clearTimeout(timeout);

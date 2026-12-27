@@ -40,7 +40,7 @@ BookMe is a Calendly-inspired appointment scheduling platform built with Next.js
 ### Setup and Installation
 ```bash
 npm install                    # Install dependencies
-npm run postinstall            # Runs prisma generate (no-engine) and husky install
+npm run postinstall            # Runs prisma generate and husky install
 ```
 
 ### Development
@@ -79,7 +79,7 @@ The application requires the following environment variables (create `.env.local
 ```bash
 # Database
 POSTGRES_URL_NON_POOLING       # Direct PostgreSQL connection
-PRISMA_ACCELERATE_DATABASE_URL # Pooled connection via Prisma Accelerate
+POSTGRES_PRISMA_URL            # Pooled connection to the database
 
 # NextAuth
 NEXTAUTH_URL                   # Application URL (e.g., http://localhost:3000)
@@ -284,10 +284,10 @@ Use utilities in `/src/lib/utils/`:
 ### Prisma Client
 - Custom output path: `../node_modules/.prisma/client` (configured in schema.prisma)
 - Always run `npx prisma generate` after schema changes
-- Postinstall script runs `prisma generate --no-engine` automatically
+- Postinstall script runs `prisma generate` automatically
 - Use `@/lib/prisma` singleton for all database access (imports from custom output path)
 - Two database URLs required:
-  - `PRISMA_ACCELERATE_DATABASE_URL` (pooled, for queries)
+  - `POSTGRES_PRISMA_URL` (pooled, for queries)
   - `POSTGRES_URL_NON_POOLING` (direct, for migrations)
 
 ### Session Management

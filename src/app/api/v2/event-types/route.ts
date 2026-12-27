@@ -12,6 +12,7 @@ import { apiMiddleware, apiSuccess, apiError } from '@/lib/api-middleware';
 import { API_KEY_SCOPES } from '@/lib/api-key';
 import prisma from '@/lib/prisma';
 import { EventTypesSchema } from '@/lib/validators/event-types';
+import { ownsAvailability } from '@/lib/owns-availability';
 
 /**
  * GET /api/v2/event-types
@@ -97,6 +98,10 @@ export async function POST(request: NextRequest) {
       disableGuests,
       schedulingType,
     } = validatedBody.data;
+
+    if (!(await ownsAvailability(context.userId, availabilityId))) {
+      return apiError('Availability not found', 404);
+    }
 
     const eventType = await prisma.eventType.create({
       data: {

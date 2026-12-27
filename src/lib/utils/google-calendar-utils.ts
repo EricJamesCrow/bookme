@@ -61,12 +61,11 @@ async function createOrUpdateEvents(events: any, userId: number) {
       }
 
       await prisma.unavailability.upsert({
-        where: { eventId: event.id as string },
+        where: { userId_eventId: { userId, eventId: event.id as string } },
         update: {
           startTime,
           endTime,
           timeZone,
-          userId: userId,
         },
         create: {
           eventId: event.id as string,
@@ -77,8 +76,8 @@ async function createOrUpdateEvents(events: any, userId: number) {
         },
       });
     } else if (event.status === "cancelled") {
-      await prisma.unavailability.delete({
-        where: { eventId: event.id as string },
+      await prisma.unavailability.deleteMany({
+        where: { userId, eventId: event.id as string },
       });
     }
   }
@@ -179,7 +178,7 @@ async function renewWebhook(userId: number, createdByCron: boolean = false) {
         userId: userId,
         resourceId: resourceId,
         expiration: expirationDate,
-        syncToken: events.data.nextSyncToken, // future webhooks will use this
+        syncToken: events.data.nextSyncToken ?? undefined, // future webhooks will use this
         createdByCron: createdByCron,
       },
     });
@@ -419,7 +418,7 @@ async function getBusyTimes(
         credentialId: credential.id,
         externalId,
         events: eventsToCache,
-        syncToken: events.data.nextSyncToken,
+        syncToken: events.data.nextSyncToken ?? undefined,
         ttlMs: 10 * 60 * 1000, // 10 minutes TTL
       });
       console.log(`[Cache] Cached ${eventsToCache.length} events for user ${userId}`);

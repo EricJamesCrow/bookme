@@ -3,17 +3,18 @@
 import "./globals.css";
 import { Metadata } from "next";
 import Providers from "@/components/Providers";
-import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 // import { AxiomWebVitals } from 'next-axiom';
 
 // layout
 import Header from "@/components/layout/header";
 import AppLayout from "@/components/AppLayout";
 
-const manrope = Manrope({
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal"],
-  subsets: ["latin"],
+// Kept in the repo: builds failed now and then when downloading it from Google.
+const manrope = localFont({
+  src: "./fonts/Manrope-latin.woff2",
+  weight: "200 800",
+  style: "normal",
 });
 
 export const metadata: Metadata = {
