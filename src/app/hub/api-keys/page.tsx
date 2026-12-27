@@ -188,7 +188,7 @@ export default function ApiKeysPage() {
             <DialogHeader>
               <DialogTitle>Create New API Key</DialogTitle>
               <DialogDescription>
-                Generate a new API key with specific permissions. Keep it secure - you'll only see it once!
+                Generate a new API key with specific permissions. Keep it secure - you&apos;ll only see it once!
               </DialogDescription>
             </DialogHeader>
 
@@ -201,7 +201,7 @@ export default function ApiKeysPage() {
                     <Button onClick={() => copyToClipboard(createdKey)}>Copy</Button>
                   </div>
                   <p className="text-sm text-muted-foreground mt-2">
-                    Make sure to copy your API key now. You won't be able to see it again!
+                    Make sure to copy your API key now. You won&apos;t be able to see it again!
                   </p>
                 </div>
                 <DialogFooter>

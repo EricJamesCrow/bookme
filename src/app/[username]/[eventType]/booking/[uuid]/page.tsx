@@ -50,28 +50,6 @@ function formatDateRange(
   return `${formattedStartTime} - ${formattedEndTime}, ${formattedDate}`;
 }
 
-export async function generateStaticParams() {
-  const users = await prisma.user.findMany({
-    include: {
-      eventTypes: {
-        include: {
-          bookings: true,
-        },
-      },
-    },
-  });
-
-  return users.flatMap((user) =>
-    user.eventTypes.flatMap((eventType) =>
-      eventType.bookings.map((booking) => ({
-        username: user.username,
-        eventType: eventType.title.toLowerCase(),
-        uuid: booking.uuid,
-      })),
-    ),
-  );
-}
-
 const BookingPage = async ({
   params: { uuid },
 }: {

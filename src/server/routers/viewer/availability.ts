@@ -21,7 +21,7 @@ export const availabilityRouter = router({
    * List all availability schedules for the authenticated user
    */
   list: protectedProcedure.query(async ({ ctx }) => {
-    const userId = parseInt(ctx.user.id as string);
+    const userId = ctx.user.id;
 
     return await prisma.availability.findMany({
       where: { userId },
@@ -47,7 +47,7 @@ export const availabilityRouter = router({
   get: protectedProcedure
     .input(z.object({ id: z.number() }))
     .query(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       const availability = await prisma.availability.findFirst({
         where: {
@@ -80,7 +80,7 @@ export const availabilityRouter = router({
    * Get primary/default availability for the authenticated user
    */
   getPrimary: protectedProcedure.query(async ({ ctx }) => {
-    const userId = parseInt(ctx.user.id as string);
+    const userId = ctx.user.id;
 
     const availability = await prisma.availability.findFirst({
       where: { userId },
@@ -105,9 +105,9 @@ export const availabilityRouter = router({
   create: protectedProcedure
     .input(AvailabilitySchema)
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
-      const { days, startTime, endTime, scheduleId } = input;
+      const { days, startTime, endTime } = input;
 
       try {
         const availability = await prisma.availability.create({
@@ -116,7 +116,6 @@ export const availabilityRouter = router({
             days,
             startTime,
             endTime,
-            ...(scheduleId && { scheduleId }),
           },
           include: {
             schedule: {
@@ -151,7 +150,7 @@ export const availabilityRouter = router({
       })
     )
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       // Verify ownership
       const existingAvailability = await prisma.availability.findFirst({
@@ -210,7 +209,7 @@ export const availabilityRouter = router({
   delete: protectedProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       // Verify ownership
       const existingAvailability = await prisma.availability.findFirst({

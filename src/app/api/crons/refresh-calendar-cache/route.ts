@@ -35,11 +35,11 @@ import {
  */
 
 export async function GET(request: Request) {
-  // Optional: Add authentication for cron job security
+  // Off until CRON_SECRET is set. Send it as a bearer token with each call.
   const authHeader = request.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
 
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json(
       { error: "Unauthorized" },
       { status: 401 }
@@ -237,7 +237,7 @@ async function refreshUserCalendarCache(
         credentialId,
         externalId,
         events: eventsToCache,
-        syncToken: newSyncToken,
+        syncToken: newSyncToken ?? undefined,
         ttlMs: 10 * 60 * 1000, // 10 minutes TTL
       });
 

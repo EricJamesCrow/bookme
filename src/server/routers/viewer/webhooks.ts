@@ -41,7 +41,7 @@ export const webhooksRouter = router({
    * List all webhook triggers for the authenticated user
    */
   list: protectedProcedure.query(async ({ ctx }) => {
-    const userId = parseInt(ctx.user.id as string);
+    const userId = ctx.user.id;
 
     return await prisma.webhookTrigger.findMany({
       where: { userId },
@@ -57,7 +57,7 @@ export const webhooksRouter = router({
   get: protectedProcedure
     .input(z.object({ id: z.number() }))
     .query(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       const webhook = await prisma.webhookTrigger.findFirst({
         where: {
@@ -82,7 +82,7 @@ export const webhooksRouter = router({
   create: protectedProcedure
     .input(webhookTriggerInputSchema)
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       const { subscriberUrl, eventType, active, secret, eventTypeId } = input;
 
@@ -119,7 +119,7 @@ export const webhooksRouter = router({
       })
     )
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       // Verify ownership
       const existingWebhook = await prisma.webhookTrigger.findFirst({
@@ -168,7 +168,7 @@ export const webhooksRouter = router({
   delete: protectedProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       // Verify ownership
       const existingWebhook = await prisma.webhookTrigger.findFirst({
@@ -216,7 +216,7 @@ export const webhooksRouter = router({
   test: protectedProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       // Verify ownership
       const webhook = await prisma.webhookTrigger.findFirst({

@@ -96,3 +96,6 @@ export const authConfig: AuthOptions = {
     error: "/auth/error",
   },
 };
+
+// The API routes and the tRPC server import the same config under this name.
+export const authOptions = authConfig;

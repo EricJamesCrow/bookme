@@ -9,7 +9,6 @@
  */
 
 import { initTRPC, TRPCError } from '@trpc/server';
-import { type CreateNextContextOptions } from '@trpc/server/adapters/next';
 import superjson from 'superjson';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
@@ -19,7 +18,7 @@ import { ZodError } from 'zod';
  * Create context for each request
  * This runs before every procedure and provides access to the session
  */
-export async function createContext(opts: CreateNextContextOptions) {
+export async function createContext() {
   const session = await getServerSession(authOptions);
 
   return {
@@ -64,6 +63,7 @@ const enforceUserIsAuthed = t.middleware(({ ctx, next }) => {
     ctx: {
       // infers the `session` as non-nullable
       session: { ...ctx.session, user: ctx.user },
+      user: ctx.user,
     },
   });
 });

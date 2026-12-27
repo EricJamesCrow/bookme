@@ -21,7 +21,7 @@ export const eventTypesRouter = router({
    * List all event types for the authenticated user
    */
   list: protectedProcedure.query(async ({ ctx }) => {
-    const userId = parseInt(ctx.user.id as string);
+    const userId = ctx.user.id;
 
     return await prisma.eventType.findMany({
       where: { userId },
@@ -50,7 +50,7 @@ export const eventTypesRouter = router({
   get: protectedProcedure
     .input(z.object({ id: z.number() }))
     .query(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       const eventType = await prisma.eventType.findFirst({
         where: {
@@ -88,7 +88,7 @@ export const eventTypesRouter = router({
   create: protectedProcedure
     .input(EventTypesSchema)
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       const {
         title,
@@ -174,7 +174,7 @@ export const eventTypesRouter = router({
       })
     )
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       // Verify ownership
       const existingEventType = await prisma.eventType.findFirst({
@@ -200,7 +200,7 @@ export const eventTypesRouter = router({
             ...props,
             // TODO: Handle location updates properly
             // Currently commented out in original code
-          },
+          } as Prisma.EventTypeUncheckedUpdateInput,
           include: {
             availability: true,
             locations: true,
@@ -232,7 +232,7 @@ export const eventTypesRouter = router({
   delete: protectedProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input, ctx }) => {
-      const userId = parseInt(ctx.user.id as string);
+      const userId = ctx.user.id;
 
       // Verify ownership
       const existingEventType = await prisma.eventType.findFirst({

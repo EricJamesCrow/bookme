@@ -6,7 +6,19 @@ import { NextResponse } from "next/server";
 // utils
 import { renewWebhook } from "@/lib/utils/google-calendar-utils";
 
-export async function GET() {
+// Without this, Next.js runs the route during every build.
+export const dynamic = "force-dynamic";
+
+export async function GET(request: Request) {
+  // Off until CRON_SECRET is set. Vercel sends it with each scheduled call.
+  const cronSecret = process.env.CRON_SECRET;
+  if (
+    !cronSecret ||
+    request.headers.get("authorization") !== `Bearer ${cronSecret}`
+  ) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const expirationThreshold = new Date();
   expirationThreshold.setDate(expirationThreshold.getDate() + 2); // 2 days from now
 

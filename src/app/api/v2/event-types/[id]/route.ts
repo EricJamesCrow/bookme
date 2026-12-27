@@ -110,7 +110,7 @@ export async function PATCH(
       data: {
         ...props,
         // TODO: Handle location updates properly
-      },
+      } as Prisma.EventTypeUncheckedUpdateInput,
       include: {
         availability: true,
         locations: true,
