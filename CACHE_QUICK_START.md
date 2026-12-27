@@ -63,7 +63,8 @@ jobs:
 
 ```bash
 # Populate cache for all users
-curl http://localhost:3000/api/crons/refresh-calendar-cache
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/crons/refresh-calendar-cache
 ```
 
 ## Usage Examples
@@ -163,7 +164,8 @@ FROM "CalendarCache";
 ### Monitor Cache Stats
 
 ```bash
-curl http://localhost:3000/api/crons/refresh-calendar-cache | jq '.cacheStats'
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/crons/refresh-calendar-cache | jq '.cacheStats'
 ```
 
 Output:
@@ -237,7 +239,8 @@ await writeCacheEvents({
 psql -c "SELECT COUNT(*) FROM \"CalendarCache\" WHERE \"expiresAt\" > NOW();"
 
 # 2. Run cron job manually
-curl http://localhost:3000/api/crons/refresh-calendar-cache
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/crons/refresh-calendar-cache
 
 # 3. Check user has Google Calendar connected
 psql -c "SELECT * FROM \"Credential\" WHERE type = 'google_calendar';"
@@ -382,8 +385,7 @@ Header: Authorization: Bearer CRON_SECRET
 3. **Monitor cache hit rate** - should be >80%
 4. **Adjust TTL based on usage** - higher traffic = shorter TTL
 5. **Check logs regularly** - watch for cache MISS patterns
-6. **Use manual refresh for testing** - POST endpoint for specific users
-7. **Clear cache on credential disconnect** - use `clearCredentialCache()`
+6. **Clear cache on credential disconnect** - use `clearCredentialCache()`
 
 ## Common Patterns
 

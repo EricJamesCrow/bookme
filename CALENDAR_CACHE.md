@@ -325,7 +325,8 @@ npx prisma generate
 Test the background job:
 
 ```bash
-curl -X GET http://localhost:3000/api/crons/refresh-calendar-cache
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/crons/refresh-calendar-cache
 ```
 
 Expected response:
@@ -395,7 +396,8 @@ GROUP BY "credentialId";
 Add this to your monitoring dashboard:
 
 ```bash
-curl http://localhost:3000/api/crons/refresh-calendar-cache | jq '.cacheStats'
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/crons/refresh-calendar-cache | jq '.cacheStats'
 ```
 
 Expected output:
@@ -557,7 +559,8 @@ If expired entries accumulate, increase cron frequency.
 **Diagnosis**:
 ```bash
 # Check if cron job is running
-curl http://localhost:3000/api/crons/refresh-calendar-cache
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/crons/refresh-calendar-cache
 
 # Check for users with Google credentials
 SELECT COUNT(*) FROM "Credential" WHERE type = 'google_calendar';
