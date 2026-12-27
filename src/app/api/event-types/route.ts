@@ -2,6 +2,7 @@
 
 import prisma from "@/lib/prisma";
 import { getCurrentUserId, notSignedIn } from "@/lib/current-user";
+import { ownsAvailability } from "@/lib/owns-availability";
 import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 
@@ -45,6 +46,13 @@ export async function POST(request: Request) {
   } = validatedBody.data;
 
   try {
+    if (!(await ownsAvailability(currentUserId, availabilityId))) {
+      return NextResponse.json(
+        { errors: { availabilityId: "Availability not found" } },
+        { status: 404 },
+      );
+    }
+
     const eventType = await prisma.eventType.create({
       data: {
         title,
@@ -105,6 +113,13 @@ export async function PATCH(request: Request) {
   const { locations, userId: _, ...props } = validatedBody.data;
 
   try {
+    if (!(await ownsAvailability(currentUserId, props.availabilityId))) {
+      return NextResponse.json(
+        { errors: { availabilityId: "Availability not found" } },
+        { status: 404 },
+      );
+    }
+
     // await prisma.location.deleteMany({
     //   where: {
     //     eventTypeId: 46

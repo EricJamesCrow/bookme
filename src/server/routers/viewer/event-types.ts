@@ -13,6 +13,7 @@ import { z } from 'zod';
 import { router, protectedProcedure } from '@/server/trpc';
 import prisma from '@/lib/prisma';
 import { EventTypesSchema } from '@/lib/validators/event-types';
+import { ownsAvailability } from '@/lib/owns-availability';
 import { TRPCError } from '@trpc/server';
 import { Prisma } from '@prisma/client';
 
@@ -110,6 +111,13 @@ export const eventTypesRouter = router({
         customInputs,
       } = input;
 
+      if (!(await ownsAvailability(userId, availabilityId))) {
+        throw new TRPCError({
+          code: 'NOT_FOUND',
+          message: 'Availability not found',
+        });
+      }
+
       try {
         const eventType = await prisma.eventType.create({
           data: {
@@ -191,7 +199,17 @@ export const eventTypesRouter = router({
         });
       }
 
-      const { locations, ...props } = input.data;
+      const { locations, userId: _, ...props } = input.data;
+
+      if (
+        props.availabilityId !== undefined &&
+        !(await ownsAvailability(userId, props.availabilityId))
+      ) {
+        throw new TRPCError({
+          code: 'NOT_FOUND',
+          message: 'Availability not found',
+        });
+      }
 
       try {
         const updatedEventType = await prisma.eventType.update({

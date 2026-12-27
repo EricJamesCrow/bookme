@@ -11,6 +11,13 @@ import { loginWithGoogle, refreshAccessToken } from "./utils/google-auth-utils";
 import { PrismaError } from "@lib/errors/prisma";
 import { GoogleAccount, UserToken } from "@/lib/types/google"; // maybe use next-auth types instead
 
+// The browser can read the session, so it must not hold any API tokens. The
+// server keeps them in the encrypted cookie and in the database.
+function withoutTokens(token: any) {
+  const { accessToken, accessTokenExpiration, refreshToken, ...user } = token;
+  return user;
+}
+
 const LOGIN_URL = `${process.env.NEXTAUTH_URL}/api/auth/login`;
 
 export const authConfig: AuthOptions = {
@@ -79,7 +86,7 @@ export const authConfig: AuthOptions = {
       if (token.authProvider === "GOOGLE") {
         try {
           const user = await refreshAccessToken(token as UserToken);
-          session.user = user;
+          session.user = withoutTokens(user);
           console.log("Refreshed access token");
           return session;
         } catch (error) {
@@ -87,7 +94,7 @@ export const authConfig: AuthOptions = {
           throw error;
         }
       }
-      session.user = token as any;
+      session.user = withoutTokens(token);
       return session;
     },
   },

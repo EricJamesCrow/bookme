@@ -1,20 +1,25 @@
 /** @format */
 
+import { NextResponse } from "next/server";
+
 import prisma from "@/lib/prisma";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const email = searchParams.get("email");
 
-  const user = await prisma.user.findFirst({
-    where: {
-      email: email?.toLowerCase() as string,
-    },
+  // Prisma ignores an undefined filter and would return the first user.
+  if (!email) {
+    return NextResponse.json(
+      { errors: { email: "Please enter an email address." } },
+      { status: 400 },
+    );
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: email.toLowerCase() },
+    select: { authProvider: true },
   });
 
-  if (user) {
-    const { authProvider, email } = user;
-    return new Response(JSON.stringify({ authProvider, email }));
-  }
-  return new Response(JSON.stringify({ authProvider: null, email }));
+  return NextResponse.json({ authProvider: user?.authProvider ?? null, email });
 }

@@ -11,6 +11,7 @@ import { apiMiddleware, apiSuccess, apiError } from '@/lib/api-middleware';
 import { API_KEY_SCOPES } from '@/lib/api-key';
 import prisma from '@/lib/prisma';
 import { EventTypesSchema } from '@/lib/validators/event-types';
+import { ownsAvailability } from '@/lib/owns-availability';
 import { Prisma } from '@prisma/client';
 
 /**
@@ -103,7 +104,14 @@ export async function PATCH(
       return apiError('Validation failed', 422, errors);
     }
 
-    const { locations, ...props } = validatedBody.data;
+    const { locations, userId: _, ...props } = validatedBody.data;
+
+    if (
+      props.availabilityId !== undefined &&
+      !(await ownsAvailability(context.userId, props.availabilityId))
+    ) {
+      return apiError('Availability not found', 404);
+    }
 
     const updatedEventType = await prisma.eventType.update({
       where: { id: Number(params.id) },

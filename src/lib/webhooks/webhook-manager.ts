@@ -88,26 +88,30 @@ export class WebhookManager {
       const whereClause: any = {
         eventType: eventType,
         active: true,
+        // Both conditions must hold, or a webhook of one user would receive
+        // the bookings of every other user.
+        AND: [
+          {
+            OR: [
+              { userId: null }, // Global webhooks
+              ...(options?.userId !== undefined
+                ? [{ userId: options.userId }]
+                : []),
+            ],
+          },
+          {
+            OR: [
+              { eventTypeId: null }, // Webhooks for all event types
+              ...(options?.eventTypeId !== undefined
+                ? [{ eventTypeId: options.eventTypeId }]
+                : []),
+            ],
+          },
+        ],
       };
-
-      // Add filters based on options
-      if (options?.userId !== undefined) {
-        whereClause.OR = [
-          { userId: options.userId },
-          { userId: null }, // Global webhooks
-        ];
-      }
 
       if (options?.teamId !== undefined) {
         whereClause.teamId = options.teamId;
-      }
-
-      if (options?.eventTypeId !== undefined) {
-        whereClause.OR = [
-          ...(whereClause.OR || []),
-          { eventTypeId: options.eventTypeId },
-          { eventTypeId: null }, // Webhooks for all event types
-        ];
       }
 
       // Find all matching webhook triggers
