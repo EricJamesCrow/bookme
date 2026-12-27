@@ -61,12 +61,11 @@ async function createOrUpdateEvents(events: any, userId: number) {
       }
 
       await prisma.unavailability.upsert({
-        where: { eventId: event.id as string },
+        where: { userId_eventId: { userId, eventId: event.id as string } },
         update: {
           startTime,
           endTime,
           timeZone,
-          userId: userId,
         },
         create: {
           eventId: event.id as string,
@@ -77,8 +76,8 @@ async function createOrUpdateEvents(events: any, userId: number) {
         },
       });
     } else if (event.status === "cancelled") {
-      await prisma.unavailability.delete({
-        where: { eventId: event.id as string },
+      await prisma.unavailability.deleteMany({
+        where: { userId, eventId: event.id as string },
       });
     }
   }

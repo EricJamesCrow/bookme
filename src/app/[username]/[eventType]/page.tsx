@@ -54,7 +54,6 @@ const EventTypePage = async ({
       unavailability: {
         select: {
           id: true,
-          eventId: true,
           startTime: true,
           endTime: true,
           timeZone: true,
@@ -77,7 +76,6 @@ const EventTypePage = async ({
   const epochStart = new Date(0);
   unavailableTimes.push({
     id: -1,
-    eventId: "",
     startTime: epochStart,
     endTime: now,
     timeZone: "UTC",

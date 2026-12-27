@@ -228,17 +228,7 @@ No additional migration needed - schema added in Phase 1.1
 
 ## Testing Guide
 
-### 1. Manual Cache Refresh (Single User)
-
-```bash
-curl -X POST http://localhost:3000/api/crons/refresh-calendar-cache \
-  -H "Content-Type: application/json" \
-  -d '{"userId": 1}'
-```
-
-**Expected**: `{ "success": true, "message": "Cache refreshed for user 1" }`
-
-### 2. Full Cache Refresh (All Users)
+### 1. Full Cache Refresh (All Users)
 
 ```bash
 curl -X GET http://localhost:3000/api/crons/refresh-calendar-cache
@@ -246,7 +236,7 @@ curl -X GET http://localhost:3000/api/crons/refresh-calendar-cache
 
 **Expected**: Statistics with success/failure counts
 
-### 3. Performance Test
+### 2. Performance Test
 
 ```bash
 # First call (cache miss)
@@ -258,7 +248,7 @@ time curl http://localhost:3000/api/bookings?userId=1&date=2025-01-16
 # Expected: ~50ms (40x faster!)
 ```
 
-### 4. Verify Cache Population
+### 3. Verify Cache Population
 
 ```sql
 -- Count cached events

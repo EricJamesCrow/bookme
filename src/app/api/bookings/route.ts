@@ -324,13 +324,13 @@ export async function POST(request: Request) {
       error instanceof PrismaError ||
       error instanceof CredentialsError
     ) {
+      // The details can hold the access token of the host. Keep them here.
+      console.error(error.message, error.location);
       return NextResponse.json(
         {
           errors: {
             message: error.message,
             service: error.service,
-            location: error.location,
-            details: error.details,
           },
         },
         { status: error.status },

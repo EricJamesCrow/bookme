@@ -127,13 +127,9 @@ await clearCredentialCache(credentialId);
 ### Manual Refresh
 
 ```bash
-# Refresh cache for specific user
-curl -X POST http://localhost:3000/api/crons/refresh-calendar-cache \
-  -H "Content-Type: application/json" \
-  -d '{"userId": 1}'
-
 # Refresh cache for all users
-curl http://localhost:3000/api/crons/refresh-calendar-cache
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/crons/refresh-calendar-cache
 ```
 
 ## Testing
@@ -330,10 +326,6 @@ getBusyTimes(userId: number, startTime: Date, endTime: Date): Promise<BusyTime[]
 # Background refresh (all users)
 GET /api/crons/refresh-calendar-cache
 Header: Authorization: Bearer CRON_SECRET
-
-# Manual refresh (specific user)
-POST /api/crons/refresh-calendar-cache
-Body: { "userId": 1 }
 ```
 
 ## Performance Metrics

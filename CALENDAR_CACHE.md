@@ -116,10 +116,6 @@ The system implements a **write-through cache** with the following characteristi
 ```typescript
 // GET endpoint - Called by cron service
 GET /api/crons/refresh-calendar-cache
-
-// POST endpoint - Manual refresh for specific user
-POST /api/crons/refresh-calendar-cache
-Body: { userId: number }
 ```
 
 **What it does:**
@@ -324,25 +320,7 @@ npx prisma generate
 
 ## How to Test
 
-### 1. Manual Cache Refresh
-
-Test the cache refresh for a specific user:
-
-```bash
-curl -X POST http://localhost:3000/api/crons/refresh-calendar-cache \
-  -H "Content-Type: application/json" \
-  -d '{"userId": 1}'
-```
-
-Expected response:
-```json
-{
-  "success": true,
-  "message": "Cache refreshed for user 1"
-}
-```
-
-### 2. Full Cache Refresh
+### 1. Full Cache Refresh
 
 Test the background job:
 
@@ -369,7 +347,7 @@ Expected response:
 }
 ```
 
-### 3. Test Availability Check Performance
+### 2. Test Availability Check Performance
 
 Before implementing cache (baseline):
 ```bash
@@ -389,7 +367,7 @@ time curl http://localhost:3000/api/availability?userId=1&date=2025-01-16
 # Expected: ~50ms (40x faster!)
 ```
 
-### 4. Verify Cache Population
+### 3. Verify Cache Population
 
 Check database directly:
 
@@ -412,7 +390,7 @@ FROM "CalendarCache"
 GROUP BY "credentialId";
 ```
 
-### 5. Monitor Cache Hit Rate
+### 4. Monitor Cache Hit Rate
 
 Add this to your monitoring dashboard:
 

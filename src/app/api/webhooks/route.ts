@@ -20,13 +20,13 @@ export async function POST() {
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
     if (error instanceof GoogleError) {
+      // The details can hold the access token of the host. Keep them here.
+      console.error(error.message, error.location);
       return NextResponse.json(
         {
           errors: {
             message: error.message,
             service: error.service,
-            location: error.location,
-            details: error.details,
           },
         },
         { status: error.status },

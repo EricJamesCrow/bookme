@@ -4,6 +4,8 @@ import { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 
+import prisma from "@/lib/prisma";
+
 // utils
 import { loginWithGoogle, refreshAccessToken } from "./utils/google-auth-utils";
 
@@ -66,6 +68,27 @@ export const authConfig: AuthOptions = {
     }),
   ],
   callbacks: {
+    // Signup does not verify the email address, so a stranger can hold an
+    // account with someone else's address. Do not add a Google calendar to it.
+    async signIn({ user, account }) {
+      if (account?.provider !== "google" || !user.email) return true;
+
+      const existing = await prisma.user.findUnique({
+        where: { email: user.email },
+        select: {
+          authProvider: true,
+          credentials: { where: { type: "GOOGLE" }, take: 1 },
+        },
+      });
+      if (
+        existing?.authProvider === "CREDENTIALS" &&
+        existing.credentials.length === 0
+      ) {
+        return `/login?email=${encodeURIComponent(user.email)}&provider=CREDENTIALS`;
+      }
+      return true;
+    },
+
     async jwt({ token, user, account }) {
       if (account && account.provider.toLowerCase() === "google") {
         try {
